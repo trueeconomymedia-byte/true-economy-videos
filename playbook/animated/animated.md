@@ -27,6 +27,12 @@ fetched in this run; never type a URL from memory or edit a known link (that can
 the unattended run). To reach a specific page (a FRED series, an ONS release, an earnings release), search for it by
 name and fetch the result. No curl/wget/requests for research pages.
 
+## 0b2. Colour label (user, 28 Nov 2026)
+Every video must say which colour standard it uses, or Facebook guesses and shows some reels far too bright (as HDR) or dull and
+grey. The shared encoder (scripts/anim_shared/ink_pipe.py) and the logo overlay steps write BT.709, limited range. Before hosting,
+run `python3 scripts/color_tag.py <SLUG>-auto.mp4 <SLUG>-youtube.mp4` and check in QA that ffprobe shows color_space, color_transfer
+and color_primaries = bt709 and color_range = tv. Never post a file without the label.
+
 ## 0c. Sound templates (user, 23 Nov 2026)
 Each series keeps its own effects and reveal; the MUSIC BED rotates automatically between named templates so videos do
 not all sound like one template (scripts/anim_shared/sound_templates.py; allowed list and order per series in

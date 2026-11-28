@@ -293,3 +293,8 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 - Red #D94437 for a loss/problem still keeps that meaning on charts where red marks a gap; when red is used as a country colour (e.g. China) make sure no other element on that card is red for a "problem" meaning.
 - Text: white on dark fills, ink #111111 on light fills (unchanged).
 - Reference: videos/biggest_companies-us-vs-three-v5-2026-11-28.mp4 (US blue, China red, Germany gold, Japan light red #EFA9A3).
+
+## 2026-11-28 COLOUR LABEL ON EVERY VIDEO (user: some Facebook reels showed far too bright or dull and grey)
+- Cause found: our video files carried no colour label, so Facebook guessed per upload (some reels were treated as HDR). Every renderer (video_card*.py, video_flow.py, video_mkts.py, the animated ink_pipe) now converts with the BT.709 matrix and writes the label (bt709, limited range). Never remove those ffmpeg options.
+- ALL video tasks (Daily Post, Markets Daily, Stock Market Today, Animated Shorts): after the LAST ffmpeg step and before copying the file into videos/, run `python3 /tmp/tev/scripts/color_tag.py <final mp4>` (it prints ok or LABELLED and fixes a missing label without re-encoding). QA must also confirm with ffprobe that the hosted file shows color_space=bt709, color_transfer=bt709, color_primaries=bt709, color_range=tv. If it does not, do not post; fix it first.
+- Any extra ffmpeg re-encode you add must keep the label (add `-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`).

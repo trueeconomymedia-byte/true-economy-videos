@@ -141,7 +141,7 @@ def main():
             tmp2 = final + ".logo.mp4"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", final, "-i", lv, "-filter_complex",
                             f"[0:v][1:v]overlay={logo_xy[0]}:0:format=auto:eof_action=pass,format=yuv420p", "-c:v", "libx264", "-crf", "17",
-                            "-preset", "veryfast", "-r", "30", "-c:a", "copy", "-movflags", "+faststart", tmp2], check=True)
+                            "-preset", "veryfast", "-r", "30", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "copy", "-movflags", "+faststart", tmp2], check=True)
             os.replace(tmp2, final); os.remove(lv); os.remove(trk_p)
         b = json.load(open(beats))
         ts = [0.05, b["cold"] + 2.0] + [s["b"] + 1.2 for s in b["steps"]] + [b["kt"] + 1.6, b["pull1"] + 1.0, b["total"] - 0.1]

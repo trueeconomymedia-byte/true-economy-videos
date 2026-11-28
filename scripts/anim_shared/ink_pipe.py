@@ -7,7 +7,7 @@ from ink import Inker
 out = sys.argv[1]; W, H, FPS = (int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]) if len(sys.argv) > 4 else (1080, 1920, "30")
 ink = Inker(W, H)
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", FPS, "-i", "-",
-                       "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", out], stdin=subprocess.PIPE)
 inp = sys.stdin.buffer; n = 0
 while True:
     hdr = inp.read(4)
