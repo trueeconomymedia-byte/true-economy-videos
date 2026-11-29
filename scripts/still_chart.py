@@ -17,7 +17,10 @@ type "shares"       (series worldshares and longview: how a world total splits b
   "years": [..], "series": [{"name", "code" (optional), "colour" (optional), "values": [..]}, ...] bottom layer first (2-8),
   "events": [{"year", "label"}] (optional, at most 4, label at most 24 characters: thin marker lines with a short label; the longview series needs 2+),
   "notes": [{"year", "share" (0-100 height), "text", "colour": "white"|"ink"}] (optional, at most 2 short notes inside a layer)
-Values are drawn EXACTLY as given (never smoothed). Shares must add to 100 (+-1.5) in every year / row; they are then scaled to 100.
+  "partial": true  = NO "rest of world" layer (the longview default, user 29 Nov 2026): only the named players are drawn, each at its true
+  share of the world total, so the layers add to less than 100 and the jagged top edge is their combined share. The subtitle must
+  say "share of world ..." so that is clear. Without "partial" the layers must add to 100.
+Values are drawn EXACTLY as given (never smoothed). Unless "partial" is set, shares must add to 100 (+-1.5) in every year / row; they are then scaled to 100.
 Colours: give "colour" as a palette name (blue red gold teal navy plum orange rose olive taupe sand lightblue lightred lightteal)
 or leave it out for the default order; "Rest of world" / "Other" is taupe. Neighbouring layers never share a hue."""
 import sys, json, os
@@ -29,12 +32,13 @@ PAL = {"blue": BLUE, "red": RED, "gold": YEL, "teal": GREEN, "navy": te_lib.NAVY
 ORDER = ["red", "blue", "navy", "rose", "orange", "teal", "plum", "olive"]
 LIGHT = {YEL, te_lib.SAND, BLUE_L, te_lib.RED_L, GREEN_L}
 GRID = "#CFC8B8"
+RESTS = {"rest", "rest of world", "rest of the world", "other", "others", "everyone else", "all others"}
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
 def colours(items):
     out = []; free = [c for c in ORDER if c not in [(i.get("colour") or "").lower() for i in items]]
     for i in items:
         k = (i.get("colour") or "").lower()
-        if not k: k = "taupe" if i["name"].lower().startswith(("rest", "other", "everyone else")) else (free.pop(0) if free else "taupe")
+        if not k: k = "taupe" if i["name"].lower() in RESTS else (free.pop(0) if free else "taupe")
         if k not in PAL: fail(f"unknown colour '{k}' for {i['name']}")
         out.append(PAL[k])
     for a, b, i in zip(out, out[1:], items[1:]):
@@ -109,15 +113,22 @@ def shares(d, c):
     yrs, S = d["years"], d["series"]
     if not 2 <= len(S) <= 8: fail("2 to 8 series")
     if len(yrs) < 8 or any(len(s["values"]) != len(yrs) for s in S): fail("every series needs one value per year (8+ years)")
-    n = len(yrs)
+    n = len(yrs); partial = bool(d.get("partial"))
     for k in range(n):
         t = sum(s["values"][k] for s in S)
-        if abs(t - 100) > 1.5: fail(f"{yrs[k]}: shares add to {t:.1f}, not 100")
-    M = [[s["values"][k] / sum(x["values"][k] for x in S) * 100 for k in range(n)] for s in S]
+        if partial and t > 100.5: fail(f"{yrs[k]}: shares add to {t:.1f}, over 100")
+        if not partial and abs(t - 100) > 1.5: fail(f"{yrs[k]}: shares add to {t:.1f}, not 100")
+    if partial:                                      # named players only, no "rest" layer: each value is its true share of the world total, drawn as given;
+        M = [list(map(float, s["values"])) for s in S]   # the top edge is the players' combined share and the paper above it is everyone else
+        if any(s["name"].lower() in RESTS for s in S): fail("partial charts have no 'rest' layer")
+    else:
+        M = [[s["values"][k] / sum(x["values"][k] for x in S) * 100 for k in range(n)] for s in S]
+    import math
+    peak = max(sum(M[i][k] for i in range(len(S))) for k in range(n)); full = 100 if not partial else min(100, math.ceil(peak / 5) * 5)
     ev = d.get("events") or []; notes = d.get("notes") or []
     if len(ev) > 4 or len(notes) > 2: fail("at most 4 events and 2 notes")
     cols = colours(S); T, B = c.top, c.bottom; AX, R = 96, 700; top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
-    X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / 100; cum = [0.0] * n; ends = []
+    X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / full; cum = [0.0] * n; ends = []
     with c.group("body"):
         for i, s in enumerate(S):
             lo = cum[:]; hi = [a + b for a, b in zip(cum, M[i])]

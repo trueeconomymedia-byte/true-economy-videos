@@ -10,7 +10,7 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 | onevsrest | One vs the rest | one country or company against everyone else, over time (two layers) | one_vs_rest |
 | bycountry | Country by country | the same breakdown for 6-10 countries, every bar adds to 100% | bars100 |
 | worldshares | Shares of the world | how a world total splits between the big players over a few decades | shares |
-| longview | The long view | a long, year-by-year history (60+ years) of who holds what share, with 2-4 dated event markers | shares + events |
+| longview | The long view | a long, year-by-year history (60+ years) of the big players' shares, with 2-4 dated event markers and no "rest" layer | shares + events + partial |
 
 ## 1. Accuracy (never relaxed)
 - Every number comes from a named primary source and is checked against a second page; `sources` in data.json lists 2+ URLs and
@@ -19,6 +19,10 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
   If a year is missing in the source, start the chart later or pick another topic. Spikes and dips are the point of longview.
 - Shares must add to 100 in every year / row (the script checks +-1.5 and stops with exit 4). Work out "Rest of world" /
   "Other" by subtraction IN CODE from the source's own world total; never type it. Never mix two sources inside one layer.
+- longview has NO "rest of world" layer (user, 29 Nov 2026: "it would look better without it"): set "partial": true and draw only
+  the named players, each at its true published share of the world total. The layers then add to less than 100 and the jagged
+  top edge is their combined share; the subtitle must say "share of the world's ..." so nobody reads it as a full 100%.
+  worldshares, bycountry and onevsrest keep their full totals (the user approved those as they are).
 - Changing borders (USSR / Russia, Germany before 1990, EU membership): use the source's own grouping and say so in the
   subtitle or a note; never stitch two definitions together without saying so.
 - longview events: only real, dated, uncontested events that genuinely bear on the chart (a war's end, an oil embargo, a
