@@ -133,11 +133,12 @@ def main():
         # UNALTERED LOGO (user rule, 12 Nov 2026): the logo is NOT drawn in the page and never goes through the printed-ink
         # finish; it is laid on the finished frames exactly as supplied (true colours, no texture), only scaled.
         from PIL import Image
-        LH = 115
+        K = int(os.environ.get('TE_OUT_W', '1440')) / 1080      # output pixels per design pixel (the page is designed at 1080 wide)
+        LH = round(115 * K)
         with Image.open(lp) as li:
             li = li.convert("RGBA"); lw = round(LH * li.size[0] / li.size[1])
             logo_png = os.path.join(outdir, f"{slug}-logo-{lw}x{LH}.png"); li.resize((lw, LH), Image.LANCZOS).save(logo_png)
-        logo_xy = (540 - lw // 2, 170)
+        logo_xy = (round(540 * K) - lw // 2, round(170 * K))
     gpath = os.path.join(outdir, f"{slug}-build.json"); json.dump(g, open(gpath, "w"), ensure_ascii=False, indent=1)
     print(f"{d.get('subject', slug)}: {txt['total']} over {days} days = {txt['hour']} an hour, {txt['day']} a day, {txt['week']} a week")
     subprocess.run(["node", os.path.join(HERE, "howbig_render.js"), gpath, outdir, slug], check=True)

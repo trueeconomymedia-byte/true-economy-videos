@@ -33,6 +33,13 @@ grey. The shared encoder (scripts/anim_shared/ink_pipe.py) and the logo overlay 
 run `python3 scripts/color_tag.py <SLUG>-auto.mp4 <SLUG>-youtube.mp4` and check in QA that ffprobe shows color_space, color_transfer
 and color_primaries = bt709 and color_range = tv. Never post a file without the label.
 
+## 0b3. Output size 1440x2560 (user, 29 Nov 2026)
+Every animated series now renders at 1440x2560 (the same size as the Daily Post cards), because 1080 looked soft on phones and 4K
+was shrunk too hard by Facebook and Instagram. The pages are still DESIGNED at 1080x1920: every position, font size, title zone and
+safe zone in these rules stays in 1080-wide design units; the browser simply draws each design pixel as 1.333 output pixels
+(deviceScaleFactor), the printed-ink finish and the logos scale with it. QA must expect 1440x2560 h264 30 fps with the bt709 label.
+Thumbnails are 1440x2560 too. Env TE_OUT_W=1080 returns to the old size (only if the user asks). Renders take about 3-6 minutes.
+
 ## 0c. Sound templates (user, 23 Nov 2026)
 Each series keeps its own effects and reveal; the MUSIC BED rotates automatically between named templates so videos do
 not all sound like one template (scripts/anim_shared/sound_templates.py; allowed list and order per series in

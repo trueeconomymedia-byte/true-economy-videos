@@ -6,9 +6,9 @@ const fs=require('fs'),path=require('path');
 const [,,dataPath,outdir,slug]=process.argv;
 const INKDIR=path.join(__dirname,'..','anim_shared');
 const D=JSON.parse(fs.readFileSync(dataPath,'utf8'));
-const inkPng=(raw,out)=>{execFileSync('python3',['-c',`import sys;sys.path.insert(0,${JSON.stringify(INKDIR)});import numpy as np;from PIL import Image;from ink import Inker;a=np.asarray(Image.open(${JSON.stringify(raw)}).convert('RGBA'));Image.fromarray(Inker(1080,1920).compose(a)).save(${JSON.stringify(out)})`]);fs.unlinkSync(raw)};
+const inkPng=(raw,out)=>{execFileSync('python3',['-c',`import sys;sys.path.insert(0,${JSON.stringify(INKDIR)});import numpy as np;from PIL import Image;from ink import Inker;a=np.asarray(Image.open(${JSON.stringify(raw)}).convert('RGBA'));Image.fromarray(Inker(a.shape[1],a.shape[0]).compose(a)).save(${JSON.stringify(out)})`]);fs.unlinkSync(raw)};
 (async()=>{
- const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+ const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:(parseInt(process.env.TE_OUT_W||'1440',10)/1080)});
  p.on('pageerror',e=>{console.error('page error:',e.message);process.exit(1)});
  const VARS=(process.env.THENNOW_VARIANTS||'youtube').split(',');   // no cold open (user, 11 Nov 2026): the cover is picked by thumbnailOffset
  for(const [variant,cold] of [['auto',1],['youtube',0]].filter(v=>VARS.includes(v[0]))){

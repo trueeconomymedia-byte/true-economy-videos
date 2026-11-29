@@ -10,7 +10,7 @@ const HERE=__dirname, ASSETS=path.join(HERE,'..','assets'), INKDIR=path.join(HER
 const D=JSON.parse(fs.readFileSync(dataPath,'utf8'));
 const b64=(p,mime)=>`data:${mime};base64,`+fs.readFileSync(p).toString('base64');
 (async()=>{
- const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+ const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:(parseInt(process.env.TE_OUT_W||'1440',10)/1080)});
  // the shared Animated Shorts background (identical for every series)
  const {tex1,tex2}=await require('../anim_shared/background.js').textures(p);
  // optional logo: data.logo path, else scripts/assets/logos/<company-slug>.(png|svg)
@@ -34,7 +34,7 @@ const b64=(p,mime)=>`data:${mime};base64,`+fs.readFileSync(p).toString('base64')
     await p.evaluate(f=>window[f](),fn);const out=path.join(outdir,`${slug}-${nm}.png`);
     if(!INK){await p.screenshot({path:out});continue}
     const raw=out+'.rgba.png';await p.screenshot({path:raw,omitBackground:true});
-    require('child_process').execFileSync('python3',['-c',`import sys;sys.path.insert(0,'${INKDIR}');import numpy as np;from PIL import Image;from ink import Inker;a=np.asarray(Image.open('${raw}').convert('RGBA'));Image.fromarray(Inker(1080,1920).compose(a)).save('${out}')`]);fs.unlinkSync(raw);}
+    require('child_process').execFileSync('python3',['-c',`import sys;sys.path.insert(0,'${INKDIR}');import numpy as np;from PIL import Image;from ink import Inker;a=np.asarray(Image.open('${raw}').convert('RGBA'));Image.fromarray(Inker(a.shape[1],a.shape[0]).compose(a)).save('${out}')`]);fs.unlinkSync(raw);}
   }
   const N=Math.round(beats.total*30), tmp=path.join(outdir,`${slug}-${variant}-silent.tmp.mp4`);
   const ff=INK?spawn('python3',[path.join(INKDIR,'ink_pipe.py'),tmp],{stdio:['pipe','inherit','inherit']})

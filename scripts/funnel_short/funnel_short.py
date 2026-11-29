@@ -103,11 +103,12 @@ def main():
     g["logo_key"] = "none"            # the page never draws the logo itself
     if lp and os.path.exists(lp) and lp.endswith(".png"):
         from PIL import Image
-        LH = 115
+        K = int(os.environ.get('TE_OUT_W', '1440')) / 1080      # output pixels per design pixel (the page is designed at 1080 wide)
+        LH = round(115 * K)
         with Image.open(lp) as li:
             li = li.convert("RGBA"); lw = round(LH * li.size[0] / li.size[1])
             logo_png = os.path.join(outdir, f"{slug}-logo-{lw}x{LH}.png"); li.resize((lw, LH), Image.LANCZOS).save(logo_png)
-        logo_xy = (540 - lw // 2, 170)
+        logo_xy = (round(540 * K) - lw // 2, round(170 * K))
     gpath = os.path.join(outdir, f"{slug}-funnel-data.json"); json.dump(g, open(gpath, "w"), ensure_ascii=False, indent=1)
     # ONE video for every platform (user default 11 Nov 2026): opens fully zoomed out and zooms in at once; YouTube gets the same file
     subprocess.run(["node", os.path.join(HERE, "funnel_render.js"), gpath, outdir, slug], check=True, env={**os.environ, "FUNNEL_VARIANTS": "auto"})
@@ -133,7 +134,7 @@ def main():
                                     "-i", "-", "-c:v", "qtrle", lv], stdin=subprocess.PIPE)
             base_a = lg.getchannel("A")
             for dy, op in trk:
-                fr = Image.new("RGBA", (lw_, BAND), (0, 0, 0, 0)); y = round(logo_xy[1] + dy)
+                fr = Image.new("RGBA", (lw_, BAND), (0, 0, 0, 0)); y = round(logo_xy[1] + dy * K)
                 if op > 0.003 and y + lh_ > 0:
                     l2 = lg.copy(); l2.putalpha(base_a.point(lambda a, o=op: round(a * o))); fr.alpha_composite(l2, (0, y)) if y >= 0 else fr.alpha_composite(l2.crop((0, -y, lw_, lh_)), (0, 0))
                 enc.stdin.write(fr.tobytes())
