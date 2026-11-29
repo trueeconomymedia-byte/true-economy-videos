@@ -304,3 +304,6 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 - Final re-encode for these cards: use `-crf 18` (not 24): `ffmpeg -y -i <raw> -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart <final>`, then `python3 /tmp/tev/scripts/color_tag.py <final>`. The file name may keep its usual ending. A 1080p file is small, so the higher quality costs nothing and gives the platforms a cleaner source.
 - QA frames: look at them at full size (1080 wide); the paper grain should look fine and even, like the Animated Shorts.
 - To go back to 4K set env OUT_H=3840 when running video_card.py (only if the user asks).
+
+## 2026-11-29 DAILY CARD SIZE IS 1440x2560 (user: 1080x1920 did not look sharp enough; trying in between 4K and 1080). This REPLACES the size in the 28 Nov entry above.
+- The card renderers behind `video_card.py` and `video_flow.py` now write 1440x2560. QA for Daily Post and Markets Daily non-stock cards must expect 1440x2560 h264 30 fps (not 2160x3840, not 1080x1920). Everything else in the 28 Nov entries stands: final re-encode at `-crf 18`, then `python3 /tmp/tev/scripts/color_tag.py <final>`, labels bt709/tv. Stock Market Today stays 2160x3840. Env OUT_H=3840 or 1920 changes the size only if the user asks.
