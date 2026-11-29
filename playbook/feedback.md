@@ -321,3 +321,11 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 ## 2026-11-29 FUNNEL SERIES KEEPS THE OLD FONTS (user: "for this specific series we need to go back to the old fonts used before")
 - EXCEPTION to the 29 Nov "textbook type" entry, for the funnel Animated Shorts series ONLY: titles in Lora Bold, every label, value, money-bar counter and the source line in Inter (weights 800/600/500, no italics), exactly as before 29 Nov. scripts/funnel_short/funnel.html is restored to that version.
 - All other animated series (howbig, thennow, h2h, hundred), Daily Post and money-flow cards keep textbook type (Lora everywhere). QA for the funnel: the labels must look like Inter (sans-serif); that is correct for this series.
+
+## 2026-11-29 WAVE SERIES: LABELS SMALL, STACKED, INSIDE THE SAFE ZONE, RIBBONS AS WIDE AS POSSIBLE (user iterated on the oil-producers card, approved "Nice" and "YES" to making it the standard; WINS over the label and width bullets of the 18 Nov wave layout v2, everything else in v2 stays)
+Reference build: scripts/make_post_wave4_oil.py (start from this for every future wave card). Reference video: videos/wave-oil-producers-v3-2026-11-29.mp4.
+- LABELS: every country name is ONE small size (Lora Bold 16), the two rivals included; left values 15 (warm grey), flags radius 9 for all. No bigger rival labels. The big values inside the right-hand ribbon ends stay (26 for the two rivals, 17 for the rest).
+- LONG NAMES are stacked on two lines (e.g. "Saudi / Arabia") instead of widening the label column.
+- SAFE ZONE: all labels stay inside x 0-948 (the headline and source-line edges). Nothing runs onto the paper margin (this replaces the 18 Nov permission for longer names to run past the safe zone).
+- WIDTH: the label columns are exactly as wide as their longest (stacked) label, and the ribbons fill all the width that is left.
+- FLAGS: draw each country's real flag as closely as the small size allows (e.g. Saudi Arabia = green with the white script as short strokes and the white sword with hilt), never just bars or a grey disc.
