@@ -335,3 +335,7 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 - The card renderers behind `video_card.py` and `video_flow.py` write 2160x3840 again. QA for Daily Post and Markets Daily cards must expect 2160x3840 h264 30 fps.
 - KEEP from the 28 Nov entries: the BT.709 colour label on every file (never remove the colour options), the final re-encode at `-crf 18` (use a higher crf only if the file is over 90 MB), then `python3 /tmp/tev/scripts/color_tag.py <final>`, and the ffprobe check for bt709 / tv.
 - Animated Shorts are NOT affected by this entry: they stay at 1440x2560 (animated.md section 0b3).
+
+## 2026-11-29 "PROFIT PER HOUR" (howbig) IS RESTED (user decision, backed by Buffer data: ranking score 41, lowest Instagram views and shortest watch time of the animated series)
+- registry.json status "paused" and playbook/brain/series_state.json "rested": it gets no slots and is never posted. Its renderer, rules and idea bank are kept. Bring it back only if the user asks (status "trial" + `python3 scripts/brain_decide.py unrest howbig`).
+- The 17:00 schedule is now called "True Economy 5pm Daily Post" (user, 29 Nov): it will take still chart cards and other series as well as the animated ones.

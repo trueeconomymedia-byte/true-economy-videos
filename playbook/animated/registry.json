@@ -77,7 +77,7 @@
   },
   "howbig": {
    "name": "How big is it really? (1 square = 1 hour)",
-   "status": "trial",
+   "status": "paused",
    "since": "2026-11-11",
    "rules": "playbook/animated/howbig.md",
    "idea_bank": "playbook/animated/howbig_bank.jsonl",
@@ -131,7 +131,8 @@
      "priority": 40,
      "min_score": 75
     }
-   }
+   },
+   "paused_note": "Rested 29 Nov 2026 at the user's request (worst-performing animated series: lowest ranking score 41, lowest Instagram views and shortest watch time). Design, renderer, rules and idea bank are kept; set status back to \"trial\" to bring it back."
   },
   "thennow": {
    "name": "Then vs now (the line rides through time)",

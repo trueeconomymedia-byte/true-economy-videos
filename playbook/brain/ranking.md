@@ -1,5 +1,5 @@
 ## Series ranking
-_Generated 2026-11-29 20:51 UTC. Score 50 = a typical video of that schedule. Typical and Watch are multiples of that schedule's own median; a series with fewer than 6 matured videos is 'new' and its score is pulled towards 58 (unknown, not bad)._
+_Generated 2026-11-29 22:56 UTC. Score 50 = a typical video of that schedule. Typical and Watch are multiples of that schedule's own median; a series with fewer than 6 matured videos is 'new' and its score is pulled towards 58 (unknown, not bad)._
 _Buffer data check: fresh and complete (117 of 117 expected post numbers found, newest snapshot 2026-11-29T20:51Z)._
 
 ### Animated Shorts: 7 slots per 7 days (1 a day), 7 kept for testing, max 3 per series
@@ -7,12 +7,12 @@ _Buffer data check: fresh and complete (117 of 117 expected post numbers found, 
 | # | Series | Group | Score | Videos | Typical | Watch | Hit | Slots |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Funnel | new | 90 | 3 | 9.10x | 1.75x | 378.1x instagram 11-21 | 3 |
-| 2 | Who gets what | new | 67 | 1 | 119.15x | 1.39x | 150.5x facebook 11-24 | 1 |
+| 2 | Who gets what | new | 67 | 1 | 119.15x | 1.39x | 150.5x facebook 11-24 | 2 |
 | 3 | Then vs now | new | 56 | 3 | 1.18x | 0.95x | - | 1 |
 | 4 | Head to head | new | 52 | 4 | 0.91x | 1.07x | - | 1 |
-| 5 | How big is it really? | new | 41 | 4 | 0.71x | 0.65x | - | 1 |
+| 5 | How big is it really? | rested | 41 | 4 | 0.71x | 0.65x | - | 0 |
 
-Slot changes applied automatically: Funnel: 2 -> 3; Who gets what: 2 -> 1
+Slot changes applied automatically: How big is it really?: 1 -> 0; Who gets what: 1 -> 2
 
 ### Daily Post: 21 slots per 21 days (1 a day), 21 kept for testing, max 9 per series
 
@@ -33,7 +33,7 @@ Slot changes applied automatically: Funnel: 2 -> 3; Who gets what: 2 -> 1
 | 13 | Trending now (economic) | new | 41 | 2 | 0.30x | 0.61x | - | 1 |
 | 14 | How (company) makes money? | new | 37 | 5 | 0.28x | 1.06x | 190.7x facebook 11-17 | 1 |
 
-Slot changes applied automatically: Wave visual: 8-10 countries compared: 6 -> 7; How (finance) works: 2 -> 1
+Slot changes applied automatically: none
 
 ### Needs your yes
 - nothing this week

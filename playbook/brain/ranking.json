@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T20:51Z",
+ "generated": "2026-11-29T22:56Z",
  "week": "2026-W48",
  "data": {
   "fresh": true,
@@ -19,13 +19,13 @@
    "unused": 0,
    "waiting": [],
    "max_live": 21,
-   "live": 5,
+   "live": 4,
    "slots_applied": true,
    "baseline": {
     "views": {
      "instagram": 4045,
-     "tiktok": 1134,
-     "facebook": 479
+     "facebook": 479,
+     "tiktok": 1134
     },
     "watch": {
      "instagram": 11.3,
@@ -47,12 +47,12 @@
        "index": 3.27,
        "n": 3
       },
-      "tiktok": {
-       "index": 48.42,
-       "n": 3
-      },
       "facebook": {
        "index": 4.76,
+       "n": 3
+      },
+      "tiktok": {
+       "index": 48.42,
        "n": 3
       }
      },
@@ -73,7 +73,7 @@
     },
     "howbig": {
      "name": "How big is it really?",
-     "group": "new",
+     "group": "rested",
      "score": 40.9,
      "raw_score": 32.4,
      "videos": 4,
@@ -85,12 +85,12 @@
        "index": 0.71,
        "n": 4
       },
-      "tiktok": {
-       "index": 0.61,
-       "n": 4
-      },
       "facebook": {
        "index": 0.82,
+       "n": 4
+      },
+      "tiktok": {
+       "index": 0.61,
        "n": 4
       }
      },
@@ -98,8 +98,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-23",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 0,
+     "slots": 0,
      "bottom_weeks": 0
     },
     "thennow": {
@@ -116,12 +116,12 @@
        "index": 1.15,
        "n": 3
       },
-      "tiktok": {
-       "index": 0.77,
-       "n": 3
-      },
       "facebook": {
        "index": 1.85,
+       "n": 3
+      },
+      "tiktok": {
+       "index": 0.77,
        "n": 3
       }
      },
@@ -147,12 +147,12 @@
        "index": 0.9,
        "n": 4
       },
-      "tiktok": {
-       "index": 1.23,
-       "n": 4
-      },
       "facebook": {
        "index": 0.68,
+       "n": 4
+      },
+      "tiktok": {
+       "index": 1.23,
        "n": 4
       }
      },
@@ -178,12 +178,12 @@
        "index": 126.86,
        "n": 1
       },
-      "tiktok": {
-       "index": 88.59,
-       "n": 1
-      },
       "facebook": {
        "index": 150.51,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 88.59,
        "n": 1
       }
      },
@@ -198,14 +198,14 @@
      "recent_hit": true,
      "last_posted": "2026-11-26",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     }
    },
    "changes": [
-    "Funnel: 2 -> 3",
-    "Who gets what: 2 -> 1"
+    "How big is it really?: 1 -> 0",
+    "Who gets what: 1 -> 2"
    ]
   },
   "daily": {
@@ -222,8 +222,8 @@
    "baseline": {
     "views": {
      "instagram": 2394,
-     "tiktok": 982,
-     "facebook": 381
+     "facebook": 381,
+     "tiktok": 982
     },
     "watch": {
      "instagram": 6.8,
@@ -245,13 +245,13 @@
        "index": 0.31,
        "n": 5
       },
-      "tiktok": {
-       "index": 0.39,
-       "n": 6
-      },
       "facebook": {
        "index": 0.17,
        "n": 5
+      },
+      "tiktok": {
+       "index": 0.39,
+       "n": 6
       }
      },
      "hit": {
@@ -283,12 +283,12 @@
        "index": 1.74,
        "n": 4
       },
-      "tiktok": {
-       "index": 1.71,
-       "n": 4
-      },
       "facebook": {
        "index": 1.26,
+       "n": 4
+      },
+      "tiktok": {
+       "index": 1.71,
        "n": 4
       }
      },
@@ -321,12 +321,12 @@
        "index": 8.95,
        "n": 4
       },
-      "tiktok": {
-       "index": 110.06,
-       "n": 4
-      },
       "facebook": {
        "index": 37.59,
+       "n": 4
+      },
+      "tiktok": {
+       "index": 110.06,
        "n": 4
       }
      },
@@ -359,12 +359,12 @@
        "index": 1.19,
        "n": 5
       },
-      "tiktok": {
-       "index": 0.6,
-       "n": 5
-      },
       "facebook": {
        "index": 0.99,
+       "n": 5
+      },
+      "tiktok": {
+       "index": 0.6,
        "n": 5
       }
      },
@@ -390,12 +390,12 @@
        "index": 0.22,
        "n": 2
       },
-      "tiktok": {
-       "index": 3.0,
-       "n": 2
-      },
       "facebook": {
        "index": 0.39,
+       "n": 2
+      },
+      "tiktok": {
+       "index": 3.0,
        "n": 2
       }
      },
@@ -421,12 +421,12 @@
        "index": 1.79,
        "n": 2
       },
-      "tiktok": {
-       "index": 33.94,
-       "n": 2
-      },
       "facebook": {
        "index": 7.31,
+       "n": 2
+      },
+      "tiktok": {
+       "index": 33.94,
        "n": 2
       }
      },
@@ -459,12 +459,12 @@
        "index": 2.32,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.95,
-       "n": 1
-      },
       "facebook": {
        "index": 3.77,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 0.95,
        "n": 1
       }
      },
@@ -490,12 +490,12 @@
        "index": 1.36,
        "n": 1
       },
-      "tiktok": {
-       "index": 4.0,
-       "n": 1
-      },
       "facebook": {
        "index": 1.55,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 4.0,
        "n": 1
       }
      },
@@ -521,12 +521,12 @@
        "index": 0.32,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.44,
-       "n": 1
-      },
       "facebook": {
        "index": 1.28,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 0.44,
        "n": 1
       }
      },
@@ -552,13 +552,13 @@
        "index": 0.21,
        "n": 2
       },
-      "tiktok": {
-       "index": 6.01,
-       "n": 1
-      },
       "facebook": {
        "index": 0.18,
        "n": 2
+      },
+      "tiktok": {
+       "index": 6.01,
+       "n": 1
       }
      },
      "hit": null,
@@ -601,13 +601,13 @@
        "index": 0.12,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.4,
-       "n": 2
-      },
       "facebook": {
        "index": 0.99,
        "n": 1
+      },
+      "tiktok": {
+       "index": 0.4,
+       "n": 2
       }
      },
      "hit": null,
@@ -632,12 +632,12 @@
        "index": 0.26,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.7,
-       "n": 1
-      },
       "facebook": {
        "index": 0.48,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 0.7,
        "n": 1
       }
      },
@@ -663,13 +663,13 @@
        "index": 0.11,
        "n": 3
       },
-      "tiktok": {
-       "index": 0.37,
-       "n": 2
-      },
       "facebook": {
        "index": 0.64,
        "n": 3
+      },
+      "tiktok": {
+       "index": 0.37,
+       "n": 2
       }
      },
      "hit": null,
@@ -681,10 +681,7 @@
      "bottom_weeks": 0
     }
    },
-   "changes": [
-    "Wave visual: 8-10 countries compared: 6 -> 7",
-    "How (finance) works: 2 -> 1"
-   ]
+   "changes": []
   }
  }
 }
