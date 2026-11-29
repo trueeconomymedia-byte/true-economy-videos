@@ -53,7 +53,7 @@ fonts = {"b": _F(IF % "Bold"), "sb": _F(IF % "SemiBold"), "m": _F(IF % "Medium")
          "ci": _F(os.path.join(_assets(), "Lora-%s.ttf") % "Italic")}     # cb = Lora Bold (serif titles, user 9 Nov), ci = Lora Italic regular weight (highlighted numbers)
 # ---- TYPE STYLE (test 29 Nov): TE_TYPE="" keeps Inter for labels (current look); "textbook" = Lora serif everywhere
 # (old-textbook feel; grey medium captions/sources in Lora italic); "hybrid" = Lora for words, Inter kept for figures.
-TE_TYPE = os.environ.get("TE_TYPE", "")
+TE_TYPE = os.environ.get("TE_TYPE", "textbook")   # default since 29 Nov (user approved); TE_TYPE=inter restores the old Inter labels
 def _lora(n):
     p = os.path.join(_assets(), n)
     return _F(p) if os.path.exists(p) else fonts["cb"]

@@ -307,3 +307,9 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 
 ## 2026-11-29 DAILY CARD SIZE IS 1440x2560 (user: 1080x1920 did not look sharp enough; trying in between 4K and 1080). This REPLACES the size in the 28 Nov entry above.
 - The card renderers behind `video_card.py` and `video_flow.py` now write 1440x2560. QA for Daily Post and Markets Daily non-stock cards must expect 1440x2560 h264 30 fps (not 2160x3840, not 1080x1920). Everything else in the 28 Nov entries stands: final re-encode at `-crf 18`, then `python3 /tmp/tev/scripts/color_tag.py <final>`, labels bt709/tv. Stock Market Today stays 2160x3840. Env OUT_H=3840 or 1920 changes the size only if the user asks.
+
+## 2026-11-29 TEXTBOOK TYPE IS THE DEFAULT (user approved: "the font changes work"; applies to Daily Post cards, Markets Daily non-stock cards, money-flow cards and ALL Animated Shorts series; NOT Stock Market Today)
+- Every piece of text is now Lora (the headline serif), for an old-textbook feel: labels, values, KPIs, footer takeaway in Lora Bold/SemiBold; grey subtitles, source lines and small medium-weight notes in Lora ITALIC. Inter is retired on these cards. Layout, sizes, colours and paper are unchanged.
+- Built in: scripts/te_lib.py (TE_TYPE default "textbook"), scripts/make_flow.py and make_flow_detail.py, and the five animated templates (*_short/*.html: Lora everywhere, weight-500 text italic). Do not reintroduce Inter. TE_TYPE=inter restores the old labels only if the user asks.
+- Do NOT add rules/lines under column headings or "Fig. 1" figure labels (user tried them and rejected them).
+- QA: text must look like Lora (serif); flag any sans-serif label as a defect, except on Stock Market Today, which keeps its own style (make_mkts.py / video_mkts.py, untouched).

@@ -5,7 +5,7 @@
      winner lands in gold. Data = the build written by h2h_short.py (see its docstring). Transparent page: the card paper +
      printed-ink finish is added by scripts/anim_shared/ink_pipe.py. -->
 <style>
-@font-face{font-family:'Lora';font-weight:700;src:url('../assets/Lora-Bold.ttf')}
+@font-face{font-family:'Lora';font-weight:400 700;src:url('../assets/Lora-Variable.ttf')}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;src:url('../assets/Lora-Italic-Variable.ttf')}
 html,body{margin:0;background:transparent;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative}
 svg{position:absolute;left:0;top:0}
@@ -18,7 +18,7 @@ const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
 const prog=(t,a,b)=>clamp((t-a)/(b-a));
 function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
-function T(p,x,y,s,size,fill,anchor,w){return el(p,'text',{x,y,'font-family':'Inter','font-weight':w||800,'font-size':size,fill,'text-anchor':anchor||'middle'},s)}
+function T(p,x,y,s,size,fill,anchor,w){return el(p,'text',{x,y,'font-family':'Lora','font-weight':w||800,'font-style':(w===500?'italic':'normal'),'font-size':size,fill,'text-anchor':anchor||'middle'},s)}
 function fitT(e,w){const l=e.getComputedTextLength();if(l>w)e.setAttribute('font-size',(+e.getAttribute('font-size')*w/l).toFixed(1));return e}
 // shared SAFE title zone (same as every Animated Shorts series): baselines 395/490, scoreboard row at 525, content x 60-1020
 const T1=395,T2=490,PY=525;

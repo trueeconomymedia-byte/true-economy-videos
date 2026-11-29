@@ -36,6 +36,9 @@ class F:
         return s.f['hmtx'][n][0]
 fonts = {"b": F(IF % "Bold"), "sb": F(IF % "SemiBold"), "m": F(IF % "Medium"), "xb": F(IF % "ExtraBold"),
          "cb": F(os.path.join(_assets(), "Lora-%s.ttf") % "Bold")}
+if os.environ.get("TE_TYPE", "textbook") != "inter":   # textbook type (user 29 Nov): Lora for every label; grey medium text in Lora italic
+    _L = lambda n: F(os.path.join(_assets(), n))
+    fonts.update({"b": _L("Lora-Bold.ttf"), "xb": _L("Lora-Bold.ttf"), "sb": _L("Lora-SemiBold.ttf"), "m": _L("Lora-MediumItalic.ttf")})
 def width(fk, t, size):
     f = fonts[fk]; return sum(f.adv(f.name(c)) for c in t) * size / f.upem
 out = []
