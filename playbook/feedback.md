@@ -330,3 +330,8 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 - SAFE ZONE: all labels stay inside x 0-948 (the headline and source-line edges). Nothing runs onto the paper margin (this replaces the 18 Nov permission for longer names to run past the safe zone).
 - WIDTH: the label columns are exactly as wide as their longest (stacked) label, and the ribbons fill all the width that is left.
 - FLAGS: draw each country's real flag as closely as the small size allows (e.g. Saudi Arabia = green with the white script as short strokes and the white sword with hilt), never just bars or a grey disc.
+
+## 2026-11-29 (evening) DAILY CARD SIZE IS BACK TO 4K, 2160x3840 (user: 1440 looked worse; the brightness problem was the missing colour label, not the size). This REPLACES the size in the two entries above.
+- The card renderers behind `video_card.py` and `video_flow.py` write 2160x3840 again. QA for Daily Post and Markets Daily cards must expect 2160x3840 h264 30 fps.
+- KEEP from the 28 Nov entries: the BT.709 colour label on every file (never remove the colour options), the final re-encode at `-crf 18` (use a higher crf only if the file is over 90 MB), then `python3 /tmp/tev/scripts/color_tag.py <final>`, and the ffprobe check for bt709 / tv.
+- Animated Shorts are NOT affected by this entry: they stay at 1440x2560 (animated.md section 0b3).

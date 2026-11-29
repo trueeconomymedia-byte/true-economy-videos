@@ -294,7 +294,7 @@ GRAIN_BANK = [_grain_frame(100 + i) for i in range(4)] if GRAIN else []
 # ---------------- encode ----------------
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        *(["-i", AUDIO] if AUDIO else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]), "-t", f"{DUR:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
-                       "-vf", "scale=-2:" + os.environ.get("OUT_H", "2560") + ":flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k" if AUDIO else "64k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
+                       "-vf", "scale=-2:" + os.environ.get("OUT_H", "3840") + ":flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k" if AUDIO else "64k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
 n = int(DUR * FPS)
 for f in range(n):
     t = f / FPS
