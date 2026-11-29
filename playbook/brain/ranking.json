@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:56Z",
+ "generated": "2026-11-29T23:09Z",
  "week": "2026-W48",
  "data": {
   "fresh": true,
@@ -11,25 +11,25 @@
  },
  "pools": {
   "animated": {
-   "window_days": 7,
-   "total_slots": 7,
-   "cap_per_series": 3,
-   "test_slots": 7,
+   "window_days": 14,
+   "total_slots": 14,
+   "cap_per_series": 6,
+   "test_slots": 14,
    "posts_per_day": 1,
    "unused": 0,
    "waiting": [],
    "max_live": 21,
-   "live": 4,
+   "live": 8,
    "slots_applied": true,
    "baseline": {
     "views": {
-     "instagram": 4045,
+     "tiktok": 1134,
      "facebook": 479,
-     "tiktok": 1134
+     "instagram": 4045
     },
     "watch": {
-     "instagram": 11.3,
-     "tiktok": 8.0
+     "tiktok": 8.0,
+     "instagram": 11.3
     }
    },
    "series": {
@@ -43,16 +43,16 @@
      "typical_index": 9.1,
      "watch_index": 1.75,
      "by_platform": {
-      "instagram": {
-       "index": 3.27,
+      "tiktok": {
+       "index": 48.42,
        "n": 3
       },
       "facebook": {
        "index": 4.76,
        "n": 3
       },
-      "tiktok": {
-       "index": 48.42,
+      "instagram": {
+       "index": 3.27,
        "n": 3
       }
      },
@@ -67,8 +67,8 @@
      "recent_hit": true,
      "last_posted": "2026-11-29",
      "relaunch": false,
-     "suggested_slots": 3,
-     "slots": 3,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "howbig": {
@@ -81,16 +81,16 @@
      "typical_index": 0.71,
      "watch_index": 0.65,
      "by_platform": {
-      "instagram": {
-       "index": 0.71,
+      "tiktok": {
+       "index": 0.61,
        "n": 4
       },
       "facebook": {
        "index": 0.82,
        "n": 4
       },
-      "tiktok": {
-       "index": 0.61,
+      "instagram": {
+       "index": 0.71,
        "n": 4
       }
      },
@@ -112,16 +112,16 @@
      "typical_index": 1.18,
      "watch_index": 0.95,
      "by_platform": {
-      "instagram": {
-       "index": 1.15,
+      "tiktok": {
+       "index": 0.77,
        "n": 3
       },
       "facebook": {
        "index": 1.85,
        "n": 3
       },
-      "tiktok": {
-       "index": 0.77,
+      "instagram": {
+       "index": 1.15,
        "n": 3
       }
      },
@@ -143,16 +143,16 @@
      "typical_index": 0.91,
      "watch_index": 1.07,
      "by_platform": {
-      "instagram": {
-       "index": 0.9,
+      "tiktok": {
+       "index": 1.23,
        "n": 4
       },
       "facebook": {
        "index": 0.68,
        "n": 4
       },
-      "tiktok": {
-       "index": 1.23,
+      "instagram": {
+       "index": 0.9,
        "n": 4
       }
      },
@@ -174,16 +174,16 @@
      "typical_index": 119.15,
      "watch_index": 1.39,
      "by_platform": {
-      "instagram": {
-       "index": 126.86,
+      "tiktok": {
+       "index": 88.59,
        "n": 1
       },
       "facebook": {
        "index": 150.51,
        "n": 1
       },
-      "tiktok": {
-       "index": 88.59,
+      "instagram": {
+       "index": 126.86,
        "n": 1
       }
      },
@@ -201,12 +201,81 @@
      "suggested_slots": 2,
      "slots": 2,
      "bottom_weeks": 0
+    },
+    "onevsrest": {
+     "name": "One vs the rest",
+     "group": "new",
+     "score": 58,
+     "raw_score": null,
+     "videos": 0,
+     "videos_all": 0,
+     "typical_index": null,
+     "watch_index": null,
+     "by_platform": {},
+     "hit": null,
+     "recent_hit": false,
+     "last_posted": null,
+     "relaunch": false,
+     "suggested_slots": 2,
+     "slots": 2,
+     "bottom_weeks": 0
+    },
+    "bycountry": {
+     "name": "Country by country",
+     "group": "new",
+     "score": 58,
+     "raw_score": null,
+     "videos": 0,
+     "videos_all": 0,
+     "typical_index": null,
+     "watch_index": null,
+     "by_platform": {},
+     "hit": null,
+     "recent_hit": false,
+     "last_posted": null,
+     "relaunch": false,
+     "suggested_slots": 2,
+     "slots": 2,
+     "bottom_weeks": 0
+    },
+    "worldshares": {
+     "name": "Shares of the world",
+     "group": "new",
+     "score": 58,
+     "raw_score": null,
+     "videos": 0,
+     "videos_all": 0,
+     "typical_index": null,
+     "watch_index": null,
+     "by_platform": {},
+     "hit": null,
+     "recent_hit": false,
+     "last_posted": null,
+     "relaunch": false,
+     "suggested_slots": 2,
+     "slots": 2,
+     "bottom_weeks": 0
+    },
+    "longview": {
+     "name": "The long view",
+     "group": "new",
+     "score": 58,
+     "raw_score": null,
+     "videos": 0,
+     "videos_all": 0,
+     "typical_index": null,
+     "watch_index": null,
+     "by_platform": {},
+     "hit": null,
+     "recent_hit": false,
+     "last_posted": null,
+     "relaunch": false,
+     "suggested_slots": 2,
+     "slots": 2,
+     "bottom_weeks": 0
     }
    },
-   "changes": [
-    "How big is it really?: 1 -> 0",
-    "Who gets what: 1 -> 2"
-   ]
+   "changes": []
   },
   "daily": {
    "window_days": 21,
@@ -221,13 +290,13 @@
    "slots_applied": true,
    "baseline": {
     "views": {
-     "instagram": 2394,
+     "tiktok": 982,
      "facebook": 381,
-     "tiktok": 982
+     "instagram": 2394
     },
     "watch": {
-     "instagram": 6.8,
-     "tiktok": 6.2
+     "tiktok": 6.2,
+     "instagram": 6.8
     }
    },
    "series": {
@@ -241,17 +310,17 @@
      "typical_index": 0.28,
      "watch_index": 1.06,
      "by_platform": {
-      "instagram": {
-       "index": 0.31,
-       "n": 5
+      "tiktok": {
+       "index": 0.39,
+       "n": 6
       },
       "facebook": {
        "index": 0.17,
        "n": 5
       },
-      "tiktok": {
-       "index": 0.39,
-       "n": 6
+      "instagram": {
+       "index": 0.31,
+       "n": 5
       }
      },
      "hit": {
@@ -279,16 +348,16 @@
      "typical_index": 1.55,
      "watch_index": 1.0,
      "by_platform": {
-      "instagram": {
-       "index": 1.74,
+      "tiktok": {
+       "index": 1.71,
        "n": 4
       },
       "facebook": {
        "index": 1.26,
        "n": 4
       },
-      "tiktok": {
-       "index": 1.71,
+      "instagram": {
+       "index": 1.74,
        "n": 4
       }
      },
@@ -317,16 +386,16 @@
      "typical_index": 33.33,
      "watch_index": 1.78,
      "by_platform": {
-      "instagram": {
-       "index": 8.95,
+      "tiktok": {
+       "index": 110.06,
        "n": 4
       },
       "facebook": {
        "index": 37.59,
        "n": 4
       },
-      "tiktok": {
-       "index": 110.06,
+      "instagram": {
+       "index": 8.95,
        "n": 4
       }
      },
@@ -341,8 +410,8 @@
      "recent_hit": true,
      "last_posted": "2026-11-29",
      "relaunch": false,
-     "suggested_slots": 7,
-     "slots": 7,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "explained": {
@@ -355,16 +424,16 @@
      "typical_index": 0.89,
      "watch_index": 0.83,
      "by_platform": {
-      "instagram": {
-       "index": 1.19,
+      "tiktok": {
+       "index": 0.6,
        "n": 5
       },
       "facebook": {
        "index": 0.99,
        "n": 5
       },
-      "tiktok": {
-       "index": 0.6,
+      "instagram": {
+       "index": 1.19,
        "n": 5
       }
      },
@@ -386,16 +455,16 @@
      "typical_index": 0.63,
      "watch_index": 1.12,
      "by_platform": {
-      "instagram": {
-       "index": 0.22,
+      "tiktok": {
+       "index": 3.0,
        "n": 2
       },
       "facebook": {
        "index": 0.39,
        "n": 2
       },
-      "tiktok": {
-       "index": 3.0,
+      "instagram": {
+       "index": 0.22,
        "n": 2
       }
      },
@@ -417,16 +486,16 @@
      "typical_index": 7.63,
      "watch_index": 1.54,
      "by_platform": {
-      "instagram": {
-       "index": 1.79,
+      "tiktok": {
+       "index": 33.94,
        "n": 2
       },
       "facebook": {
        "index": 7.31,
        "n": 2
       },
-      "tiktok": {
-       "index": 33.94,
+      "instagram": {
+       "index": 1.79,
        "n": 2
       }
      },
@@ -441,8 +510,8 @@
      "recent_hit": true,
      "last_posted": "2026-11-22",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "how_finance": {
@@ -455,16 +524,16 @@
      "typical_index": 2.03,
      "watch_index": 1.17,
      "by_platform": {
-      "instagram": {
-       "index": 2.32,
+      "tiktok": {
+       "index": 0.95,
        "n": 1
       },
       "facebook": {
        "index": 3.77,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.95,
+      "instagram": {
+       "index": 2.32,
        "n": 1
       }
      },
@@ -472,8 +541,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-19",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "price_of": {
@@ -486,16 +555,16 @@
      "typical_index": 2.03,
      "watch_index": 0.93,
      "by_platform": {
-      "instagram": {
-       "index": 1.36,
+      "tiktok": {
+       "index": 4.0,
        "n": 1
       },
       "facebook": {
        "index": 1.55,
        "n": 1
       },
-      "tiktok": {
-       "index": 4.0,
+      "instagram": {
+       "index": 1.36,
        "n": 1
       }
      },
@@ -503,8 +572,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-25",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "inflation_pocket": {
@@ -517,16 +586,16 @@
      "typical_index": 0.56,
      "watch_index": 0.85,
      "by_platform": {
-      "instagram": {
-       "index": 0.32,
+      "tiktok": {
+       "index": 0.44,
        "n": 1
       },
       "facebook": {
        "index": 1.28,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.44,
+      "instagram": {
+       "index": 0.32,
        "n": 1
       }
      },
@@ -534,8 +603,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-08",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "us_vs_uk": {
@@ -548,17 +617,17 @@
      "typical_index": 0.61,
      "watch_index": 0.89,
      "by_platform": {
-      "instagram": {
-       "index": 0.21,
-       "n": 2
+      "tiktok": {
+       "index": 6.01,
+       "n": 1
       },
       "facebook": {
        "index": 0.18,
        "n": 2
       },
-      "tiktok": {
-       "index": 6.01,
-       "n": 1
+      "instagram": {
+       "index": 0.21,
+       "n": 2
       }
      },
      "hit": null,
@@ -583,8 +652,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-26",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "wealth_gap": {
@@ -597,25 +666,25 @@
      "typical_index": 0.36,
      "watch_index": 1.13,
      "by_platform": {
-      "instagram": {
-       "index": 0.12,
-       "n": 1
+      "tiktok": {
+       "index": 0.4,
+       "n": 2
       },
       "facebook": {
        "index": 0.99,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.4,
-       "n": 2
+      "instagram": {
+       "index": 0.12,
+       "n": 1
       }
      },
      "hit": null,
      "recent_hit": false,
      "last_posted": "2026-11-27",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "biggest_companies": {
@@ -628,16 +697,16 @@
      "typical_index": 0.44,
      "watch_index": 1.22,
      "by_platform": {
-      "instagram": {
-       "index": 0.26,
+      "tiktok": {
+       "index": 0.7,
        "n": 1
       },
       "facebook": {
        "index": 0.48,
        "n": 1
       },
-      "tiktok": {
-       "index": 0.7,
+      "instagram": {
+       "index": 0.26,
        "n": 1
       }
      },
@@ -645,8 +714,8 @@
      "recent_hit": false,
      "last_posted": "2026-11-28",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 2,
+     "slots": 2,
      "bottom_weeks": 0
     },
     "trend": {
@@ -659,17 +728,17 @@
      "typical_index": 0.3,
      "watch_index": 0.61,
      "by_platform": {
-      "instagram": {
-       "index": 0.11,
-       "n": 3
+      "tiktok": {
+       "index": 0.37,
+       "n": 2
       },
       "facebook": {
        "index": 0.64,
        "n": 3
       },
-      "tiktok": {
-       "index": 0.37,
-       "n": 2
+      "instagram": {
+       "index": 0.11,
+       "n": 3
       }
      },
      "hit": null,

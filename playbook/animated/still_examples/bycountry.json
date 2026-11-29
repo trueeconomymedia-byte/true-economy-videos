@@ -1,0 +1,153 @@
+{
+"_note": "SAMPLE DATA: layout example only, not for posting",
+"type": "bars100",
+"title": [
+"Where do governments",
+"get their money?",
+"their money"
+],
+"subtitle": "Share of all tax raised, by type of tax \u00b7 9 countries \u00b7 2024",
+"footer": "Denmark leans on income tax; Japan on social security",
+"source": "Source: OECD Revenue Statistics \u00b7 SAMPLE DATA: layout example only, not for posting",
+"sources": [
+"https://example.org/a",
+"https://example.org/b"
+],
+"period": "2024",
+"categories": [
+{
+"name": "Income tax",
+"colour": "blue"
+},
+{
+"name": "Social security",
+"colour": "red"
+},
+{
+"name": "VAT & sales",
+"colour": "teal"
+},
+{
+"name": "Company tax",
+"colour": "orange"
+},
+{
+"name": "Property",
+"colour": "plum"
+},
+{
+"name": "Other",
+"colour": "taupe"
+}
+],
+"rows": [
+{
+"name": "Denmark",
+"code": "DK",
+"values": [
+53,
+0,
+30,
+7,
+4,
+6
+]
+},
+{
+"name": "US",
+"code": "US",
+"values": [
+42,
+24,
+16,
+6,
+11,
+1
+]
+},
+{
+"name": "Canada",
+"code": "CA",
+"values": [
+41,
+14,
+22,
+13,
+9,
+1
+]
+},
+{
+"name": "UK",
+"code": "UK",
+"values": [
+29,
+20,
+31,
+9,
+11,
+0
+]
+},
+{
+"name": "Germany",
+"code": "DE",
+"values": [
+27,
+38,
+26,
+5,
+3,
+1
+]
+},
+{
+"name": "Italy",
+"code": "IT",
+"values": [
+26,
+31,
+28,
+5,
+6,
+4
+]
+},
+{
+"name": "Japan",
+"code": "JP",
+"values": [
+19,
+40,
+20,
+13,
+8,
+0
+]
+},
+{
+"name": "France",
+"code": "FR",
+"values": [
+21,
+33,
+27,
+6,
+9,
+4
+]
+},
+{
+"name": "S. Korea",
+"code": "KR",
+"values": [
+20,
+27,
+25,
+14,
+12,
+2
+]
+}
+]
+}

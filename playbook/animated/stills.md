@@ -1,0 +1,61 @@
+# Still chart cards for the 5pm Daily Post (user-approved 29 Nov 2026)
+
+Four series of STILL chart cards share the 17:00 slot with the animated series. They use the same card template, paper and
+music library as the 7:30pm Daily Post, as a 10-12 second looping video. The looks were approved by the user from example cards
+(playbook/animated/still_examples/*.json are those examples: SAMPLE DATA, never post them). They are original True Economy
+designs: never copy another publisher's chart, artwork, wording or logo; build every card from the primary data.
+
+| id | Name | What it shows | chart type |
+|---|---|---|---|
+| onevsrest | One vs the rest | one country or company against everyone else, over time (two layers) | one_vs_rest |
+| bycountry | Country by country | the same breakdown for 6-10 countries, every bar adds to 100% | bars100 |
+| worldshares | Shares of the world | how a world total splits between the big players over a few decades | shares |
+| longview | The long view | a long, year-by-year history (60+ years) of who holds what share, with 2-4 dated event markers | shares + events |
+
+## 1. Accuracy (never relaxed)
+- Every number comes from a named primary source and is checked against a second page; `sources` in data.json lists 2+ URLs and
+  `period` says exactly what years / release. One definition and one unit for every series on the card.
+- A time series is used EXACTLY as published: every year from the source, never smoothed, never interpolated, never estimated.
+  If a year is missing in the source, start the chart later or pick another topic. Spikes and dips are the point of longview.
+- Shares must add to 100 in every year / row (the script checks +-1.5 and stops with exit 4). Work out "Rest of world" /
+  "Other" by subtraction IN CODE from the source's own world total; never type it. Never mix two sources inside one layer.
+- Changing borders (USSR / Russia, Germany before 1990, EU membership): use the source's own grouping and say so in the
+  subtitle or a note; never stitch two definitions together without saying so.
+- longview events: only real, dated, uncontested events that genuinely bear on the chart (a war's end, an oil embargo, a
+  country joining a trade body). 2-4 of them, label at most 24 characters, each checked on a second source. Neutral wording.
+- The headline, footer and any note must be literally true of the numbers drawn. No verdicts, no blame words.
+
+## 2. Build
+1. Write data.json exactly as the docstring of scripts/still_chart.py describes (read its first 30 lines).
+2. `cd /tmp && python3 -I still_chart.py data.json /mnt/user-data/outputs/<slug>.svg` (exit 4 = data problem: fix it or move on).
+3. Render `rsvg-convert -w 1896 -b '#FAF7F1' <slug>.svg -o /tmp/check.png` and LOOK: nothing clipped or overlapping, every label
+   readable, side labels not colliding, colours distinct between neighbours, numbers match data.json.
+4. Colours: the expanded palette in te_lib.py (base blue / red / gold / teal plus navy, plum, orange, rose, olive; taupe or sand
+   for "rest of world" / "other"). A country may take its own flag colour. Never two neighbouring parts in near-same hues.
+   Red here is a colour, not a "problem" marker, so do not also use red for a gap on the same card.
+5. Fixed design: headline on two lines (each 30 characters or fewer) with the gold marker, no bar beside it; subtitle says
+   what is measured, the unit and the years; footer = one plain-words takeaway; source line. Never redesign the chart types.
+
+## 3. Video: 10-12 seconds (user rule)
+- Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
+  `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`. Use it if "score" in loop.json is
+  0.80 or more. Otherwise try the next ranked track (up to 4 tracks). If none reaches 0.80, take the best 5-6 s loop
+  (`--min 5 --max 6`) and play it exactly twice: `ffmpeg -y -stream_loop 1 -i /tmp/loop.wav -c copy /tmp/loop2.wav` (LOOP_LEN =
+  twice its length). Never the same track as the previous 5pm or 7:30pm post. If music fails entirely, a silent 11 s video.
+- `cd /tmp && SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length> AUDIO=/tmp/loop.wav python3 -I video_card.py <slug>.svg /tmp/<slug>-raw.mp4 graph`
+  (the card style comes from playbook/style.json; the chart is still, nothing moves), then the final encode at `-crf 18` and
+  `python3 /tmp/tev/scripts/color_tag.py <final>` exactly as feedback.md says for cards.
+- QA: 2160x3840 h264 (the size in feedback.md's newest OUTPUT SIZE entry for cards), 10-12 s, bt709 / tv label, audio present.
+  Look at 2 frames at full size.
+- YouTube copy for the user: the same mp4, plus a PNG of the first frame as the thumbnail.
+
+## 4. Choosing and captions
+- Each series has an idea bank (playbook/animated/<id>_bank.jsonl). Each morning add up to 5 new ideas per series, re-score
+  the unused ones out of 100 (surprise of the picture 30, data strength and freshness 30, topical today 20, broad interest 20)
+  and take the best that can be fully verified. Mark used / rejected with the reason.
+- Cross-series rule: no subject already covered by any 5pm or 7:30pm post in the last 14 days.
+- Captions as for the other series (TikTok hook under 90 characters; Instagram at most 5 hashtags; Facebook a news-article
+  caption of 900-1,300 characters naming the source, period and the main figures). The chart is visible at once, so the hook
+  is the surprising fact or the question; no financial advice, no verdict on a country.
+- File name when hosting: `videos/anim_<id>_<episode>-<slug>-<YYYY-MM-DD>.mp4` (the "anim_" prefix is how the weekly ranking
+  knows it belongs to the 5pm schedule).

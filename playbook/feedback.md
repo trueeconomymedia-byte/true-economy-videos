@@ -339,3 +339,8 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 ## 2026-11-29 "PROFIT PER HOUR" (howbig) IS RESTED (user decision, backed by Buffer data: ranking score 41, lowest Instagram views and shortest watch time of the animated series)
 - registry.json status "paused" and playbook/brain/series_state.json "rested": it gets no slots and is never posted. Its renderer, rules and idea bank are kept. Bring it back only if the user asks (status "trial" + `python3 scripts/brain_decide.py unrest howbig`).
 - The 17:00 schedule is now called "True Economy 5pm Daily Post" (user, 29 Nov): it will take still chart cards and other series as well as the animated ones.
+
+## 2026-11-29 FOUR STILL CHART SERIES ADDED TO THE 5PM DAILY POST + EXPANDED PALETTE IN te_lib (user approved the example cards)
+- onevsrest, bycountry, worldshares, longview: rules in playbook/animated/stills.md, builder scripts/still_chart.py, 10-12 s looping card videos. They post ONLY in the 17:00 slot; the 7:30pm Daily Post does not use these four series.
+- te_lib.py now has NAVY, PLUM, ORANGE, ROSE, OLIVE, TAUPE, SAND, RED_L next to the base colours (user: "expand my colour palette to work for a larger range of colours used in such charts"). Any card may use them when a chart has many parts; base blue / red / gold / teal stay the base; "rest / other" is taupe or sand, never a cool grey.
+- The 7:30pm Daily Post must not repeat a subject one of these still cards covered in the last 14 days (and the reverse).

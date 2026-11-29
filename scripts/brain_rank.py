@@ -173,6 +173,9 @@ def share_slots(S, R, ppd):
             k = max(ok, key=lambda k: (w[k] / tw * (n + sum(slots[x] for x in ok)) - slots[k], live[k]["score"]))
             slots[k] += 1; n -= 1
         return n
+    if not perf:                                          # nobody is ranked yet: a brand-new series (fewer than 2 counted videos) still gets its
+        for k in new:                                     # second slot first, so new series collect data quickly; the rest goes by provisional score
+            if left and live[k]["videos"] < 2 and slots[k] < min(cap, R["new_slots"]): slots[k] += 1; left -= 1
     left = by_weight([k for k in test if live[k]["group"] == "new"], left)
     if perf:
         for k in sorted(perf, key=lambda k: -live[k]["score"]):   # every top/middle series at least one, best first
@@ -223,7 +226,7 @@ def main():
                           "recommendation": f"Buffer data was not fresh/complete, so the {pool} slots were NOT changed. Confirm to apply: " + "; ".join(changes)})
         out["pools"][pool] = {**info, "slots_applied": applied, "baseline": base, "series": S, "changes": changes}
         order = sorted(S, key=lambda k: (S[k]["group"] == "rested", -S[k]["score"]))
-        md += [f"### {'Animated Shorts' if pool == 'animated' else 'Daily Post'}: {info['total_slots']} slots per {info['window_days']} days ({info['posts_per_day']} a day), {info['test_slots']} kept for testing, max {info['cap_per_series']} per series", "",
+        md += [f"### {'5pm Daily Post (animated and still series)' if pool == 'animated' else '7:30pm Daily Post'}: {info['total_slots']} slots per {info['window_days']} days ({info['posts_per_day']} a day), {info['test_slots']} kept for testing, max {info['cap_per_series']} per series", "",
                "| # | Series | Group | Score | Videos | Typical | Watch | Hit | Slots |", "|---|---|---|---|---|---|---|---|---|"]
         for i, k in enumerate(order, 1):
             s = S[k]; h = f"{s['hit']['index']:g}x {s['hit']['platform']} {s['hit']['day'][5:]}" + ("" if s["hit"]["fade"] == 1 else f" (fading {s['hit']['fade']:.0%})") if s["hit"] else "-"

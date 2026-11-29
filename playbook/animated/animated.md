@@ -40,6 +40,12 @@ safe zone in these rules stays in 1080-wide design units; the browser simply dra
 (deviceScaleFactor), the printed-ink finish and the logos scale with it. QA must expect 1440x2560 h264 30 fps with the bt709 label.
 Thumbnails are 1440x2560 too. Env TE_OUT_W=1080 returns to the old size (only if the user asks). Renders take about 3-6 minutes.
 
+## 0b4. Still chart cards share this schedule (user, 29 Nov 2026)
+The schedule is now the "5pm Daily Post". Registry entries with "kind": "still" (onevsrest, bycountry, worldshares, longview) are
+still chart cards, not animations: follow playbook/animated/stills.md for their data rules, build, 10-12 second music loop,
+video and QA. They obey the same hard limits, ranking, cross-series rule, 17:00 slot, hosting name (anim_<id>_...) and logging
+as the animated series. Sections 0 (safe zones, animated look), 0b3 (1440x2560) and 0c (sound templates) apply to animations only.
+
 ## 0c. Sound templates (user, 23 Nov 2026)
 Each series keeps its own effects and reveal; the MUSIC BED rotates automatically between named templates so videos do
 not all sound like one template (scripts/anim_shared/sound_templates.py; allowed list and order per series in

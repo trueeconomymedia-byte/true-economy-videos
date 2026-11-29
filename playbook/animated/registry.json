@@ -1,5 +1,5 @@
 {
- "_about": "The MENU for the Animated Shorts task. Each entry under `series` is one animation style (a series). Add a new style by adding an entry here plus its renderer folder and its rules file; the task needs no other change. status: active | trial | paused.",
+ "_about": "The MENU for the Animated Shorts task. Each entry under `series` is one animation style (a series). Add a new style by adding an entry here plus its renderer folder and its rules file; the task needs no other change. status: active | trial | paused. From 29 Nov 2026 this is the menu of the \"5pm Daily Post\": entries with \"kind\": \"still\" are still chart cards (playbook/animated/stills.md), the others are animations.",
  "limits": {
   "max_posts_per_day": 1,
   "per_series_max_in_7_days": 3,
@@ -324,6 +324,254 @@
      "min_score": 75
     }
    }
+  },
+  "onevsrest": {
+   "name": "One vs the rest (one country or company against everyone else, over time)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "one_vs_rest",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "industry": {
+     "name": "Industry and goods",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "markets": {
+     "name": "Markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "government": {
+     "name": "Government",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/onevsrest_bank.jsonl"
+  },
+  "bycountry": {
+   "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "bars100",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "government": {
+     "name": "Tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "households": {
+     "name": "Households",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "work": {
+     "name": "Work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/bycountry_bank.jsonl"
+  },
+  "worldshares": {
+   "name": "Shares of the world (how a world total splits between the big players over decades)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "shares",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "industry": {
+     "name": "Industry",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "economy": {
+     "name": "Economy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "markets": {
+     "name": "Markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/worldshares_bank.jsonl"
+  },
+  "longview": {
+   "name": "The long view (a long year-by-year history of shares, with dated event markers)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "shares with events",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "economy": {
+     "name": "Economy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "industry": {
+     "name": "Industry",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "government": {
+     "name": "Government",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/longview_bank.jsonl"
   }
  }
 }
