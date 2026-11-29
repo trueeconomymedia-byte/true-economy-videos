@@ -1,5 +1,33 @@
 [
  {
+  "id": "country_vs_country:facebook:strong",
+  "kind": "series_platform_strong",
+  "series": "country_vs_country",
+  "platform": "facebook",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 1.63,
+   "same_side_share": 1.0,
+   "watch_index": null
+  },
+  "recommendation": "Keep/expand country_vs_country on facebook"
+ },
+ {
+  "id": "country_vs_country:tiktok:strong",
+  "kind": "series_platform_strong",
+  "series": "country_vs_country",
+  "platform": "tiktok",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 14.49,
+   "same_side_share": 0.75,
+   "watch_index": 1.4722891566265062
+  },
+  "recommendation": "Keep/expand country_vs_country on tiktok"
+ },
+ {
   "id": "markets_daily:facebook:weak",
   "kind": "series_platform_weak",
   "series": "markets_daily",
@@ -7,8 +35,8 @@
   "big": true,
   "evidence": {
    "n": 6,
-   "median_index": 0.53,
-   "same_side_share": 0.83,
+   "median_index": 0.46,
+   "same_side_share": 1.0,
    "watch_index": null
   },
   "recommendation": "Consider stopping / replacing markets_daily on facebook"
@@ -21,11 +49,80 @@
   "big": true,
   "evidence": {
    "n": 5,
-   "median_index": 0.42,
+   "median_index": 0.19,
    "same_side_share": 1.0,
-   "watch_index": 0.4897959183673469
+   "watch_index": 0.4931726907630522
   },
   "recommendation": "Consider stopping / replacing markets_daily on instagram"
+ },
+ {
+  "id": "stock_market_today:facebook:strong",
+  "kind": "series_platform_strong",
+  "series": "stock_market_today",
+  "platform": "facebook",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 2.21,
+   "same_side_share": 0.75,
+   "watch_index": null
+  },
+  "recommendation": "Keep/expand stock_market_today on facebook"
+ },
+ {
+  "id": "wave:facebook:strong",
+  "kind": "series_platform_strong",
+  "series": "wave",
+  "platform": "facebook",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 139.43,
+   "same_side_share": 0.75,
+   "watch_index": null
+  },
+  "recommendation": "Keep/expand wave on facebook"
+ },
+ {
+  "id": "wave:instagram:strong",
+  "kind": "series_platform_strong",
+  "series": "wave",
+  "platform": "instagram",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 9.44,
+   "same_side_share": 0.75,
+   "watch_index": 2.0489959839357432
+  },
+  "recommendation": "Keep/expand wave on instagram"
+ },
+ {
+  "id": "wave:tiktok:strong",
+  "kind": "series_platform_strong",
+  "series": "wave",
+  "platform": "tiktok",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 241.72,
+   "same_side_share": 0.75,
+   "watch_index": 2.0056224899598396
+  },
+  "recommendation": "Keep/expand wave on tiktok"
+ },
+ {
+  "id": "caption:tiktok:starts with a number/money",
+  "kind": "caption_style",
+  "platform": "tiktok",
+  "big": false,
+  "evidence": {
+   "with_n": 36,
+   "with_median": 1.26,
+   "without_n": 48,
+   "without_median": 0.83
+  },
+  "recommendation": "tiktok: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:tiktok:has a call to action",
@@ -34,11 +131,24 @@
   "big": false,
   "evidence": {
    "with_n": 10,
-   "with_median": 0.76,
-   "without_n": 59,
-   "without_median": 1.04
+   "with_median": 0.58,
+   "without_n": 74,
+   "without_median": 1.11
   },
   "recommendation": "tiktok: captions better without 'has a call to action' perform better (soft guidance, within brand limits)"
+ },
+ {
+  "id": "caption:tiktok:uses emoji",
+  "kind": "caption_style",
+  "platform": "tiktok",
+  "big": false,
+  "evidence": {
+   "with_n": 23,
+   "with_median": 0.7,
+   "without_n": 61,
+   "without_median": 1.36
+  },
+  "recommendation": "tiktok: captions better without 'uses emoji' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:instagram:starts with a number/money",
@@ -46,12 +156,25 @@
   "platform": "instagram",
   "big": false,
   "evidence": {
-   "with_n": 15,
-   "with_median": 2.48,
-   "without_n": 26,
-   "without_median": 0.4
+   "with_n": 21,
+   "with_median": 1.27,
+   "without_n": 35,
+   "without_median": 0.57
   },
   "recommendation": "instagram: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
+ },
+ {
+  "id": "caption:instagram:hook is a question",
+  "kind": "caption_style",
+  "platform": "instagram",
+  "big": false,
+  "evidence": {
+   "with_n": 14,
+   "with_median": 1.31,
+   "without_n": 42,
+   "without_median": 0.68
+  },
+  "recommendation": "instagram: captions better with 'hook is a question' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:instagram:has a call to action",
@@ -59,10 +182,10 @@
   "platform": "instagram",
   "big": false,
   "evidence": {
-   "with_n": 26,
-   "with_median": 2.43,
-   "without_n": 15,
-   "without_median": 0.32
+   "with_n": 39,
+   "with_median": 1.31,
+   "without_n": 17,
+   "without_median": 0.17
   },
   "recommendation": "instagram: captions better with 'has a call to action' perform better (soft guidance, within brand limits)"
  },
@@ -72,11 +195,24 @@
   "platform": "facebook",
   "big": false,
   "evidence": {
-   "with_n": 18,
-   "with_median": 1.17,
-   "without_n": 24,
-   "without_median": 0.77
+   "with_n": 25,
+   "with_median": 1.23,
+   "without_n": 32,
+   "without_median": 0.8
   },
   "recommendation": "facebook: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
+ },
+ {
+  "id": "caption:facebook:has a call to action",
+  "kind": "caption_style",
+  "platform": "facebook",
+  "big": false,
+  "evidence": {
+   "with_n": 14,
+   "with_median": 1.89,
+   "without_n": 43,
+   "without_median": 0.96
+  },
+  "recommendation": "facebook: captions better with 'has a call to action' perform better (soft guidance, within brand limits)"
  }
 ]
