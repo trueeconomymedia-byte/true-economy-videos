@@ -40,6 +40,11 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 5. Fixed design: headline on two lines (each 30 characters or fewer) with the gold marker, no bar beside it; subtitle says
    what is measured, the unit and the years; footer = one plain-words takeaway; source line. Never redesign the chart types.
 
+### Print finish: clean (user, 29 Nov 2026, "Let's do C")
+The four still series use a CLEANER print finish than every other series: almost flat colour and crisp text, with only a faint
+paper shading so it still sits on the paper (no ink speckle). still_chart.py sets this itself ("ink_clean": 1 in the
+.anim.json that video_card.py reads); never remove it and never apply it to the animated series or the 7:30pm cards.
+
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
   `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`. Use it if "score" in loop.json is
@@ -52,6 +57,16 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 - QA: 2160x3840 h264 (the size in feedback.md's newest OUTPUT SIZE entry for cards), 10-12 s, bt709 / tv label, audio present.
   Look at 2 frames at full size.
 - YouTube copy for the user: the same mp4, plus a PNG of the first frame as the thumbnail.
+
+## 3b. What fits each series (check before adding an idea to a bank)
+| Series | Fits | Does not fit |
+|---|---|---|
+| onevsrest | ONE player that has grown (or shrunk) to rival everyone else combined; a yearly amount in real units (tonnes, barrels, $, people) for 25+ years; the player and the world total from the same source | several players of similar size (use worldshares); a share that never passes about a quarter of the total; fewer than 15 yearly points |
+| bycountry | ONE latest-year breakdown into 3-6 parts that add to 100%, the same definition for 6-10 countries from one cross-country source (OECD, IMF, Eurostat, IEA, World Bank) | change over time; national sources with different definitions; more than 6 parts |
+| worldshares | a world total split between 4-6 big players plus the rest, yearly for 20-50 years, where the order visibly changes | a split that barely moves; one dominant player (use onevsrest) |
+| longview | 60+ years of yearly shares for 3-5 big players with real turning points, each tied to a dated event (war, embargo, crisis, new technology) checked on a second source; no "rest" layer | short series; smooth trends with no turning points; events that are only guesses at the cause |
+All four: purely economic or money-related subjects, a named primary source with every year published (never estimated), and a
+picture a first-time viewer understands in one sentence. If an idea fits two series, give it to the one whose picture is more surprising.
 
 ## 4. Choosing and captions
 - Each series has an idea bank (playbook/animated/<id>_bank.jsonl). Each morning add up to 5 new ideas per series, re-score

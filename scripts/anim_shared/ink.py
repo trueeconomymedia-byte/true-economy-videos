@@ -20,17 +20,20 @@ def paper_png(w, h):
     raise FileNotFoundError("assets_public/True-Economy_card-paper_*.png not found in the repo")
 
 class Inker:
-    def __init__(s, w=1080, h=1920, sharp=1.0):
-        s.w, s.h, s.sharp = w, h, sharp
+    def __init__(s, w=1080, h=1920, sharp=1.0, clean=None):
+        c = float(os.environ.get("INK_CLEAN", 0)) if clean is None else float(clean)   # 0 = the standard printed-ink finish; up to 1 = cleaner, almost flat ink (still shaded by the paper)
+        c = min(max(c, 0.0), 1.0); s.clean = c
+        s.w, s.h, s.sharp = w, h, sharp * (1 - 0.6 * c)
         s.paper = paper_png(w, h)
         L = s.paper.mean(2)
         rel = L - cv2.GaussianBlur(L, (0, 0), 6)                         # the tooth (fine relief) of the supplied sheet
         s.tooth = np.clip(rel / (rel.std() * 2 + 1e-6), -1, 1)[..., None]
-        s.shade = 0.55 + 0.45 * (s.paper / BASE[None, None, :])          # the paper's own light/shade, applied to the ink
+        k = 0.45 * (1 - 0.6 * c)
+        s.shade = (1 - k) + k * (s.paper / BASE[None, None, :])          # the paper's own light/shade, applied to the ink
         r = np.random.default_rng(9)
         sp = np.clip(r.normal(128, 40, (h // 2, w // 2)), 0, 255).astype(np.uint8)
         s.spk = np.asarray(Image.fromarray(sp).resize((w, h), Image.BICUBIC), np.float32)[..., None] / 255 - 0.5
-        s.drop = (1 - 0.10 * np.clip(s.tooth, 0, 1) - 0.22 * np.clip(s.spk * 2, 0, 1))
+        s.drop = (1 - 0.10 * (1 - 0.6 * c) * np.clip(s.tooth, 0, 1) - 0.22 * (1 - c) * np.clip(s.spk * 2, 0, 1))
     def compose(s, rgba):
         a = rgba.astype(np.float32)
         al = np.clip(a[..., 3:4] / 255 * s.drop, 0, 1)

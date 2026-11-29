@@ -344,3 +344,9 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 - onevsrest, bycountry, worldshares, longview: rules in playbook/animated/stills.md, builder scripts/still_chart.py, 10-12 s looping card videos. They post ONLY in the 17:00 slot; the 7:30pm Daily Post does not use these four series.
 - te_lib.py now has NAVY, PLUM, ORANGE, ROSE, OLIVE, TAUPE, SAND, RED_L next to the base colours (user: "expand my colour palette to work for a larger range of colours used in such charts"). Any card may use them when a chart has many parts; base blue / red / gold / teal stay the base; "rest / other" is taupe or sand, never a cool grey.
 - The 7:30pm Daily Post must not repeat a subject one of these still cards covered in the last 14 days (and the reverse).
+
+## 29 Nov 2026 (late) - STILL CHART SERIES: clean print finish, long view without "rest", what fits each series
+- User chose option C for the four still chart series (onevsrest, bycountry, worldshares, longview): almost flat colour and crisp
+  text that still sits on the paper. Built into still_chart.py ("ink_clean": 1 in the .anim.json; anim_shared/ink.py `clean`).
+  Every other series keeps the standard printed-ink finish.
+- longview has no "rest of world" layer ("partial": true). stills.md section 3b says what data fits each series.

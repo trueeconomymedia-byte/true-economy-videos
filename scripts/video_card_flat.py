@@ -35,6 +35,7 @@ AJ = SVG.replace(".svg", ".anim.json")
 anim = json.load(open(AJ)) if os.path.exists(AJ) else {}
 if "flow" not in anim and os.path.exists(SVG.replace(".svg", ".ribbons.json")):
     anim["flow"] = json.load(open(SVG.replace(".svg", ".ribbons.json")))
+if "ink_clean" in anim: INK = Inker(W, H, clean=anim.pop("ink_clean"))     # cleaner print finish, set by still_chart.py for the four still chart series only
 if not anim and os.environ.get("SWEEP") == "1": anim["sweep"] = {"rgb": [54, 112, 208], "alpha": 0.10}     # default sweep REMOVED (user, 7 Nov): static cards get no animation unless SWEEP=1
 print("animation layers:", list(anim), flush=True)
 

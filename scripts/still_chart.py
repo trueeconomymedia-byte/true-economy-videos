@@ -168,5 +168,8 @@ def main():
     d = json.load(open(sys.argv[1])); base_checks(d)
     c = Card(); c.title(d["title"][0], d["title"][1], mark=d["title"][2], accent="none"); c.subtitle(d["subtitle"])
     {"one_vs_rest": one_vs_rest, "bars100": bars100, "shares": shares}.get(d["type"], lambda *_: fail(f"unknown type {d['type']}"))(d, c)
-    c.footer(d["footer"]); c.source(d["source"]); c.save(sys.argv[2]); print("wrote", sys.argv[2])
+    c.footer(d["footer"]); c.source(d["source"]); c.save(sys.argv[2])
+    aj = sys.argv[2].replace(".svg", ".anim.json")           # still cards use the CLEAN print finish (user, 29 Nov 2026: option C, almost flat colour that still sits on the paper)
+    a = json.load(open(aj)) if os.path.exists(aj) else {}
+    a["ink_clean"] = float(d.get("ink_clean", 1.0)); json.dump(a, open(aj, "w")); print("wrote", sys.argv[2], "print finish: clean", a["ink_clean"])
 if __name__ == "__main__": main()
