@@ -70,11 +70,11 @@ G1 = {}; y = yt
 for n in o1:
     G1[n] = (y, y + V1[n] * k); y += V1[n] * k + GR
 # 29 Nov (user): labels all one small size, "Saudi Arabia" stacked on two lines, so the ribbons can stretch wider;
-# label edges sit at x=-40 / 988 (inside the 66-unit paper margin video_card_flatwide.py draws either side)
+# label edges stay inside the safe zone x=0 / 948 (user 29 Nov: keep within the safe margin)
 FN, FV, RF = 16, 15, 9
 def nm_lines(n): return ["Saudi", "Arabia"] if n == "Saudi Arabia" else [lab.get(n, n)]
 def nm_w(n): return max(width("b", t, FN) for t in nm_lines(n))
-LX, RX = -40, 988
+LX, RX = 0, 948
 XL = math.ceil(LX + max(nm_w(n) + 6 + 2 * RF + 6 + width("sb", fmt(V0[n]), FV) + 8 for n in V0))
 XR = math.floor(RX - max(12 + 2 * RF + 6 + nm_w(n) for n in V1)) - NW
 def name(x, cy, n, anchor):
