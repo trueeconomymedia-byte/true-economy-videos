@@ -317,3 +317,7 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 ## 2026-11-29 SMOOTHER PAPER (user chose option B of 4): default background for Daily Post, Markets Daily non-stock cards and ALL Animated Shorts; NOT Stock Market Today
 - assets_public/True-Economy_card-paper_*.png now hold the smoothed paper: same colour and tooth pattern, texture relief reduced to 72% (paper = blur10 + 0.72 x (paper - blur10)). The pre-smoothing files are kept as *_before-smoothing.png (use only if the user asks to go back).
 - The renderers (video_card_flat*.py, anim_shared/ink.py) pick it up automatically; never re-sharpen or re-texture the paper. QA: the finer, calmer grain is intentional, not a defect.
+
+## 2026-11-29 FUNNEL SERIES KEEPS THE OLD FONTS (user: "for this specific series we need to go back to the old fonts used before")
+- EXCEPTION to the 29 Nov "textbook type" entry, for the funnel Animated Shorts series ONLY: titles in Lora Bold, every label, value, money-bar counter and the source line in Inter (weights 800/600/500, no italics), exactly as before 29 Nov. scripts/funnel_short/funnel.html is restored to that version.
+- All other animated series (howbig, thennow, h2h, hundred), Daily Post and money-flow cards keep textbook type (Lora everywhere). QA for the funnel: the labels must look like Inter (sans-serif); that is correct for this series.

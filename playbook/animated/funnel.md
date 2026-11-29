@@ -22,6 +22,9 @@ start). The source line is hidden on the opening frame and shown on the final wi
 Flow pieces: twice the original density, each piece a slightly different length and speed so it reads as a real
 flow (dash_density 2, dash_vary true: the renderer default).
 
+FONTS (user, 29 Nov 2026): this series keeps its ORIGINAL type, Lora Bold titles with Inter labels, values, counter and source
+line (not the textbook Lora-everywhere type the other series use). Never switch it to Lora labels.
+
 ## Writing the data (all episodes)
 - The story is always: a starting amount -> pieces taken off (or added) -> what is left, which is the payoff.
 - 1-5 steps. Merge small items into one step called "Everything else" or "Other costs"; 3-4 steps is best.

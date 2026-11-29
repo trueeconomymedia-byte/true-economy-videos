@@ -2,7 +2,7 @@
 <!-- True Economy FUNNEL animation style (approved 10 Nov 2026). Driven by funnel_render.js; do not open by hand.
      Data = the generic funnel format written by funnel_short.py (see its docstring). -->
 <style>
-@font-face{font-family:'Lora';font-weight:400 700;src:url('../assets/Lora-Variable.ttf')}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;src:url('../assets/Lora-Italic-Variable.ttf')}
+@font-face{font-family:'Lora';font-weight:700;src:url('../assets/Lora-Bold.ttf')}
 html,body{margin:0;background:#F2EFE8;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F2EFE8}
 svg,img.tex{position:absolute;left:0;top:0}
@@ -127,7 +127,7 @@ steps.forEach((s,j)=>{
 const anims=[];
 function bar(x0,x1,y,f,t){const e=el(W,'rect',{x:x0,y,width:x1-x0,height:BAR,fill:f});if(t!=null)anims.push({e,t,kind:'bar',w:x1-x0});return e}
 function lab(t,build){const g=el(W,'g',{});build(g);if(t!=null)anims.push({e:g,t,kind:'fade'});return g}
-const T=(p,x,y,s,size,fill,anchor,w)=>el(p,'text',{x,y,'font-family':'Lora','font-weight':w||800,'font-style':(w===500?'italic':'normal'),'font-size':size,fill,'text-anchor':anchor||'middle'},s);
+const T=(p,x,y,s,size,fill,anchor,w)=>el(p,'text',{x,y,'font-family':'Inter','font-weight':w||800,'font-size':size,fill,'text-anchor':anchor||'middle'},s);
 segX.forEach(([a,b],i)=>bar(a,b,Yt,C.blue));
 lab(null,g=>segs.forEach((s,i)=>{const [a,b]=segX[i],w=b-a,big=w>300?54:w>170?42:34,sm=w>300?28:w>170?24:21;
  const right=(i===segs.length-1&&segs.length>1&&w<260),x=right?b-18:a+(i===0?40:22),anc=right?'end':'start';
@@ -173,11 +173,11 @@ if(D.logo){el($('logo'),'image',{href:D.logo,x:270,y:PY,width:200,height:72,pres
 // gold = what is still left, light red (the colour of the cost streams) = what the costs have taken so far, so the
 // gold shrinks as the costs add up (user 11 Nov 2026: starts gold, the lost part turns red).
 const MB={x0:320,x1:760,h:30},pillG=el($('pill'),'g',{});
-const pillT=el(pillG,'text',{x:540,y:0,'text-anchor':'middle','font-family':'Lora','font-weight':800,'font-size':52,fill:C.ink,style:'font-variant-numeric:tabular-nums'},'');
+const pillT=el(pillG,'text',{x:540,y:0,'text-anchor':'middle','font-family':'Inter','font-weight':800,'font-size':52,fill:C.ink,style:'font-variant-numeric:tabular-nums'},'');
 const pillW=el(pillG,'tspan',{});
 const mbRed=el(pillG,'rect',{x:MB.x0,y:0,width:MB.x1-MB.x0,height:MB.h,fill:D.bar_red==='dark'?C.red:C.lred});
 const mbGrn=el(pillG,'rect',{x:MB.x0,y:0,width:MB.x1-MB.x0,height:MB.h,fill:C.gold});
-el($('src'),'text',{x:540,y:SAFE?1590:1712,'text-anchor':'middle','font-family':'Lora','font-style':'italic','font-weight':500,'font-size':22,fill:'#444'},D.source);
+el($('src'),'text',{x:540,y:SAFE?1590:1712,'text-anchor':'middle','font-family':'Inter','font-weight':500,'font-size':22,fill:'#444'},D.source);
 
 // ---------- camera ----------
 const SY=(SAFE?1180:1080)+HO*.6;
