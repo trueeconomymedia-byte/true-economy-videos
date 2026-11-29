@@ -51,8 +51,22 @@ class _F:
 fonts = {"b": _F(IF % "Bold"), "sb": _F(IF % "SemiBold"), "m": _F(IF % "Medium"), "xb": _F(IF % "ExtraBold"),
          "cb": _F(os.path.join(_assets(), "Lora-%s.ttf") % "Bold"),
          "ci": _F(os.path.join(_assets(), "Lora-%s.ttf") % "Italic")}     # cb = Lora Bold (serif titles, user 9 Nov), ci = Lora Italic regular weight (highlighted numbers)
+# ---- TYPE STYLE (test 29 Nov): TE_TYPE="" keeps Inter for labels (current look); "textbook" = Lora serif everywhere
+# (old-textbook feel; grey medium captions/sources in Lora italic); "hybrid" = Lora for words, Inter kept for figures.
+TE_TYPE = os.environ.get("TE_TYPE", "")
+def _lora(n):
+    p = os.path.join(_assets(), n)
+    return _F(p) if os.path.exists(p) else fonts["cb"]
+fonts.update({"tb": fonts["cb"], "tsb": _lora("Lora-SemiBold.ttf"), "tm": _lora("Lora-Medium.ttf"),
+              "tmi": _lora("Lora-MediumItalic.ttf"), "tbi": _lora("Lora-BoldItalic.ttf")})
+_TB = {"b": "tb", "xb": "tb", "sb": "tsb", "m": "tmi"}
+_NUM = re.compile(r"[^A-Za-z]*\d[^A-Za-z]*(bn|tn|m|k|x|B|T|M|K|pts?|pp|yrs?|bps|YoY|a year)?[^A-Za-z]*")
+def _k(fk, t):
+    if TE_TYPE not in ("textbook", "hybrid") or fk not in _TB: return fk
+    if TE_TYPE == "hybrid" and _NUM.fullmatch(t.strip() or "x"): return fk
+    return _TB[fk]
 def width(fk, t, size):
-    f = fonts[fk]; return sum(f.adv(f.name(c)) for c in t) * size / f.upem
+    fk = _k(fk, t); f = fonts[fk]; return sum(f.adv(f.name(c)) for c in t) * size / f.upem
 def fit(fk, t, size, maxw):
     """largest size <= size so that t fits in maxw"""
     return min(size, maxw / max(width(fk, t, 1), 1e-6))
@@ -77,7 +91,7 @@ class Card:
         s.groups[s.cur].append(x)
     # --- primitives
     def text(s, x, y, t, size, fill=INK, fk="b", anchor="l"):
-        f = fonts[fk]; w = width(fk, t, size)
+        w = width(fk, t, size); fk = _k(fk, t); f = fonts[fk]
         if anchor == "r": x -= w
         elif anchor == "m": x -= w / 2
         k = size / f.upem; pen = SVGPathPen(f.gs); cx = x
@@ -95,6 +109,9 @@ class Card:
     def circle(s, cx, cy, r, fill, stroke=None, sw=0):
         st = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
         s._o(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{fill}"{st}/>')
+    def rule(s, x1, x2, y, sw=1.6, fill=INK):
+        """hairline printed rule (textbook table/figure rule)"""
+        s.rect(min(x1, x2), y - sw / 2, abs(x2 - x1), sw, fill)
     def line(s, x1, y1, x2, y2, stroke, sw=2, dash=None):
         d = f' stroke-dasharray="{dash}"' if dash else ""
         s._o(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
