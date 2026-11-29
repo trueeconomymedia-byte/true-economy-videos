@@ -313,3 +313,7 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 - Built in: scripts/te_lib.py (TE_TYPE default "textbook"), scripts/make_flow.py and make_flow_detail.py, and the five animated templates (*_short/*.html: Lora everywhere, weight-500 text italic). Do not reintroduce Inter. TE_TYPE=inter restores the old labels only if the user asks.
 - Do NOT add rules/lines under column headings or "Fig. 1" figure labels (user tried them and rejected them).
 - QA: text must look like Lora (serif); flag any sans-serif label as a defect, except on Stock Market Today, which keeps its own style (make_mkts.py / video_mkts.py, untouched).
+
+## 2026-11-29 SMOOTHER PAPER (user chose option B of 4): default background for Daily Post, Markets Daily non-stock cards and ALL Animated Shorts; NOT Stock Market Today
+- assets_public/True-Economy_card-paper_*.png now hold the smoothed paper: same colour and tooth pattern, texture relief reduced to 72% (paper = blur10 + 0.72 x (paper - blur10)). The pre-smoothing files are kept as *_before-smoothing.png (use only if the user asks to go back).
+- The renderers (video_card_flat*.py, anim_shared/ink.py) pick it up automatically; never re-sharpen or re-texture the paper. QA: the finer, calmer grain is intentional, not a defect.
