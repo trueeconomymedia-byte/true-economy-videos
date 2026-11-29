@@ -323,8 +323,9 @@ Reference build: videos/wealth_gap-top1-vs-bottom90-v2-2026-11-27.mp4 (make_post
 - All other animated series (howbig, thennow, h2h, hundred), Daily Post and money-flow cards keep textbook type (Lora everywhere). QA for the funnel: the labels must look like Inter (sans-serif); that is correct for this series.
 
 ## 2026-11-29 WAVE SERIES: LABELS SMALL, STACKED, INSIDE THE SAFE ZONE, RIBBONS AS WIDE AS POSSIBLE (user iterated on the oil-producers card, approved "Nice" and "YES" to making it the standard; WINS over the label and width bullets of the 18 Nov wave layout v2, everything else in v2 stays)
-Reference build: scripts/make_post_wave4_oil.py (start from this for every future wave card). Reference video: videos/wave-oil-producers-v3-2026-11-29.mp4.
-- LABELS: every country name is ONE small size (Lora Bold 16), the two rivals included; left values 15 (warm grey), flags radius 9 for all. No bigger rival labels. The big values inside the right-hand ribbon ends stay (26 for the two rivals, 17 for the rest).
+Reference build: scripts/make_post_wave4_oil.py (start from this for every future wave card). Reference video: videos/wave-oil-producers-v4-2026-11-29.mp4.
+- LABELS: every country name is ONE small size (Lora Bold 16), the two rivals included; flags radius 9 for all. No bigger rival labels. Outside the chart there is only flag + name on BOTH sides.
+- VALUES INSIDE THE CHART ON BOTH SIDES (user, 29 Nov follow-up): the earlier-year values sit inside the ribbon starts just right of the left nodes, mirroring the later-year values inside the ribbon ends (ink, bold, 26 for the two rivals, 17 for the rest, group "toplabels"). This frees the left label column so the chart extends further left.
 - LONG NAMES are stacked on two lines (e.g. "Saudi / Arabia") instead of widening the label column.
 - SAFE ZONE: all labels stay inside x 0-948 (the headline and source-line edges). Nothing runs onto the paper margin (this replaces the 18 Nov permission for longer names to run past the safe zone).
 - WIDTH: the label columns are exactly as wide as their longest (stacked) label, and the ribbons fill all the width that is left.

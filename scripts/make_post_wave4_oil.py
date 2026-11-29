@@ -75,7 +75,7 @@ FN, FV, RF = 16, 15, 9
 def nm_lines(n): return ["Saudi", "Arabia"] if n == "Saudi Arabia" else [lab.get(n, n)]
 def nm_w(n): return max(width("b", t, FN) for t in nm_lines(n))
 LX, RX = 0, 948
-XL = math.ceil(LX + max(nm_w(n) + 6 + 2 * RF + 6 + width("sb", fmt(V0[n]), FV) + 8 for n in V0))
+XL = math.ceil(LX + max(nm_w(n) + 6 + 2 * RF + 8 for n in V0))   # 29 Nov (user): left values sit inside the ribbon starts, so the label column holds only name + flag
 XR = math.floor(RX - max(12 + 2 * RF + 6 + nm_w(n) for n in V1)) - NW
 def name(x, cy, n, anchor):
     ls = nm_lines(n)
@@ -87,14 +87,16 @@ with c.group("body"):
     for n in V1: c.rect(XR, G1[n][0], NW, G1[n][1] - G1[n][0], col[n])
     top0 = G0[o0[0]][0]
     c.text(XL + NW, top0 - 16, "2014", 30, INK, "cb", "r"); c.text(XR + NW, yt - 16, "2024", 30, INK, "cb", "r")
-    for n in V0:                         # 2014 labels: value, flag, name (one size), level with the node
-        cy = (G0[n][0] + G0[n][1]) / 2; vt = fmt(V0[n]); wv = width("sb", vt, FV)
-        c.text(XL - 8, cy + FV * 0.36, vt, FV, GREY, "sb", "r"); flag(c, XL - 8 - wv - 6 - RF, cy, RF, flags[n])
-        name(XL - 8 - wv - 6 - 2 * RF - 6, cy, n, "r")
+    for n in V0:                         # 2014 labels: name, flag (one size), level with the node; the value is inside the ribbon
+        cy = (G0[n][0] + G0[n][1]) / 2
+        flag(c, XL - 8 - RF, cy, RF, flags[n]); name(XL - 8 - 2 * RF - 6, cy, n, "r")
     for n in V1:                         # 2024 labels right of the nodes: flag, name
         cy = (G1[n][0] + G1[n][1]) / 2; x = XR + NW + 12
         flag(c, x + RF, cy, RF, flags[n]); name(x + 2 * RF + 6, cy, n, "l")
-with c.group("toplabels"):                # 2026 values inside the ribbon ends (white on red / main blue, ink on light blue)
+with c.group("toplabels"):                # values inside the ribbon starts (2014) and ends (2024), ink, same sizes on both sides
+    for n in V0:
+        cy = (G0[n][0] + G0[n][1]) / 2; big = n in ("United States", "Saudi Arabia"); fv = 26 if big else 17
+        c.text(XL + NW + 12, cy + fv * 0.36, fmt(V0[n]), fv, INK, "b")
     for n in V1:
         cy = (G1[n][0] + G1[n][1]) / 2; big = n in ("United States", "Saudi Arabia"); fv = 26 if big else 17
         c.text(XR - 12, cy + fv * 0.36, fmt(V1[n]), fv, INK, "b", "r")
