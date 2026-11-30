@@ -102,7 +102,8 @@ def bars100(d, c):
         for i, r_ in enumerate(rows):
             y = top + i * (bh + gap); x = LX; tot = sum(r_["values"])
             if r_.get("code"): c.flag(22, y + bh / 2, 17, r_["code"])
-            c.text(LX - 14, y + bh / 2 + 10, r_["name"], fit("sb", r_["name"], 27, LX - 62), INK, "sb", "r")
+            nx = 50 if r_.get("code") else 0   # name sits right next to the flag (user, 30 Nov 2026)
+            c.text(nx, y + bh / 2 + 10, r_["name"], fit("sb", r_["name"], 27, LX - 14 - nx), INK, "sb", "l")
             for col, v in zip(cols, r_["values"]):
                 w = v / tot * (RX - LX)
                 if w > 0: c.rect(x, y, w + 0.6, bh, col)

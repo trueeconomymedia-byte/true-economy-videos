@@ -37,6 +37,8 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 4. Colours: the expanded palette in te_lib.py (base blue / red / gold / teal plus navy, plum, orange, rose, olive; taupe or sand
    for "rest of world" / "other"). A country may take its own flag colour. Never two neighbouring parts in near-same hues.
    Red here is a colour, not a "problem" marker, so do not also use red for a gap on the same card.
+5a. bycountry row labels (user, 30 Nov 2026): the country name sits right next to its flag, left-aligned (not right-aligned against
+   the bar). still_chart.py does this itself; keep it for every Country by country card.
 5. Fixed design: headline on two lines (each 30 characters or fewer) with the gold marker, no bar beside it; subtitle says
    what is measured, the unit and the years; footer = one plain-words takeaway; source line. Never redesign the chart types.
 
