@@ -360,9 +360,16 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
   Every still chart now uses blue, red, teal and gold first; the extra colours only from the 5th part on. Enforced in
   still_chart.py; rule in stills.md section 2 point 4.
 
-## 2026-11-30 FACEBOOK GETS A 1440x2560 COPY (user: the 4K card posted 30 Nov 19:30 showed the brightness problem on Facebook only; the file itself was correct: bt709/tv labels, paper at Y=227)
+## (superseded by the 1080x1920 entry below) 2026-11-30 FACEBOOK GETS A 1440x2560 COPY (user: the 4K card posted 30 Nov 19:30 showed the brightness problem on Facebook only; the file itself was correct: bt709/tv labels, paper at Y=227)
 - Applies to EVERY task that posts a 4K card video to Facebook (Daily Post at any slot, Markets Daily non-stock cards, Stock Market Today too: Facebook only, the 4K file is unchanged for the other platforms).
 - After the final 4K mp4 is ready and labelled: `python3 /tmp/tev/scripts/fb_copy.py <final>.mp4 <same name>-fb.mp4` (must print "ok"). Copy BOTH into videos/ (the -fb file next to the main one), push, verify both raw URLs (200/206).
 - In create_post for the FACEBOOK channel use the -fb.mp4 URL; TikTok, Instagram and YouTube keep the 4K URL. Log "fb_file" in the log line. Keep the -fb files under the same 14-per-series pruning as the main files.
 - Animated Shorts are already 1440x2560 and need no copy.
 - Final message: say "Facebook got the 1440 copy". If the user still sees the problem on Facebook, the next step is to try 1080x1920 for Facebook (OUT size argument), not to change the colour labels.
+
+## 2026-11-30 (later) EVERY FACEBOOK POST USES 1080x1920 (user: "all Facebook ones need to be the recommended size for Facebook but don't change it for the other social medias"). REPLACES the 1440 entry above.
+- Applies to EVERY task that posts video to Facebook: Daily Post (all slots), Markets Daily (incl. Stock Market Today, Facebook copy only), ALL Animated Shorts series (they render 1440x2560), the Clip Scheduler (any clip not already 1080 wide).
+- After the final mp4 is ready and labelled: `python3 /tmp/tev/scripts/fb_copy.py <final>.mp4 <same name>-fb.mp4` (must print "ok": 1080 wide, bt709/tv labels). Host it next to the main file, verify its raw URL (200/206), and use the -fb URL ONLY in the Facebook create_post. TikTok, Instagram and YouTube keep the original file and size unchanged. Log "fb_file". Prune -fb files with their main files. Final message: "Facebook got the 1080 copy".
+
+## 2026-11-30 PAPER WARMTH FIXED (user: today's 4K posts looked slightly greenish vs the 29 Nov oil wave post, "which is my default")
+- Cause: at 4K the RGB->YUV conversion skipped resizing and rounded the paper's red component down (Cr 129 vs 130 on the 1440 oil post). Fix: the paper PNGs now carry +2 red (backups *_before-warm.png) and every renderer (video_card*.py, video_flow.py, anim_shared/ink_pipe.py) converts with accurate rounding (flags accurate_rnd+full_chroma_int+full_chroma_inp). Every size now gives the oil post's look (paper Y~227-228, Cb~125, Cr~130). Never remove those flags. Stock Market Today (video_mkts.py) untouched.
