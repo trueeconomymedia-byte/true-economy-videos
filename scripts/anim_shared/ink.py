@@ -19,8 +19,12 @@ def paper_png(w, h):
             return np.asarray(im, np.float32)
     raise FileNotFoundError("assets_public/True-Economy_card-paper_*.png not found in the repo")
 
+SOLID = os.environ.get("TE_SOLID", "") == "1"     # Facebook-only solid version (user 30 Nov 2026): flat cream background, flat ink, no texture/sharpening
+SOLID_RGB = np.array([250, 246, 240], np.float32)  # #FAF6F0 = the average colour of the card paper
 class Inker:
     def __init__(s, w=1080, h=1920, sharp=1.0, clean=None):
+        if SOLID:
+            s.w, s.h = w, h; s.paper = np.broadcast_to(SOLID_RGB, (h, w, 3)).copy(); return
         c = float(os.environ.get("INK_CLEAN", 0)) if clean is None else float(clean)   # 0 = the standard printed-ink finish; up to 1 = cleaner, almost flat ink (still shaded by the paper)
         c = min(max(c, 0.0), 1.0); s.clean = c
         s.w, s.h, s.sharp = w, h, sharp * (1 - 0.6 * c)
@@ -36,6 +40,9 @@ class Inker:
         s.drop = (1 - 0.10 * (1 - 0.6 * c) * np.clip(s.tooth, 0, 1) - 0.22 * (1 - c) * np.clip(s.spk * 2, 0, 1))
     def compose(s, rgba):
         a = rgba.astype(np.float32)
+        if SOLID:
+            al = a[..., 3:4] / 255
+            return np.clip(s.paper * (1 - al) + a[..., :3] * al + 0.5, 0, 255).astype(np.uint8)
         al = np.clip(a[..., 3:4] / 255 * s.drop, 0, 1)
         rgb = np.clip(a[..., :3] * s.shade, 0, 255)
         out = s.paper * (1 - al) + rgb * al
