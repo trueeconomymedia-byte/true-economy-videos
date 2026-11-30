@@ -359,3 +359,10 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 - User on the first Country-by-country card (navy / orange / purple): "this seems to use a complete different palette".
   Every still chart now uses blue, red, teal and gold first; the extra colours only from the 5th part on. Enforced in
   still_chart.py; rule in stills.md section 2 point 4.
+
+## 2026-11-30 FACEBOOK GETS A 1440x2560 COPY (user: the 4K card posted 30 Nov 19:30 showed the brightness problem on Facebook only; the file itself was correct: bt709/tv labels, paper at Y=227)
+- Applies to EVERY task that posts a 4K card video to Facebook (Daily Post at any slot, Markets Daily non-stock cards, Stock Market Today too: Facebook only, the 4K file is unchanged for the other platforms).
+- After the final 4K mp4 is ready and labelled: `python3 /tmp/tev/scripts/fb_copy.py <final>.mp4 <same name>-fb.mp4` (must print "ok"). Copy BOTH into videos/ (the -fb file next to the main one), push, verify both raw URLs (200/206).
+- In create_post for the FACEBOOK channel use the -fb.mp4 URL; TikTok, Instagram and YouTube keep the 4K URL. Log "fb_file" in the log line. Keep the -fb files under the same 14-per-series pruning as the main files.
+- Animated Shorts are already 1440x2560 and need no copy.
+- Final message: say "Facebook got the 1440 copy". If the user still sees the problem on Facebook, the next step is to try 1080x1920 for Facebook (OUT size argument), not to change the colour labels.
