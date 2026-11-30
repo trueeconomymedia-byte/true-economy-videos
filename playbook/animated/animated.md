@@ -33,6 +33,13 @@ grey. The shared encoder (scripts/anim_shared/ink_pipe.py) and the logo overlay 
 run `python3 scripts/color_tag.py <SLUG>-auto.mp4 <SLUG>-youtube.mp4` and check in QA that ffprobe shows color_space, color_transfer
 and color_primaries = bt709 and color_range = tv. Never post a file without the label.
 
+## 0b3a. NEW SERIES ARE 4K (user, 30 Nov 2026)
+"I'd like the new series I added to be 4k quality and any other future additions to be 4k." The four still chart series
+(onevsrest, bycountry, worldshares, longview) are 2160x3840, and EVERY series added to the 5pm or 7:30pm schedule from now on,
+still or animated, is built and posted at 2160x3840 (a new animated series runs its renderer with TE_OUT_W=2160 written into
+its registry `render` command, and its QA checks 2160x3840). The existing animated series (funnel, thennow, h2h, hundred) stay
+at 1440x2560 as section 0b3 says until the user asks to change them.
+
 ## 0b3. Output size 1440x2560 (user, 29 Nov 2026)
 Every animated series now renders at 1440x2560 (the same size as the Daily Post cards), because 1080 looked soft on phones and 4K
 was shrunk too hard by Facebook and Instagram. The pages are still DESIGNED at 1080x1920: every position, font size, title zone and

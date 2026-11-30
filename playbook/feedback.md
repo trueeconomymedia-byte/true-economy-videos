@@ -350,3 +350,7 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
   text that still sits on the paper. Built into still_chart.py ("ink_clean": 1 in the .anim.json; anim_shared/ink.py `clean`).
   Every other series keeps the standard printed-ink finish.
 - longview has no "rest of world" layer ("partial": true). stills.md section 3b says what data fits each series.
+
+## 30 Nov 2026 - OUTPUT SIZE for new series: 4K
+- User: the four still chart series and every future series added to the schedules are 4K (2160x3840). Existing animated
+  series (funnel, thennow, h2h, hundred) stay 1440x2560 until the user says otherwise. Rule: animated.md section 0b3a.
