@@ -34,8 +34,11 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 2. `cd /tmp && python3 -I still_chart.py data.json /mnt/user-data/outputs/<slug>.svg` (exit 4 = data problem: fix it or move on).
 3. Render `rsvg-convert -w 1896 -b '#FAF7F1' <slug>.svg -o /tmp/check.png` and LOOK: nothing clipped or overlapping, every label
    readable, side labels not colliding, colours distinct between neighbours, numbers match data.json.
-4. Colours: the expanded palette in te_lib.py (base blue / red / gold / teal plus navy, plum, orange, rose, olive; taupe or sand
-   for "rest of world" / "other"). A country may take its own flag colour. Never two neighbouring parts in near-same hues.
+4. Colours (user, 30 Nov 2026: "use our current colour palette and expand it", the first card looked like a different
+   palette): the main True Economy colours come FIRST on every card: blue, red, teal and gold, given to the biggest or most
+   important parts. The extra colours (navy, light blue, plum, orange, rose, olive) are only for a 5th part onwards, on a card
+   that already uses all four; still_chart.py refuses anything else. Normally leave "colour" out so the builder assigns them.
+   Taupe or sand for "rest of world" / "other". Never two neighbouring parts in near-same hues.
    Red here is a colour, not a "problem" marker, so do not also use red for a gap on the same card.
 5a. bycountry row labels (user, 30 Nov 2026): the country name sits right next to its flag, left-aligned (not right-aligned against
    the bar). still_chart.py does this itself; keep it for every Country by country card.

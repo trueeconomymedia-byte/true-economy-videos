@@ -16,24 +16,19 @@
 "period": "2024",
 "categories": [
 {
-"name": "Income tax",
-"colour": "blue"
+"name": "Income tax"
 },
 {
-"name": "Social security",
-"colour": "red"
+"name": "Social security"
 },
 {
-"name": "VAT & sales",
-"colour": "teal"
+"name": "VAT & sales"
 },
 {
-"name": "Company tax",
-"colour": "orange"
+"name": "Company tax"
 },
 {
-"name": "Property",
-"colour": "plum"
+"name": "Property"
 },
 {
 "name": "Other",

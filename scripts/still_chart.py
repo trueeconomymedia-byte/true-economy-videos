@@ -22,14 +22,16 @@ type "shares"       (series worldshares and longview: how a world total splits b
   say "share of world ..." so that is clear. Without "partial" the layers must add to 100.
 Values are drawn EXACTLY as given (never smoothed). Unless "partial" is set, shares must add to 100 (+-1.5) in every year / row; they are then scaled to 100.
 Colours: give "colour" as a palette name (blue red gold teal navy plum orange rose olive taupe sand lightblue lightred lightteal)
-or leave it out for the default order; "Rest of world" / "Other" is taupe. Neighbouring layers never share a hue."""
+or leave it out for the default order (blue, red, teal, gold first: the main True Economy colours; the extra colours navy, lightblue, plum,
+orange, rose, olive are allowed only on a card that already uses all four); "Rest of world" / "Other" is taupe. Neighbouring layers never share a hue."""
 import sys, json, os
 sys.path.insert(0, "/tmp"); sys.path.insert(0, "/tmp/tev/scripts"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from te_lib import *
 import te_lib
 PAL = {"blue": BLUE, "red": RED, "gold": YEL, "teal": GREEN, "navy": te_lib.NAVY, "plum": te_lib.PLUM, "orange": te_lib.ORANGE, "rose": te_lib.ROSE,
        "olive": te_lib.OLIVE, "taupe": te_lib.TAUPE, "sand": te_lib.SAND, "lightblue": BLUE_L, "lightred": te_lib.RED_L, "lightteal": GREEN_L}
-ORDER = ["red", "blue", "navy", "rose", "orange", "teal", "plum", "olive"]
+ORDER = ["blue", "red", "teal", "gold", "navy", "lightblue", "plum", "orange", "rose", "olive"]   # the True Economy colours FIRST (user, 30 Nov 2026); the extra colours only once those four are used
+CORE = ["blue", "red", "teal", "gold"]; NEUTRAL = {"taupe", "sand"}
 LIGHT = {YEL, te_lib.SAND, BLUE_L, te_lib.RED_L, GREEN_L}
 GRID = "#CFC8B8"
 RESTS = {"rest", "rest of world", "rest of the world", "other", "others", "everyone else", "all others"}
@@ -41,6 +43,9 @@ def colours(items):
         if not k: k = "taupe" if i["name"].lower() in RESTS else (free.pop(0) if free else "taupe")
         if k not in PAL: fail(f"unknown colour '{k}' for {i['name']}")
         out.append(PAL[k])
+    used = [(i.get("colour") or "").lower() for i in items]; names = {v: k for k, v in PAL.items()}; used = [names[c] for c in out]
+    extra = [k for k in used if k not in CORE and k not in NEUTRAL]; missing = [k for k in CORE if k not in used]
+    if extra and missing and len(items) > 1: fail(f"colour '{extra[0]}' used while the main True Economy colour(s) {missing} are unused: use blue, red, teal and gold first")
     for a, b, i in zip(out, out[1:], items[1:]):
         if a == b: fail(f"two neighbouring parts share a colour at '{i['name']}'")
     return out

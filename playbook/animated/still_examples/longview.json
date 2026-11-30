@@ -145,7 +145,6 @@
 {
 "name": "United States",
 "code": "US",
-"colour": "navy",
 "short": "US",
 "values": [
 47.88,
@@ -279,7 +278,6 @@
 {
 "name": "Russia / USSR",
 "code": "RU",
-"colour": "red",
 "short": "Russia",
 "values": [
 19.14,
@@ -413,7 +411,6 @@
 {
 "name": "Saudi Arabia",
 "code": null,
-"colour": "teal",
 "short": "Saudi Arabia",
 "values": [
 0.31,
@@ -547,7 +544,6 @@
 {
 "name": "Rest of Middle East",
 "code": null,
-"colour": "orange",
 "short": "Middle East",
 "values": [
 0.94,
@@ -681,7 +677,6 @@
 {
 "name": "Venezuela",
 "code": null,
-"colour": "plum",
 "short": "Venezuela",
 "values": [
 2.73,

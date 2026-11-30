@@ -56,7 +56,6 @@
 {
 "name": "China",
 "code": "CN",
-"colour": "red",
 "short": "China",
 "values": [
 1.6,
@@ -100,7 +99,6 @@
 {
 "name": "Europe",
 "code": null,
-"colour": "blue",
 "short": "Europe",
 "values": [
 34.14,
@@ -144,7 +142,6 @@
 {
 "name": "US",
 "code": "US",
-"colour": "navy",
 "short": "US",
 "values": [
 20.08,
@@ -188,7 +185,6 @@
 {
 "name": "Japan",
 "code": "JP",
-"colour": "rose",
 "short": "Japan",
 "values": [
 27.11,
@@ -232,7 +228,6 @@
 {
 "name": "India",
 "code": "IN",
-"colour": "orange",
 "short": "India",
 "values": [
 1.0,
@@ -276,7 +271,6 @@
 {
 "name": "S. Korea",
 "code": "KR",
-"colour": "teal",
 "short": "S. Korea",
 "values": [
 3.01,
