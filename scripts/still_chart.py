@@ -22,9 +22,10 @@ type "shares"       (series worldshares and longview: how a world total splits b
   say "share of world ..." so that is clear. Without "partial" the layers must add to 100.
 Values are drawn EXACTLY as given (never smoothed). Unless "partial" is set, shares must add to 100 (+-1.5) in every year / row; they are then scaled to 100.
 Colours: give "colour" as a palette name (blue red gold teal navy plum orange rose olive taupe sand lightblue lightred lightteal)
-or leave it out for the default order (blue, red, teal, gold first: the main True Economy colours; the extra colours navy, lightblue, plum,
-orange, rose, olive are allowed only on a card that already uses all four); "Rest of world" / "Other" is taupe. Neighbouring layers never share a hue."""
-import sys, json, os
+or, better, leave it out: the builder colours each part by MEANING (US blue, China red, Saudi Arabia teal, coal navy, hydro blue,
+wind & solar teal ... see MEANING) and gives the rest the main True Economy colours in order. At most 40% of a card's colours may come
+from outside the main family (blue, red, teal, gold, navy, light blue); "Rest of world" / "Other" is taupe. Neighbouring layers never share a hue."""
+import sys, json, os, math, re
 sys.path.insert(0, "/tmp"); sys.path.insert(0, "/tmp/tev/scripts"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from te_lib import *
 import te_lib
@@ -35,17 +36,96 @@ CORE = ["blue", "red", "teal", "gold"]; NEUTRAL = {"taupe", "sand"}
 LIGHT = {YEL, te_lib.SAND, BLUE_L, te_lib.RED_L, GREEN_L}
 GRID = "#CFC8B8"
 RESTS = {"rest", "rest of world", "rest of the world", "other", "others", "everyone else", "all others"}
+# Title type for the still chart cards = the long-form video chart title font (user, 1 Dec 2026): Times-style bold serif
+# (Liberation Serif Bold, the free metric twin of Times New Roman) with the italic for the subtitle. Smaller than the Daily Post
+# headline so the CHART dominates the card.
+def _tf(n):
+    for d_ in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "/tmp/assets", "/tmp/tev/scripts/assets", "/usr/share/fonts/truetype/liberation"):
+        if os.path.exists(os.path.join(d_, n)): return te_lib._F(os.path.join(d_, n))
+    fail(f"font {n} not found (scripts/assets)")
+TITLE_MAX = 60; LOGO = 66; LOGO_IN = 44      # logo sits LOGO_IN px inside the right edge (well inside the safe zone)
+def chart_title(c, l1, l2, mark, sub):
+    te_lib.fonts.setdefault("zb", _tf("LiberationSerif-Bold.ttf")); te_lib.fonts.setdefault("zi", _tf("LiberationSerif-Italic.ttf"))
+    size = min(TITLE_MAX, (948 - LOGO - LOGO_IN - 20) / width("zb", l1, 1), (948 - LOGO - LOGO_IN - 20) / width("zb", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
+    with c.group("title"):
+        for ln, by in ((l1, b1), (l2, b1 + pitch)):
+            pass                                    # no gold marker on the still chart cards (user, 1 Dec 2026); `mark` is ignored
+        for ln, by in ((l1, b1), (l2, b1 + pitch)): c.text(0, by, ln, size, INK, "zb")
+        c.text(0, b1 + pitch + 40, sub, fit("zi", sub, 26, 948), "#3A3A3A", "zi")
+    c.top = b1 + pitch + 40 + 46
+    import base64                                                          # True Economy mark in a circle, top right (user, 1 Dec 2026)
+    for d_ in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "/tmp/assets", "/tmp/tev/scripts/assets"):
+        lp = os.path.join(d_, "te_logo_circle.png")
+        if os.path.exists(lp):
+            with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{base64.b64encode(open(lp, "rb").read()).decode()}"/>')
+            break
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
+# Colour by MEANING (user, 1 Dec 2026: "colours should best match their countries or what they are trying to show"), always from the
+# True Economy palette. Each name lists its colours in order of preference; when two parts want the same colour the stronger claim
+# (earlier in this table) keeps it and the other takes its next choice. Names not listed get the default order (main colours first).
+MEANING = [
+    ("china", ["red", "orange"]), ("us usa united states america", ["blue", "navy"]), ("saudi arabia", ["teal", "gold"]),
+    ("russia ussr soviet union", ["red", "navy"]), ("europe eu european union euro area", ["navy", "blue", "lightblue"]),
+    ("middle east opec gulf states", ["gold", "teal"]), ("japan", ["red", "lightblue", "rose"]), ("india", ["orange", "gold", "teal"]),
+    ("germany", ["gold", "navy", "red"]), ("uk britain united kingdom", ["navy", "blue", "red"]), ("france", ["blue", "navy", "red"]),
+    ("brazil", ["teal", "gold"]), ("canada", ["red", "lightblue"]), ("s. korea south korea korea", ["lightblue", "blue", "navy"]),
+    ("venezuela", ["gold", "red", "navy"]), ("iran", ["teal", "olive"]), ("iraq", ["olive", "red"]), ("mexico", ["teal", "olive"]),
+    ("australia", ["gold", "navy"]), ("italy", ["teal", "red"]), ("spain", ["gold", "red"]), ("africa", ["gold", "olive"]),
+    ("asia", ["red", "orange"]), ("north america americas", ["blue", "navy"]), ("latin america south america", ["teal", "gold"]),
+    ("coal", ["navy"]), ("oil", ["navy", "red"]), ("gas natural gas", ["lightblue", "gold", "orange"]), ("nuclear", ["gold", "lightblue", "plum"]),
+    ("hydro water", ["blue", "lightblue"]), ("wind & solar wind and solar renewables wind", ["teal", "gold"]), ("solar", ["gold", "orange"]),
+    ("dollar us dollar", ["teal", "blue"]), ("euro", ["blue", "navy"]), ("gold", ["gold"]), ("yen", ["red", "rose"]), ("pound sterling", ["navy", "plum"]),
+    ("renminbi yuan", ["red", "orange"]), ("housing homes property", ["navy", "plum"]), ("food", ["teal", "olive"]), ("health", ["red", "rose"]),
+    ("defence defense military", ["olive", "navy"]), ("education", ["teal", "blue"]), ("pensions social protection social security", ["blue", "lightblue"]),
+    ("debt interest", ["red", "rose"]), ("shares stocks equities", ["blue", "navy"]), ("cash", ["teal", "olive"]),
+]
+def _meaning(name):
+    n = re.sub(r"\s*\(.*?\)", "", name.lower()).strip()                 # "Middle East (other)" -> "middle east"
+    n = re.sub(r"^(other|rest of( the)?) ", "", n)
+    for rank, (keys, prefs) in enumerate(MEANING):
+        if n in _keyset(keys): return rank, prefs
+    return None
+def _keyset(keys):
+    # keys is a space-separated list where multi-word names are kept whole when they appear in KNOWN_MULTI
+    out = set(); rest = keys
+    for m in KNOWN_MULTI:
+        if m in rest: out.add(m); rest = rest.replace(m, " ")
+    return out | set(rest.split())
+KNOWN_MULTI = ["united states", "saudi arabia", "soviet union", "european union", "euro area", "middle east", "gulf states", "united kingdom", "s. korea",
+               "south korea", "north america", "latin america", "south america", "natural gas", "wind & solar", "wind and solar", "us dollar",
+               "pound sterling", "social protection", "social security", "debt interest"]
+FAMILY = {"blue", "red", "teal", "gold", "navy", "lightblue"}      # the True Economy colours and their own shades
 def colours(items):
-    out = []; free = [c for c in ORDER if c not in [(i.get("colour") or "").lower() for i in items]]
-    for i in items:
+    n = len(items); pick = [None] * n; taken = set()
+    for j, i in enumerate(items):                                   # 1. a colour given in the data, and the neutral for "rest / other"
         k = (i.get("colour") or "").lower()
-        if not k: k = "taupe" if i["name"].lower() in RESTS else (free.pop(0) if free else "taupe")
-        if k not in PAL: fail(f"unknown colour '{k}' for {i['name']}")
-        out.append(PAL[k])
-    used = [(i.get("colour") or "").lower() for i in items]; names = {v: k for k, v in PAL.items()}; used = [names[c] for c in out]
-    extra = [k for k in used if k not in CORE and k not in NEUTRAL]; missing = [k for k in CORE if k not in used]
-    if extra and missing and len(items) > 1: fail(f"colour '{extra[0]}' used while the main True Economy colour(s) {missing} are unused: use blue, red, teal and gold first")
+        if not k and i["name"].lower() in RESTS: k = "taupe"
+        if k:
+            if k not in PAL: fail(f"unknown colour '{k}' for {i['name']}")
+            pick[j] = k; taken.add(k)
+    # 2. The card's colours are the SAME SET as always: the main True Economy colours in order (blue, red, teal, gold, then navy,
+    #    light blue ...), one per part. What is chosen here is only WHICH part gets which of them (user, 1 Dec 2026: keep those
+    #    colours, but place them where they best match the country or thing and look best side by side).
+    todo = [j for j in range(n) if pick[j] is None]
+    pool = [c for c in ORDER if c not in taken][:len(todo)]
+    if len(pool) < len(todo): fail("too many parts for the palette")
+    CLASH = {frozenset(("blue", "navy")): 6.0, frozenset(("blue", "lightblue")): 2.0, frozenset(("gold", "lightblue")): 1.5, frozenset(("gold", "orange")): 4.0,
+             frozenset(("red", "orange")): 4.0, frozenset(("red", "rose")): 5.0, frozenset(("plum", "navy")): 3.0, frozenset(("teal", "olive")): 4.0}
+    mean = {j: _meaning(items[j]["name"]) for j in todo}
+    def score(perm):
+        full = pick[:]; sc = 0.0
+        for j, c_ in zip(todo, perm):
+            full[j] = c_; m = mean[j]
+            if m and c_ in m[1]: sc += (3.0 - m[1].index(c_)) * (3.0 if m[0] < 3 else 2.0 if m[0] < 12 else 1.0)   # first choice 3, second 2, third 1; the best-known pairings (China red, US blue, Saudi green) count most
+            sc -= 0.02 * abs(pool.index(c_) - todo.index(j))                                       # tie-break: keep the usual order
+        for x, y in zip(full, full[1:]): sc -= CLASH.get(frozenset((x, y)), 0.0)                   # neighbours must stay easy to tell apart
+        return sc
+    import itertools
+    best = max(itertools.permutations(pool), key=score) if todo else ()
+    for j, c_ in zip(todo, best): pick[j] = c_; taken.add(c_)
+    col = [k for k in pick if k not in NEUTRAL]; off = [k for k in col if k not in FAMILY]
+    if len(col) >= 3 and len(off) > 0.4 * len(col): fail(f"too many colours from outside the main True Economy family ({off}): keep blue, red, teal, gold and their shades in the majority")
+    out = [PAL[k] for k in pick]
     for a, b, i in zip(out, out[1:], items[1:]):
         if a == b: fail(f"two neighbouring parts share a colour at '{i['name']}'")
     return out
@@ -61,7 +141,7 @@ def xlabels(c, years, X, base, n=4):
     y0, y1 = years[0], years[-1]; span = y1 - y0
     step = next(s for s in (5, 10, 20, 25, 50, 100) if span / s <= n + 1.5)
     ticks = [y0] + [y for y in range((y0 // step + 1) * step, y1, step) if y - y0 >= step * 0.6 and y1 - y >= step * 0.6] + [y1]
-    for y in ticks: c.text(X(y), base + 34, str(y), 24, GREY, "m", "l" if y == y0 else ("r" if y == y1 else "m"))
+    for y in ticks: c.text(X(y), base + 34, str(y), 20, GREY, "m", "l" if y == y0 else ("r" if y == y1 else "m"))
 
 def one_vs_rest(d, c):
     yrs = d["years"]; f = d["focus_values"]; r = d["rest_values"]
@@ -77,7 +157,7 @@ def one_vs_rest(d, c):
     fc = colours([d["focus"]])[0]; rc = PAL["taupe"]; u = d.get("unit", ""); dp = d.get("decimals", 0)
     with c.group("body"):
         for v in ticks:
-            c.line(AX + 6, base - v * sc, R, base - v * sc, GRID, 3, "2 9"); c.text(AX - 14, base - v * sc + 9, f"{v:,.{0 if v == int(v) else 1}f}", 24, GREY, "m", "r")
+            c.line(AX + 6, base - v * sc, R, base - v * sc, GRID, 3, "2 9"); c.text(AX - 14, base - v * sc + 9, f"{v:,.{0 if v == int(v) else 1}f}", 20, GREY, "m", "r")
         c.polygon([(X(y), base - v * sc) for y, v in zip(yrs, r)] + [(R, base), (AX, base)], rc)
         c.polygon([(X(y), base - t * sc) for y, t in zip(yrs, tot)] + [(X(y), base - v * sc) for y, v in zip(yrs[::-1], r[::-1])], fc)
         c.line(AX, base, R, base, INK, 3); xlabels(c, yrs, X, base)
@@ -85,9 +165,9 @@ def one_vs_rest(d, c):
         ft = f"{d['focus']['name']}  {f[-1]:,.{dp}f}{u}"; fy = base - (r[-1] + f[-1] * 0.5) * sc
         if f[-1] * sc < 44: fy = base - tot[-1] * sc - 16                     # thin layer: label sits just above it, in ink
         col = on(fc) if f[-1] * sc >= 44 else INK
-        c.text(R - 26, fy + 10, ft, 30, col, "b", "r")
-        if d["focus"].get("code"): c.flag(R - 26 - width("b", ft, 30) - 26, fy, 17, d["focus"]["code"])
-        c.text(R - 26, base - r[-1] * 0.5 * sc + 10, f"{d['rest']['name']}  {r[-1]:,.{dp}f}{u}", 30, on(rc), "b", "r")
+        c.text(R - 22, fy + 8, ft, 24, col, "sb", "r")
+        pass   # no flags (user, 1 Dec 2026): the chart is the hero
+        c.text(R - 22, base - r[-1] * 0.5 * sc + 8, f"{d['rest']['name']}  {r[-1]:,.{dp}f}{u}", 24, on(rc), "sb", "r")
 
 def bars100(d, c):
     cats, rows = d["categories"], d["rows"]
@@ -97,22 +177,31 @@ def bars100(d, c):
         if len(r_["values"]) != len(cats): fail(f"{r_['name']}: one value per category")
         if abs(sum(r_["values"]) - 100) > 1.5: fail(f"{r_['name']}: values add to {sum(r_['values']):.1f}, not 100")
     cols = colours(cats); T, B = c.top, c.bottom
-    per = 3 if len(cats) > 4 else len(cats); nk = -(-len(cats) // per)
-    LX, RX = 182, 948; top = T + 20 + 38 * nk; gap = 12; bh = (B - 30 - top - gap * (len(rows) - 1)) / len(rows)
+    LX = max(width("m", r_["name"], 21) for r_ in rows) + 14; RX = 948
+    # KEY (user, 1 Dec 2026): one line sitting exactly over the bars, first swatch on the bars' left edge and the last word ending on
+    # their right edge, so it reads as part of the chart. Only if the words cannot fit does it shrink, then break into two lines.
+    SW, SG = 30, 9                                                  # swatch = a short bar of the colour, then a small gap before the word
+    def klay(names, fs): return [SW + SG + width("sb", nm, fs) for nm in names]
+    names = [ct["name"] for ct in cats]; fs = 21; lines = [list(range(len(cats)))]
+    while fs > 17 and sum(klay(names, fs)) + 22 * (len(names) - 1) > RX - LX: fs -= 1
+    if sum(klay(names, fs)) + 22 * (len(names) - 1) > RX - LX:
+        fs = 21; h_ = -(-len(cats) // 2); lines = [list(range(h_)), list(range(h_, len(cats)))]
+        while fs > 16 and max(sum(klay([names[j] for j in ln], fs)) + 22 * (len(ln) - 1) for ln in lines) > RX - LX: fs -= 1
+    nk = len(lines); top = T + 14 + 32 * nk; n_ = len(rows); bh = (B - 30 - top) / (n_ + 0.42 * (n_ - 1)); gap = 0.42 * bh    # clear space between the bars (user, 1 Dec 2026)
     with c.group("key"):
-        for j, (ct, col) in enumerate(zip(cats, cols)):
-            kx = (j % per) * (948 / per); ky = T + 4 + 38 * (j // per)
-            c.rough(kx, ky - 4, 22, 22, col, int(kx) + j); c.text(kx + 32, ky + 15, ct["name"], fit("m", ct["name"], 25, 948 / per - 44), INK, "m")
+        for li, ln in enumerate(lines):
+            ws = klay([names[j] for j in ln], fs); g_ = min((RX - LX - sum(ws)) / max(len(ln) - 1, 1), 64); kx = LX; ky = T + 6 + 32 * li
+            for q, (j, w_) in enumerate(zip(ln, ws)):
+                if nk > 1: kx = LX + q * (RX - LX) / len(lines[0])          # two lines: the words line up in columns across the bars
+                c.rect(kx, ky - 1, SW, 13, cols[j]); c.text(kx + SW + SG, ky + 12, names[j], fit("sb", names[j], fs, (RX - LX) / len(lines[0]) - SW - SG - 8) if nk > 1 else fs, INK, "sb"); kx += w_ + g_
     with c.group("body"):
         for i, r_ in enumerate(rows):
             y = top + i * (bh + gap); x = LX; tot = sum(r_["values"])
-            if r_.get("code"): c.flag(22, y + bh / 2, 17, r_["code"])
-            nx = 50 if r_.get("code") else 0   # name sits right next to the flag (user, 30 Nov 2026)
-            c.text(nx, y + bh / 2 + 10, r_["name"], fit("sb", r_["name"], 27, LX - 14 - nx), INK, "sb", "l")
+            c.text(LX - 14, y + bh / 2 + 7, r_["name"], fit("m", r_["name"], 21, LX - 16), INK, "m", "r")     # small name, no flag (user, 1 Dec 2026)
             for col, v in zip(cols, r_["values"]):
                 w = v / tot * (RX - LX)
-                if w > 0: c.rect(x, y, w + 0.6, bh, col)
-                if w >= 46: c.text(x + w / 2, y + bh / 2 + 10, f"{v:.0f}%", 27, on(col), "b", "m")
+                if w > 0: c.rect(x, y, w + 0.6, bh, col)                           # the colours touch: no paper line between the parts (user, 1 Dec 2026)
+                if w >= 40: c.text(x + w / 2, y + bh / 2 + 7, f"{v:.0f}%", 20, on(col), "sb", "m")
                 x += w
 
 def shares(d, c):
@@ -133,7 +222,7 @@ def shares(d, c):
     peak = max(sum(M[i][k] for i in range(len(S))) for k in range(n)); full = 100 if not partial else min(100, math.ceil(peak / 5) * 5)
     ev = d.get("events") or []; notes = d.get("notes") or []
     if len(ev) > 4 or len(notes) > 2: fail("at most 4 events and 2 notes")
-    cols = colours(S); T, B = c.top, c.bottom; AX, R = 96, 700; top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
+    cols = colours(S); T, B = c.top, c.bottom; AX, R = 78, 832; top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
     X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / full; cum = [0.0] * n; ends = []
     with c.group("body"):
         for i, s in enumerate(S):
@@ -141,13 +230,15 @@ def shares(d, c):
             c.polygon([(X(y), base - h * sc) for y, h in zip(yrs, hi)] + [(X(y), base - l * sc) for y, l in zip(yrs[::-1], lo[::-1])], cols[i])
             ends.append((i, base - (lo[0] + hi[0]) / 2 * sc, base - (lo[-1] + hi[-1]) / 2 * sc)); cum = hi
         c.line(AX, base, R, base, INK, 3); xlabels(c, yrs, X, base)
-        for e in ev:                                                      # event markers: thin ink line with a short label above the chart
+        rows_ = [[], [], []]
+        for e in sorted(ev, key=lambda q: q["year"]):                     # event markers: thin ink line with a short label above the chart
             if not yrs[0] <= e["year"] <= yrs[-1]: fail(f"event year {e['year']} is outside the chart")
             if len(e["label"]) > 24: fail(f"event label over 24 characters: {e['label']}")
-            ex = X(e["year"]); j = sorted(ev, key=lambda q: q["year"]).index(e); up = 48 * (j % 3)      # labels step up over three rows so neighbours never collide
-            c.line(ex, top - 8 - up, ex, base, INK, 1.6)
-            anc = "l" if ex < AX + 0.6 * (R - AX) else "r"; dx = 7 if anc == "l" else -7
-            c.text(ex + dx, top - 36 - up, str(e["year"]), 21, INK, "b", anc); c.text(ex + dx, top - 14 - up, e["label"], fit("m", e["label"], 20, 250), INK, "m", anc)
+            ex = X(e["year"]); hw = max(width("m", e["label"], 18), width("sb", str(e["year"]), 18)) / 2 + 8
+            cx = min(max(ex, AX + hw), 948 - hw)                           # label CENTRED over its own line (user, 1 Dec 2026), kept inside the card
+            row = next(r_ for r_ in range(3) if all(abs(cx - ox) >= hw + ow for ox, ow in rows_[r_])); rows_[row].append((cx, hw)); up = 48 * row
+            c.line(ex, top - 6 - up, ex, base, INK, 1.6)
+            c.text(cx, top - 33 - up, str(e["year"]), 18, INK, "sb", "m"); c.text(cx, top - 13 - up, e["label"], 18, INK, "m", "m")
     def spread(ys, gap=31):                                              # keep side labels from colliding: push neighbours apart, top to bottom
         o = sorted(range(len(ys)), key=lambda k: ys[k]); out = ys[:]
         for a, b in zip(o, o[1:]):
@@ -157,13 +248,13 @@ def shares(d, c):
     with c.group("labels"):
         for side, anc, xx in ((0, "r", AX - 14), (-1, "l", R + 14)):
             vis = [(i, e[1 + (side == -1)]) for i, e in zip(range(len(S)), ends) if M[i][side] >= 2.0]
-            ys = spread([y for _, y in vis])
+            ys = spread([y for _, y in vis], 31 if side == 0 else 46)      # right side: stacked two-line labels (user, 1 Dec 2026), so the chart can be wider
             for (i, _), ym in zip(vis, ys):
-                txt = f"{M[i][side]:.0f}%"; c.text(xx, ym + 10, txt, 27, INK, "b", anc)
-                if side == -1:
-                    lx = xx + width("b", txt, 27) + 10
-                    if S[i].get("code"): c.flag(lx + 13, ym, 13, S[i]["code"]); lx += 34
-                    nm = S[i].get("short") or S[i]["name"]; c.text(lx, ym + 9, nm, fit("sb", nm, 24, 948 - lx), INK, "sb")
+                txt = f"{M[i][side]:.0f}%"
+                if side == 0: c.text(xx, ym + 7, txt, 21, INK, "sb", anc)
+                else:                                                      # share on top, name under it
+                    nm = S[i].get("short") or S[i]["name"]
+                    c.text(xx, ym - 2, txt, 21, INK, "sb"); c.text(xx, ym + 18, nm, fit("m", nm, 18, 948 - xx), INK, "m")
         if not ev:
             c.text(AX - 14, top - 14, str(yrs[0]), 20, GREY, "m", "r"); c.text(R + 14, top - 14, str(yrs[-1]), 20, GREY, "m", "l")
         for nt in notes:
@@ -172,7 +263,7 @@ def shares(d, c):
 
 def main():
     d = json.load(open(sys.argv[1])); base_checks(d)
-    c = Card(); c.title(d["title"][0], d["title"][1], mark=d["title"][2], accent="none"); c.subtitle(d["subtitle"])
+    c = Card(); chart_title(c, d["title"][0], d["title"][1], d["title"][2], d["subtitle"])
     {"one_vs_rest": one_vs_rest, "bars100": bars100, "shares": shares}.get(d["type"], lambda *_: fail(f"unknown type {d['type']}"))(d, c)
     c.footer(d["footer"]); c.source(d["source"]); c.save(sys.argv[2])
     aj = sys.argv[2].replace(".svg", ".anim.json")           # still cards use the CLEAN print finish (user, 29 Nov 2026: option C, almost flat colour that still sits on the paper)

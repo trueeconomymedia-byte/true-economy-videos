@@ -381,3 +381,12 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
 - ANIMATED SHORTS (5pm: funnel, thennow, h2h, hundred): render the series a second time with env `TE_SOLID=1 TE_OUT_W=1080` into a separate OUTDIR (same data.json and slug), then `python3 /tmp/tev/scripts/fb_copy.py <that SLUG-auto.mp4> <final name>-fb.mp4` (must print "ok").
 - STOCK MARKET TODAY (plain white already) and CLIP SCHEDULER videos (real footage): no solid version; Facebook gets `python3 /tmp/tev/scripts/fb_copy.py <final>.mp4 <name>-fb.mp4` (1080 copy) only.
 - Host the -fb file next to the main file, verify its raw URL (200/206), use the -fb URL ONLY in the Facebook create_post; log "fb_file"; prune -fb files with their main files. QA: LOOK at one frame of the -fb file (flat background, nothing missing). Final message: "Facebook got the solid 1080 version".
+
+## 1 Dec 2026 - STILL CHART CARDS: style v2, "the chart is the hero" (replaces the QA wording in the 5pm task prompt)
+- User-approved restyle of the four still chart series (onevsrest, bycountry, worldshares, longview), built into still_chart.py:
+  small Times-style title with NO gold marker, True Economy logo circle top right, no flags, small labels, stacked right-hand
+  labels on area charts, event labels centred over their lines, bar rows spaced apart with the colours touching inside a row,
+  one-line key aligned over the bars, colours = the main palette placed by meaning. Full rule: playbook/animated/stills.md
+  "Card style v2".
+- QA for a still card therefore checks: small two-line title WITHOUT a gold marker, logo circle top right and not touching the
+  title, no flags, nothing clipped or colliding. A missing marker or missing flags is CORRECT, never a reason to fail or rebuild.

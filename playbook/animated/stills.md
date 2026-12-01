@@ -34,10 +34,7 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 2. `cd /tmp && python3 -I still_chart.py data.json /mnt/user-data/outputs/<slug>.svg` (exit 4 = data problem: fix it or move on).
 3. Render `rsvg-convert -w 1896 -b '#FAF7F1' <slug>.svg -o /tmp/check.png` and LOOK: nothing clipped or overlapping, every label
    readable, side labels not colliding, colours distinct between neighbours, numbers match data.json.
-4. Colours (user, 30 Nov 2026: "use our current colour palette and expand it", the first card looked like a different
-   palette): the main True Economy colours come FIRST on every card: blue, red, teal and gold, given to the biggest or most
-   important parts. The extra colours (navy, light blue, plum, orange, rose, olive) are only for a 5th part onwards, on a card
-   that already uses all four; still_chart.py refuses anything else. Normally leave "colour" out so the builder assigns them.
+4. Colours: see "Card style v2" below (main True Economy colours, placed by meaning by the builder; leave "colour" out).
    Taupe or sand for "rest of world" / "other". Never two neighbouring parts in near-same hues.
    Red here is a colour, not a "problem" marker, so do not also use red for a gap on the same card.
 5a. bycountry row labels (user, 30 Nov 2026): the country name sits right next to its flag, left-aligned (not right-aligned against
@@ -49,6 +46,23 @@ designs: never copy another publisher's chart, artwork, wording or logo; build e
 The four still series use a CLEANER print finish than every other series: almost flat colour and crisp text, with only a faint
 paper shading so it still sits on the paper (no ink speckle). still_chart.py sets this itself ("ink_clean": 1 in the
 .anim.json that video_card.py reads); never remove it and never apply it to the animated series or the 7:30pm cards.
+
+### Card style v2: "the chart is the hero" (user-approved 1 Dec 2026; all four series)
+Built into still_chart.py; never work around it.
+- TITLE: small (60 px on the 948 canvas, about two thirds of the Daily Post headline), two lines, in the long-form video chart
+  title font (Times-style bold serif = scripts/assets/LiberationSerif-Bold.ttf) with the subtitle in its italic. NO gold marker
+  on these four series (the third item of "title" is ignored). The chart starts right under the subtitle.
+- LOGO: the True Economy "TE" mark in a black circle (scripts/assets/te_logo_circle.png), top right, set in from the edge.
+- LABELS: small and light so the colour areas lead. NO flags anywhere. Area charts: right-hand labels are stacked (share on top,
+  name under it) so the chart is wider. Event markers: year + label centred above their own line.
+- BARS (bycountry): clear paper space between the rows; the colours inside a row TOUCH (no white line between parts); the bars
+  start right after the longest country name. KEY: one line sitting exactly over the bars (first swatch on the bars' left edge,
+  last word on their right edge); two lines in aligned columns only when the words cannot fit.
+- COLOURS: always the same set, the main True Economy colours in order (blue, red, teal, gold, then navy, light blue ...), one
+  per part, taupe for "rest / other". The builder decides WHICH part gets which colour: the best match to the country or thing
+  (US blue, China red, Russia red, Saudi Arabia green, Middle East gold, coal navy, nuclear gold, hydro blue, wind & solar green;
+  table MEANING in still_chart.py) while keeping similar colours apart. Leave "colour" out of the data; add a new country or
+  thing to MEANING only with colours from this palette.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
