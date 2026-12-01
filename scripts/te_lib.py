@@ -143,6 +143,8 @@ class Card:
     def rough(s, x, y, w, h, fill, seed=0, level=0.55):
         """Slightly imperfect hand-printed bar / key square (user-approved option "A Subtle", 20 Nov 2026): faint waver on
         every edge, flat top, still pure vector. Use for EVERY bar, column and key square in bar/line chart Shorts."""
+        if os.environ.get("TE_ROUGH", "0") != "1":     # 1 Dec 2026 (user): bars and key squares have normal STRAIGHT edges; TE_ROUGH=1 restores the old waver
+            s._o(f'<path d="M{x:.2f},{y + h:.2f} L{x:.2f},{y:.2f} L{x + w:.2f},{y:.2f} L{x + w:.2f},{y + h:.2f} Z" fill="{solid(fill, 1)}"/>'); return
         import random as _r
         r = _r.Random(seed); a = min(1.4, max(0.25, min(h, w) * 0.045)) * level
         def edge(p0, p1, n):

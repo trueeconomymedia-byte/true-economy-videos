@@ -429,3 +429,8 @@ optimal Instagram/Facebook size and post it as an image there instead of a reel.
 ## 1 Dec 2026 - STILL CHARTS: CHART CENTRED, NO EMPTY LEFT MARGIN (user)
 - User on the China coal card: "too much space to the left can it be centred". One vs the rest now puts its axis numbers at the
   card's left edge so the chart spans the full width like the title and footer. Rule: stills.md "CENTRED CHART".
+
+## 1 Dec 2026 - STRAIGHT BAR EDGES (user: "make the bars not jagged so they're normal straight edges"; this chart and any similar in the future). REPLACES the "Card.rough option A" waver in the 20 Nov chart style entry.
+- Every bar, column and key square on bar/line chart cards has normal STRAIGHT edges (plain rectangles). te_lib Card.rough now draws a plain straight rectangle by default, so existing scripts (make_post_chart.py etc.) follow automatically; never use the hand-printed waver again (env TE_ROUGH=1 restores it only if the user asks).
+- Everything else in the 20 Nov chart style stays (axis, dotted gridlines, slim bars, values above bars, static). The paper print texture inside bars is unchanged; only the outline is straight.
+- QA: zoom into a bar edge on a 4K frame; the sides must be straight lines, not wavy.

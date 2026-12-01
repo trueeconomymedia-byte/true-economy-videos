@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TRUE ECONOMY CHART STYLE for bar / line chart Shorts (user-approved 20 Nov 2026, reference card: UK vs France 2026).
 Reference build: one chart, old headline (Lora Bold + gold marker), centred key with rough squares, value axis with round
-tick values and dotted warm gridlines, black baseline, slim rough bars (Card.rough, option A), values just above the bars
+tick values and dotted warm gridlines, black baseline, slim bars with STRAIGHT edges (Card.rough draws plain rectangles since 1 Dec 2026), values just above the bars
 (Inter Medium, all the same size; colour picks out what matters), category labels with flags under the FIRST bar of each
 group, footer takeaway + source. STATIC: no draw-on, no flashing, no chevrons, no gold KPI box.
 Adapt the form to the data (grouped bars, single bars, horizontal bars, line chart, any axis) but keep this look.
