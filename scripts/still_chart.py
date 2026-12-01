@@ -59,7 +59,7 @@ def _png_b64(path, black_e=False):
         A = _np.asarray(src).astype(float); L = A[..., :3].mean(2)
         a = _np.clip((L - 60) / (230 - 60), 0, 1) * (A[..., 3] / 255)
         al = Image.fromarray((a * 255).astype("uint8")); im = Image.new("RGBA", src.size, (17, 17, 17, 255)); im.putalpha(al)
-        im = im.crop(al.getbbox()); buf = io.BytesIO(); im.save(buf, "PNG"); return base64.b64encode(buf.getvalue()).decode(), im.size
+        im = im.crop(Image.fromarray(((a > 0.5) * 255).astype("uint8")).getbbox()); buf = io.BytesIO(); im.save(buf, "PNG"); return base64.b64encode(buf.getvalue()).decode(), im.size
     return base64.b64encode(open(path, "rb").read()).decode(), (1, 1)
 def _ltext(c, x, y, t, size, fk, track, fill=INK):
     """text with optional letter spacing (track px between letters)"""
