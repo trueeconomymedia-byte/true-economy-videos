@@ -171,11 +171,13 @@ def one_vs_rest(d, c):
         import math
         mag = 10 ** math.floor(math.log10(mx)); stepv = next(s * mag for s in (0.25, 0.5, 1, 2.5, 5) if mx / (s * mag) <= 4.6)
         ticks = [stepv * i for i in range(1, int(mx / stepv) + 1)]
+    tl = [f"{v:,.{0 if v == int(v) else 1}f}" for v in ticks]
+    AX = math.ceil(max(width("m", t_, 20) for t_ in tl)) + 14          # axis numbers start at the card's left edge (x 0, in line with the title) so the chart is centred, no empty margin (user, 1 Dec 2026)
     sc = (base - top) / max(mx, ticks[-1]); X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX)
     fc = colours([d["focus"]])[0]; rc = PAL["taupe"]; u = d.get("unit", ""); dp = d.get("decimals", 0)
     with c.group("body"):
-        for v in ticks:
-            c.line(AX + 6, base - v * sc, R, base - v * sc, GRID, 3, "2 9"); c.text(AX - 14, base - v * sc + 9, f"{v:,.{0 if v == int(v) else 1}f}", 20, GREY, "m", "r")
+        for v, t_ in zip(ticks, tl):
+            c.line(AX + 6, base - v * sc, R, base - v * sc, GRID, 3, "2 9"); c.text(AX - 14, base - v * sc + 9, t_, 20, GREY, "m", "r")
         c.polygon([(X(y), base - v * sc) for y, v in zip(yrs, r)] + [(R, base), (AX, base)], rc)
         c.polygon([(X(y), base - t * sc) for y, t in zip(yrs, tot)] + [(X(y), base - v * sc) for y, v in zip(yrs[::-1], r[::-1])], fc)
         c.line(AX, base, R, base, INK, 3); xlabels(c, yrs, X, base)

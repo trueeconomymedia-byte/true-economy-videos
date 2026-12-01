@@ -79,6 +79,9 @@ Built into still_chart.py; never work around it.
   colour closest to what it shows (China red, US blue, coal navy ...), never just "the next colour in the list". still_chart.py
   does this (each part's nearest main-family colour from MEANING always enters the set). QA: check every part's colour fits its
   meaning; a country or thing missing from MEANING is added there before the card is made.
+- CENTRED CHART (user, 1 Dec 2026: "too much space to the left, can it be centred"): the axis numbers start at the card's left
+  edge (in line with the title and footer) and the chart fills the width to the right edge; no empty left margin. Built into
+  still_chart.py for One vs the rest; QA every still card for an empty margin on either side.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

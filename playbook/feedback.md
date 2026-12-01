@@ -425,3 +425,7 @@ optimal Instagram/Facebook size and post it as an image there instead of a reel.
   color in my palette that best represents what it's covering". Fixed in still_chart.py (each part's nearest True Economy colour
   from MEANING always enters the card's set; a single focus layer included). Rule: stills.md "Card style v2" > CLOSEST COLOUR.
   QA every still card for colour meaning; add a missing country or thing to MEANING (palette colours only) before rendering.
+
+## 1 Dec 2026 - STILL CHARTS: CHART CENTRED, NO EMPTY LEFT MARGIN (user)
+- User on the China coal card: "too much space to the left can it be centred". One vs the rest now puts its axis numbers at the
+  card's left edge so the chart spans the full width like the title and footer. Rule: stills.md "CENTRED CHART".
