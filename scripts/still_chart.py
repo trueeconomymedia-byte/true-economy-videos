@@ -177,7 +177,9 @@ def bars100(d, c):
         if len(r_["values"]) != len(cats): fail(f"{r_['name']}: one value per category")
         if abs(sum(r_["values"]) - 100) > 1.5: fail(f"{r_['name']}: values add to {sum(r_['values']):.1f}, not 100")
     cols = colours(cats); T, B = c.top, c.bottom
-    LX = max(width("m", r_["name"], 21) for r_ in rows) + 14; RX = 948
+    # paper margin either side of the bars (user, 1 Dec 2026) so the like / comment buttons on the right do not sit on the chart:
+    # the bars end 58 px inside the canvas edge (x 954 of 1080 on screen, left of the button column) and start 30 px further in on the left.
+    LX = max(width("m", r_["name"], 21) for r_ in rows) + 14 + 30; RX = 948 - 58
     # KEY (user, 1 Dec 2026): one line sitting exactly over the bars, first swatch on the bars' left edge and the last word ending on
     # their right edge, so it reads as part of the chart. Only if the words cannot fit does it shrink, then break into two lines.
     SW, SG = 30, 9                                                  # swatch = a short bar of the colour, then a small gap before the word
