@@ -61,12 +61,33 @@ def _png_b64(path, black_e=False):
         al = Image.fromarray((a * 255).astype("uint8")); im = Image.new("RGBA", src.size, (17, 17, 17, 255)); im.putalpha(al)
         im = im.crop(al.getbbox()); buf = io.BytesIO(); im.save(buf, "PNG"); return base64.b64encode(buf.getvalue()).decode(), im.size
     return base64.b64encode(open(path, "rb").read()).decode(), (1, 1)
+def _ltext(c, x, y, t, size, fk, track, fill=INK):
+    """text with optional letter spacing (track px between letters)"""
+    if not track: c.text(x, y, t, size, fill, fk); return width(fk, t, size)
+    cx = x
+    for ch in t: c.text(cx, y, ch, size, fill, fk); cx += width(fk, ch, size) + track
+    return cx - x - track
+def _lwidth(t, size, fk, track): return width(fk, t, size) + (track * (len(t) - 1) if track else 0)
 def chart_title(c, l1, l2, mark, sub):
+    """Logo options via env (default = original circle top right): TE_LOGO_STYLE circle|circle_mid|circle_text|e_text;
+    TE_LOGO_D circle size (66), TE_LOGO_TS text size (20), TE_LOGO_FK text font key (zb = title serif bold, tsb = Lora SemiBold,
+    zi = italic), TE_LOGO_UPPER=1 capitals, TE_LOGO_TRACK letter spacing px, TE_LOGO_DIV=1 thin rule between mark and text,
+    TE_LOGO_FIT=1 sizes the two text lines to span the mark's height, TE_LOGO_GAP gap px (12), TE_LOGO_COL text colour."""
     te_lib.fonts.setdefault("zb", _tf("LiberationSerif-Bold.ttf")); te_lib.fonts.setdefault("zi", _tf("LiberationSerif-Italic.ttf"))
-    ts = float(os.environ.get("TE_LOGO_TS", 20)); words = ("True", "Economy")
-    lw = LOGO if LOGO_STYLE in ("circle", "circle_text", "circle_mid") else float(os.environ.get("TE_LOGO_EW", 46))                  # mark width
-    tw = max(width("zb", w_, ts) for w_ in words) if LOGO_STYLE in ("circle_text", "e_text") else 0
-    gw = lw + (12 + tw if tw else 0)                                                             # whole logo group width
+    E = os.environ.get; D = float(E("TE_LOGO_D", LOGO)); ts = float(E("TE_LOGO_TS", 20)); fk = E("TE_LOGO_FK", "zb")
+    up = E("TE_LOGO_UPPER") == "1"; track = float(E("TE_LOGO_TRACK", 0)); div = E("TE_LOGO_DIV") == "1"
+    gap = float(E("TE_LOGO_GAP", 12)); col = E("TE_LOGO_COL", INK)
+    words = ("TRUE", "ECONOMY") if up else ("True", "Economy")
+    eb64 = esz = None
+    if LOGO_STYLE == "e_text":
+        eb64, esz = _png_b64(_asset("te_logo_circle.png"), black_e=True); lw = float(E("TE_LOGO_EW", 46)); mh = lw * esz[1] / esz[0]
+    else: lw = mh = D
+    text_on = LOGO_STYLE in ("circle_text", "e_text")
+    if text_on and E("TE_LOGO_FIT") == "1":                                  # cap top of line 1 to baseline of line 2 = mark height
+        ts = mh / (0.66 + 1.12)
+    lh = ts * 1.12
+    tw = max(_lwidth(w_, ts, fk, track) for w_ in words) if text_on else 0
+    gw = lw + ((gap * 2 + 2 if div else gap) + tw if tw else 0)
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
     room = 948 - (right - gw) + 28
     size = min(TITLE_MAX, (948 - room) / width("zb", l1, 1), (948 - room) / width("zb", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
@@ -74,7 +95,7 @@ def chart_title(c, l1, l2, mark, sub):
         for ln, by in ((l1, b1), (l2, b1 + pitch)): c.text(0, by, ln, size, INK, "zb")
         c.text(0, b1 + pitch + 40, sub, fit("zi", sub, 26, 948), "#3A3A3A", "zi")
     c.top = b1 + pitch + 40 + 46
-    cy = ((b1 - size * 0.66) + (b1 + pitch)) / 2                                                 # vertical centre of the two title lines
+    cy = ((b1 - size * 0.66) + (b1 + pitch)) / 2                                 # vertical centre of the two title lines
     x0 = right - gw
     if LOGO_STYLE == "circle":
         lp = _asset("te_logo_circle.png")
@@ -82,14 +103,14 @@ def chart_title(c, l1, l2, mark, sub):
             with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(lp)[0]}"/>')
         return
     with c.group("logo"):
-        if LOGO_STYLE == "e_text":
-            b64, (ew, eh) = _png_b64(_asset("te_logo_circle.png"), black_e=True); h_ = lw * eh / ew
-            c._o(f'<image x="{x0:.1f}" y="{cy - h_ / 2:.1f}" width="{lw}" height="{h_:.1f}" href="data:image/png;base64,{b64}"/>')
-        else:
-            c._o(f'<image x="{x0:.1f}" y="{cy - LOGO / 2:.1f}" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(_asset("te_logo_circle.png"))[0]}"/>')
+        if eb64: c._o(f'<image x="{x0:.1f}" y="{cy - mh / 2:.1f}" width="{lw:.1f}" height="{mh:.1f}" href="data:image/png;base64,{eb64}"/>')
+        else: c._o(f'<image x="{x0:.1f}" y="{cy - D / 2:.1f}" width="{D:.1f}" height="{D:.1f}" href="data:image/png;base64,{_png_b64(_asset("te_logo_circle.png"))[0]}"/>')
         if tw:
-            tx = x0 + lw + 12; lh = ts * 1.05
-            c.text(tx, cy - lh / 2 + ts * 0.36, words[0], ts, INK, "zb"); c.text(tx, cy + lh / 2 + ts * 0.36, words[1], ts, INK, "zb")
+            tx = x0 + lw + gap
+            if div: c.rect(tx, cy - mh * 0.42, 2, mh * 0.84, INK); tx += gap + 2
+            blk = 0.66 * ts + lh                                                  # cap top of line 1 to baseline of line 2
+            y1 = cy - blk / 2 + 0.66 * ts
+            _ltext(c, tx, y1, words[0], ts, fk, track, col); _ltext(c, tx, y1 + lh, words[1], ts, fk, track, col)
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
 # Colour by MEANING (user, 1 Dec 2026: "colours should best match their countries or what they are trying to show"), always from the
 # True Economy palette. Each name lists its colours in order of preference; when two parts want the same colour the stronger claim
