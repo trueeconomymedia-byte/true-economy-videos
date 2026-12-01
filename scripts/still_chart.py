@@ -74,6 +74,9 @@ def chart_title(c, l1, l2, mark, sub):
     zi = italic), TE_LOGO_UPPER=1 capitals, TE_LOGO_TRACK letter spacing px, TE_LOGO_DIV=1 thin rule between mark and text,
     TE_LOGO_FIT=1 sizes the two text lines to span the mark's height, TE_LOGO_GAP gap px (12), TE_LOGO_COL text colour."""
     te_lib.fonts.setdefault("zb", _tf("LiberationSerif-Bold.ttf")); te_lib.fonts.setdefault("zi", _tf("LiberationSerif-Italic.ttf"))
+    for k_, n_ in (("zbi", "LiberationSerif-BoldItalic.ttf"), ("lmi", "Lora-MediumItalic.ttf"), ("lbi", "Lora-BoldItalic.ttf")):
+        try: te_lib.fonts.setdefault(k_, _tf(n_))
+        except SystemExit: pass
     E = os.environ.get; D = float(E("TE_LOGO_D", LOGO)); ts = float(E("TE_LOGO_TS", 20)); fk = E("TE_LOGO_FK", "zb")
     up = E("TE_LOGO_UPPER") == "1"; track = float(E("TE_LOGO_TRACK", 0)); div = E("TE_LOGO_DIV") == "1"
     gap = float(E("TE_LOGO_GAP", 12)); col = E("TE_LOGO_COL", INK)
@@ -85,7 +88,7 @@ def chart_title(c, l1, l2, mark, sub):
     text_on = LOGO_STYLE in ("circle_text", "e_text")
     if text_on and E("TE_LOGO_FIT") == "1":                                  # cap top of line 1 to baseline of line 2 = mark height
         ts = mh / (0.66 + 1.12)
-    lh = ts * 1.12
+    lh = ts * float(E("TE_LOGO_LH", 1.12))                                   # line pitch (TE_LOGO_LH x text size)
     tw = max(_lwidth(w_, ts, fk, track) for w_ in words) if text_on else 0
     gw = lw + ((gap * 2 + 2 if div else gap) + tw if tw else 0)
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
@@ -108,7 +111,7 @@ def chart_title(c, l1, l2, mark, sub):
         if tw:
             tx = x0 + lw + gap
             if div: c.rect(tx, cy - mh * 0.42, 2, mh * 0.84, INK); tx += gap + 2
-            blk = 0.66 * ts + lh                                                  # cap top of line 1 to baseline of line 2
+            blk = 0.66 * ts + lh                                                 # cap top of line 1 to baseline of line 2
             y1 = cy - blk / 2 + 0.66 * ts
             _ltext(c, tx, y1, words[0], ts, fk, track, col); _ltext(c, tx, y1 + lh, words[1], ts, fk, track, col)
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
