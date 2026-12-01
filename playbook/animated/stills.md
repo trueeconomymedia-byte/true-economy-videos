@@ -74,6 +74,11 @@ Built into still_chart.py; never work around it.
   (US blue, China red, Russia red, Saudi Arabia green, Middle East gold, coal navy, nuclear gold, hydro blue, wind & solar green;
   table MEANING in still_chart.py) while keeping similar colours apart. Leave "colour" out of the data; add a new country or
   thing to MEANING only with colours from this palette.
+- CLOSEST COLOUR (user, 1 Dec 2026, after China came out blue on a One vs the rest card: "choose the closest color in my palette
+  that best represents what it's covering"): every part, on every still card (also a single focus layer), gets the True Economy
+  colour closest to what it shows (China red, US blue, coal navy ...), never just "the next colour in the list". still_chart.py
+  does this (each part's nearest main-family colour from MEANING always enters the set). QA: check every part's colour fits its
+  meaning; a country or thing missing from MEANING is added there before the card is made.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

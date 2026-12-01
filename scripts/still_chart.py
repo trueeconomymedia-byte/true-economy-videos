@@ -110,7 +110,8 @@ def colours(items):
     mean0 = sorted([m for m in (_meaning(items[j]["name"]) for j in todo) if m])
     want = []                                                       # a part's FIRST-choice colour always gets into the set when it is a True Economy colour
     for _, prefs in mean0:                                          # (China alone is red, not "the first colour in the list"); fixed 1 Dec 2026 after China came out blue
-        if prefs and prefs[0] in FAMILY and prefs[0] not in taken and prefs[0] not in want: want.append(prefs[0])
+        fam = next((c_ for c_ in prefs if c_ in FAMILY and c_ not in taken and c_ not in want), None)   # the CLOSEST True Economy colour to what the part is (user, 1 Dec 2026: "choose the closest color in my palette that best represents what it's covering")
+        if fam: want.append(fam)
     want = want[:len(todo)]
     pool = want + [c for c in ORDER if c not in taken and c not in want][:len(todo) - len(want)]
     if len(pool) < len(todo): fail("too many parts for the palette")

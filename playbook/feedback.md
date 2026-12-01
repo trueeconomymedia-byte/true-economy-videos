@@ -419,3 +419,9 @@ optimal Instagram/Facebook size and post it as an image there instead of a reel.
 - Log `"ig_image"` and `"fb_image"` (file names, or null) in the task's log line, and say in the final message whether Instagram
   and Facebook got a picture or a reel. The weekly Brain compares picture posts with reels (caption feature "posted as a PICTURE").
 - TikTok stays video on purpose (user agreed): its views come from the looping video with music.
+
+## 1 Dec 2026 - STILL CHARTS: CLOSEST PALETTE COLOUR FOR WHAT EACH PART SHOWS (user)
+- User on the China coal "One vs the rest" card (China drawn blue): "I think China should be red ... in future choose the closest
+  color in my palette that best represents what it's covering". Fixed in still_chart.py (each part's nearest True Economy colour
+  from MEANING always enters the card's set; a single focus layer included). Rule: stills.md "Card style v2" > CLOSEST COLOUR.
+  QA every still card for colour meaning; add a missing country or thing to MEANING (palette colours only) before rendering.
