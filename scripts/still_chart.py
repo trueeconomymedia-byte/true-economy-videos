@@ -137,6 +137,17 @@ def base_checks(d):
     t = d["title"]
     if len(t) != 3 or (t[2] not in t[0] and t[2] not in t[1]): fail("title must be [line1, line2, marked words] and the marked words must be in a line")
     if max(len(t[0]), len(t[1])) > 30: fail("a title line is over 30 characters")
+def real_series(years, series, d):
+    """Time series must be the source's own figure for EVERY year, drawn point to point (user, 1 Dec 2026: "not smoothed ... accurate").
+    Refuses gaps in the years and runs of values that look filled in by a straight line between two known points."""
+    step = int(d.get("source_step", 1))                       # only when the source itself publishes every N years (say so in the subtitle)
+    if any(b - a != step for a, b in zip(years, years[1:])): fail(f"years must run every {step} year(s) with no gaps: use every year the source publishes")
+    if d.get("sample"): return
+    for nm, v in series:
+        dif = [round(b - a, 6) for a, b in zip(v, v[1:])]; run = 1
+        for a, b in zip(dif, dif[1:]):
+            run = run + 1 if (a == b and a != 0) else 1
+            if run >= 5: fail(f"{nm}: 6 or more years rise by exactly the same amount, which looks interpolated. Use the published figure for each year")
 def xlabels(c, years, X, base, n=4):
     y0, y1 = years[0], years[-1]; span = y1 - y0
     step = next(s for s in (5, 10, 20, 25, 50, 100) if span / s <= n + 1.5)
@@ -147,6 +158,7 @@ def one_vs_rest(d, c):
     yrs = d["years"]; f = d["focus_values"]; r = d["rest_values"]
     if not (len(yrs) == len(f) == len(r)) or len(yrs) < 8: fail("years, focus_values and rest_values must have the same length (8+ years)")
     T, B = c.top, c.bottom; AX, R = 110, 948; top, base = T + 20, B - 70
+    real_series(yrs, [(d["focus"]["name"], f), (d["rest"]["name"], r)], d)
     tot = [a + b for a, b in zip(f, r)]; mx = max(tot)
     ticks = d.get("ticks")
     if not ticks:
@@ -210,6 +222,7 @@ def shares(d, c):
     yrs, S = d["years"], d["series"]
     if not 2 <= len(S) <= 8: fail("2 to 8 series")
     if len(yrs) < 8 or any(len(s["values"]) != len(yrs) for s in S): fail("every series needs one value per year (8+ years)")
+    real_series(yrs, [(x["name"], x["values"]) for x in S], d)
     n = len(yrs); partial = bool(d.get("partial"))
     for k in range(n):
         t = sum(s["values"][k] for s in S)

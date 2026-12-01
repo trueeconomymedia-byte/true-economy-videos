@@ -47,6 +47,13 @@ The four still series use a CLEANER print finish than every other series: almost
 paper shading so it still sits on the paper (no ink speckle). still_chart.py sets this itself ("ink_clean": 1 in the
 .anim.json that video_card.py reads); never remove it and never apply it to the animated series or the 7:30pm cards.
 
+### Never smoothed (user, 1 Dec 2026: "not smoothed ... but it needs to be accurate")
+Area charts are drawn point to point from the source's own figure for EVERY year, so real bumps and dips show (a crisis year,
+a strike, a pandemic). still_chart.py refuses years with gaps and values that look filled in by a straight line. Never thin the
+years, average them, round them into a curve or fill a missing year: if a year is missing in the source, use another source
+that has it or choose another idea. Only when the source itself publishes every N years, set "source_step": N and say so in
+the subtitle.
+
 ### Card style v2: "the chart is the hero" (user-approved 1 Dec 2026; all four series)
 Built into still_chart.py; never work around it.
 - TITLE: small (60 px on the 948 canvas, about two thirds of the Daily Post headline), two lines, in the long-form video chart
