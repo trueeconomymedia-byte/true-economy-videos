@@ -47,6 +47,10 @@ The four still series use a CLEANER print finish than every other series: almost
 paper shading so it still sits on the paper (no ink speckle). still_chart.py sets this itself ("ink_clean": 1 in the
 .anim.json that video_card.py reads); never remove it and never apply it to the animated series or the 7:30pm cards.
 
+### Keep the data (1 Dec 2026)
+After a still card is scheduled, save its verified data file as `playbook/animated/still_data/<slug>-<YYYY-MM-DD>.json` (same commit
+as the log line), so the card can be rebuilt or restyled later without fetching the figures again.
+
 ### Never smoothed (user, 1 Dec 2026: "not smoothed ... but it needs to be accurate")
 Area charts are drawn point to point from the source's own figure for EVERY year, so real bumps and dips show (a crisis year,
 a strike, a pandemic). still_chart.py refuses years with gaps and values that look filled in by a straight line. Never thin the

@@ -107,7 +107,12 @@ def colours(items):
     #    light blue ...), one per part. What is chosen here is only WHICH part gets which of them (user, 1 Dec 2026: keep those
     #    colours, but place them where they best match the country or thing and look best side by side).
     todo = [j for j in range(n) if pick[j] is None]
-    pool = [c for c in ORDER if c not in taken][:len(todo)]
+    mean0 = sorted([m for m in (_meaning(items[j]["name"]) for j in todo) if m])
+    want = []                                                       # a part's FIRST-choice colour always gets into the set when it is a True Economy colour
+    for _, prefs in mean0:                                          # (China alone is red, not "the first colour in the list"); fixed 1 Dec 2026 after China came out blue
+        if prefs and prefs[0] in FAMILY and prefs[0] not in taken and prefs[0] not in want: want.append(prefs[0])
+    want = want[:len(todo)]
+    pool = want + [c for c in ORDER if c not in taken and c not in want][:len(todo) - len(want)]
     if len(pool) < len(todo): fail("too many parts for the palette")
     CLASH = {frozenset(("blue", "navy")): 6.0, frozenset(("blue", "lightblue")): 2.0, frozenset(("gold", "lightblue")): 1.5, frozenset(("gold", "orange")): 4.0,
              frozenset(("red", "orange")): 4.0, frozenset(("red", "rose")): 5.0, frozenset(("plum", "navy")): 3.0, frozenset(("teal", "olive")): 4.0}
