@@ -44,21 +44,52 @@ def _tf(n):
         if os.path.exists(os.path.join(d_, n)): return te_lib._F(os.path.join(d_, n))
     fail(f"font {n} not found (scripts/assets)")
 TITLE_MAX = 60; LOGO = 66; LOGO_IN = 44      # logo sits LOGO_IN px inside the right edge (well inside the safe zone)
+# LOGO STYLE (env TE_LOGO_STYLE): "circle" = original (circle logo top right, 1 Dec 2026); "circle_text" = circle logo centred on the
+# two-line title with a small stacked "True / Economy" to its right; "e_text" = the black E (no circle) + the stacked text;
+# "circle_mid" = circle logo only, centred on the title. TE_LOGO_TS = text size (default 20).
+LOGO_STYLE = os.environ.get("TE_LOGO_STYLE", "circle")
+def _asset(n):
+    for d_ in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "/tmp/assets", "/tmp/tev/scripts/assets"):
+        if os.path.exists(os.path.join(d_, n)): return os.path.join(d_, n)
+def _png_b64(path, black_e=False):
+    import base64, io
+    from PIL import Image
+    if black_e:
+        src = Image.open(path).convert("RGBA"); import numpy as _np                      # the E cut out of the circle logo, printed in ink
+        A = _np.asarray(src).astype(float); L = A[..., :3].mean(2)
+        a = _np.clip((L - 60) / (230 - 60), 0, 1) * (A[..., 3] / 255)
+        al = Image.fromarray((a * 255).astype("uint8")); im = Image.new("RGBA", src.size, (17, 17, 17, 255)); im.putalpha(al)
+        im = im.crop(al.getbbox()); buf = io.BytesIO(); im.save(buf, "PNG"); return base64.b64encode(buf.getvalue()).decode(), im.size
+    return base64.b64encode(open(path, "rb").read()).decode(), (1, 1)
 def chart_title(c, l1, l2, mark, sub):
     te_lib.fonts.setdefault("zb", _tf("LiberationSerif-Bold.ttf")); te_lib.fonts.setdefault("zi", _tf("LiberationSerif-Italic.ttf"))
-    size = min(TITLE_MAX, (948 - LOGO - LOGO_IN - 20) / width("zb", l1, 1), (948 - LOGO - LOGO_IN - 20) / width("zb", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
+    ts = float(os.environ.get("TE_LOGO_TS", 20)); words = ("True", "Economy")
+    lw = LOGO if LOGO_STYLE in ("circle", "circle_text", "circle_mid") else float(os.environ.get("TE_LOGO_EW", 46))                  # mark width
+    tw = max(width("zb", w_, ts) for w_ in words) if LOGO_STYLE in ("circle_text", "e_text") else 0
+    gw = lw + (12 + tw if tw else 0)                                                             # whole logo group width
+    right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
+    room = 948 - (right - gw) + 28
+    size = min(TITLE_MAX, (948 - room) / width("zb", l1, 1), (948 - room) / width("zb", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
     with c.group("title"):
-        for ln, by in ((l1, b1), (l2, b1 + pitch)):
-            pass                                    # no gold marker on the still chart cards (user, 1 Dec 2026); `mark` is ignored
         for ln, by in ((l1, b1), (l2, b1 + pitch)): c.text(0, by, ln, size, INK, "zb")
         c.text(0, b1 + pitch + 40, sub, fit("zi", sub, 26, 948), "#3A3A3A", "zi")
     c.top = b1 + pitch + 40 + 46
-    import base64                                                          # True Economy mark in a circle, top right (user, 1 Dec 2026)
-    for d_ in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "/tmp/assets", "/tmp/tev/scripts/assets"):
-        lp = os.path.join(d_, "te_logo_circle.png")
-        if os.path.exists(lp):
-            with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{base64.b64encode(open(lp, "rb").read()).decode()}"/>')
-            break
+    cy = ((b1 - size * 0.66) + (b1 + pitch)) / 2                                                 # vertical centre of the two title lines
+    x0 = right - gw
+    if LOGO_STYLE == "circle":
+        lp = _asset("te_logo_circle.png")
+        if lp:
+            with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(lp)[0]}"/>')
+        return
+    with c.group("logo"):
+        if LOGO_STYLE == "e_text":
+            b64, (ew, eh) = _png_b64(_asset("te_logo_circle.png"), black_e=True); h_ = lw * eh / ew
+            c._o(f'<image x="{x0:.1f}" y="{cy - h_ / 2:.1f}" width="{lw}" height="{h_:.1f}" href="data:image/png;base64,{b64}"/>')
+        else:
+            c._o(f'<image x="{x0:.1f}" y="{cy - LOGO / 2:.1f}" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(_asset("te_logo_circle.png"))[0]}"/>')
+        if tw:
+            tx = x0 + lw + 12; lh = ts * 1.05
+            c.text(tx, cy - lh / 2 + ts * 0.36, words[0], ts, INK, "zb"); c.text(tx, cy + lh / 2 + ts * 0.36, words[1], ts, INK, "zb")
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
 # Colour by MEANING (user, 1 Dec 2026: "colours should best match their countries or what they are trying to show"), always from the
 # True Economy palette. Each name lists its colours in order of preference; when two parts want the same colour the stronger claim
@@ -168,7 +199,6 @@ def one_vs_rest(d, c):
     tot = [a + b for a, b in zip(f, r)]; mx = max(tot)
     ticks = d.get("ticks")
     if not ticks:
-        import math
         mag = 10 ** math.floor(math.log10(mx)); stepv = next(s * mag for s in (0.25, 0.5, 1, 2.5, 5) if mx / (s * mag) <= 4.6)
         ticks = [stepv * i for i in range(1, int(mx / stepv) + 1)]
     tl = [f"{v:,.{0 if v == int(v) else 1}f}" for v in ticks]
