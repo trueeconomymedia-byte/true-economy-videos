@@ -47,7 +47,14 @@ def main():
         im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
         print(f"STILL ok 1080x1350 {out}"); return
     OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
-    k = min((OW - 2 * M) / (bx1 - bx0), (OH - 2 * M) / (by1 - by0))
+    bw_, bh_ = bx1 - bx0, by1 - by0
+    # EQUAL BORDER ON ALL FOUR SIDES (user 1 Dec 2026: "the headline has more space to the left of it than on top"): solve
+    # (OW - 2m) / (OH - 2m) = content width / content height for m, so top, bottom, left and right margins are the same.
+    # Used when m lands between 5% and 18% of the width; otherwise the minimum-margin fit below.
+    if bh_ != bw_:
+        m_eq = (OW * bh_ - OH * bw_) / (2 * (bh_ - bw_))
+        if 0.05 * OW <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
+    k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
     part = im.crop((bx0, by0, bx1, by1)); pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
     part = part.resize((pw, ph), Image.LANCZOS)
     canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
