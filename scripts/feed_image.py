@@ -48,14 +48,35 @@ def main():
         print(f"STILL ok 1080x1350 {out}"); return
     OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
     bw_, bh_ = bx1 - bx0, by1 - by0
+    # TIGHTEN THE EMPTY GAPS FIRST (user 1 Dec 2026: the equal border alone looked "super zoomed out"): the tall card is
+    # made 4:5-shaped by taking some height out of the EMPTY horizontal gaps inside it (subtitle -> chart, axis -> footer,
+    # footer -> source), never out of text or chart. Each gap keeps at least half its height (and 8 px). Then the border can be
+    # the same thin margin on all four sides without shrinking the card.
+    part = im.crop((bx0, by0, bx1, by1)); rowc = mask[by0:by1].mean(1) > 0.0004
+    need = bh_ - bw_ * (OH - 2 * M) / (OW - 2 * M)
+    if need > 0 and os.environ.get("FEED_TIGHTEN", "1") == "1":
+        bands, st = [], None
+        for y in range(len(rowc)):
+            if not rowc[y]: st = y if st is None else st
+            elif st is not None: bands.append((st, y - st)); st = None
+        rem = [(b0, bl, max(0, bl - max(8, -(-bl // 2)))) for b0, bl in bands if bl >= 12]
+        tot = sum(r for _, _, r in rem)
+        if tot > 0:
+            take = min(1.0, need / tot); drop = set()
+            for b0, bl, r in rem:
+                n = int(round(r * take)); keep_from = b0 + (bl - n) // 2
+                drop.update(range(keep_from, keep_from + n))      # remove from the middle of the gap
+            keep = [y for y in range(bh_) if y not in drop]
+            arr = np.asarray(part)[keep]; part = Image.fromarray(arr); bh_ = arr.shape[0]
+    bx1, by1 = bx0 + bw_, by0 + bh_
     # EQUAL BORDER ON ALL FOUR SIDES (user 1 Dec 2026: "the headline has more space to the left of it than on top"): solve
     # (OW - 2m) / (OH - 2m) = content width / content height for m, so top, bottom, left and right margins are the same.
     # Used when m lands between 5% and 18% of the width; otherwise the minimum-margin fit below.
     if bh_ != bw_:
         m_eq = (OW * bh_ - OH * bw_) / (2 * (bh_ - bw_))
-        if 0.05 * OW <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
+        if M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
     k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
-    part = im.crop((bx0, by0, bx1, by1)); pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
+    pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
     part = part.resize((pw, ph), Image.LANCZOS)
     canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
     canvas.paste(part, ((OW - pw) // 2, (OH - ph) // 2))
