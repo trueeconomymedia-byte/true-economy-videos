@@ -5,7 +5,7 @@ the optimal Instagram/Facebook size and post it as an image there instead of a r
     python3 feed_image.py <final video.mp4> <out.jpg>
 
 Prints one line and exits:
-  STILL ok 1080x1350 <out.jpg>     exit 0   the video never moves -> out.jpg is the 4:5 feed picture (centre crop of the 9:16 frame)
+  STILL ok 1080x1350 <out.jpg>     exit 0   the video never moves -> out.jpg is the 4:5 feed picture (the card content centred with an even border; FEED_FIT=crop = old centre crop)
   MOTION ...                        exit 2   something moves in the video -> NO picture; post the video as a reel as always
   OUTSIDE ...                       exit 3   the video is still, but text or chart would be cut off by the 4:5 crop -> NO picture; post the reel
 Never crops content: the strips that the crop removes must be empty background."""
@@ -31,6 +31,27 @@ def main():
         if strip.size == 0: continue
         dev = np.abs(strip - np.median(strip)); frac = float((dev > 60).mean())
         if frac > 0.0015: print(f"OUTSIDE content in the {nm} strip would be cut off ({frac:.4f}): post the video as a reel"); sys.exit(3)
-    im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+    # EVEN BORDER (user 1 Dec 2026: "a more consistent border, shift the title down and source and subheading up"): find the
+    # content box on the solid background and fit it into 1080x1350 with the same margin on every side (MARGIN env, default 7% of
+    # the width), centred, on the background colour. No redesign needed; FEED_FIT=crop restores the old plain centre crop.
+    import os
+    if os.environ.get("FEED_FIT", "even") == "crop":
+        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+        print(f"STILL ok 1080x1350 {out}"); return
+    rgb = np.asarray(im, np.float32); bg = np.median(rgb.reshape(-1, 3)[:: 97], 0)
+    mask = np.abs(rgb - bg).max(2) > 24
+    rows = np.where(mask.mean(1) > 0.0004)[0]; cols = np.where(mask.mean(0) > 0.0004)[0]
+    if rows.size == 0: print("OUTSIDE no content found: post the video as a reel"); sys.exit(3)
+    bx0, bx1, by0, by1 = cols[0], cols[-1] + 1, rows[0], rows[-1] + 1
+    if (bx1 - bx0) > 0.97 * W and (by1 - by0) > 0.9 * H:             # textured background (TE_SOLID=0): no clean box -> old centre crop
+        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+        print(f"STILL ok 1080x1350 {out}"); return
+    OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
+    k = min((OW - 2 * M) / (bx1 - bx0), (OH - 2 * M) / (by1 - by0))
+    part = im.crop((bx0, by0, bx1, by1)); pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
+    part = part.resize((pw, ph), Image.LANCZOS)
+    canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
+    canvas.paste(part, ((OW - pw) // 2, (OH - ph) // 2))
+    canvas.save(out, "JPEG", quality=95, subsampling=0, optimize=True)
     print(f"STILL ok 1080x1350 {out}")
 if __name__ == "__main__": main()
