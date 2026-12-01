@@ -390,3 +390,9 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
   "Card style v2".
 - QA for a still card therefore checks: small two-line title WITHOUT a gold marker, logo circle top right and not touching the
   title, no flags, nothing clipped or colliding. A missing marker or missing flags is CORRECT, never a reason to fail or rebuild.
+
+## 1 Dec 2026 (01:15) - STILL CHART CARDS stay NON-ANIMATED
+- User tried two animations on the area charts (flow bits inside the layers; a travelling year line with live shares) and
+  rejected both: "let's just keep it as none animated for now". The four still chart series are a still chart with looping
+  music, nothing moving. Do not add an animation to them unless the user asks. "Rest / other" stays solid taupe (user tried a
+  dotted outline, cream and brown: "the original one worked best").
