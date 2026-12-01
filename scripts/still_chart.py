@@ -47,7 +47,7 @@ TITLE_MAX = 60; LOGO = 66; LOGO_IN = 44      # logo sits LOGO_IN px inside the r
 # LOGO STYLE (env TE_LOGO_STYLE): "circle" = original (circle logo top right, 1 Dec 2026); "circle_text" = circle logo centred on the
 # two-line title with a small stacked "True / Economy" to its right; "e_text" = the black E (no circle) + the stacked text;
 # "circle_mid" = circle logo only, centred on the title. TE_LOGO_TS = text size (default 20).
-LOGO_STYLE = os.environ.get("TE_LOGO_STYLE", "circle")
+LOGO_STYLE = os.environ.get("TE_LOGO_STYLE", "circle_text")    # DEFAULT since 1 Dec 2026 (user approved): circle + stacked "True / Economy"
 def _e_box():
     """height of the white E inside te_logo_circle.png as a fraction of the circle, and its centre offset from the circle centre"""
     try:
@@ -88,17 +88,17 @@ def chart_title(c, l1, l2, mark, sub):
     EH_FRAC, EY_OFF = _e_box()
     E = os.environ.get; D = float(E("TE_LOGO_D", LOGO)); ts = float(E("TE_LOGO_TS", 20)); fk = E("TE_LOGO_FK", "zb")
     up = E("TE_LOGO_UPPER") == "1"; track = float(E("TE_LOGO_TRACK", 0)); div = E("TE_LOGO_DIV") == "1"
-    gap = float(E("TE_LOGO_GAP", 12)); col = E("TE_LOGO_COL", INK)
+    gap = float(E("TE_LOGO_GAP", 7)); col = E("TE_LOGO_COL", INK)
     words = ("TRUE", "ECONOMY") if up else ("True", "Economy")
     eb64 = esz = None
     if LOGO_STYLE == "e_text":
         eb64, esz = _png_b64(_asset("te_logo_circle.png"), black_e=True); lw = float(E("TE_LOGO_EW", 46)); mh = lw * esz[1] / esz[0]
     else: lw = mh = D
     text_on = LOGO_STYLE in ("circle_text", "e_text")
-    LHF = float(E("TE_LOGO_LH", 1.12)); lh = None
+    LHF = float(E("TE_LOGO_LH", 0.98)); lh = None
     if text_on and E("TE_LOGO_FIT") == "1":                                  # cap top of line 1 to baseline of line 2 = mark height
         ts = mh / (0.66 + LHF)
-    if text_on and E("TE_LOGO_FIT") == "e" and LOGO_STYLE == "circle_text":   # text block exactly as tall as the white E inside the circle (user 1 Dec 2026)
+    if text_on and E("TE_LOGO_FIT", "e") == "e" and LOGO_STYLE == "circle_text":   # text block exactly as tall as the white E inside the circle (user 1 Dec 2026)
         ts = D * EH_FRAC / (0.655 + LHF)
     lh = ts * LHF                                                             # line pitch (TE_LOGO_LH x text size)
     tw = max(_lwidth(w_, ts, fk, track) for w_ in words) if text_on else 0

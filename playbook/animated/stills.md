@@ -1,5 +1,7 @@
 # Still chart cards for the 5pm Daily Post (user-approved 29 Nov 2026)
 
+> **1 Dec 2026 (user): LOGO** = circle logo centred on the two-line title with a small stacked "True / Economy" beside it (text as tall as the white E, 7 px gap), at the chart's right edge. Default in still_chart.py; see feedback.md 1 Dec 2026 (night) "STILL CARD LOGO".
+
 
 > **1 Dec 2026 (user): SOLID LOOK IS THE DEFAULT** for every series here on every platform: flat cream (user sample #FAF7F0), flat ink, no paper texture (anim_shared/ink.py, TE_SOLID=0 restores the paper only if asked). See playbook/feedback.md, 1 Dec 2026 "SOLID LOOK IS THE DEFAULT". QA: any visible paper grain is a defect.
 
