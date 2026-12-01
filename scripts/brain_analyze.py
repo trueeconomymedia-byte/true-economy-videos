@@ -71,7 +71,8 @@ out += ["", "## Caption features (index vs platform median; a feature needs >= 6
 def bucket(r):
     ch = r["features"]["chars"]; return "short <300" if ch < 300 else ("medium 300-700" if ch < 700 else "long >700")
 feats = {"starts with a number/money": lambda r: r["features"]["number_first"], "hook is a question": lambda r: r["features"]["question"],
-         "has a call to action": lambda r: r["features"]["cta"], "uses emoji": lambda r: r["features"]["emoji"], "2+ hashtags": lambda r: r["features"]["hashtags"] >= 2}
+         "has a call to action": lambda r: r["features"]["cta"], "uses emoji": lambda r: r["features"]["emoji"], "2+ hashtags": lambda r: r["features"]["hashtags"] >= 2,
+         "posted as a PICTURE (still card) instead of a reel": lambda r: r["features"].get("picture", False)}
 for pl in base:
     P = [r for r in M if r["platform"] == pl]
     for name, f in feats.items():

@@ -396,3 +396,26 @@ Reference build: scripts/make_post_wave4_oil.py (start from this for every futur
   rejected both: "let's just keep it as none animated for now". The four still chart series are a still chart with looping
   music, nothing moving. Do not add an animation to them unless the user asks. "Rest / other" stays solid taupe (user tried a
   dotted outline, cream and brown: "the original one worked best").
+
+## 1 Dec 2026 - STILL CARDS GO OUT AS PICTURES ON INSTAGRAM AND FACEBOOK (user rule; changes the Buffer step of EVERY task)
+User: "do what it's normally doing but if there's no motion in the video it should use a still image instead and crop it to the
+optimal Instagram/Facebook size and post it as an image there instead of a reel." Approved 1 Dec 2026 ("Yes let's do it").
+- Applies to EVERY task and series: 5pm Daily Post (the four still chart series and anything else that does not move), Daily
+  Post 19:30 (every card with no animation), Markets Daily and Stock Market Today. Nothing else about the run changes: make,
+  check, label and host the video exactly as before (the video is still needed for TikTok and for the user's YouTube upload).
+- After the final video (and its Facebook "-fb" copy) are ready, test each one:
+    `python3 /tmp/tev/scripts/feed_image.py <final>.mp4 <final name>-ig.jpg`        (Instagram: from the main video)
+    `python3 /tmp/tev/scripts/feed_image.py <final name>-fb.mp4 <final name>-fb.jpg`  (Facebook: from the -fb solid/1080 copy)
+  It prints `STILL ok 1080x1350 ...` (exit 0) = the video never moves and the 4:5 picture was written; `MOTION ...` (exit 2) =
+  something moves; `OUTSIDE ...` (exit 3) = still, but the 4:5 crop would cut content off. Never force it, never crop by hand.
+- STILL (exit 0): LOOK at the jpg (title, chart, footer and source all inside, nothing cut). Host it next to the video
+  (`videos/<same name>-ig.jpg`, `-fb.jpg`; same commit, same pruning as the video; raw URL must answer 200/206). Then:
+    INSTAGRAM  create_post assets [{"image":{"url":<-ig.jpg url>,"metadata":{"altText":"<one sentence saying what the chart shows, with the main figure>"}}}],
+               metadata.instagram {"type":"post","shouldShareToFeed":true}; same caption rules as before (at most 5 hashtags).
+    FACEBOOK   create_post assets [{"image":{"url":<-fb.jpg url>,"metadata":{"altText":"<same sentence>"}}}],
+               metadata.facebook {"type":"post"}; the same long news-article caption (a picture post has no reel title).
+    TIKTOK     unchanged: the video, as always. YOUTUBE: unchanged (the user uploads the video by hand).
+- MOTION or OUTSIDE (exit 2 or 3), or the script fails: post the video as a reel on Instagram and Facebook exactly as before.
+- Log `"ig_image"` and `"fb_image"` (file names, or null) in the task's log line, and say in the final message whether Instagram
+  and Facebook got a picture or a reel. The weekly Brain compares picture posts with reels (caption feature "posted as a PICTURE").
+- TikTok stays video on purpose (user agreed): its views come from the looping video with music.

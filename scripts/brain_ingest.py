@@ -27,13 +27,15 @@ def features(text):
             "number_first": bool(re.match(r"^\W*(?:[\$£€]?\d|\d)", first)) or bool(re.search(r"[\$£€]\s?\d", first)),
             "cta": bool(re.search(r"\b(follow|subscribe|comment|share|save)\b", t, re.I)), "emoji": bool(re.search(r"[\U0001F300-\U0001FAFF]", t)),
             "hook": first[:90]}
+def is_picture(node):
+    a_ = json.dumps(node.get("assets") or []); return ('"image"' in a_ or re.search(r"\.(jpg|jpeg|png)", a_) is not None) and ".mp4" not in a_
 def thumb_key(node):
     """Buffer re-hosts a sent TikTok video (the source URL loses our file name) but all platforms of one video share a thumbnail id."""
     m = re.search(r"images\.buffer\.com/thumbnail/([A-Za-z0-9_-]{20,})", json.dumps(node.get("assets") or []))
     return m.group(1) if m else None
 def url_series(node):
     s = json.dumps(node.get("assets") or [])
-    m = re.search(r"videos/([a-z0-9_]+?)-[^/\"\\]*?\.mp4", s)          # digits allowed (anim_h2h_...); the date may sit anywhere in the name
+    m = re.search(r"videos/([a-z0-9_]+?)-[^/\"\\]*?\.(?:mp4|jpg|png)", s)          # digits allowed (anim_h2h_...); the date may sit anywhere in the name
     if m and m.group(1) not in ("markets", "stock", "how"): return m.group(1)
     if re.search(r"videos/markets-", s): return "markets_daily"
     if re.search(r"videos/stock-market-today", s): return "stock_market_today"
@@ -80,7 +82,7 @@ def main(files):
                 pid = n["id"]; sa = n.get("sentAt") or ""
                 ser, src = series_for(n, logs, mlogs, over, thumbs, alogs, anim_time)
                 posts[pid] = {"post_id": pid, "platform": n["channelService"], "sent_at": sa, "series": ser, "series_source": src, "thumb": thumb_key(n),
-                              "text_start": (n.get("text") or "")[:100].replace("\n", " "), "features": features(n.get("text"))}
+                              "text_start": (n.get("text") or "")[:100].replace("\n", " "), "features": {**features(n.get("text")), "picture": bool(is_picture(n))}}
                 mt = {x["type"]: x["value"] for x in (n.get("metrics") or [])}
                 if mt: mf.write(json.dumps({"post_id": pid, "snapshot_at": snap_at, "sent_at": sa, "platform": n["channelService"], **mt}) + "\n"); nm += 1
     with open(os.path.join(B, "posts.jsonl"), "w") as pf:
