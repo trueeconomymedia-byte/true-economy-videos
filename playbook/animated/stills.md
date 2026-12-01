@@ -1,5 +1,8 @@
 # Still chart cards for the 5pm Daily Post (user-approved 29 Nov 2026)
 
+
+> **1 Dec 2026 (user): SOLID LOOK IS THE DEFAULT** for every series here on every platform: flat cream #FAF6F0, flat ink, no paper texture (anim_shared/ink.py, TE_SOLID=0 restores the paper only if asked). See playbook/feedback.md, 1 Dec 2026 "SOLID LOOK IS THE DEFAULT". QA: any visible paper grain is a defect.
+
 Four series of STILL chart cards share the 17:00 slot with the animated series. They use the same card template, paper and
 music library as the 7:30pm Daily Post, as a 10-12 second looping video. The looks were approved by the user from example cards
 (playbook/animated/still_examples/*.json are those examples: SAMPLE DATA, never post them). They are original True Economy

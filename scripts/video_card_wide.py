@@ -2,6 +2,14 @@
 """True Economy Shorts template video: 10 s, 4K portrait (2160x3840), 30 fps.
 usage: python3 video_template.py chart.svg out.mp4 [background]   background = 'chips' (procedural) or path to a photo/frame
 The card (black bar + logo + white paper) is rebuilt crisp from the user's template; only the filtered background changes per topic."""
+# --- 1 Dec 2026 (user): the SOLID look is the default for every card. This paper renderer hands over to the solid-capable
+# flat renderer unless TE_SOLID=0 (which restores the old textured paper look of this script).
+import os as _os_sd, sys as _sys_sd, runpy as _rp_sd
+if _os_sd.environ.get("TE_SOLID", "1") != "0":
+    _t = _os_sd.path.join(_os_sd.path.dirname(_os_sd.path.abspath(__file__)), "video_card_flatwide.py")
+    _rp_sd.run_path(_t, run_name="__main__"); _sys_sd.exit(0)
+# ---
+
 import sys, re, subprocess, math, random, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
