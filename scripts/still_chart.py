@@ -48,6 +48,14 @@ TITLE_MAX = 60; LOGO = 66; LOGO_IN = 44      # logo sits LOGO_IN px inside the r
 # two-line title with a small stacked "True / Economy" to its right; "e_text" = the black E (no circle) + the stacked text;
 # "circle_mid" = circle logo only, centred on the title. TE_LOGO_TS = text size (default 20).
 LOGO_STYLE = os.environ.get("TE_LOGO_STYLE", "circle")
+def _e_box():
+    """height of the white E inside te_logo_circle.png as a fraction of the circle, and its centre offset from the circle centre"""
+    try:
+        from PIL import Image; import numpy as _np
+        A = _np.asarray(Image.open(_asset("te_logo_circle.png")).convert("RGBA")).astype(float)
+        m = (A[..., 3] > 200) & (A[..., :3].mean(2) > 128); ys = _np.where(m.any(1))[0]; H_ = A.shape[0]
+        return (ys[-1] + 1 - ys[0]) / H_, ((ys[0] + ys[-1] + 1) / 2 - H_ / 2) / H_
+    except Exception: return 0.39, 0.0
 def _asset(n):
     for d_ in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "/tmp/assets", "/tmp/tev/scripts/assets"):
         if os.path.exists(os.path.join(d_, n)): return os.path.join(d_, n)
@@ -77,6 +85,7 @@ def chart_title(c, l1, l2, mark, sub):
     for k_, n_ in (("zbi", "LiberationSerif-BoldItalic.ttf"), ("lmi", "Lora-MediumItalic.ttf"), ("lbi", "Lora-BoldItalic.ttf")):
         try: te_lib.fonts.setdefault(k_, _tf(n_))
         except SystemExit: pass
+    EH_FRAC, EY_OFF = _e_box()
     E = os.environ.get; D = float(E("TE_LOGO_D", LOGO)); ts = float(E("TE_LOGO_TS", 20)); fk = E("TE_LOGO_FK", "zb")
     up = E("TE_LOGO_UPPER") == "1"; track = float(E("TE_LOGO_TRACK", 0)); div = E("TE_LOGO_DIV") == "1"
     gap = float(E("TE_LOGO_GAP", 12)); col = E("TE_LOGO_COL", INK)
@@ -86,9 +95,12 @@ def chart_title(c, l1, l2, mark, sub):
         eb64, esz = _png_b64(_asset("te_logo_circle.png"), black_e=True); lw = float(E("TE_LOGO_EW", 46)); mh = lw * esz[1] / esz[0]
     else: lw = mh = D
     text_on = LOGO_STYLE in ("circle_text", "e_text")
+    LHF = float(E("TE_LOGO_LH", 1.12)); lh = None
     if text_on and E("TE_LOGO_FIT") == "1":                                  # cap top of line 1 to baseline of line 2 = mark height
-        ts = mh / (0.66 + 1.12)
-    lh = ts * float(E("TE_LOGO_LH", 1.12))                                   # line pitch (TE_LOGO_LH x text size)
+        ts = mh / (0.66 + LHF)
+    if text_on and E("TE_LOGO_FIT") == "e" and LOGO_STYLE == "circle_text":   # text block exactly as tall as the white E inside the circle (user 1 Dec 2026)
+        ts = D * EH_FRAC / (0.655 + LHF)
+    lh = ts * LHF                                                             # line pitch (TE_LOGO_LH x text size)
     tw = max(_lwidth(w_, ts, fk, track) for w_ in words) if text_on else 0
     gw = lw + ((gap * 2 + 2 if div else gap) + tw if tw else 0)
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
@@ -111,8 +123,8 @@ def chart_title(c, l1, l2, mark, sub):
         if tw:
             tx = x0 + lw + gap
             if div: c.rect(tx, cy - mh * 0.42, 2, mh * 0.84, INK); tx += gap + 2
-            blk = 0.66 * ts + lh                                                 # cap top of line 1 to baseline of line 2
-            y1 = cy - blk / 2 + 0.66 * ts
+            blk = 0.655 * ts + lh                                                 # cap top of line 1 to baseline of line 2
+            y1 = cy + EY_OFF * (D if LOGO_STYLE == "circle_text" else 0) - blk / 2 + 0.655 * ts
             _ltext(c, tx, y1, words[0], ts, fk, track, col); _ltext(c, tx, y1 + lh, words[1], ts, fk, track, col)
 def fail(m): print("CHECK:", m, file=sys.stderr); sys.exit(4)
 # Colour by MEANING (user, 1 Dec 2026: "colours should best match their countries or what they are trying to show"), always from the
