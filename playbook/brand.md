@@ -69,4 +69,4 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 - (20 Nov 2026) CHART STYLE for every bar/line chart Short: one chart, Lora headline + gold marker, centred key with rough squares, value axis with round ticks and dotted warm gridlines, slim bars with straight edges (Card.rough now draws plain rectangles, user 1 Dec 2026), values above bars in Inter Medium, true scale always, static, no gold KPI box. See feedback.md 2026-11-20 and scripts/make_post_chart.py.
 
 
-- (1 Dec 2026) SOLID LOOK IS THE DEFAULT for every card and Short on every platform: flat cream #FAF6F0 background, flat ink, no paper texture (see feedback.md 1 Dec 2026). Stock Market Today unchanged.
+- (1 Dec 2026) SOLID LOOK IS THE DEFAULT for every card and Short on every platform: flat cream (user sample #FAF7F0; ink.py SOLID_RGB 251,249,240) background, flat ink, no paper texture (see feedback.md 1 Dec 2026). Stock Market Today unchanged.

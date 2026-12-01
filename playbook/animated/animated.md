@@ -1,7 +1,7 @@
 # Animated Shorts: how the daily decision works
 
 
-> **1 Dec 2026 (user): SOLID LOOK IS THE DEFAULT** for every series here on every platform: flat cream #FAF6F0, flat ink, no paper texture (anim_shared/ink.py, TE_SOLID=0 restores the paper only if asked). See playbook/feedback.md, 1 Dec 2026 "SOLID LOOK IS THE DEFAULT". QA: any visible paper grain is a defect.
+> **1 Dec 2026 (user): SOLID LOOK IS THE DEFAULT** for every series here on every platform: flat cream (user sample #FAF7F0), flat ink, no paper texture (anim_shared/ink.py, TE_SOLID=0 restores the paper only if asked). See playbook/feedback.md, 1 Dec 2026 "SOLID LOOK IS THE DEFAULT". QA: any visible paper grain is a defect.
 
 One scheduled task runs every morning. It may post ONE animated Short at 17:00 UK, only when the rules below say so.
 Series (animation styles) and their episodes are listed in `registry.json`. Each series has its own rules file

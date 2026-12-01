@@ -441,3 +441,8 @@ optimal Instagram/Facebook size and post it as an image there instead of a reel.
 - Exception still on the old look: video_card_seq.py (station-path cards, rarely used). If a station-path card is chosen, say so in the final message.
 - Facebook steps stay exactly as they are (fb_solid.py / the 1080 copy, -fb.jpg pictures for still cards): Facebook keeps its 1080x1920 file, which now looks the same as the other platforms.
 - QA: the background must be a plain flat cream with no texture; any visible paper grain is now a defect (it means TE_SOLID=0 was set by mistake). Stock Market Today is unchanged (its own plain white card).
+
+## 1 Dec 2026 (later) - NEW SOLID BACKGROUND COLOUR (user sent a sample swatch, approved the example: "set it as the default background for all my series on both schedules. Only one not to do it for is the stock market today series"). REPLACES the #FAF6F0 colour in the entry above.
+- The solid background is now matched to the user's sample #FAF7F0 (250,247,240). scripts/anim_shared/ink.py SOLID_RGB = (251,249,240), chosen by test renders so the ENCODED video decodes to about 250,248,240 (the nearest the video format can land; 247 exactly is not reachable). Applies to every Daily Post (19:30) and 5pm series (still charts and animated), the Facebook copies and the Instagram/Facebook pictures, on every platform.
+- NOT Stock Market Today: video_mkts.py does not use ink.py and keeps its own plain white card.
+- QA: a frame from the final video should read about 250,248,240 in an empty background corner (old cream read 249,244,239).
