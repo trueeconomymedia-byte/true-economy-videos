@@ -27,7 +27,7 @@ RED, BLUE, YEL = "#D94437", "#3670D0", "#FACB3A"           # True Economy red / 
 GREEN = "#249972"; GREEN_L = "#B2DCCE"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
 BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3C9ED", "#B3C9ED"
 # EXPANDED PALETTE (user-approved 29 Nov 2026, for charts with many parts): the base colours above stay the base; these are tuned to sit on the paper.
-NAVY, PLUM, ORANGE, ROSE, OLIVE = "#27457F", "#84509F", "#E58A2E", "#D4688F", "#8A9A46"
+NAVY, PLUM, ORANGE, ROSE, OLIVE = "#22387F", "#84509F", "#E58A2E", "#D4688F", "#8A9A46"
 TAUPE, SAND, RED_L = "#A3978A", "#D9CFBF", "#EFA9A3"      # taupe/sand = "rest of world" / "other" (never a cool grey); RED_L = light red tint
 INK, GREY, PALE = "#111111", "#5A554B", "#EEEEEC"      # GREY is a warm dark grey (user 9 Nov); PALE is retired: do not use cool grey fills on the paper cards
 X0, CW = 0, 948                                             # left margin, content width (right edge = 948)

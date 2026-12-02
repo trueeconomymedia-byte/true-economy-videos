@@ -507,3 +507,7 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 ## 2 Dec 2026 (evening) - FEED PICTURES: 40 PX BORDER TOP AND BOTTOM (user: "a 40px border top and bottom would look the best")
 - scripts/feed_image.py now places every Instagram/Facebook picture (all tasks, all still cards) with exactly 40 px above the title and below the source line (FEED_TB=40, built in). The empty gaps inside the card are tightened first as before, so the card fills the height; the sides get at least 40 px (on the usual tall cards they also come out at about 40 px). REPLACES the 7% equal-border result of the 1 Dec entries. FEED_TB=0 restores the old rule only if the user asks.
 - QA: 40 px top and bottom; nothing touching the side edges (logo text included).
+
+## 2 Dec 2026 - NAVY is now #22387F (user: "let's update it to the new one"; was #27457F)
+- Changed in scripts/te_lib.py (NAVY), the one place it is set, so the four still chart series and any card that uses navy pick it
+  up. Deeper and more purple-blue, so it separates better from the main blue #3670D0. Never write the old hex anywhere.
