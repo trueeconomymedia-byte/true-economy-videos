@@ -63,6 +63,26 @@ def _lora(n):
 fonts.update({"tb": fonts["cb"], "tsb": _lora("Lora-SemiBold.ttf"), "tm": _lora("Lora-Medium.ttf"),
               "tmi": _lora("Lora-MediumItalic.ttf"), "tbi": _lora("Lora-BoldItalic.ttf")})
 _TB = {"b": "tb", "xb": "tb", "sb": "tsb", "m": "tmi"}
+# ---- CARD LOOK (user, 2 Dec 2026): "news" = Times-style serif everywhere (Liberation Serif, the metric twin of Times New Roman),
+# plain two-line statement headline (no bar) with a FULL-height gold highlight on the key word, italic subtitle, extra room under the
+# subtitle, and the black True Economy logo (circle + stacked "True / Economy") at the bottom right in line with the footer + source.
+# Default for Daily Post (19:30) cards and Markets Daily non-stock cards. NOT used by the 5pm still charts (still_chart.py keeps its
+# own look automatically) or Stock Market Today (make_mkts.py does not use te_lib). TE_LOOK=textbook restores the Lora look.
+import sys as _sys
+_LOOK_DEFAULT = "textbook" if os.path.basename(_sys.argv[0] if _sys.argv else "") in ("still_chart.py",) else "news"
+LOOK = os.environ.get("TE_LOOK", _LOOK_DEFAULT)
+def _lib(n):
+    for d in (_assets(), "/usr/share/fonts/truetype/liberation"):
+        if os.path.exists(os.path.join(d, n)): return _F(os.path.join(d, n))
+    return None
+if LOOK == "news":
+    _LB, _LI, _LBI = _lib("LiberationSerif-Bold.ttf"), _lib("LiberationSerif-Italic.ttf"), _lib("LiberationSerif-BoldItalic.ttf")
+    if _LB and _LI:
+        for _k_ in ("cb", "tb", "tsb"): fonts[_k_] = _LB
+        for _k_ in ("ci", "tmi", "tm"): fonts[_k_] = _LI
+        if _LBI: fonts["tbi"] = _LBI
+    else: LOOK = "textbook"
+LOGO_TIKTOK_R = 872     # right edge of the logo block in the VIDEO (TikTok's button column covers x > ~890 of the card)
 _NUM = re.compile(r"[^A-Za-z]*\d[^A-Za-z]*(bn|tn|m|k|x|B|T|M|K|pts?|pp|yrs?|bps|YoY|a year)?[^A-Za-z]*")
 def _k(fk, t):
     if TE_TYPE not in ("textbook", "hybrid") or fk not in _TB: return fk
@@ -272,7 +292,8 @@ class Card:
     # --- template pieces (fixed positions: do not move)
     def title(s, line1, line2=None, mark=None, accent="short"):
         """Serif title ALWAYS on two lines, with the black bar on its left (new template). `mark` = substring that gets the yellow marker. `accent` = colour of the short bar beside the FIRST line: "blue" (default), "red" (only for a loss/miss/problem story) or "ink" (when the chart is mostly blue) or "none" (no bar, headline flush left, slightly larger).
-        If only line1 is given it is split into two balanced lines automatically. Choose wording so both lines are of similar length. b1=66 is fixed."""
+        If only line1 is given it is split into two balanced lines automatically. Choose wording so both lines are of similar length. b1=66 is fixed.
+        LOOK "news" (default since 2 Dec 2026): plain two-line serif statement, max 60 units, no bar (accent ignored), full-height gold highlight on `mark`."""
         if not line2:
             ws = line1.split(); best = None
             for i in range(1, len(ws)):
@@ -280,6 +301,17 @@ class Card:
                 if best is None or d_ < best[0]: best = (d_, a_, b_)
             assert best, "title needs at least two words (or give line1 and line2)"
             _, line1, line2 = best
+        if LOOK == "news":
+            size = min(60.0, 948 / width("cb", line1, 1), 948 / width("cb", line2, 1)); b1 = math.ceil(size * 0.76) + 4; pitch = size * 1.05
+            with s.group("title"):
+                if mark:
+                    for ln, by in ((line1, b1), (line2, b1 + pitch)):
+                        if ln and mark in ln:
+                            i = ln.index(mark); wp = width("cb", ln[:i], size); wn = width("cb", mark, size)
+                            s.rect(X0 + wp - 6, by - size * 0.74, wn + 12, size * 0.96, YEL, 1, 3)    # full-height gold highlight (user 2 Dec)
+                            break
+                s.text(X0, b1, line1, size, INK, "cb"); s.text(X0, b1 + pitch, line2, size, INK, "cb")
+            s._ty = b1 + pitch; return
         num = bool(mark and re.fullmatch(r"[£$€+\-−–]?\d[\d,.]*\s?(%|bn|tn|m|k|x)?", mark.strip()))   # highlighted number -> italic, not bold
         if accent not in ("short", "tall", "none"): accent = "short"     # only 3 options (user 9 Nov): short one-line black bar, tall two-line black bar, none
         TX = 0 if accent == "none" else 38        # "none" = no bar, headline flush left on the chart edge
@@ -302,10 +334,14 @@ class Card:
                 else: s.text(X0 + TX, by, ln, size, INK, "cb")
         s._ty = b1 + pitch
     def subtitle(s, t):
+        if LOOK == "news":                # italic subtitle right under the headline; extra room below it (user 2 Dec: key was too close)
+            with s.group("title"): s.text(X0, s._ty + 40, t, fit("m", t, 24, CW), GREY, "m")
+            s.top = s._ty + 40 + 100; return
         with s.group("title"): s.text(X0, s._ty + 52, t, 24, GREY, "m")
         s.top = s._ty + 52 + 70           # first y below the subtitle for KPI row / chart
     def footer(s, t):
-        with s.group("footer"): s.text(X0, H - 40, t, fit("b", t, 30, CW), INK, "b")
+        s._fs = fit("b", t, 30, CW - (170 if LOOK == "news" else 0))      # news look: leave room for the logo at the bottom right
+        with s.group("footer"): s.text(X0, H - 40, t, s._fs, INK, "b")
     def source(s, t):
         with s.group("source"): s.text(X0, H - 4, t, fit("m", t, 15, CW), GREY, "m")
     def kpi_row(s, items, y=None, hi=3):
@@ -323,8 +359,28 @@ class Card:
         body = ""
         for n, items in s.groups.items(): body += f'<g id="{n}">' + "\n".join(items) + "\n</g>\n"
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W*2}" height="{H*2}">\n' + body + "</svg>\n"
-    def save(s, path, anim=None):
+    def _logo(s, right):
+        """black True Economy logo (circle + stacked True / Economy) spanning the footer cap top to the source baseline"""
+        import base64
+        try:
+            from PIL import Image as _Im; import numpy as _np
+            lp = os.path.join(_assets(), "te_logo_circle.png"); A = _np.asarray(_Im.open(lp).convert("RGBA")).astype(float)
+            m = (A[..., 3] > 200) & (A[..., :3].mean(2) > 128); ys = _np.where(m.any(1))[0]
+            ehf, eyo = (ys[-1] + 1 - ys[0]) / A.shape[0], ((ys[0] + ys[-1] + 1) / 2 - A.shape[0] / 2) / A.shape[0]
+        except Exception: return []
+        D = 36 + 0.66 * getattr(s, "_fs", 30); gap = 7; ts = D * ehf / (0.655 + 0.98); lh = ts * 0.98
+        tw = max(width("cb", w_, ts) for w_ in ("True", "Economy")); x0 = right - (D + gap + tw); cy = H - 4 - D / 2
+        y1 = cy + eyo * D - (0.655 * ts + lh) / 2 + 0.655 * ts
+        keep = s.cur; s.groups["logo"] = []; s.cur = "logo"
+        s._o(f'<image x="{x0:.1f}" y="{cy - D / 2:.1f}" width="{D:.1f}" height="{D:.1f}" href="data:image/png;base64,{base64.b64encode(open(lp, "rb").read()).decode()}"/>')
+        s.text(x0 + D + gap, y1, "True", ts, INK, "cb"); s.text(x0 + D + gap, y1 + lh, "Economy", ts, INK, "cb"); s.cur = keep
+    def save(s, path, anim=None, logo=True):
+        """LOOK news: writes <slug>.svg with the logo pulled in to clear TikTok's buttons (used for the VIDEO) and <slug>-feed.svg
+        with the logo on the card's right edge (used ONLY for the Instagram/Facebook still pictures)."""
         a = dict(s.anim); a.update(anim or {})
+        if LOOK == "news" and logo:
+            s._logo(948); open(path.replace(".svg", "-feed.svg"), "w").write(s.svg())
+            s._logo(LOGO_TIKTOK_R)
         open(path, "w").write(s.svg())
         json.dump(a, open(path.replace(".svg", ".anim.json"), "w"))
         if "flow" in a: json.dump(a["flow"], open(path.replace(".svg", ".ribbons.json"), "w"))
