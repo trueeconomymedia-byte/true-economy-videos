@@ -96,6 +96,12 @@ Built into still_chart.py; never work around it.
   100%, a grey dotted line marks 100% (the world total), and the empty paper between the layers and that line gets a grey label
   "<100 - named players>%" / "Rest" on BOTH sides (first year on the left, last year on the right). Built into still_chart.py
   (partial charts); QA: dotted line present, both Rest numbers = 100 minus the named players' total that year, no collisions.
+- LONG VIEW PLAYERS + AXIS + EVENT LABELS (user, 2 Dec 2026): "Rest" is only for small or unknown contributors, so add every
+  giant that fits (up to 8 layers) until no single country left in Rest is big; name every layer (right label, or a "notes" label
+  inside it when it is too thin at the end, e.g. "Germany"); when a border changes (USSR to 1984, Russia from 1985) use the
+  source's grouping, name the layer "USSR/Russia" and say so in the caption. The bottom axis shows round years at EQUAL steps
+  (1970, 1980 ...), each centred with a small tick (built into still_chart.py xlabels, every chart type). Event labels on partial
+  charts sit higher, clear of the dotted 100% line (built in). Pick colours by meaning by hand when the builder clashes.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

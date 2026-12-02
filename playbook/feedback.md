@@ -491,3 +491,6 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 
 ## 2 Dec 2026 (later) - LONG VIEW: DOTTED 100% LINE + REST ON BOTH SIDES (user: "With a dotted line? And also on the left axis")
 - Partial (longview) charts now always run to 100%; a grey dotted line marks the world total and grey "<x>% / Rest" labels sit in the gap under it on the left (first year) and right (last year). Replaces the right-only Rest label above. Rule: stills.md > REST LABELS + DOTTED 100% LINE.
+
+## 2 Dec 2026 (17:00 card) - LONG VIEW: MORE GIANTS, EQUAL-SPACED YEARS, EVENT LABELS HIGHER (user: "Rest should only be for unknown or small contributors"; "the time line labels should go a bit higher"; "the bottom axis could do with some years in an equal spacing")
+- Add every big player (max 8 layers) so Rest holds only small producers; name thin layers with an inside note. Year axis = round years at equal steps, centred with ticks (all still charts). Event labels lifted clear of the dotted line on partial charts. Rule: stills.md > LONG VIEW PLAYERS + AXIS + EVENT LABELS.
