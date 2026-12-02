@@ -11,6 +11,8 @@ Prints one line and exits:
 Never crops content: the strips that the crop removes must be empty background."""
 import sys, subprocess, numpy as np
 from PIL import Image
+def _fmt(out):   # 2 Dec 2026 (user): lossless PNG pictures when the file name ends .png; JPEG 95 otherwise
+    return {"format": "PNG", "optimize": True} if out.lower().endswith(".png") else {"format": "JPEG", "quality": 95, "subsampling": 0, "optimize": True}
 def frame(path, t, w=None):
     vf = ["-vf", f"scale={w}:-2"] if w else []
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", *vf, "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
@@ -36,7 +38,7 @@ def main():
     # the width), centred, on the background colour. No redesign needed; FEED_FIT=crop restores the old plain centre crop.
     import os
     if os.environ.get("FEED_FIT", "even") == "crop":
-        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))
         print(f"STILL ok 1080x1350 {out}"); return
     rgb = np.asarray(im, np.float32); bg = np.median(rgb.reshape(-1, 3)[:: 97], 0)
     mask = np.abs(rgb - bg).max(2) > 24
@@ -44,7 +46,7 @@ def main():
     if rows.size == 0: print("OUTSIDE no content found: post the video as a reel"); sys.exit(3)
     bx0, bx1, by0, by1 = cols[0], cols[-1] + 1, rows[0], rows[-1] + 1
     if (bx1 - bx0) > 0.97 * W and (by1 - by0) > 0.9 * H:             # textured background (TE_SOLID=0): no clean box -> old centre crop
-        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))
         print(f"STILL ok 1080x1350 {out}"); return
     OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
     bw_, bh_ = bx1 - bx0, by1 - by0
@@ -80,6 +82,6 @@ def main():
     part = part.resize((pw, ph), Image.LANCZOS)
     canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
     canvas.paste(part, ((OW - pw) // 2, (OH - ph) // 2))
-    canvas.save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+    canvas.save(out, **_fmt(out))
     print(f"STILL ok 1080x1350 {out}")
 if __name__ == "__main__": main()

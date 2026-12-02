@@ -10,7 +10,7 @@ def start(w, h):                                   # the frame size comes from t
     global ink, ff, W, H
     W, H = w, h; ink = Inker(W, H)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", FPS, "-i", "-",
-                       "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-vf", "scale=flags=accurate_rnd+full_chroma_int+full_chroma_inp:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", out], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-vf", "scale=flags=accurate_rnd+full_chroma_int+full_chroma_inp:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", out], stdin=subprocess.PIPE)
 inp = sys.stdin.buffer; n = 0
 while True:
     hdr = inp.read(4)
