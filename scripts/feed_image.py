@@ -49,6 +49,9 @@ def main():
         im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))
         print(f"STILL ok 1080x1350 {out}"); return
     OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
+    TB = float(os.environ.get("FEED_TB", 40))     # 40 PX TOP AND BOTTOM (user, 2 Dec 2026: "a 40px border top and bottom would look the best"): the card
+    if TB > 0: M = TB                             # fills the height with exactly TB px above the title and below the source; the sides get at least TB px
+                                                  # (usually more: the card keeps its own shape). FEED_TB=0 restores the 1 Dec equal-border rule.
     bw_, bh_ = bx1 - bx0, by1 - by0
     # TIGHTEN THE EMPTY GAPS FIRST (user 1 Dec 2026: the equal border alone looked "super zoomed out"): the tall card is
     # made 4:5-shaped by taking some height out of the EMPTY horizontal gaps inside it (subtitle -> chart, axis -> footer,
@@ -76,7 +79,7 @@ def main():
     # Used when m lands between 5% and 18% of the width; otherwise the minimum-margin fit below.
     if bh_ != bw_:
         m_eq = (OW * bh_ - OH * bw_) / (2 * (bh_ - bw_))
-        if M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
+        if TB <= 0 and M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
     k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
     pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
     part = part.resize((pw, ph), Image.LANCZOS)

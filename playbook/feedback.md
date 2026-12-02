@@ -503,3 +503,7 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 - VIDEO QUALITY is built into the renderers: card videos (video_card_flat/flatwide) encode at CRF 10 preset slow, animated Shorts (ink_pipe) at CRF 12, Facebook copies (fb_copy.py/fb_solid.py) at CRF 10. Flat cards stay under 1 MB; a 30 s animated Short is about 35 MB.
 - NEVER RE-COMPRESS AT LOWER QUALITY: wherever a task prompt says to re-encode the finished video with `-crf 24` or `-crf 18` (e.g. "<slug>-4k-loop.mp4" or "<slug>-loop.mp4"), use `-c:v libx264 -preset slow -crf 10` instead (keep -pix_fmt yuv420p, the bt709/tv colour options, -c:a copy and -movflags +faststart). Only if a file would exceed 90 MB, raise the CRF step by step (12, 14, 16) until it fits.
 - Stock Market Today (video_mkts.py) keeps its own encoder settings, but its final re-encode follows the line above.
+
+## 2 Dec 2026 (evening) - FEED PICTURES: 40 PX BORDER TOP AND BOTTOM (user: "a 40px border top and bottom would look the best")
+- scripts/feed_image.py now places every Instagram/Facebook picture (all tasks, all still cards) with exactly 40 px above the title and below the source line (FEED_TB=40, built in). The empty gaps inside the card are tightened first as before, so the card fills the height; the sides get at least 40 px (on the usual tall cards they also come out at about 40 px). REPLACES the 7% equal-border result of the 1 Dec entries. FEED_TB=0 restores the old rule only if the user asks.
+- QA: 40 px top and bottom; nothing touching the side edges (logo text included).
