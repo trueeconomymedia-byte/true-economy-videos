@@ -2,7 +2,7 @@
 """True Economy: landscape video -> 9:16 Short.
 Usage: python3 landscape_to_short.py IN.mov OUT.mp4 "Title line 1" "Title line 2" "words to mark gold"
 Layout: whole video full-width, centred vertically on the Shorts paper (no crop);
-centred two-line Lora Bold title above it with the gold #FACB3A marker; no box, no bar.
+centred two-line Lora Bold title above it with the gold #F0C33A marker; no box, no bar.
 Needs: ffmpeg, numpy, scipy, Pillow, Lora-Variable.ttf (set LORA below)."""
 import sys, json, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -29,7 +29,7 @@ for i,t in enumerate([line1,line2]):
     tw=d.textlength(t,font=f); tx=(W-tw)/2; y=ty+i*lh
     if hl and hl in t:
         hx=tx+d.textlength(t[:t.index(hl)],font=f); hw=d.textlength(hl,font=f)
-        d.rectangle([hx-6,y+46,hx+hw+6,y+88],fill=(250,203,58,255))
+        d.rectangle([hx-6,y+46,hx+hw+6,y+88],fill=(240,195,58,255))
     d.text((tx,y+2),t,font=f,fill=(17,17,17,255))
 bgp=out+'.bg.png'; bg.convert('RGB').filter(ImageFilter.UnsharpMask(1.2,60,2)).save(bgp)
 subprocess.check_call(['ffmpeg','-v','error','-y','-loop','1','-i',bgp,'-i',src,'-filter_complex',

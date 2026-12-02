@@ -4,7 +4,7 @@ Usage: python3 captions.py SHORT.mp4 CAPTIONS.json OUT.mp4 SLOT_Y SLOT_H
 CAPTIONS.json = {"phrases":[{"text":"bonds can cushion the fall","mark":"the fall","start":66.2,"end":67.4}, ...]}
   text  : 2-5 spoken words, one line, <= 24 characters (longer text is shrunk to fit the safe width)
   mark  : the ONE key word/number/short phrase to highlight in gold (exact substring of text, same case) or "" for none
-Style: Inter Bold 58 px, ink #111111, centred, gold #FACB3A marker on the lower half of the marked words (the title has
+Style: Inter Bold 58 px, ink #111111, centred, gold #F0C33A marker on the lower half of the marked words (the title has
 no marker any more: gold appears only in the captions). One line, top 48 px below the video, kept inside every
 platform's safe zone (x 120-960, nothing below y 1440). Each phrase shows from its start until the next phrase starts
 (gaps over 0.6 s go blank). Video re-encoded H.264 CRF 17, audio copied. Needs ffmpeg and Pillow."""
@@ -12,7 +12,7 @@ import sys, json, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 here=os.path.dirname(os.path.abspath(__file__))
 FONT=os.path.join(here,'assets','Inter-Bold.otf')
-GOLD=(250,203,58,255); INK=(17,17,17,255)
+GOLD=(240,195,58,255); INK=(17,17,17,255)
 W,H=1080,1920; SAFE_L,SAFE_R,SAFE_BOTTOM=120,960,1440
 src,cj,out,sy,sh=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
 ph=sorted(json.load(open(cj))['phrases'],key=lambda p:p['start'])

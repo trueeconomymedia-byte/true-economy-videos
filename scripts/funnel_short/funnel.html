@@ -35,7 +35,7 @@ if(D.bg_image){document.getElementById('stage').style.background=`url(${D.bg_ima
  $('tex1').style.display='none';$('tex2').style.display='none';}
 else{$('tex1').src=D.tex1;$('tex2').src=D.tex2;}
 const MASKFADE=!!D.bg_image;   // textured paper image: fade the chart itself (no flat colour bands over the texture)
-const C={blue:'#3670D0',lblue:'#B3C9ED',red:'#D94437',lred:'#F2C4BC',gold:'#FACB3A',lgold:'#FBE3A0',dgold:'#E0A800',
+const C={blue:'#3670D0',lblue:'#B3CDEC',red:'#D94437',lred:'#F2C4BC',gold:'#F0C33A',lgold:'#FBE3A0',dgold:'#E0A800',
  teal:'#249972',lteal:'#B2DCCE',ink:'#161616',paper:'#F2EFE8'};
 const W=$('world'),DEFS=$('defs');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

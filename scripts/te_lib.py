@@ -23,9 +23,9 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.basePen import NullPen
 
 W, H = 948, 1300
-RED, BLUE, YEL = "#D94437", "#3670D0", "#FACB3A"           # True Economy red / blue / yellow (gold #FACB3A from the user's reference, 9 Nov)
+RED, BLUE, YEL = "#D94437", "#3670D0", "#F0C33A"           # True Economy red / blue / yellow (gold #F0C33A from the user's reference, 9 Nov)
 GREEN = "#249972"; GREEN_L = "#B2DCCE"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
-BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3C9ED", "#B3C9ED"
+BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3CDEC", "#B3CDEC"
 # EXPANDED PALETTE (user-approved 29 Nov 2026, for charts with many parts): the base colours above stay the base; these are tuned to sit on the paper.
 NAVY, PLUM, ORANGE, ROSE, OLIVE = "#22387F", "#84509F", "#E58A2E", "#D4688F", "#8A9A46"
 TAUPE, SAND, RED_L = "#A3978A", "#D9CFBF", "#EFA9A3"      # taupe/sand = "rest of world" / "other" (never a cool grey); RED_L = light red tint

@@ -511,3 +511,9 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 ## 2 Dec 2026 - NAVY is now #22387F (user: "let's update it to the new one"; was #27457F)
 - Changed in scripts/te_lib.py (NAVY), the one place it is set, so the four still chart series and any card that uses navy pick it
   up. Deeper and more purple-blue, so it separates better from the main blue #3670D0. Never write the old hex anywhere.
+
+## 2 Dec 2026 - PALETTE UPDATE, EVERYWHERE (user: "let's update these and remember these colors in the future")
+- The True Economy palette is now: medium blue #3670D0, light blue #B3CDEC (was #B3C9ED), red #D94437, green #249972,
+  gold #F0C33A (was #FACB3A), navy #22387F (was #27457F). Changed in every renderer and card script (te_lib.py, the card and
+  flow renderers, captions, clips, and the four animated series' HTML), so headline highlights, answer colours and charts all
+  use the same set. Never write the old hexes in new work. Stock Market Today keeps its own colours where it had them.

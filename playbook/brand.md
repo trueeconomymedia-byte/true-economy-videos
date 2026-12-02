@@ -9,7 +9,7 @@
 - Title: Charter bold serif, up to 92 px, two lines max, yellow marker (#EDE22E) behind the key word. Subtitle 24 px grey Inter Medium. Footer 30 px Inter Bold, one punchy takeaway sentence. Source line 15 px grey: "Source: <names> · <year/date>" with real middle dots. [29 Nov 2026: superseded: subtitle, footer and all labels are now Lora (textbook type), see feedback.md]
 
 ## Colours
-- True Economy red #D94437 (negative, loss, danger, "the highlight country/company"), blue #3670D0 (primary), light blue #B3C9ED, gold #FACB3A (marker, highlights, "net/keeps"), green #1FA35C (gains only), ink #111111, grey #5A554B (warm); no pale boxes.
+- True Economy red #D94437 (negative, loss, danger, "the highlight country/company"), blue #3670D0 (primary), light blue #B3CDEC, gold #F0C33A (marker, highlights, "net/keeps"), green #1FA35C (gains only), ink #111111, grey #5A554B (warm); no pale boxes.
 - Red must be the exact True Economy red, never orange-ish.
 
 ## Style (from the user's stated preferences)
@@ -58,7 +58,7 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 
 - Logo tab (8 Nov 2026): new "E" logo from scripts/assets/te_E.png, coloured/textured as the card paper; black tab ~RGB(23,22,21) warm with paper grain; light-from-above lighting on the card. Stock Market Today keeps its plain white look.
 
-- (9 Nov 2026) Headline = Lora Bold, marker band in gold #FACB3A (replaces all yellow), bar beside headline = black short / tall / none only. See feedback.md 2026-11-09.
+- (9 Nov 2026) Headline = Lora Bold, marker band in gold #F0C33A (replaces all yellow), bar beside headline = black short / tall / none only. See feedback.md 2026-11-09.
 
 - (9 Nov 2026) Paper brightness +6%: BASE paper colour is now (251,248,241) = #FBF8F1 (same warm hue, brighter; was #EDEAE3). Set in scripts/te_paper.py.
 
