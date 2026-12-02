@@ -41,6 +41,10 @@ def main():
         im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))
         print(f"STILL ok 1080x1350 {out}"); return
     rgb = np.asarray(im, np.float32); bg = np.median(rgb.reshape(-1, 3)[:: 97], 0)
+    cs = max(8, W // 20)
+    if float(rgb[4:cs, 4:cs].std(axis=(0, 1)).max()) > 2.0:          # TEXTURED PAPER (old look, TE_SOLID=0): no clean content edge, so the border rule
+        im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))   # cannot work -> plain centre crop (2 Dec 2026)
+        print(f"STILL ok 1080x1350 {out}"); return
     mask = np.abs(rgb - bg).max(2) > 24
     rows = np.where(mask.mean(1) > 0.0004)[0]; cols = np.where(mask.mean(0) > 0.0004)[0]
     if rows.size == 0: print("OUTSIDE no content found: post the video as a reel"); sys.exit(3)
