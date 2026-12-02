@@ -482,3 +482,6 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
   Everything else in the 1 Dec picture rule is unchanged (host next to the video, alt text, Instagram type post, Facebook type post).
 - QA adds: logo present bottom right, black, not touching the footer text; in the video it sits left of the TikTok button column (card x <= 872); headline is a statement with one full-height gold highlight; no bar beside the headline; no gridlines/value axis on value-labelled bar charts.
 - how_company (make_flow.py) has its own title code and is NOT changed by this entry yet; keep it as it is until the user asks.
+
+## 2 Dec 2026 - STILL AREA CHARTS STRETCHED TO THE TITLE AND LOGO MARGINS (user, on the nuclear long-view card: "the chart needs stretching out to match the margin of the title and logo")
+- Shares-type cards (worldshares, longview) used a fixed plot width (x 78-832) that left empty space on both sides. still_chart.py now sizes the plot from its labels: left share labels start at x 0 (the title's left edge), the stacked right-hand labels end at x 948 (the logo's right edge). Built in, nothing to set. Rule: stills.md "Card style v2" > STRETCHED.

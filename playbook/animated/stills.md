@@ -87,6 +87,10 @@ Built into still_chart.py; never work around it.
 - CENTRED CHART (user, 1 Dec 2026: "too much space to the left, can it be centred"): the axis numbers start at the card's left
   edge (in line with the title and footer) and the chart fills the width to the right edge; no empty left margin. Built into
   still_chart.py for One vs the rest; QA every still card for an empty margin on either side.
+- STRETCHED TO THE TITLE AND LOGO MARGINS (user, 2 Dec 2026, on the nuclear long-view card: "the chart needs stretching out to
+  match the margin of the title and logo"): area charts (worldshares, longview) put the left share labels at the title's left edge
+  (x 0) and end the right-hand labels at the logo's right edge (x 948); the plot fills everything between. Built into still_chart.py
+  shares(); QA: chart block lines up with the title on the left and the logo on the right.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

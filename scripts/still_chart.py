@@ -311,7 +311,12 @@ def shares(d, c):
     peak = max(sum(M[i][k] for i in range(len(S))) for k in range(n)); full = 100 if not partial else min(100, math.ceil(peak / 5) * 5)
     ev = d.get("events") or []; notes = d.get("notes") or []
     if len(ev) > 4 or len(notes) > 2: fail("at most 4 events and 2 notes")
-    cols = colours(S); T, B = c.top, c.bottom; AX, R = 78, 832; top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
+    cols = colours(S); T, B = c.top, c.bottom
+    # CHART STRETCHED TO THE TITLE/LOGO MARGINS (user, 2 Dec 2026: "the chart needs stretching out to match the margin of the title and logo"):
+    # the left share labels start at x 0 (in line with the title) and the right-hand labels end at x 948 (the logo's right edge); the plot fills the rest.
+    lw_ = max([width("sb", f"{M[i][0]:.0f}%", 21) for i in range(len(S)) if M[i][0] >= 2.0] or [0])
+    rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), width("m", S[i].get("short") or S[i]["name"], 18)) for i in range(len(S)) if M[i][-1] >= 2.0] or [0])
+    AX = (math.ceil(lw_) + 14) if lw_ else 0; R = 948 - ((math.ceil(rw_) + 14) if rw_ else 0); top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
     X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / full; cum = [0.0] * n; ends = []
     with c.group("body"):
         for i, s in enumerate(S):
