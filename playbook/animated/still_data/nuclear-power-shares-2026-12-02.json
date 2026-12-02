@@ -488,7 +488,7 @@
   },
   {
    "name": "Russia",
-   "short": "USSR/Russia",
+   "short": "USSR/\nRussia",
    "values": [
     7.28,
     5.99,
@@ -555,7 +555,7 @@
   },
   {
    "name": "United Kingdom",
-   "short": "UK",
+   "short": "Britain",
    "values": [
     59.26,
     58.71,
@@ -635,18 +635,5 @@
    "label": "Fukushima"
   }
  ],
- "notes": [
-  {
-   "year": 1966,
-   "share": 72,
-   "text": "Britain",
-   "colour": "white"
-  },
-  {
-   "year": 1993,
-   "share": 44.1,
-   "text": "Germany",
-   "colour": "ink"
-  }
- ]
+ "notes": []
 }

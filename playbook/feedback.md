@@ -494,3 +494,6 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 
 ## 2 Dec 2026 (17:00 card) - LONG VIEW: MORE GIANTS, EQUAL-SPACED YEARS, EVENT LABELS HIGHER (user: "Rest should only be for unknown or small contributors"; "the time line labels should go a bit higher"; "the bottom axis could do with some years in an equal spacing")
 - Add every big player (max 8 layers) so Rest holds only small producers; name thin layers with an inside note. Year axis = round years at equal steps, centred with ticks (all still charts). Event labels lifted clear of the dotted line on partial charts. Rule: stills.md > LONG VIEW PLAYERS + AXIS + EVENT LABELS.
+
+## 2 Dec 2026 (17:00 card, later) - LONG VIEW RIGHT AXIS LABELS EVERY PLAYER (user: "Make labels smaller if needed and put /Russia underneath USSR and make the chart wider; for Germany do a small line pointing and add it to the right axis, same with Britain")
+- Built into still_chart.py for partial charts: every layer labelled on the right in smaller type, thin layers with a leader line, wrapped names, wider plot. Rule: stills.md > RIGHT AXIS.
