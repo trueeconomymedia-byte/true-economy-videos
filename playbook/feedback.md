@@ -488,3 +488,6 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 
 ## 2 Dec 2026 - LONG VIEW GETS A "REST" LABEL ON THE RIGHT (user, on the nuclear card: "it needs something that says Rest so that chart isn't misleading")
 - No rest layer is drawn (29 Nov rule stands); still_chart.py now labels the empty space above the layers on the right with the remaining share in grey ("37%" / "Rest"). Automatic for every "partial" chart. Rule: stills.md > REST LABEL.
+
+## 2 Dec 2026 (later) - LONG VIEW: DOTTED 100% LINE + REST ON BOTH SIDES (user: "With a dotted line? And also on the left axis")
+- Partial (longview) charts now always run to 100%; a grey dotted line marks the world total and grey "<x>% / Rest" labels sit in the gap under it on the left (first year) and right (last year). Replaces the right-only Rest label above. Rule: stills.md > REST LABELS + DOTTED 100% LINE.

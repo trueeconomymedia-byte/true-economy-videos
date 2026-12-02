@@ -91,10 +91,11 @@ Built into still_chart.py; never work around it.
   match the margin of the title and logo"): area charts (worldshares, longview) put the left share labels at the title's left edge
   (x 0) and end the right-hand labels at the logo's right edge (x 948); the plot fills everything between. Built into still_chart.py
   shares(); QA: chart block lines up with the title on the left and the logo on the right.
-- REST LABEL ON THE LONG VIEW (user, 2 Dec 2026: "on the right hand side it needs something that says Rest so that chart isn't
-  misleading"): longview keeps NO rest layer, but the empty paper above the layers gets a grey right-hand label "<100 - named
-  players>%" / "Rest" in the label column, centred in that gap. Built into still_chart.py (partial charts); QA: present, grey,
-  number = 100 minus the named players' last-year total, not colliding with the top player's label.
+- REST LABELS + DOTTED 100% LINE ON THE LONG VIEW (user, 2 Dec 2026: "it needs something that says Rest so that chart isn't
+  misleading", then "with a dotted line? And also on the left axis"): longview keeps NO rest layer, but the chart now always runs to
+  100%, a grey dotted line marks 100% (the world total), and the empty paper between the layers and that line gets a grey label
+  "<100 - named players>%" / "Rest" on BOTH sides (first year on the left, last year on the right). Built into still_chart.py
+  (partial charts); QA: dotted line present, both Rest numbers = 100 minus the named players' total that year, no collisions.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
