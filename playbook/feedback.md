@@ -485,3 +485,6 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
 
 ## 2 Dec 2026 - STILL AREA CHARTS STRETCHED TO THE TITLE AND LOGO MARGINS (user, on the nuclear long-view card: "the chart needs stretching out to match the margin of the title and logo")
 - Shares-type cards (worldshares, longview) used a fixed plot width (x 78-832) that left empty space on both sides. still_chart.py now sizes the plot from its labels: left share labels start at x 0 (the title's left edge), the stacked right-hand labels end at x 948 (the logo's right edge). Built in, nothing to set. Rule: stills.md "Card style v2" > STRETCHED.
+
+## 2 Dec 2026 - LONG VIEW GETS A "REST" LABEL ON THE RIGHT (user, on the nuclear card: "it needs something that says Rest so that chart isn't misleading")
+- No rest layer is drawn (29 Nov rule stands); still_chart.py now labels the empty space above the layers on the right with the remaining share in grey ("37%" / "Rest"). Automatic for every "partial" chart. Rule: stills.md > REST LABEL.

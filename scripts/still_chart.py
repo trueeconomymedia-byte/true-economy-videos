@@ -315,7 +315,7 @@ def shares(d, c):
     # CHART STRETCHED TO THE TITLE/LOGO MARGINS (user, 2 Dec 2026: "the chart needs stretching out to match the margin of the title and logo"):
     # the left share labels start at x 0 (in line with the title) and the right-hand labels end at x 948 (the logo's right edge); the plot fills the rest.
     lw_ = max([width("sb", f"{M[i][0]:.0f}%", 21) for i in range(len(S)) if M[i][0] >= 2.0] or [0])
-    rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), width("m", S[i].get("short") or S[i]["name"], 18)) for i in range(len(S)) if M[i][-1] >= 2.0] or [0])
+    rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), width("m", S[i].get("short") or S[i]["name"], 18)) for i in range(len(S)) if M[i][-1] >= 2.0] or [0] + ([width("m", "Rest", 18)] if partial else []))
     AX = (math.ceil(lw_) + 14) if lw_ else 0; R = 948 - ((math.ceil(rw_) + 14) if rw_ else 0); top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
     X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / full; cum = [0.0] * n; ends = []
     with c.group("body"):
@@ -342,8 +342,13 @@ def shares(d, c):
     with c.group("labels"):
         for side, anc, xx in ((0, "r", AX - 14), (-1, "l", R + 14)):
             vis = [(i, e[1 + (side == -1)]) for i, e in zip(range(len(S)), ends) if M[i][side] >= 2.0]
+            rest_ = 100 - cum[-1]
+            if partial and side == -1 and rest_ >= 2.0:                    # REST LABEL (user, 2 Dec 2026: "something that says Rest so the chart isn't misleading"):
+                vis.append((-1, (top + base - cum[-1] * sc) / 2))         # the long view has no rest layer, so the empty paper above the layers is labelled
             ys = spread([y for _, y in vis], 31 if side == 0 else 46)      # right side: stacked two-line labels (user, 1 Dec 2026), so the chart can be wider
             for (i, _), ym in zip(vis, ys):
+                if i == -1:
+                    c.text(xx, ym - 2, f"{rest_:.0f}%", 21, GREY, "sb"); c.text(xx, ym + 18, "Rest", 18, GREY, "m"); continue
                 txt = f"{M[i][side]:.0f}%"
                 if side == 0: c.text(xx, ym + 7, txt, 21, INK, "sb", anc)
                 else:                                                      # share on top, name under it
