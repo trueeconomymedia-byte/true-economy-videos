@@ -224,7 +224,11 @@ def real_series(years, series, d):
 def xlabels(c, years, X, base, n=4):
     y0, y1 = years[0], years[-1]; span = y1 - y0
     step = next(s for s in (5, 10, 20, 25, 50, 100) if span / s <= n + 1.5)
-    ticks = [y0] + [y for y in range((y0 // step + 1) * step, y1, step) if y - y0 >= step * 0.6 and y1 - y >= step * 0.6] + [y1]
+    step = next(s for s in (5, 10, 20, 25, 50, 100) if span / s <= 7)    # EQUAL SPACING (user, 2 Dec 2026: "the bottom axis could do with some years in an equal spacing"):
+    ticks = list(range(-(-y0 // step) * step, y1 + 1, step))              # round years (1970, 1980 ...) at equal steps, each centred under its own point
+    for y in ticks: c.line(X(y), base, X(y), base + 8, INK, 2)
+    for y in ticks: c.text(X(y), base + 36, str(y), 20, GREY, "m", "m")
+    return
     for y in ticks: c.text(X(y), base + 34, str(y), 20, GREY, "m", "l" if y == y0 else ("r" if y == y1 else "m"))
 
 def one_vs_rest(d, c):
