@@ -316,7 +316,7 @@ def shares(d, c):
     # the left share labels start at x 0 (in line with the title) and the right-hand labels end at x 948 (the logo's right edge); the plot fills the rest.
     lw_ = max([width("sb", f"{M[i][0]:.0f}%", 21) for i in range(len(S)) if M[i][0] >= 2.0] + ([width("m", "Rest", 18), width("sb", "00%", 21)] if partial else []) or [0])
     rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), width("m", S[i].get("short") or S[i]["name"], 18)) for i in range(len(S)) if M[i][-1] >= 2.0] or [0] + ([width("m", "Rest", 18)] if partial else []))
-    AX = (math.ceil(lw_) + 14) if lw_ else 0; R = 948 - ((math.ceil(rw_) + 14) if rw_ else 0); top, base = T + (12 + 48 * min(len(ev), 3) if ev else 10), B - 70
+    AX = (math.ceil(lw_) + 14) if lw_ else 0; R = 948 - ((math.ceil(rw_) + 14) if rw_ else 0); top, base = T + (12 + 48 * min(len(ev), 3) + (26 if partial else 0) if ev else 10), B - 70
     X = lambda y: AX + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (R - AX); sc = (base - top) / full; cum = [0.0] * n; ends = []
     with c.group("body"):
         for i, s in enumerate(S):
@@ -332,8 +332,9 @@ def shares(d, c):
             ex = X(e["year"]); hw = max(width("m", e["label"], 18), width("sb", str(e["year"]), 18)) / 2 + 8
             cx = min(max(ex, AX + hw), 948 - hw)                           # label CENTRED over its own line (user, 1 Dec 2026), kept inside the card
             row = next(r_ for r_ in range(3) if all(abs(cx - ox) >= hw + ow for ox, ow in rows_[r_])); rows_[row].append((cx, hw)); up = 48 * row
-            c.line(ex, top - 6 - up, ex, base, INK, 1.6)
-            c.text(cx, top - 33 - up, str(e["year"]), 18, INK, "sb", "m"); c.text(cx, top - 13 - up, e["label"], 18, INK, "m", "m")
+            lift = 26 if partial else 0                                    # partial charts: labels sit clear of the dotted 100% line (user, 2 Dec 2026: "the time line labels should go a bit higher")
+            c.line(ex, top - 6 - up - lift, ex, base, INK, 1.6)
+            c.text(cx, top - 33 - up - lift, str(e["year"]), 18, INK, "sb", "m"); c.text(cx, top - 13 - up - lift, e["label"], 18, INK, "m", "m")
     def spread(ys, gap=31):                                              # keep side labels from colliding: push neighbours apart, top to bottom
         o = sorted(range(len(ys)), key=lambda k: ys[k]); out = ys[:]
         for a, b in zip(o, o[1:]):
