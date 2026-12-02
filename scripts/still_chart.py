@@ -358,7 +358,8 @@ def shares(d, c):
                 for i in range(len(S)):
                     nm = (S[i].get("short") or S[i]["name"]).split("\n"); lo, hi = BND[i]
                     ty = next((k for k in range(n - 1, -1, -1) if M[i][k] >= 0.5), n - 1) if M[i][-1] < 2.0 else n - 1
-                    lab.append([base - (lo[ty] + hi[ty]) / 2 * sc, 22 + 18 * len(nm), f"{M[i][-1]:.0f}%", nm, INK, (X(yrs[ty]), base - (lo[ty] + hi[ty]) / 2 * sc) if M[i][-1] < 2.0 else None])
+                    v_ = M[i][-1]; vt = f"{v_:.1f}%" if 0.05 <= v_ < 2.0 else f"{v_:.0f}%"   # under 2%: one decimal so a small share reads as given (user, 2 Dec 2026: Britain 1.4%, not 1%)
+                    lab.append([base - (lo[ty] + hi[ty]) / 2 * sc, 22 + 18 * len(nm), vt, nm, INK, (X(yrs[ty]), base - (lo[ty] + hi[ty]) / 2 * sc) if M[i][-1] < 2.0 else None])
                 if rest_ >= 2.0: lab.append([(top + base - cum[-1] * sc) / 2, 40, f"{rest_:.0f}%", ["Rest"], GREY, None])
                 lab.sort(key=lambda q: q[0]); out = [q[0] for q in lab]
                 for a in range(1, len(lab)):
