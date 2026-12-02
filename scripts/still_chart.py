@@ -359,8 +359,8 @@ def shares(d, c):
                     nm = (S[i].get("short") or S[i]["name"]).split("\n"); lo, hi = BND[i]
                     ty = next((k for k in range(n - 1, -1, -1) if M[i][k] >= 0.5), n - 1) if M[i][-1] < 2.0 else n - 1
                     v_ = M[i][-1]; vt = f"{v_:.1f}%" if 0.05 <= v_ < 2.0 else f"{v_:.0f}%"   # under 2%: one decimal so a small share reads as given (user, 2 Dec 2026: Britain 1.4%, not 1%)
-                    lab.append([base - (lo[ty] + hi[ty]) / 2 * sc, 22 + 18 * len(nm), vt, nm, INK, (X(yrs[ty]), base - (lo[ty] + hi[ty]) / 2 * sc) if M[i][-1] < 2.0 else None])
-                if rest_ >= 2.0: lab.append([(top + base - cum[-1] * sc) / 2, 40, f"{rest_:.0f}%", ["Rest"], GREY, None])
+                    lab.append([base - (lo[ty] + hi[ty]) / 2 * sc, 22 + 18 * len(nm), vt, nm, INK, (X(yrs[ty]), base - (lo[ty] + hi[ty]) / 2 * sc), M[i][-1] < 2.0, (hi[-1] - lo[-1]) * sc / 2])
+                if rest_ >= 2.0: lab.append([(top + base - cum[-1] * sc) / 2, 40, f"{rest_:.0f}%", ["Rest"], GREY, None, False, 0])
                 lab.sort(key=lambda q: q[0]); out = [q[0] for q in lab]
                 for a in range(1, len(lab)):
                     need = (lab[a - 1][1] + lab[a][1]) / 2 + 8
@@ -370,7 +370,8 @@ def shares(d, c):
                     y0_ = ym - q[1] / 2
                     c.text(xx, y0_ + 17, q[2], 19, q[4], "sb")
                     for j, ln in enumerate(q[3]): c.text(xx, y0_ + 36 + 18 * j, ln, 16, q[4], "m")
-                    if q[5]: c.line(q[5][0] + 2, q[5][1], xx - 5, y0_ + 11, INK, 1.4)
+                    if q[5] and (q[6] or abs((y0_ + 11) - q[5][1]) > max(q[7], 6)):   # leader line for thin layers AND any label pushed off its own layer (user, 2 Dec 2026: "Japan needs an arrow")
+                        c.line(q[5][0] + 2, q[5][1], xx - 5, y0_ + 11, INK, 1.4)
                 continue
             ys = spread([y for _, y in vis], 31 if side == 0 else 46)      # right side: stacked two-line labels (user, 1 Dec 2026), so the chart can be wider
             for (i, _), ym in zip(vis, ys):

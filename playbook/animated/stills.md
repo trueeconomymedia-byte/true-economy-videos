@@ -106,7 +106,8 @@ Built into still_chart.py; never work around it.
   finished layer (e.g. Germany 0%, Britain 1%) gets a small ink leader line from its last visible point to its label; long names wrap
   with "\n" in "short" (e.g. "USSR/\nRussia"); the plot widens to the narrower label column. Keep an inside name note where a
   layer is big early on (e.g. "Britain" in its 1960s block) AS WELL AS its right label (user, 2 Dec 2026). Right labels under 2%
-  show one decimal (Britain 1.4%, not 1%); exactly 0 stays "0%" (built in).
+  show one decimal (Britain 1.4%, not 1%); exactly 0 stays "0%" (built in). A leader line is also drawn for ANY label pushed away
+  from its own layer (e.g. Japan 3%) so every label clearly points at its colour (built in).
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
