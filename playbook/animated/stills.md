@@ -104,7 +104,8 @@ Built into still_chart.py; never work around it.
   charts sit higher, clear of the dotted 100% line (built in). Pick colours by meaning by hand when the builder clashes.
   RIGHT AXIS (user, 2 Dec 2026): EVERY player has a right-hand label (smaller type: share 19, name 16), even under 2%; a thin or
   finished layer (e.g. Germany 0%, Britain 1%) gets a small ink leader line from its last visible point to its label; long names wrap
-  with "\n" in "short" (e.g. "USSR/\nRussia"); the plot widens to the narrower label column. No inside notes needed for names.
+  with "\n" in "short" (e.g. "USSR/\nRussia"); the plot widens to the narrower label column. Keep an inside name note where a
+  layer is big early on (e.g. "Britain" in its 1960s block) AS WELL AS its right label (user, 2 Dec 2026).
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

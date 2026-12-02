@@ -635,5 +635,12 @@
    "label": "Fukushima"
   }
  ],
- "notes": []
+ "notes": [
+  {
+   "year": 1966,
+   "share": 72,
+   "text": "Britain",
+   "colour": "white"
+  }
+ ]
 }
