@@ -319,7 +319,7 @@ def shares(d, c):
     # CHART STRETCHED TO THE TITLE/LOGO MARGINS (user, 2 Dec 2026: "the chart needs stretching out to match the margin of the title and logo"):
     # the left share labels start at x 0 (in line with the title) and the right-hand labels end at x 948 (the logo's right edge); the plot fills the rest.
     lw_ = max([width("sb", f"{M[i][0]:.0f}%", 21) for i in range(len(S)) if M[i][0] >= 2.0] + ([width("m", "Rest", 18), width("sb", "00%", 21)] if partial else []) or [0])
-    rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), width("m", S[i].get("short") or S[i]["name"], 18)) for i in range(len(S)) if M[i][-1] >= 2.0] or [0] + ([width("m", "Rest", 18)] if partial else []))
+    rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 21), *[width("m", ln, 18) for ln in (S[i].get("short") or S[i]["name"]).split("\n")]) for i in range(len(S)) if M[i][-1] >= 2.0] or [0] + ([width("m", "Rest", 18)] if partial else []))   # names may wrap with "\n" in "short" so the chart can be wider (user, 3 Dec 2026)
     if partial:                                      # long view (user, 2 Dec 2026): EVERY player gets a right label, smaller type, names may wrap ("USSR/\nRussia")
         rw_ = max([max(width("sb", f"{M[i][-1]:.0f}%", 19), *[width("m", ln, 16) for ln in (S[i].get("short") or S[i]["name"]).split("\n")]) for i in range(len(S))] + [width("m", "Rest", 16), width("sb", "00%", 19)])
     AX = (math.ceil(lw_) + 14) if lw_ else 0; R = 948 - ((math.ceil(rw_) + (26 if partial else 14)) if rw_ else 0); top, base = T + (12 + 48 * min(len(ev), 3) + (26 if partial else 0) if ev else 10), B - 70
@@ -373,7 +373,8 @@ def shares(d, c):
                     if q[5] and (q[6] or abs((y0_ + 11) - q[5][1]) > max(q[7], 6)):   # leader line for thin layers AND any label pushed off its own layer (user, 2 Dec 2026: "Japan needs an arrow")
                         c.line(q[5][0] + 2, q[5][1], xx - 5, y0_ + 11, INK, 1.4)
                 continue
-            ys = spread([y for _, y in vis], 31 if side == 0 else 46)      # right side: stacked two-line labels (user, 1 Dec 2026), so the chart can be wider
+            xl = max([len((S[i].get("short") or S[i]["name"]).split("\n")) - 1 for i, _ in vis if i >= 0] or [0]) if side == -1 else 0
+            ys = spread([y for _, y in vis], 31 if side == 0 else 46 + 20 * xl)      # right side: stacked two-line labels (user, 1 Dec 2026), so the chart can be wider; wrapped names (3 Dec 2026) get one more line each
             for (i, _), ym in zip(vis, ys):
                 if i == -1:
                     if side == 0: c.text(xx, ym - 2, f"{rest_:.0f}%", 21, GREY, "sb", anc); c.text(xx, ym + 18, "Rest", 18, GREY, "m", anc)
@@ -382,8 +383,9 @@ def shares(d, c):
                 txt = f"{M[i][side]:.0f}%"
                 if side == 0: c.text(xx, ym + 7, txt, 21, INK, "sb", anc)
                 else:                                                      # share on top, name under it
-                    nm = S[i].get("short") or S[i]["name"]
-                    c.text(xx, ym - 2, txt, 21, INK, "sb"); c.text(xx, ym + 18, nm, fit("m", nm, 18, 948 - xx), INK, "m")
+                    nl = (S[i].get("short") or S[i]["name"]).split("\n"); y0 = ym - 10 * (len(nl) - 1)
+                    c.text(xx, y0 - 2, txt, 21, INK, "sb")
+                    for j, nm in enumerate(nl): c.text(xx, y0 + 18 + 20 * j, nm, fit("m", nm, 18, 948 - xx), INK, "m")
         if not ev:
             c.text(AX - 14, top - 14, str(yrs[0]), 20, GREY, "m", "r"); c.text(R + 14, top - 14, str(yrs[-1]), 20, GREY, "m", "l")
         for nt in notes:

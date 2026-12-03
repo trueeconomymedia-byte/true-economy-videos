@@ -109,6 +109,11 @@ Built into still_chart.py; never work around it.
   show one decimal (Britain 1.4%, not 1%); exactly 0 stays "0%" (built in). A leader line is also drawn for ANY label pushed away
   from its own layer (e.g. Japan 3%) so every label clearly points at its colour (built in).
 
+- STACKED RIGHT-HAND NAMES ON EVERY AREA CHART (user, 3 Dec 2026, on the gas-by-region card: "Central America and North America text can
+  be stacked so that the chart can be made wider"; user approved the builder change): long names wrap with "\n" in "short" on full-share
+  charts too (e.g. "North\nAmerica", "S. & Central\nAmerica"); the label column is sized by its longest LINE, so the plot widens. Built
+  into still_chart.py shares(). Wrap any right-hand name of two or more words that is wider than the share above it.
+
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
   `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`. Use it if "score" in loop.json is

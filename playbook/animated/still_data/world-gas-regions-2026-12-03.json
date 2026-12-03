@@ -60,7 +60,7 @@
  "series": [
   {
    "name": "North America",
-   "short": "North America",
+   "short": "North\nAmerica",
    "values": [
     33.89,
     31.87,
@@ -107,7 +107,7 @@
   },
   {
    "name": "S. & Central America",
-   "short": "S. & Central America",
+   "short": "S. & Central\nAmerica",
    "values": [
     2.89,
     3.05,
@@ -201,7 +201,7 @@
   },
   {
    "name": "Russia & CIS",
-   "short": "Russia & CIS",
+   "short": "Russia\n& CIS",
    "values": [
     33.8,
     35.49,
@@ -248,7 +248,7 @@
   },
   {
    "name": "Middle East",
-   "short": "Middle East",
+   "short": "Middle\nEast",
    "values": [
     3.5,
     4.08,
@@ -342,7 +342,7 @@
   },
   {
    "name": "Asia Pacific",
-   "short": "Asia Pacific",
+   "short": "Asia\nPacific",
    "values": [
     6.52,
     7.01,
