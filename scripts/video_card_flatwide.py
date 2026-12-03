@@ -89,7 +89,7 @@ def chart_state(t):
     if RIB_MASK is not None:                                                         # clip every streak to the ribbons (user 3 Dec)
         lay_s.putalpha(ImageChops.multiply(lay_s.getchannel("A"), RIB_MASK))
         if BEHIND: lay_red.putalpha(ImageChops.multiply(lay_red.getchannel("A"), RIB_MASK))
-    lay = Image.alpha_composite(lay, lay_s)
+    lay = Image.alpha_composite(lay, lay_s); d = ImageDraw.Draw(lay)   # FIX 3 Dec: re-bind drawer to the new layer
     for (dx_, dy_, dr_, drgb, dph, damp) in anim.get("dots", []):                   # twinkling dots: a soft white ripple travels across the dot grid, one pass per loop (periodic, so first frame = last frame)
         kk = 0.5 - 0.5 * math.cos(2 * math.pi * 8 * ((t / DUR + dph) % 1.0)); kk = kk ** 1.2
         if kk > 0.01: d.ellipse([(dx_ - dr_) * 2, (dy_ - dr_) * 2, (dx_ + dr_) * 2, (dy_ + dr_) * 2], fill=tuple(drgb) + (int(255 * damp * kk),))
