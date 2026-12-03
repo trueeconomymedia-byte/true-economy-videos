@@ -113,6 +113,10 @@ Built into still_chart.py; never work around it.
   be stacked so that the chart can be made wider"; user approved the builder change): long names wrap with "\n" in "short" on full-share
   charts too (e.g. "North\nAmerica", "S. & Central\nAmerica"); the label column is sized by its longest LINE, so the plot widens. Built
   into still_chart.py shares(). Wrap any right-hand name of two or more words that is wider than the share above it.
+- LABELS LEVEL WITH THEIR OWN LAYER (user, 3 Dec 2026: Europe / S. & Central America labels had slid down onto the blue layer, "shift
+  these up so it's clear"): crowded right-hand labels are spread evenly around their layers' centre (not only pushed downwards), and a
+  wrapped label is lifted so its share and first name line sit on its layer. Built into still_chart.py; QA: each share number sits
+  level with its own colour, never over the layer below.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:

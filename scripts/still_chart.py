@@ -341,10 +341,19 @@ def shares(d, c):
             lift = 26 if partial else 0                                    # partial charts: labels sit clear of the dotted 100% line (user, 2 Dec 2026: "the time line labels should go a bit higher")
             c.line(ex, top - 6 - up - lift, ex, base, INK, 1.6)
             c.text(cx, top - 33 - up - lift, str(e["year"]), 18, INK, "sb", "m"); c.text(cx, top - 13 - up - lift, e["label"], 18, INK, "m", "m")
-    def spread(ys, gap=31):                                              # keep side labels from colliding: push neighbours apart, top to bottom
-        o = sorted(range(len(ys)), key=lambda k: ys[k]); out = ys[:]
-        for a, b in zip(o, o[1:]):
-            if out[b] - out[a] < gap: out[b] = out[a] + gap
+    def spread(ys, gap=31):                                              # keep side labels from colliding: a crowded group is spread EVENLY around its layers' centre
+        o = sorted(range(len(ys)), key=lambda k: ys[k]); bl = []          # (user, 3 Dec 2026: labels were pushed down onto the layer below, "shift these up so it's clear")
+        for k in o:
+            bl.append([k])
+            while len(bl) > 1:
+                a_, b_ = bl[-2], bl[-1]
+                pa = sum(ys[q] for q in a_) / len(a_) - (len(a_) - 1) * gap / 2; pb = sum(ys[q] for q in b_) / len(b_) - (len(b_) - 1) * gap / 2
+                if pb - (pa + (len(a_) - 1) * gap) < gap: bl[-2:] = [a_ + b_]
+                else: break
+        out = ys[:]
+        for b_ in bl:
+            p0 = sum(ys[q] for q in b_) / len(b_) - (len(b_) - 1) * gap / 2
+            for j, q in enumerate(b_): out[q] = p0 + j * gap
         over = max(0, max(out) - (base - 6))
         return [y - over for y in out]
     with c.group("labels"):
@@ -383,7 +392,7 @@ def shares(d, c):
                 txt = f"{M[i][side]:.0f}%"
                 if side == 0: c.text(xx, ym + 7, txt, 21, INK, "sb", anc)
                 else:                                                      # share on top, name under it
-                    nl = (S[i].get("short") or S[i]["name"]).split("\n"); y0 = ym - 10 * (len(nl) - 1)
+                    nl = (S[i].get("short") or S[i]["name"]).split("\n"); y0 = ym - 20 * (len(nl) - 1)
                     c.text(xx, y0 - 2, txt, 21, INK, "sb")
                     for j, nm in enumerate(nl): c.text(xx, y0 + 18 + 20 * j, nm, fit("m", nm, 18, 948 - xx), INK, "m")
         if not ev:
