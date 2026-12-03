@@ -517,3 +517,8 @@ Reference: videos/us_vs_uk-us-vs-uk-tax-final-2026-12-02.mp4 (+ -ig.jpg / -fb.jp
   gold #F0C33A (was #FACB3A), navy #22387F (was #27457F). Changed in every renderer and card script (te_lib.py, the card and
   flow renderers, captions, clips, and the four animated series' HTML), so headline highlights, answer colours and charts all
   use the same set. Never write the old hexes in new work. Stock Market Today keeps its own colours where it had them.
+
+## 3 Dec 2026 - FLOW STREAKS STAY INSIDE THEIR RIBBONS (user, on the Buffett vs S&P 500 wave card: "make sure none of the little flow things go outside the charts")
+- video_card_flat.py and video_card_flatwide.py now clip every money streak ("flow" and "vflow") to the union of the ribbon shapes, eroded 1 px, so no streak can spill past a ribbon edge (thin ribbons, steep curves, the 8 px stroke, the final soft blur). Built in, nothing to set; fb_solid.py uses the same renderer.
+- QA for any card with streaks: take 5-6 frames, mark the pixels that change between them, and check none sit outside the ribbons (thin ribbons and the steep curved edges especially).
+- Also 3 Dec (user): for a two-way growth comparison (Berkshire vs S&P 500) the user asked for the wave ribbon style with just two ribbons (reference videos/trend-buffett-berkshire-wave-2026-12-03.mp4, approved "Nice"); a two-bar card with one sliver bar was "a poor visual".

@@ -6,7 +6,7 @@ Animations (ribbon streaks, pulses, chevrons, sweep) work exactly as in video_ca
 env: LOOP_LEN, AUDIO, SEED as before. The previous look (banner + torn paper + topic background) is scripts/video_card_legacy.py."""
 import sys, re, subprocess, math, random, os, json
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import ImageChops, Image, ImageDraw, ImageFilter
 SVG, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 2160, 3840, 30
 DUR = round(float(os.environ.get("LOOP_LEN", 10)) * FPS) / FPS
@@ -56,6 +56,20 @@ for (ys, xs0, xs1, yd, xd0, xd1, col) in anim.get("vflow", []):          # VERTI
         parts.append((ys, xs0, xs1, yd, xd0, xd1, (i + rng.random() * 0.8) / n, rng.random(), cyc, PCOL.get(col, (54, 112, 208)), True))
 BEHIND = bool(anim.get("red_behind"))     # red ribbon sits BEHIND the other ribbons: its flow bits are hidden wherever a non-red ribbon covers it (user 13 Nov)
 FRONT_MASK = None
+# RIBBON CLIP (user, 3 Dec 2026: "make sure none of the little flow things go outside the charts"): every streak is clipped to the
+# union of the ribbon shapes, so no streak can spill past a ribbon edge (thin ribbons, steep curves, the 8 px line width).
+RIB_MASK = None
+if anim.get("flow") or anim.get("vflow"):
+    RIB_MASK = Image.new("L", (1896, 2600), 0); _rm = ImageDraw.Draw(RIB_MASK)
+    for _key in ("flow", "vflow"):
+        for (xs, ys0, ys1, xd, yd0, yd1, col) in anim.get(_key, []):
+            xm = (xs + xd) / 2; qs = [i / 120 for i in range(121)]
+            top = [((xs*(1-q)**3 + 3*xm*(1-q)**2*q + 3*xm*(1-q)*q*q + xd*q**3) * 2, (ys0*((1-q)**3 + 3*(1-q)**2*q) + yd0*(3*(1-q)*q*q + q**3)) * 2) for q in qs]
+            bot = [((xs*(1-q)**3 + 3*xm*(1-q)**2*q + 3*xm*(1-q)*q*q + xd*q**3) * 2, (ys1*((1-q)**3 + 3*(1-q)**2*q) + yd1*(3*(1-q)*q*q + q**3)) * 2) for q in qs]
+            poly = top + bot[::-1]
+            if _key == "vflow": poly = [(y_, x_) for (x_, y_) in poly]
+            _rm.polygon(poly, fill=255)
+    RIB_MASK = RIB_MASK.filter(ImageFilter.MinFilter(3))       # 1 px inside the edge, so the final soft blur stays inside too
 if BEHIND:
     FRONT_MASK = Image.new("L", (1896, 2600), 0); _md = ImageDraw.Draw(FRONT_MASK)
     for (xs, ys0, ys1, xd, yd0, yd1, col) in anim.get("flow", []):
@@ -70,6 +84,7 @@ def chart_state(t):
     img = chart_static.copy()
     lay = Image.new("RGBA", (1896, 2600), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     lay_red = Image.new("RGBA", (1896, 2600), (0, 0, 0, 0)) if BEHIND else None; d_red = ImageDraw.Draw(lay_red) if BEHIND else None
+    lay_s = Image.new("RGBA", (1896, 2600), (0, 0, 0, 0)); d_s = ImageDraw.Draw(lay_s)
     for (xs, ys0, ys1, xd, yd0, yd1, ph, u, cyc, rgb, *vv) in parts:            # money streaks along ribbons (vv = vertical flag)
         tt = (ph + cyc * t / DUR) % 1.0
         xm = (xs + xd) / 2
@@ -80,7 +95,11 @@ def chart_state(t):
         q0 = tt; q1 = max(0.0, tt - 26 / max(abs(xd - xs) * 2, 1))
         edge = min(1.0, tt / 0.1, (1 - tt) / 0.1)
         al = int(255 * 0.5 * max(edge, 0))
-        if al > 2: (d_red if (BEHIND and tuple(rgb) == (217, 68, 55)) else d).line([pos(q1), pos(q0)], fill=tuple(rgb) + (al,), width=8)
+        if al > 2: (d_red if (BEHIND and tuple(rgb) == (217, 68, 55)) else d_s).line([pos(q1), pos(q0)], fill=tuple(rgb) + (al,), width=8)
+    if RIB_MASK is not None:                                                         # clip every streak to the ribbons (user 3 Dec)
+        lay_s.putalpha(ImageChops.multiply(lay_s.getchannel("A"), RIB_MASK))
+        if BEHIND: lay_red.putalpha(ImageChops.multiply(lay_red.getchannel("A"), RIB_MASK))
+    lay = Image.alpha_composite(lay, lay_s)
     for (dx_, dy_, dr_, drgb, dph, damp) in anim.get("dots", []):                   # twinkling dots: a soft white ripple travels across the dot grid, one pass per loop (periodic, so first frame = last frame)
         kk = 0.5 - 0.5 * math.cos(2 * math.pi * 8 * ((t / DUR + dph) % 1.0)); kk = kk ** 1.2
         if kk > 0.01: d.ellipse([(dx_ - dr_) * 2, (dy_ - dr_) * 2, (dx_ + dr_) * 2, (dy_ + dr_) * 2], fill=tuple(drgb) + (int(255 * damp * kk),))
