@@ -33,8 +33,8 @@ with c.group("title"):
     ln = l1 if mark in l1 else l2; by = b1 if ln is l1 else b1 + pitch
     c.rect(width("cb", ln[:ln.index(mark)], sz) - 6, by - sz * 0.74, width("cb", mark, sz) + 12, sz * 0.96, YEL, 1, 3)
     c.text(0, b1, l1, sz, INK, "cb"); c.text(0, b1 + pitch, l2, sz, INK, "cb")
-top = b1 + pitch + 90; bot = 1150
-HI = max(max(r[2] for r in rows), PREV); LO = min(min(r[3] for r in rows), PREV); pad = (HI - LO) * 0.05; HI += pad; LO -= pad
+top = b1 + pitch + 48; bot = 1192
+HI = max(max(r[2] for r in rows), PREV); LO = min(min(r[3] for r in rows), PREV); pad = (HI - LO) * 0.03; HI += pad; LO -= pad
 Y = lambda p: bot - (p - LO) / (HI - LO) * (bot - top)
 M = 8; AX = 122; px = (R - AX - 2 * M) / 48; bw = px * 0.66; X = lambda k: M + k * px + px / 2
 def tag(y, word, price, fill, tc="#FFFFFF"):
