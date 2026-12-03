@@ -16,7 +16,11 @@ import te_lib; te_lib.LOGO_TIKTOK_R = 948     # user 3 Dec: the logo sits flush 
 cfg = json.load(open(sys.argv[1])); R = int(os.environ.get("RIGHT", 948)); dec = cfg.get("decimals", 0)
 day = dt.datetime.fromisoformat(cfg["day"]).replace(tzinfo=dt.UTC); t0 = int(day.timestamp())
 req = urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{cfg['symbol']}?range=5d&interval=5m", headers={"User-Agent": "Mozilla/5.0"})
-d = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]; q = d["indicators"]["quote"][0]
+CACHE = "/tmp/daycandles_cache.json"      # env USE_CACHE=1 re-uses the first download so the Facebook/Instagram and TikTok files show the SAME close price
+if os.environ.get("USE_CACHE") == "1" and os.path.exists(CACHE): d = json.load(open(CACHE))
+else:
+    d = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]; json.dump(d, open(CACHE, "w"))
+q = d["indicators"]["quote"][0]
 b = {}
 for i, t in enumerate(d["timestamp"]):
     if t < t0 or t >= t0 + 86400 or q["close"][i] is None: continue
