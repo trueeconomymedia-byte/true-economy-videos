@@ -20,7 +20,7 @@ def paper_png(w, h):
     raise FileNotFoundError("assets_public/True-Economy_card-paper_*.png not found in the repo")
 
 SOLID = os.environ.get("TE_SOLID", "1") != "0"    # SOLID LOOK IS THE DEFAULT on every platform (user 1 Dec 2026; was Facebook-only since 30 Nov): flat cream background, flat ink, no texture/sharpening. TE_SOLID=0 restores the textured paper
-SOLID_RGB = np.array([251, 249, 240], np.float32)  # user 1 Dec 2026: matches their sample #FAF7F0 (encoded videos decode to about 250,248,240; was #FAF6F0)
+SOLID_RGB = np.array([255, 255, 255] if os.environ.get("TE_BG_WHITE") == "1" else [251, 249, 240], np.float32)  # user 1 Dec 2026: matches their sample #FAF7F0 (encoded videos decode to about 250,248,240; was #FAF6F0)
 class Inker:
     def __init__(s, w=1080, h=1920, sharp=1.0, clean=None):
         if SOLID:

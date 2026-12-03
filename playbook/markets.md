@@ -30,3 +30,5 @@ Choose the strongest as story #1 (instant). Story #2 only if it also passes its 
 - Instagram: reel, shouldShareToFeed true; hook + 2-3 lines + call to action; NO hashtags in text; firstComment AT MOST 5 hashtags total.
 - Facebook: reel; assets[0].video.metadata.title = headline with the key number, < 70 chars (this fills Buffer's Reel Title); caption = short news article ~900-1,300 chars: headline line, 4-6 short paragraphs (what happened with key numbers, why / the split behind it, plain-words context, balanced so-what, comments question), Source line with date, at most 2 hashtags.
 - YouTube (if connected): title < 70 chars ending #Shorts, categoryId 25 (News) , 2 sentences + 3 hashtags. X/Threads/Bluesky/Mastodon: <= 270 chars, <= 2 hashtags. LinkedIn: 2-3 sentences, <= 3 hashtags.
+
+## markets_move card (3 Dec 2026, user-approved): use scripts/make_post_daycandles.py, static white day-candles card; full rules in feedback.md "MARKETS_MOVE CARDS = DAY CANDLES" (they win over the card-design notes above for markets_move). stock_market keeps make_mkts.py.
