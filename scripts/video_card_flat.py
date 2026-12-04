@@ -57,7 +57,7 @@ for (ys, xs0, xs1, yd, xd0, xd1, col) in anim.get("vflow", []):          # VERTI
     cyc = int(min(8, max(1, round(62 * DUR / max(ln, 1)))))
     for i in range(n):
         parts.append((ys, xs0, xs1, yd, xd0, xd1, (i + rng.random() * 0.8) / n, rng.random(), cyc, PCOL.get(col, (54, 112, 208)), True))
-FLOW_ARROWS = bool(anim.get("flow_arrows")); AH_L, AH_W = 17, 11     # opt-in (anim key "flow_arrows": true): arrow head on every flow streak, kept inside the ribbon (user 4 Dec 2026)
+FLOW_ARROWS = bool(anim.get("flow_arrows")) or os.environ.get("FLOW_ARROWS") == "1"; AH_L, AH_W = 17, 11     # opt-in (anim key "flow_arrows": true): arrow head on every flow streak, kept inside the ribbon (user 4 Dec 2026)
 BEHIND = bool(anim.get("red_behind"))     # red ribbon sits BEHIND the other ribbons: its flow bits are hidden wherever a non-red ribbon covers it (user 13 Nov)
 FRONT_MASK = None
 # RIBBON CLIP (user, 3 Dec 2026: "make sure none of the little flow things go outside the charts"): every streak is clipped to the

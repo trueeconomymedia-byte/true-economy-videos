@@ -37,7 +37,7 @@ if "flow" not in anim and os.path.exists(SVG.replace(".svg", ".ribbons.json")):
     anim["flow"] = json.load(open(SVG.replace(".svg", ".ribbons.json")))
 if not anim and os.environ.get("SWEEP") == "1": anim["sweep"] = {"rgb": [54, 112, 208], "alpha": 0.10}     # default sweep REMOVED (user, 7 Nov): static cards get no animation unless SWEEP=1
 anim["flow"] = [[f[0] + 66, f[1], f[2], f[3] + 66] + list(f[4:]) for f in anim.get("flow", [])]
-_MOVING = any(v for k, v in anim.items() if k not in ("red_behind",))      # anything that moves (flow, pulse, arrows, sweep ...)
+_MOVING = any(v for k, v in anim.items() if k not in ("red_behind", "flow_arrows"))      # anything that moves (flow, pulse, arrows, sweep ...)
 if _MOVING and not solid_for(True) and getattr(INK, "solid", True):        # user 4 Dec 2026: moving videos keep the textured paper + printed ink
     INK = Inker(W, H, solid=False)
 print("animation layers:", list(anim), flush=True)
@@ -51,6 +51,7 @@ for (xs, ys0, ys1, xd, yd0, yd1, col) in anim.get("flow", []):
     cyc = int(min(8, max(1, round(62 * DUR / max(ln, 1)))))
     for i in range(n):
         parts.append((xs, ys0, ys1, xd, yd0, yd1, (i + rng.random() * 0.8) / n, rng.random(), cyc, PCOL.get(col, (54, 112, 208))))
+FLOW_ARROWS = bool(anim.get("flow_arrows")) or os.environ.get("FLOW_ARROWS") == "1"; AH_L, AH_W = 17, 11     # opt-in arrow head on every flow streak, kept inside the ribbon (user 4 Dec 2026)
 BEHIND = bool(anim.get("red_behind"))     # red ribbon sits BEHIND the other ribbons: its flow bits are hidden wherever a non-red ribbon covers it (user 13 Nov)
 FRONT_MASK = None
 # RIBBON CLIP (user, 3 Dec 2026: "make sure none of the little flow things go outside the charts"): every streak is clipped to the
@@ -84,11 +85,20 @@ def chart_state(t):
         xm = (xs + xd) / 2
         def pos(q):
             x = bez(xs, xm, xm, xd, q); yt = bez(ys0, ys0, yd0, yd0, q); yb = bez(ys1, ys1, yd1, yd1, q)
-            return x * 2, (yt * (1 - u) + yb * u) * 2
+            uu = u
+            if FLOW_ARROWS:                       # keep the whole arrow head inside its ribbon (user 4 Dec 2026)
+                th = abs(yb - yt) * 2; pad = AH_W + 4
+                uu = (pad + u * (th - 2 * pad)) / th if th > 2 * pad + 2 else 0.5
+            return x * 2, (yt * (1 - uu) + yb * uu) * 2
         q0 = tt; q1 = max(0.0, tt - 26 / max(abs(xd - xs) * 2, 1))
         edge = min(1.0, tt / 0.1, (1 - tt) / 0.1)
         al = int(255 * 0.5 * max(edge, 0))
         if al > 2: (d_red if (BEHIND and tuple(rgb) == (217, 68, 55)) else d_s).line([pos(q1), pos(q0)], fill=tuple(rgb) + (al,), width=8)
+        if al > 2 and FLOW_ARROWS:                # little arrow head on the front of each streak, pointing the way it travels
+            (hx, hy), (bx, by) = pos(q0), pos(max(0.0, q0 - 0.004)); dx, dy = hx - bx, hy - by; dn = (dx * dx + dy * dy) ** 0.5
+            if dn > 1e-6:
+                dx, dy = dx / dn, dy / dn
+                (d_red if (BEHIND and tuple(rgb) == (217, 68, 55)) else d_s).polygon([(hx + dx * AH_L, hy + dy * AH_L), (hx - dy * AH_W, hy + dx * AH_W), (hx + dy * AH_W, hy - dx * AH_W)], fill=tuple(rgb) + (al,))
     if RIB_MASK is not None:                                                         # clip every streak to the ribbons (user 3 Dec)
         lay_s.putalpha(ImageChops.multiply(lay_s.getchannel("A"), RIB_MASK))
         if BEHIND: lay_red.putalpha(ImageChops.multiply(lay_red.getchannel("A"), RIB_MASK))
