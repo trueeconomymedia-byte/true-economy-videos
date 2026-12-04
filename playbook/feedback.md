@@ -556,3 +556,12 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - (3 Dec 2026, user) Stock Market Today candles: the OPEN line/tag is the SESSION OPEN (first candle's open, so the chart starts on it), not the previous close. Headline dollar gain still uses the previous close (market convention), so if the open gaps away from the previous close, check the headline still reads true against the chart.
 - (3 Dec 2026, user APPROVED "Nice") Stock Market Today intraday candle card is the saved default look: OPEN = session open; chart label "S&P 500 · 15-minute candles" top-left of the chart; grid label is just "Around the world" (never "S&P 500 · Around the world", it confused); logo 44px further right; takeaway footer line. Headline-vs-open-gap question parked by the user (not decided). The Markets Daily scheduled task prompt WAS switched to these commands on 3 Dec 2026 (user: "Update the schedule").
 - (3 Dec 2026, user) REMOVED from Markets Daily: central_bank and data_surprise posts, and the headline-vs-chart check. The task now only does stock_market (first) and markets_move (Bitcoin/gold, other commodities on shocks).
+
+## 4 Dec 2026 - THE LEAGUE REPLACES THE OLD SCHEDULES (user-approved). Markets Daily + Stock Market Today are BINNED.
+- Three slots: Premier League 19:30, Championship 17:00, League One 12:30 UK. Every series is in one pool; playbook/league/league.json
+  (refreshed daily by scripts/league.py) decides which league/slot a series posts in. Rules: playbook/league/league.md; recipes:
+  playbook/league/recipe_card.md and recipe_anim.md. The old rotation, daily_plan.py order, anim_plan.py series limits and the
+  weekly ranking.json slots no longer choose what is posted (the weekly Brain still reports; its slot numbers are informational).
+- EVERY league post is a Buffer SCHEDULED post (customScheduled at the slot time); nothing goes into the queue any more.
+- Wherever older entries say "Daily Post (19:30)" or "5pm Daily Post", read "any league slot": the look, fonts, quality, picture and
+  Facebook rules follow the SERIES and its kind (card / still / animated), not the time it posts.

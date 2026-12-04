@@ -1,0 +1,48 @@
+# Recipe: CARD series (the 14 series in playbook/series.json). Used by any league slot. HOW to make it is unchanged from the old Daily Post.
+The series is GIVEN by the league plan (do not use the rotation, fallbacks or daily_plan.py). Slug = short-topic-words.
+
+0. SETUP `mkdir -p /mnt/user-data/outputs; cp /tmp/tev/scripts/*.py /tmp/tev/scripts/loops_index.json /tmp/; cp -r /tmp/tev/scripts/assets /tmp/assets`.
+   Needs Python with fontTools, numpy, scipy, Pillow, opencv-python, rsvg-convert, ffmpeg (pip install --break-system-packages what is
+   missing). Never change template geometry, renderers or te_lib.py.
+1. READ playbook/brand.md (template, "Clarity first", caption limits), playbook/feedback.md IN FULL (the user's rules: newest entry
+   wins over older ones and over this recipe: card look, fonts, palette, logo, headline, solid/paper background, pictures, Facebook
+   version, quality), the series' entry in series.json (topics, forms, sources, verification rules, and `rules`: how_company only
+   with a genuinely newer reported quarter, trend only if truly trending and verifiable, us_vs_uk layout) and playbook/log.jsonl.
+   Memory: mcp__memory__memory_read /areas/true-economy-series.md and /areas/money-flow-series.md.
+2. TOPIC: the most interesting/current unused topic of the series (or a clearly stronger one in the same spirit).
+3. RESEARCH AND VERIFY: every number has a named source and date; same year/definition across compared items; key numbers
+   cross-checked on a second source; derived numbers computed in code; write /tmp/post.json with numbers and source URLs. If
+   WebFetch fails for a site retry once, then another primary source (IMF, World Bank, OECD, SEC filing) and WebSearch extended.
+   If it cannot be verified from two sources: next league candidate.
+4. BUILD: how_company -> `python3 -I /tmp/make_flow.py data.json` (tested pipeline, keys in its docstring). Every other series ->
+   write /tmp/make_post.py with `from te_lib import *` (read its docstring) and build a NEW design for the topic in the current
+   card look from feedback.md; ONE big idea, clarity first, wave series with Card.alluvial; register animation only for the focal
+   point (Card.ribbon / Card.pulse). Save /mnt/user-data/outputs/<slug>.svg, render a PNG and LOOK at it (nothing clipped,
+   overlapping or colliding; numbers match post.json); fix until clean. Also export <slug>.png, <slug>-4x.png, <slug>.pdf.
+5. MUSIC: /tmp/loops_index.json (usable true), choose by mood among the top 3, never the previous post's track; download with
+   mcp__Google_Drive__download_file_content (fileId = driveId; one call at a time; if the saved file is not already an mp3:
+   `python3 /tmp/b64_extract.py <saved_file> /tmp/track.mp3`); `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --at <start_s>,<length_s>`;
+   LOOP_LEN = length_s. Three failures -> silent video, LOOP_LEN=10, say so.
+6. VIDEO: `cd /tmp && SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length_s> AUDIO=/tmp/loop.wav nohup python3 -I video_card.py /mnt/user-data/outputs/<slug>.svg /tmp/<slug>-raw.mp4 graph > /tmp/vid.log 2>&1 &`
+   (video_card_seq.py for a station-path card); poll until /tmp/vid.log has a line starting "done". Then
+   `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`
+   and `python3 /tmp/tev/scripts/color_tag.py` on it. Never set OUT_H or TE_SOLID for the main video.
+7. FACEBOOK + PICTURES (feedback.md entries of 30 Nov - 4 Dec): `python3 /tmp/tev/scripts/fb_solid.py <slug>.svg <name>-fb.mp4`
+   (same LOOP_LEN/AUDIO/SEED env); then `python3 /tmp/tev/scripts/feed_image.py` as feedback.md describes: STILL card -> Instagram and
+   Facebook get PNG pictures (<name>-ig.png, <name>-fb.png; from the -feed.svg when the card look writes one), MOVING card -> reels
+   (Facebook gets the -fb.mp4). TikTok always gets the main video.
+8. QA (mandatory): ffprobe (2160x3840 h264, bt709/tv label, duration = loop, audio not silent, peak below 0 dB); LOOK at four
+   frames of the final video and at every picture: everything present, spelled right, matching post.json, in the current look
+   from feedback.md, nothing clipped or colliding, a first-time viewer can say what it shows in one sentence. Two repair attempts;
+   if still failing do not post: tell the user with the files attached, log it, stop.
+9. HOST: `cd /tmp/tev && cp` the files to videos/<series>-<slug>-<YYYY-MM-DD>.mp4 (+ -fb.mp4, -ig.png, -fb.png); the name MUST start
+   with the series id (the analytics read it); keep the newest 14 per series prefix (git rm older); commit, pull --rebase, push;
+   each raw URL https://raw.githubusercontent.com/trueeconomymedia-byte/true-economy-videos/main/videos/<file> must answer 200/206 to
+   `curl -s -o /dev/null -w '%{http_code}' -r 0-100 <url>` (retry 5 times, 20 s apart). Hosting failed -> do not post, tell the user.
+10. SCHEDULE per league.md section 2. Then SendUserFile (status proactive): the main mp4 (display render) + a thumbnail PNG of
+   its first frame, and SendUserMessage a ready-to-paste YouTube title (under 70 characters, ending #Shorts), 2-sentence
+   description and 3 hashtags.
+11. LOG: playbook/log.jsonl {"date","series","topic","form","bg","track","loop_s","channels","sources":[...],"slot","league",
+   "ig_image","fb_image","fb_file","company_quarter" (how_company)} + league log (league.md 3). Memory: append
+   "- <date>: <league> - <series> - <topic>, track: <title>" to /areas/true-economy-series.md (read first for the version);
+   how_company also "Charted: <Company>, <quarter>, made <date>" to /areas/money-flow-series.md.

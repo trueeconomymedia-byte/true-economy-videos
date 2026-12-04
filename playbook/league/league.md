@@ -1,0 +1,49 @@
+# True Economy LEAGUE (user design, approved 4 Dec 2026). This file is the master rule for the three daily slot tasks.
+
+Three slots, one pyramid. Every series (cards, still charts, animated Shorts) lives in ONE pool; its league decides its slot.
+| League | slot id | Posts at (UK) | Series |
+|---|---|---|---|
+| Premier League | premier | 19:30 | 5 best |
+| Championship | championship | 17:00 | next 6 |
+| League One | league_one | 12:30 | everything else + new series |
+The table (playbook/league/league.json, table.md) is refreshed every morning by the "League Table" task (scripts/league.py table):
+promotion/relegation is automatic (rules in the script docstring). Never edit league.json by hand. Markets Daily and Stock Market
+Today are BINNED (4 Dec 2026): never post them. The old per-schedule choosing (series.json rotation, daily_plan.py, anim_plan.py
+series slots, brain ranking.json slots) is REPLACED by this file; everything about HOW a post is made and looks is unchanged.
+
+## 1. Choose (every slot task)
+1. `python3 /tmp/tev/scripts/league.py plan <slot>` -> `candidates`, best first. If league.json's "updated" is not today, first run
+   `python3 /tmp/tev/scripts/league.py table` (uses the data already in the repo) and commit it.
+2. Work down the candidates with "allowed": true. For each: pick its best topic/episode today, research and verify it, and make
+   it with the recipe for its kind: kind "card" -> playbook/league/recipe_card.md; kind "animated" or "still" ->
+   playbook/league/recipe_anim.md. First one whose numbers fully verify is today's post. Same verification standard for every
+   fallback (named primary source + a second source); never loosen it; never publish an unverified number.
+3. Variety rules (on top of league.py's): no topic repeated within 56 days in a series (playbook/log.jsonl, animated/log.jsonl,
+   league/log.jsonl); no SUBJECT (e.g. housing, oil, tax, a given company) already used by ANY slot in the last 7 days or
+   scheduled today; vary the chart shape from the last two posts of this slot.
+4. If no allowed candidate can be verified, use not-allowed ones only for reason "2 posts in the last 7 days"; if still nothing,
+   post nothing, log status "skipped" with reasons, and tell the user in one short message.
+
+## 2. Schedule in Buffer (ALWAYS a scheduled post, never the queue; user 4 Dec 2026)
+- mode "customScheduled", schedulingType "automatic", dueAt = today at the slot's time, Europe/London, ISO 8601 with the right
+  offset (GMT +00:00, BST +01:00). The same dueAt on every channel. Never addToQueue, never shareNow.
+- LATE RUN: if the slot time is less than 20 minutes away or already past (e.g. the user fired the task by hand), use dueAt = now
+  + 20 minutes instead, unless that lands within 75 minutes of another league slot time or after 22:00 UK: then post nothing.
+- Channels: the connected TikTok, Instagram and Facebook channels (list_channels, live; minus any platform
+  playbook/brain/routing.json excludes for the series). Never YouTube: the user uploads YouTube by hand (send them the file).
+- What each platform gets, captions, picture-vs-reel, PNG pictures, the Facebook solid version and video quality: exactly as
+  playbook/feedback.md (newest entries win) and playbook/brand.md say, and as the recipe says. Instagram at most 5 hashtags, no
+  firstComment; Facebook news-article caption 900-1,300 characters with a title (reel title in the video metadata; picture
+  posts have none), at most 2 hashtags; TikTok title hook under 90 characters. British spelling, no financial advice.
+- Confirm every post with get_post (status scheduled, right time). Retry a failed create_post once, then continue.
+
+## 3. Log
+- The recipe's own log line (playbook/log.jsonl for cards, playbook/animated/log.jsonl for animated/still) exactly as before,
+  plus "slot" and "league".
+- ONE line in playbook/league/log.jsonl: {"date","slot","league","series","kind","topic","subject","status":"scheduled"|"skipped",
+  "due","post_ids","file","replaced" (series tried first and why they failed, if any)}.
+- Commit and push (git pull --rebase origin main first; retry a failed push 3 times, 15 s apart).
+
+## 4. Final message (SendUserMessage, short, phone-friendly)
+League and slot time, series and topic with the headline number, the series' place in its league table, "QA passed", channels
+scheduled and the time (and failures), which series was first choice if it was replaced and why, then "Sources:".
