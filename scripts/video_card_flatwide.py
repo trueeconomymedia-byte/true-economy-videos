@@ -6,7 +6,7 @@ Animations (ribbon streaks, pulses, chevrons, sweep) work exactly as in video_ca
 env: LOOP_LEN, AUDIO, SEED as before. The previous look (banner + torn paper + topic background) is scripts/video_card_legacy.py."""
 import sys, re, subprocess, math, random, os, json
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 SVG, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 2160, 3840, 30
 DUR = round(float(os.environ.get("LOOP_LEN", 10)) * FPS) / FPS
