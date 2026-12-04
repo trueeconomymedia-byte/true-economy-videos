@@ -565,3 +565,8 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - EVERY league post is a Buffer SCHEDULED post (customScheduled at the slot time); nothing goes into the queue any more.
 - Wherever older entries say "Daily Post (19:30)" or "5pm Daily Post", read "any league slot": the look, fonts, quality, picture and
   Facebook rules follow the SERIES and its kind (card / still / animated), not the time it posts.
+
+## 4 Dec 2026 - WEALTH AND INEQUALITY: MEN vs WOMEN PAY = PAIRED BARS, MEN BLUE, WOMEN RED, NO GAP DRAWN (user, on the UK gender pay gap card; answered "Yes" to using it for future pay/wealth comparisons in this series)
+- For a men vs women comparison in wealth_gap, show the two groups side by side for each period: men in main blue as the £1 (or $1) benchmark, women in red at what they earn per £1 (e.g. 84p / 91p / 93p), values above the bars, "Men" / "Women" under each bar, true scale. Do NOT draw the gap as a separate segment or label (user: "don't show the gap"). Red here is the group colour for women, so no other red "problem" element on the card.
+- Headline highlight on the subject words (user chose "gender pay gap" over "halved").
+- Reference: videos/wealth_gap-uk-gender-pay-gap-men-women-2026-12-04-ig.png.
