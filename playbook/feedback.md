@@ -583,3 +583,9 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - TIKTOK ONLY. Instagram, Facebook (reels, -fb copies and PNG pictures) and the YouTube file are never made from the -tt copy.
 - Host as <name>-tt.mp4, use that URL only in the TikTok create_post, log "tt_file", and say in the final message whether TikTok
   got the copy or the main video.
+
+## 4 Dec 2026 - OPTION: ARROW HEADS ON FLOW STREAKS (user, on the League One "Who owns Manchester United?" ribbon card: "arrows works only for specific ones so save it as an option for all flow charts and on the day you can decide what fits best")
+- Any card with flow streaks (wave / ribbon cards, money-flow Sankeys, jellyfish and other "flow" / "vflow" ribbons) MAY show a small arrow head on the front of every streak, pointing the way it travels. Switch it on per card with `c.anim["flow_arrows"] = True` before `c.save(...)` (or "flow_arrows": true in the .anim.json). Built into scripts/video_card_flat.py (fb_solid.py uses the same renderer); default is OFF, so every existing card is unchanged.
+- It is an OPTION, not a default: decide on the day whether arrows make the direction of the flow clearer for THIS chart (e.g. something moving from one state to another: shares -> votes, then -> now, money in -> money out). Leave them off when the ribbons are thin or crowded, or when direction is already obvious and the arrows would only add clutter. Record "flow arrows on/off" and why in the log "form" field.
+- The arrows must never overlap a ribbon edge (user: "make sure they don't overlap the edges"): the renderer keeps each whole arrow head inside its own ribbon and still clips to the ribbon shapes. QA: compare 5-6 frames and check no changed pixel lies outside the ribbons.
+- Also from this card (user): the gold headline highlight went on the name ("Glazers"), not on the number ("68%").
