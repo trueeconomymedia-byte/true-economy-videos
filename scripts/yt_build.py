@@ -15,13 +15,15 @@ from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__))
 for d_ in (os.path.join(here, "anim_shared"), "/tmp/tev/scripts/anim_shared"):
     if os.path.exists(os.path.join(d_, "ink.py")): sys.path.insert(0, d_); break
-from ink import Inker
+from ink import Inker, solid_for
 a = [x for x in sys.argv[1:] if not x.startswith("--")]; SVG, MAIN, OUT = a[0], a[1], a[2]
 REV = sys.argv[sys.argv.index("--reveal") + 1] if "--reveal" in sys.argv else "lr"
 assert REV in ("lr", "tb", "bt"), "--reveal lr|tb|bt"
 W, H, FPS, CH_X, CH_Y, BUILD, XF = 2160, 3840, 30, 132, 620, 4.2, 0.3
 aj = SVG.replace(".svg", ".anim.json"); anim = json.load(open(aj)) if os.path.exists(aj) else {}
 INK = Inker(W, H, clean=anim.get("ink_clean")) if "ink_clean" in anim else Inker(W, H)
+if any(v for k, v in anim.items() if k not in ("red_behind", "ink_clean")) and not solid_for(True):   # same look as MAIN (user 4 Dec 2026: moving videos textured)
+    INK = Inker(W, H, solid=False)
 svg = open(SVG).read(); groups = dict(re.findall(r'<g id="(\w+)">(.*?)\n</g>', svg, re.S))
 def render(ids, name):
     if not ids: return None

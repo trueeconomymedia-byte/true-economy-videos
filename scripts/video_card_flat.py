@@ -17,7 +17,7 @@ random.seed(int(os.environ.get("SEED", 7)))
 _here = os.path.dirname(os.path.abspath(__file__))
 for _d in (os.path.join(_here, "anim_shared"), "/tmp/tev/scripts/anim_shared"):
     if os.path.exists(os.path.join(_d, "ink.py")): sys.path.insert(0, _d); break
-from ink import Inker
+from ink import Inker, solid_for
 INK = Inker(W, H)
 import json
 svg = open(SVG).read()
@@ -37,6 +37,9 @@ if "flow" not in anim and os.path.exists(SVG.replace(".svg", ".ribbons.json")):
     anim["flow"] = json.load(open(SVG.replace(".svg", ".ribbons.json")))
 if "ink_clean" in anim: INK = Inker(W, H, clean=anim.pop("ink_clean"))     # cleaner print finish, set by still_chart.py for the four still chart series only
 if not anim and os.environ.get("SWEEP") == "1": anim["sweep"] = {"rgb": [54, 112, 208], "alpha": 0.10}     # default sweep REMOVED (user, 7 Nov): static cards get no animation unless SWEEP=1
+_MOVING = any(v for k, v in anim.items() if k not in ("red_behind",))      # anything that moves (flow, pulse, arrows, sweep ...)
+if _MOVING and not solid_for(True) and getattr(INK, "solid", True):        # user 4 Dec 2026: moving videos keep the textured paper + printed ink
+    INK = Inker(W, H, solid=False)
 print("animation layers:", list(anim), flush=True)
 
 PCOL = {"#3670D0": (54, 112, 208), "#B3CDEC": (54, 112, 208),

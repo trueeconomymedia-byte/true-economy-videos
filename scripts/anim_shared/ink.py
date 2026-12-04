@@ -21,9 +21,17 @@ def paper_png(w, h):
 
 SOLID = os.environ.get("TE_SOLID", "1") != "0"    # SOLID LOOK IS THE DEFAULT on every platform (user 1 Dec 2026; was Facebook-only since 30 Nov): flat cream background, flat ink, no texture/sharpening. TE_SOLID=0 restores the textured paper
 SOLID_RGB = np.array([255, 255, 255] if os.environ.get("TE_BG_WHITE") == "1" else [251, 249, 240], np.float32)  # user 1 Dec 2026: matches their sample #FAF7F0 (encoded videos decode to about 250,248,240; was #FAF6F0)
+def solid_for(moving):
+    """4 Dec 2026 (user): videos WITH MOVEMENT (flow streaks, pulses, chevrons, every animated Short) go back to the textured paper +
+    printed-ink finish; videos with NO movement stay on the flat solid look. An explicit TE_SOLID=1/0 (e.g. fb_solid.py for Facebook)
+    or TE_BG_WHITE=1 (white-background cards) still wins."""
+    if "TE_SOLID" in os.environ: return os.environ["TE_SOLID"] != "0"
+    if os.environ.get("TE_BG_WHITE") == "1": return True
+    return not moving
 class Inker:
-    def __init__(s, w=1080, h=1920, sharp=1.0, clean=None):
-        if SOLID:
+    def __init__(s, w=1080, h=1920, sharp=1.0, clean=None, solid=None):
+        s.solid = SOLID if solid is None else bool(solid)
+        if s.solid:
             s.w, s.h = w, h; s.paper = np.broadcast_to(SOLID_RGB, (h, w, 3)).copy(); return
         c = float(os.environ.get("INK_CLEAN", 0)) if clean is None else float(clean)   # 0 = the standard printed-ink finish; up to 1 = cleaner, almost flat ink (still shaded by the paper)
         c = min(max(c, 0.0), 1.0); s.clean = c
@@ -40,7 +48,7 @@ class Inker:
         s.drop = (1 - 0.10 * (1 - 0.6 * c) * np.clip(s.tooth, 0, 1) - 0.22 * (1 - c) * np.clip(s.spk * 2, 0, 1))
     def compose(s, rgba):
         a = rgba.astype(np.float32)
-        if SOLID:
+        if s.solid:
             al = a[..., 3:4] / 255
             return np.clip(s.paper * (1 - al) + a[..., :3] * al + 0.5, 0, 255).astype(np.uint8)
         al = np.clip(a[..., 3:4] / 255 * s.drop, 0, 1)
