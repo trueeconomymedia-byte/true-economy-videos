@@ -542,3 +542,7 @@ The user rejected the hourly line card with falling chevrons ("doesn't look good
 - PREVIEW RULE: the user approved this look in chat on 3 Dec 2026 after seeing Facebook and TikTok previews; no further preview is needed on normal runs.
 - Optional lines the user did NOT choose (do not add): November-low line, 20-day average, tint under the price.
 - BUG FIXED 3 Dec: video_card_flat.py / flatwide re-bind the drawing layer so chevrons/pulses render; irrelevant for this static card.
+
+## 3 Dec 2026 - MARKETS DAILY SERIES ORDER (user decision)
+Priority: 1) STOCK MARKET TODAY (S&P + six-index grid), 2) Bitcoin or gold mainly, 3) any other commodity ONLY on a shock move or newsworthy story. ALL use the new static white day-candle style (see DAY CANDLES rule above). central_bank / data_surprise stay as secondary triggers.
+Stock Market Today new style (preview built, NOT live until approved): make_post_stockday.py - S&P 15-min candles 9:30-16:00 ET, OPEN = previous close (black dotted, gold tag), CLOSE tag teal/red, dollar-gain headline (estimated, labelled), six-market grid (Nasdaq, Dow, FTSE 100, Nikkei 225, Kospi, Hang Seng) with flags. Tags are pushed apart when <58pt. Do not replace make_mkts.py / video_mkts.py until user approves; static, so IG/FB get a PNG, TikTok the video.

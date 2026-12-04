@@ -32,3 +32,4 @@ Choose the strongest as story #1 (instant). Story #2 only if it also passes its 
 - YouTube (if connected): title < 70 chars ending #Shorts, categoryId 25 (News) , 2 sentences + 3 hashtags. X/Threads/Bluesky/Mastodon: <= 270 chars, <= 2 hashtags. LinkedIn: 2-3 sentences, <= 3 hashtags.
 
 ## markets_move card (3 Dec 2026, user-approved): use scripts/make_post_daycandles.py, static white day-candles card; full rules in feedback.md "MARKETS_MOVE CARDS = DAY CANDLES" (they win over the card-design notes above for markets_move). stock_market keeps make_mkts.py.
+- 3 Dec 2026: Markets Daily priority = Stock Market Today, then Bitcoin/gold, then other commodities only on shock/news; all new day-candle style. See feedback.md.
