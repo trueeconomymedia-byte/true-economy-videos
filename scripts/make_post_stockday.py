@@ -46,6 +46,7 @@ with c.group("body"):
         col = GREEN if cl >= o else RED; x = X(k)
         c.rect(x - 1.5, Y(h), 3, Y(l) - Y(h), col); t, bb = Y(max(o, cl)), Y(min(o, cl)); c.rect(x - bw / 2, t, bw, max(bb - t, 3), col)
 with c.group("toplabels"):
+    c.text(M, top + 4, "S&P 500 · 15-minute candles", 22, GREY, "im" if "im" in fonts else "isb")
     yo, yc = Y(PREV), Y(NOW)
     if abs(yo - yc) < 58:
         mid = (yo + yc) / 2; d = 29
@@ -54,7 +55,7 @@ with c.group("toplabels"):
 # ---- around the world: six indexes, 3 x 2, no boxes
 gy = bot + 60
 with c.group("world"):
-    c.text(0, gy, "S&P 500 · Around the world", 22, GREY, "im" if "im" in fonts else "isb")
+    c.text(0, gy, "Around the world", 22, GREY, "im" if "im" in fonts else "isb")
     cw = (R - 8) / 3
     for i, (name, pc, code, _) in enumerate(base["world"][:6]):
         cx0 = 8 + (i % 3) * cw; cy0 = gy + 56 + (i // 3) * 112; col = GREEN if pc >= 0 else RED
