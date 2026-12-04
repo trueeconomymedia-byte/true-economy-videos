@@ -30,7 +30,15 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 7. FACEBOOK + PICTURES (feedback.md entries of 30 Nov - 4 Dec): `python3 /tmp/tev/scripts/fb_solid.py <slug>.svg <name>-fb.mp4`
    (same LOOP_LEN/AUDIO/SEED env); then `python3 /tmp/tev/scripts/feed_image.py` as feedback.md describes: STILL card -> Instagram and
    Facebook get PNG pictures (<name>-ig.png, <name>-fb.png; from the -feed.svg when the card look writes one), MOVING card -> reels
-   (Facebook gets the -fb.mp4). TikTok always gets the main video.
+   (Facebook gets the -fb.mp4).
+7b. TIKTOK COPY (user rule 4 Dec 2026, feedback.md "TIKTOK COPY FOR EVERY SERIES"): run the video step once more with
+   `TT_RIGHT=840` added in front (same SEED / LOOP_LEN / AUDIO, output /tmp/<slug>-tt-raw.mp4). It prints "tt: focal part scaled to
+   N%" and "done" -> re-encode exactly like the main video to <slug>-tt.mp4, color_tag it, LOOK at one frame (nothing cut, nothing
+   on the headline or footer, chart ends well left of the right edge) and host it as <name>-tt.mp4: TikTok gets THIS file. If it
+   prints "no TikTok copy needed" (exit 7) the main video already clears TikTok's buttons: TikTok gets the main video. If it prints
+   "STOP" (exit 8) or the frame looks wrong: TikTok gets the main video and the final message says so. A card script that has its
+   own narrower layout (env RIGHT, e.g. make_post_wave_duo.py) may use `RIGHT=840` instead. Instagram, Facebook and YouTube never
+   use the -tt file. Log "tt_file".
 8. QA (mandatory): ffprobe (2160x3840 h264, bt709/tv label, duration = loop, audio not silent, peak below 0 dB); LOOK at four
    frames of the final video and at every picture: everything present, spelled right, matching post.json, in the current look
    from feedback.md, nothing clipped or colliding, a first-time viewer can say what it shows in one sentence. Two repair attempts;

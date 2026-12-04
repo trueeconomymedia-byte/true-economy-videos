@@ -168,8 +168,40 @@ ARROW_MASK = _make_arrow_mask()
 
 # ---------------- encode: transparent RGBA chart placed on the full-frame paper, printed-ink finish ----------------
 STATIC_ONLY = not parts and not any(k in anim for k in ("dots", "pulse", "arrows", "sweep"))
+# ---------------- TIKTOK COPY (user rule, 4 Dec 2026): env TT_RIGHT=<card x, normally 840> ----------------
+# TikTok's like / comment / share column sits over the right edge of the picture. For the TikTok copy ONLY, the focal part of the
+# card (everything except the headline, logo, footer line and source) is made a little smaller, anchored on its own left edge and
+# vertical centre, so that it ends at card x TT_RIGHT and leaves clear paper under the buttons. Proportions, numbers, animation and
+# text are untouched (one uniform scale); headline, logo, footer and source stay exactly where they are. If the focal part already
+# ends at or left of TT_RIGHT nothing needs changing: the script says so and exits with code 7 (no TikTok copy needed).
+TT = os.environ.get("TT_RIGHT"); TT_S = None
+if TT:
+    KEEPG = [g for g in groups if g in ("title", "logo", "footer", "source")]
+    keep_img = render(KEEPG, "ly_keep") if KEEPG else Image.new("RGBA", (1896, 2600), (0, 0, 0, 0))
+    band_groups = [g for g in groups if g not in KEEPG]
+    if not band_groups: print("tt: nothing to move", flush=True); sys.exit(7)
+    _al = np.asarray(render(band_groups, "ly_band"))[..., 3] > 8; _xs = np.where(_al.any(0))[0]; _ys = np.where(_al.any(1))[0]
+    bx0, bx1, by0, by1 = int(_xs[0]), int(_xs[-1]), int(_ys[0]), int(_ys[-1]); Rpx = int(round(float(TT) * 2))
+    if bx1 <= Rpx + 4:
+        print(f"tt: the chart already ends at card x {bx1 / 2:.0f} (limit {float(TT):.0f}) - no TikTok copy needed, use the main video", flush=True); sys.exit(7)
+    TT_S = (Rpx - bx0) / (bx1 - bx0)
+    TT_OFF = (int(round(bx0 * (1 - TT_S))), int(round((by0 + by1) / 2 * (1 - TT_S))))
+    chart_static = Image.new("RGBA", (1896, 2600), (0, 0, 0, 0)); _sb = [g for g in STATICG if g not in KEEPG]
+    if _sb: chart_static.alpha_composite(render(_sb, "ly_static_band"))
+    # safety: the smaller chart must not land on the headline, logo, footer or source
+    _k = np.asarray(keep_img)[..., 3] > 40; _b0 = np.asarray(render(band_groups, "ly_band"))
+    _bs = Image.new("RGBA", (1896, 2600), (0, 0, 0, 0)); _bs.alpha_composite(Image.fromarray(_b0).resize((int(round(1896 * TT_S)), int(round(2600 * TT_S))), Image.LANCZOS), TT_OFF)
+    _before = int((_k & (_b0[..., 3] > 40)).sum()); _after = int((_k & (np.asarray(_bs)[..., 3] > 40)).sum())
+    if _after > _before + 400:
+        print(f"tt: STOP - the smaller chart would overlap the headline/footer ({_after - _before} px). Rebuild the card with its own narrower layout (env RIGHT={float(TT):.0f} in the card script) or use the main video", flush=True); sys.exit(8)
+    print(f"tt: focal part scaled to {TT_S * 100:.0f}% (right edge card x {bx1 / 2:.0f} -> {float(TT):.0f})", flush=True)
 def frame(t):
-    full = np.zeros((H, W, 4), np.uint8); full[CH_Y:CH_Y + 2600, CH_X:CH_X + 1896] = chart_state(t)
+    c = chart_state(t)
+    if TT_S:
+        cb = (c if isinstance(c, Image.Image) else Image.fromarray(np.asarray(c))).convert("RGBA")
+        cb = cb.resize((int(round(1896 * TT_S)), int(round(2600 * TT_S))), Image.LANCZOS)
+        out = keep_img.copy(); out.alpha_composite(cb, TT_OFF); c = np.asarray(out)
+    full = np.zeros((H, W, 4), np.uint8); full[CH_Y:CH_Y + 2600, CH_X:CH_X + 1896] = c
     return INK.compose(full)
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        *(["-i", AUDIO] if AUDIO else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]), "-t", f"{DUR:.4f}", "-c:v", "libx264", "-preset", "slow", "-crf", "10",

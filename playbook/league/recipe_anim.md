@@ -29,6 +29,14 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    `SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length_s> AUDIO=/tmp/loop.wav nohup python3 -I video_card.py /mnt/user-data/outputs/<slug>.svg /tmp/<slug>-raw.mp4 graph > /tmp/vid.log 2>&1 &`,
    poll for "done", then `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`,
    a first-frame <slug>-thumb.png, `fb_solid.py` for the -fb.mp4 and `feed_image.py` for the PNG pictures (feedback.md).
+4b. TIKTOK COPY (user rule 4 Dec 2026, feedback.md "TIKTOK COPY FOR EVERY SERIES"). STILL series: the video_card.py command once
+   more with `TT_RIGHT=840` in front (output /tmp/<slug>-tt-raw.mp4), re-encode like the main video to <slug>-tt.mp4; "no TikTok copy
+   needed" (exit 7) or "STOP" (exit 8) -> TikTok gets the main video. ANIMATED: hundred and thennow only (their numbers run into
+   TikTok's button column): the series' `render` command once more with env `TT_RIGHT=840` into a separate OUTDIR; its SLUG-auto.mp4
+   is the TikTok copy. funnel and h2h already keep clear of the buttons: no copy, TikTok gets the main video. In every case
+   color_tag the copy, LOOK at two frames (nothing cut off, nothing overlapping the title, the chart and its numbers end well left
+   of the right edge), host it as <final name>-tt.mp4 and use it ONLY in the TikTok create_post (same thumbnailOffset). If a frame
+   looks wrong, TikTok gets the main video and the final message says so. Log "tt_file".
 5. QA (mandatory): every final mp4 h264 30 fps, AAC audio, bt709/tv label (`python3 /tmp/tev/scripts/color_tag.py <file>`). ANIMATED:
    1440x2560 (Facebook copy 1080x1920), 25-45 s (hundred 15-30 s); LOOK at every QA contact sheet in the series' outputs, both
    thumbnails and 2-3 more frames: title in its zone on 2 lines, every number matches the data and build file, labels readable,

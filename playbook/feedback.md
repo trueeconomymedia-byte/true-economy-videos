@@ -570,3 +570,16 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - For a men vs women comparison in wealth_gap, show the two groups side by side for each period: men in main blue as the £1 (or $1) benchmark, women in red at what they earn per £1 (e.g. 84p / 91p / 93p), values above the bars, "Men" / "Women" under each bar, true scale. Do NOT draw the gap as a separate segment or label (user: "don't show the gap"). Red here is the group colour for women, so no other red "problem" element on the card.
 - Headline highlight on the subject words (user chose "gender pay gap" over "halved").
 - Reference: videos/wealth_gap-uk-gender-pay-gap-men-women-2026-12-04-ig.png.
+
+## 4 Dec 2026 - TIKTOK COPY FOR EVERY SERIES: THE CHART ENDS AT CARD x 840 (user: "a rule for TikTok only ... a version with more of a right hand margin (just for the chart element only or whatever is the focal point) ... apply it to every series but only for the TikTok version")
+- ONE standard for all series: on the TikTok file the focal part (chart, its labels and numbers) ends at card x 840 (frame x 906 of
+  1080), the line the user already chose for Stock Market Today, the day-candle cards and the iPhone price card. This REPLACES the
+  x 872 in the 3 Dec ribbon-card entry. Headline, logo, footer line and source stay exactly where they are. Left edge unchanged.
+- HOW (built in, nothing is redrawn): cards and the four still chart series -> `TT_RIGHT=840` in front of the usual video_card.py
+  command (video_card_flat.py scales only the focal groups, anchored on their own left edge and vertical centre; exit 7 = already
+  clear, no copy needed; exit 8 = it would collide, use the main video). Animated "Who gets what" (hundred) and "Then vs now"
+  (thennow) -> `TT_RIGHT=840` in the render command (anim_shared/ink_pipe.py scales the zone under the title). Funnel and Head to
+  head already stop left of the line: no copy. Steps: league/recipe_card.md 7b and league/recipe_anim.md 4b.
+- TIKTOK ONLY. Instagram, Facebook (reels, -fb copies and PNG pictures) and the YouTube file are never made from the -tt copy.
+- Host as <name>-tt.mp4, use that URL only in the TikTok create_post, log "tt_file", and say in the final message whether TikTok
+  got the copy or the main video.
