@@ -589,3 +589,15 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - It is an OPTION, not a default: decide on the day whether arrows make the direction of the flow clearer for THIS chart (e.g. something moving from one state to another: shares -> votes, then -> now, money in -> money out). Leave them off when the ribbons are thin or crowded, or when direction is already obvious and the arrows would only add clutter. Record "flow arrows on/off" and why in the log "form" field.
 - The arrows must never overlap a ribbon edge (user: "make sure they don't overlap the edges"): the renderer keeps each whole arrow head inside its own ribbon and still clips to the ribbon shapes. QA: compare 5-6 frames and check no changed pixel lies outside the ribbons.
 - Also from this card (user): the gold headline highlight went on the name ("Glazers"), not on the number ("68%").
+
+## 4 Dec 2026 (evening) - NO GOLD HIGHLIGHT IN ANY TITLE (user: "it can come across as an ad and people may scroll past it rather than focusing on the chart first"; "let's set it as a rule for now, I can always change back")
+- Every series, cards and animations: headlines are plain text, no gold block or marker band behind any words. Built in and
+  switched off in ONE place per pipeline: te_lib.py `TITLE_MARK` (env TE_TITLE_MARK=1 brings it back; any gold rect drawn inside
+  the "title" group is skipped, so hand-written card scripts are covered too), make_flow.py / make_flow_detail.py, and
+  `const TITLE_MARK=false` in funnel.html, thennow.html, h2h.html and hundred.html. The `mark` words in data files are still
+  accepted and simply not drawn.
+- Gold now means one thing: the key number or the answer INSIDE the chart (gold KPI box, gold answer strip, the last share in
+  "Who gets what"). Keep those.
+- QA: a title WITHOUT a highlight is correct. This replaces every older check that asks for "the gold marker on the right words".
+  Write headlines so the surprising words still lead without it.
+- Trial: the weekly Brain should compare posts from 5 Dec onwards with the highlighted ones before them.

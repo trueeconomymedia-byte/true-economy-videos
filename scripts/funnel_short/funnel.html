@@ -35,6 +35,7 @@ if(D.bg_image){document.getElementById('stage').style.background=`url(${D.bg_ima
  $('tex1').style.display='none';$('tex2').style.display='none';}
 else{$('tex1').src=D.tex1;$('tex2').src=D.tex2;}
 const MASKFADE=!!D.bg_image;   // textured paper image: fade the chart itself (no flat colour bands over the texture)
+const TITLE_MARK=false;   // no gold highlight behind title words (user rule 4 Dec 2026); set true to bring it back
 const C={blue:'#3670D0',lblue:'#B3CDEC',red:'#D94437',lred:'#F2C4BC',gold:'#F0C33A',lgold:'#FBE3A0',dgold:'#E0A800',
  teal:'#249972',lteal:'#B2DCCE',ink:'#161616',paper:'#F2EFE8'};
 const W=$('world'),DEFS=$('defs');
@@ -156,7 +157,7 @@ const KW=Math.max(500,keptTxt.getComputedTextLength()+60);keptRect.setAttribute(
 const HS0=86;
 function headline(g,l1,l2,mark){
  let hs=HS0;
- const mk=el(g,'rect',{y:0,height:40,fill:C.gold});
+ const mk=el(g,'rect',{y:0,height:40,fill:TITLE_MARK?C.gold:'none'});
  const t1=el(g,'text',{x:540,y:T1+HO,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l1);
  const t2=el(g,'text',{x:540,y:T2+HO,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l2);
  const wmax=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength());

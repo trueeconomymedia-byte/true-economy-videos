@@ -90,7 +90,7 @@ b1 = max(66, __import__("math").ceil(size * 0.76) + 3); pitch = size * 0.93   # 
 out.append('<g id="title">')
 wp = width("cb", "How ", size); wn = width("cb", co, size)
 if not NOBAR: rect(X0, b1 - size * 0.70, 12, size * 0.70, INK)   # short black bar beside line 1 (3 options: short / tall / none; user 9 Nov)
-rect(X0 + TX + wp - 6, b1 - size * 0.25, wn + 12, size * 0.40, YEL, 1, 3)
+if __import__("os").environ.get("TE_TITLE_MARK", "0") == "1": rect(X0 + TX + wp - 6, b1 - size * 0.25, wn + 12, size * 0.40, YEL, 1, 3)      # no title highlight by default (user rule 4 Dec 2026)
 text(X0 + TX, b1, line1, size, INK, "cb")
 text(X0 + TX, b1 + pitch, "money?", size, INK, "cb")
 text(X0, b1 + pitch + 52, f"Where each quarter’s revenue goes · {d['period']}", 24, GREY, "m")

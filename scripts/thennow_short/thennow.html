@@ -11,6 +11,7 @@ svg{position:absolute;left:0;top:0}
 </style></head><body><div id="stage"><svg id="sv" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <script>
 const PAL={blue:'#3670D0',red:'#D94437',teal:'#249972'};
+const TITLE_MARK=false;   // no gold highlight behind title words (user rule 4 Dec 2026); set true to bring it back
 const C={lred:'#F2C4BC',lteal:'#B2DCCE',gold:'#F0C33A',ink:'#111111',paper:'#FBF8F1',grey:'#5A554B'};
 const NS='http://www.w3.org/2000/svg';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -22,7 +23,7 @@ function T(p,x,y,s,size,fill,anchor,w){return el(p,'text',{x,y,'font-family':'Lo
 // shared SAFE title zone (same as every Animated Shorts series): baselines 395/490, counter row at 525, content x 60-1020
 const T1=395,T2=490,PY=525;
 function headline(g,l1,l2,mark,mp){mp=mp==null?1:mp;
- const hs=86, mk=el(g,'rect',{fill:C.gold});
+ const hs=86, mk=el(g,'rect',{fill:TITLE_MARK?C.gold:'none'});
  const t1=el(g,'text',{x:540,y:T1,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l1);
  const t2=el(g,'text',{x:540,y:T2,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l2);
  const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength());

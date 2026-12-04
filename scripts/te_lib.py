@@ -24,6 +24,10 @@ from fontTools.pens.basePen import NullPen
 
 W, H = 948, 1300
 RED, BLUE, YEL = "#D94437", "#3670D0", "#F0C33A"           # True Economy red / blue / yellow (gold #F0C33A from the user's reference, 9 Nov)
+# TITLE HIGHLIGHT (user, 4 Dec 2026: "it can come across as an ad ... rather than focusing on the chart first", set "as a rule for now"):
+# no gold block behind words in any headline. Gold stays for the key number / answer INSIDE the chart. To bring the highlight
+# back, set TE_TITLE_MARK=1 in the environment (or change the default here); nothing else needs touching.
+TITLE_MARK = os.environ.get("TE_TITLE_MARK", "0") == "1"
 GREEN = "#249972"; GREEN_L = "#B2DCCE"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
 BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3CDEC", "#B3CDEC"
 # EXPANDED PALETTE (user-approved 29 Nov 2026, for charts with many parts): the base colours above stay the base; these are tuned to sit on the paper.
@@ -124,6 +128,7 @@ class Card:
             cx += f.adv(n) * k
         s._o(f'<path d="{pen.getCommands()}" fill="{fill}"/>')
     def rect(s, x, y, w, h, fill, op=1, r=0):
+        if not TITLE_MARK and s.cur == "title" and str(fill).upper() == YEL.upper(): return     # no gold highlight behind title words (user rule 4 Dec 2026)
         fill = solid(fill, op)
         if r:
             s._o(f'<path d="M{x+r:.1f},{y:.1f} H{x+w-r:.1f} Q{x+w:.1f},{y:.1f} {x+w:.1f},{y+r:.1f} V{y+h-r:.1f} Q{x+w:.1f},{y+h:.1f} {x+w-r:.1f},{y+h:.1f} H{x+r:.1f} Q{x:.1f},{y+h:.1f} {x:.1f},{y+h-r:.1f} V{y+r:.1f} Q{x:.1f},{y:.1f} {x+r:.1f},{y:.1f} Z" fill="{fill}"/>')

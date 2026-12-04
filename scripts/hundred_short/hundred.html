@@ -10,6 +10,7 @@ html,body{margin:0;background:transparent;overflow:hidden}
 svg{position:absolute;left:0;top:0}
 </style></head><body><div id="stage"><svg id="sv" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <script>
+const TITLE_MARK=false;   // no gold highlight behind title words (user rule 4 Dec 2026); set true to bring it back
 const C={blue:'#3670D0',lblue:'#B3CDEC',red:'#D94437',lred:'#F2C4BC',gold:'#F0C33A',ink:'#111111',paper:'#FBF8F1',grey:'#5A554B',line:'#CFC8B8'};
 const NS='http://www.w3.org/2000/svg';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -22,7 +23,7 @@ function T(p,x,y,s,size,fill,anchor,w){return el(p,'text',{x,y,'font-family':'Lo
 // shared SAFE title zone (same as every Animated Shorts series): baselines 395/490; all content inside x 60-1020
 const T1=395,T2=490;
 function headline(g,l1,l2,mark,fl){fl=fl||[1,1];   // fl = vertical flip scale of each line (1 = flat, 0 = edge-on) for the rotating reveal
- const hs=86,g1=el(g,'g',{}),g2=el(g,'g',{}),in1=l1.includes(mark),mk=el(in1?g1:g2,'rect',{fill:C.gold});
+ const hs=86,g1=el(g,'g',{}),g2=el(g,'g',{}),in1=l1.includes(mark),mk=el(in1?g1:g2,'rect',{fill:TITLE_MARK?C.gold:'none'});
  const t1=el(g1,'text',{x:540,y:T1,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l1);
  const t2=el(g2,'text',{x:540,y:T2,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l2);
  const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength());
