@@ -25,7 +25,7 @@ for i, t in enumerate(d["timestamp"]):
     if k not in b: b[k] = [o, h, l, c_]
     else: b[k][1] = max(b[k][1], h); b[k][2] = min(b[k][2], l); b[k][3] = c_
 rows = [[k] + b[k] for k in sorted(b)]; assert len(rows) > 10, "not enough candles"
-PREV = base["sp_prev"]; NOW = base["sp_close"]; UP = NOW >= PREV; CL = GREEN if UP else RED
+PREV = rows[0][1]; PCLOSE = base["sp_prev"]; NOW = base["sp_close"]; UP = NOW >= PCLOSE; CL = GREEN if UP else RED
 c = Card(); fonts["ib"] = fonts["b"]; fonts["isb"] = fonts["sb"]
 l1, l2, mark = cfg["line1"], cfg["line2"], cfg["mark"]
 sz = min(fit("cb", l1, 200, 948), fit("cb", l2, 200, 948)); b1 = round(sz * 0.76) + 4; pitch = sz * 1.05
