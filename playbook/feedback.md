@@ -838,3 +838,13 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
    - exit 4: it cannot fit; post <name>-fb.mp4 and say so.
    Look at one frame of the split video before hosting (title fully above, chart whole, source readable). Commit the log. Instagram and TikTok unchanged.
    Note for the caption: on a split post the headline is not visible in the feed preview, so the Facebook post title and first caption line carry it.
+
+## 5 Dec 2026 (23:05) - CHART-ONLY FEED PREVIEW FOR ALL ANIMATED SERIES (user: "save this for all my animated series")
+- The 22:45 rule 2 (fb_split.py, about half the posts, never three the same in a row) now covers EVERY animated series' Facebook reel too:
+  - still-chart series (One vs the rest, Long view, World shares, By country ...): `fb_split.py <name>-fb.mp4 <slug>.svg <name>-fb-split.mp4 --auto ...` as for cards;
+  - the HTML series (Funnel, Head to head, Then vs now, Who gets what, How big): pass `auto` instead of the SVG -
+    `python3 /tmp/tev/scripts/fb_split.py <name>-fb.mp4 auto <name>-fb-split.mp4 --auto --series <series> --log /tmp/tev/playbook/league/fb_split_log.jsonl`.
+    It finds the header, the chart and the footer from the video itself (cut at the widest empty gaps across every frame, so nothing that moves is cut).
+- Exit 4 (no clear header / chart / footer, or a title too tall to sit above the preview) is normal for some layouts: post the normal -fb.mp4 and say so.
+  Tested 5 Dec: Head to head, Then vs now and Who gets what split cleanly; a Funnel and a How big (title + logo too tall) fell back.
+- Look at a late frame of the split reel before hosting: header whole above the preview, chart whole, footer readable.

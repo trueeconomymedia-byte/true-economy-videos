@@ -38,6 +38,8 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    After SCHEDULE send the options sheet and the reply-with-a-letter message.
 4a3. (STILL series; user 5 Dec 2026, feedback.md "FACEBOOK MOTION COPY PER CHART, 10 SECOND MINIMUM ..."): still videos >= 10 s; the Facebook picture is built
    from the `look_options.py fblogo` SVG; bar / axis rebuilds may be merged into the options sheet.
+4a4. FACEBOOK SPLIT (user 5 Dec 2026, feedback.md "CHART-ONLY FEED PREVIEW FOR ALL ANIMATED SERIES"): after the -fb.mp4 exists, run fb_split.py --auto
+   (card SVG for still series, `auto` for the HTML series); exit 0 -> post the -fb-split.mp4 on Facebook; exit 7 or 4 -> the normal -fb.mp4.
 4b. TIKTOK COPY (user rule 4 Dec 2026, feedback.md "TIKTOK COPY FOR EVERY SERIES"). STILL series: the video_card.py command once
    more with `TT_RIGHT=840` in front (output /tmp/<slug>-tt-raw.mp4), re-encode like the main video to <slug>-tt.mp4; "no TikTok copy
    needed" (exit 7) or "STOP" (exit 8) -> TikTok gets the main video. ANIMATED: hundred and thennow only (their numbers run into

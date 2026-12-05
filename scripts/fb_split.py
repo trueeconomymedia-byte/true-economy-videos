@@ -11,7 +11,7 @@ Facebook's feed shows a reel cropped to 4:5 around the middle. This re-lays the 
 So in the feed only the chart shows; tapped open, the full reel shows the headline above and the source below. Nothing is cropped or
 stretched: each part is moved and scaled as a whole. Works on any finished 1080x1920 Facebook reel of a card (fb_solid.py or fb_build.py sweep).
 
-  python3 fb_split.py IN-fb.mp4 CARD.svg OUT-fb.mp4 [--seed N] [--auto --series ID --log playbook/league/fb_split_log.jsonl]
+  python3 fb_split.py IN-fb.mp4 CARD.svg|auto OUT-fb.mp4      (auto = the animated HTML series: header, chart and footer found from the video) [--seed N] [--auto --series ID --log playbook/league/fb_split_log.jsonl]
 --auto: decides per post whether to split at all (about half the posts, never three the same in a row for a series); prints
 "SKIP" and exits 7 when this post keeps the normal layout (then post IN unchanged). Exit 4 = the title or the bottom block cannot fit
 outside the preview without going under 60% of its size (post IN unchanged and say so). Prints "ok split ..." with the drawn values."""
@@ -30,7 +30,8 @@ if "--auto" in a:
     if not split:
         if LOG: open(LOG, "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": SERIES, "file": os.path.basename(OUT), "split": False}) + "\n")
         print("SKIP: this post keeps the normal layout"); sys.exit(7)
-svg = open(SVG).read(); groups = dict(re.findall(r'<g id="(\w+)">(.*?)\n</g>', svg, re.S))
+AUTO = SVG == "auto"                              # the animated HTML series have no card SVG: find header, chart and footer bands from the video itself
+svg = "" if AUTO else open(SVG).read(); groups = dict(re.findall(r'<g id="(\w+)">(.*?)\n</g>', svg, re.S))
 MASK = {}
 def box(ids, key=None):
     body = "".join(f"<g>{groups[i]}</g>" for i in ids if i in groups)
@@ -44,8 +45,43 @@ def box(ids, key=None):
         from PIL import ImageFilter
         MASK[key] = full.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
     ys, xs = np.where(m); return (CX + xs.min() - 4, CY + ys.min() - 4, CX + xs.max() + 5, CY + ys.max() + 5)
+def bands():
+    """header / chart / footer as full-width bands split at the widest empty gaps (over EVERY frame, so nothing that moves crosses a cut)"""
+    from PIL import ImageFilter
+    d0 = subprocess.Popen(["ffmpeg", "-v", "error", "-i", IN, "-vf", f"fps=3,scale={FW}:{FH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    U = None; bgc = None
+    while True:
+        raw = d0.stdout.read(FW * FH * 3)
+        if len(raw) < FW * FH * 3: break
+        f = np.frombuffer(raw, np.uint8).reshape(FH, FW, 3).astype(np.int16)
+        if bgc is None: bgc = np.median(np.concatenate([f[:40, :40].reshape(-1, 3), f[-40:, -40:].reshape(-1, 3)]), 0)
+        m = np.abs(f - bgc).max(2) > 34
+        U = m if U is None else (U | m)
+    U = np.asarray(Image.fromarray((U * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))) > 0       # drop paper-grain specks
+    rows = U.mean(1) > 0.0015; ys = np.where(rows)[0]
+    if not len(ys): return None
+    top, bot = ys[0], ys[-1]; gaps = []; y = top
+    while y <= bot:
+        if not rows[y]:
+            y0 = y
+            while y <= bot and not rows[y]: y += 1
+            gaps.append((y0, y))
+        y += 1
+    span = bot - top
+    hg = [g for g in gaps if g[0] < top + 0.45 * span and g[1] - g[0] >= 18]; fg = [g for g in gaps if g[1] > bot - 0.30 * span and g[1] - g[0] >= 18]
+    if not hg or not fg: return None
+    h = max(hg, key=lambda g: g[1] - g[0]); fo = max(fg, key=lambda g: g[1] - g[0])
+    if h[1] >= fo[0]: return None
+    def xb(y0, y1):
+        cols = np.where(U[y0:y1].any(0))[0]; return (max(0, cols[0] - 4), y0, min(FW, cols[-1] + 5), y1)
+    return {"title": xb(top - 4, h[0] + 2), "chart": xb(h[1] - 2, fo[0] + 2), "footer": xb(fo[1] - 2, bot + 5), "source": None, "logo": None}
 FIX = ("title", "footer", "source", "logo"); CH = [g for g in groups if g not in FIX]
-B = {"title": box(["title"], "title"), "chart": box(CH, "chart"), "footer": box(["footer"], "footer"), "source": box(["source"], "source"), "logo": box(["logo"], "logo")}
+if AUTO:
+    B = bands()
+    if not B: print("could not find a clear header, chart and footer in this video"); sys.exit(4)
+    for k_, b_ in B.items():
+        if b_: MASK[k_] = Image.new("L", (FW, FH), 255)
+else: B = {"title": box(["title"], "title"), "chart": box(CH, "chart"), "footer": box(["footer"], "footer"), "source": box(["source"], "source"), "logo": box(["logo"], "logo")}
 if not B["title"] or not B["chart"]: print("card has no title or chart group"); sys.exit(4)
 # ---- draw this post's layout
 band_h = 1350; band_top = (FH - band_h) // 2                     # the 4:5 feed preview (user 5 Dec: "I don't think it's ever cropped as a square")
