@@ -84,9 +84,24 @@
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
    "font": null,
-   "shown": [],
-   "last_offer": {},
-   "current": "Times-style"
+   "shown": [
+    "Fraunces",
+    "Source Serif",
+    "Bitter",
+    "Alegreya",
+    "Neuton",
+    "Libre Baskerville"
+   ],
+   "last_offer": {
+    "A": "Fraunces",
+    "B": "Source Serif",
+    "C": "Bitter",
+    "D": "Alegreya",
+    "E": "Neuton",
+    "F": "Libre Baskerville"
+   },
+   "current": "Times-style",
+   "asked": 1
   },
   "wealth_gap": {
    "name": "Wealth and inequality",

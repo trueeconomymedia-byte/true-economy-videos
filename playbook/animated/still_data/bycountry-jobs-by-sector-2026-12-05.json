@@ -1,0 +1,115 @@
+{
+ "type": "bars100",
+ "title": [
+  "6 in 10 Ethiopian workers farm",
+  "but in the UK, under 1 in 100",
+  ""
+ ],
+ "subtitle": "Share of all jobs in farming, industry and services, % \u00b7 2025",
+ "footer": "Services employ 83% of UK workers but 33% in Ethiopia",
+ "source": "Source: ILO modelled estimates via World Bank WDI (July 2026) \u00b7 2025",
+ "sources": [
+  "https://ourworldindata.org/grapher/share-employment-agriculture-industry-services.csv",
+  "https://worldpopulationreview.com/country-rankings/employment-in-agriculture-by-country",
+  "https://statisticsoftheworld.com/ranking/employment-in-industry",
+  "https://statisticsoftheworld.com/ranking/employment-in-services"
+ ],
+ "period": "2025, ILO modelled estimates (ILOEST) in World Bank WDI, updated 2 July 2026",
+ "categories": [
+  {
+   "name": "Farming",
+   "colour": "teal"
+  },
+  {
+   "name": "Industry",
+   "colour": "gold"
+  },
+  {
+   "name": "Services",
+   "colour": "blue"
+  }
+ ],
+ "rows": [
+  {
+   "name": "UK",
+   "code": "GB",
+   "values": [
+    0.8512587,
+    15.914095,
+    83.234634
+   ]
+  },
+  {
+   "name": "Germany",
+   "code": "DE",
+   "values": [
+    1.0710452,
+    25.974167,
+    72.95479
+   ]
+  },
+  {
+   "name": "US",
+   "code": "US",
+   "values": [
+    1.5249444,
+    18.912277,
+    79.56278
+   ]
+  },
+  {
+   "name": "Japan",
+   "code": "JP",
+   "values": [
+    2.8137114,
+    23.228693,
+    73.957596
+   ]
+  },
+  {
+   "name": "Brazil",
+   "code": "BR",
+   "values": [
+    7.6278257,
+    20.213078,
+    72.159096
+   ]
+  },
+  {
+   "name": "China",
+   "code": "CN",
+   "values": [
+    21.676863,
+    31.792324,
+    46.530815
+   ]
+  },
+  {
+   "name": "Nigeria",
+   "code": "NG",
+   "values": [
+    33.533695,
+    17.0099,
+    49.456406
+   ]
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "values": [
+    41.62513,
+    25.817307,
+    32.557564
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "code": "ET",
+   "values": [
+    60.14324,
+    6.448186,
+    33.408585
+   ]
+  }
+ ]
+}
