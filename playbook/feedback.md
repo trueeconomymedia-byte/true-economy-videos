@@ -733,3 +733,25 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
      series' chart into the same mix (read every signature_look description in looks.json before designing the seven looks).
    Today: country_vs_country owns "minimal title, no subheading, stacked key under the title, left to right, y axis, inset ~92%, near-white".
    The minimal header alone (rule 1) stays available to every series; the full signature mix does not.
+
+## 5 Dec 2026 (12:40) - AXIS CHOICE AND A SECOND-CHOICE CHART TYPE ARE VARIABLES TOO (user: "what about axis choice? Also chart type could be a good variable, like if it works better in a pie chart or something else the scheduler thinks up as another better or close second choice of chart to represent the data")
+1. AXIS CHOICE (rebuild options; pick what reads best for THIS chart, and vary it between posts of a series):
+   - shown or not: a labelled axis with three to five round ticks / a baseline only / no axis with the value on every mark;
+   - gridlines: none, faint horizontal lines, or ticks only;   - side: left or right (right when the latest value is the point);
+   - which way round: the measure on the vertical or the horizontal axis (this is the left-to-right / top-to-bottom choice);
+   - label: unit in the axis title, on the top tick only ("$40bn"), or in the key.
+   HONESTY LIMITS (never varied): bars and areas start at zero; a line chart may start above zero only with the axis shown and labelled; the same scale for
+   everything compared; no log scale unless the card says so in words; no second y-axis, ever; ticks are round numbers that include the data's range.
+2. SECOND-CHOICE CHART TYPE. Before building, name the best form for the data AND a close second, by the job the data does:
+   - parts of one whole (up to 5 parts): stacked 100% bar | donut or pie | grid of 100 dots (the user likes donut and dot-grid charts);
+   - parts of a whole (6 or more): bars sorted by size | stacked bar with "Other";
+   - ranking: horizontal bars | lollipop / dot plot;      - two points in time: slope chart | paired bars | then-vs-now;
+   - change over many years: line | area | small bars;    - A against B on several measures: paired bars | diverging bars | dot pairs;
+   - money moving through stages: flow (Sankey) | funnel | numbered sum;      - one number: the number large with a unit grid | one bar against a benchmark.
+   Build the second form as ONE of the rebuilt options on the sheet (merge note names it: "as a donut", "as a slope chart"). The posted pick keeps the series'
+   own chart type, unless the second form is plainly clearer for this data - then post it and say why in the final message.
+   Never: a pie or donut for things that are not shares of one whole, for more than 5 slices, or with slices so close they need the labels to tell apart;
+   3-D; a form that hides the number the title is about. The second form passes the same clarity test and QA as any card, uses the same verified numbers,
+   and is dropped (not forced) when no honest second form exists. Series whose identity IS the form keep it (the flow / wave charts, the animated HTML series,
+   US vs UK central-axis cards, Stock Market Today) - they may still vary axis, direction, key and header.
+3. LOG IT: add "chart_type" (and "axis") to the post's log line, and the chosen option's note to look_log, so the weekly Brain can compare forms by views.
