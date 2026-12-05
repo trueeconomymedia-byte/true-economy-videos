@@ -5,11 +5,7 @@ Two sources, newest first. Take the PRINCIPLE, never a design: no recreated layo
 - Wave (flow over time) and Funnel are the strongest formats on every platform; big hits are flows of money or share over time.
 - Number-first headlines beat question headlines on TikTok and Facebook; question hooks do better on Instagram.
 
-## Outside patterns (from screenshots the user shares; add new ones with the date)
-5 Dec 2026 - a high-performing data-visual page (user's screenshot of its Photos grid):
-- Every post has its OWN background colour, often taken from the topic (red for a grim subject, orange for industry, deep navy for safety or money); dark backgrounds are common.
-- A big topic picture (an object, a person, a machine, a building) shares the frame with the data, often overlapping the chart.
-- The headline is part of the picture: very large display type, condensed or script, placed wherever the picture leaves room.
-- Chart forms are chosen for the story: maps for places, treemaps / blocks for shares, circles for a few headline numbers, rank lines for changing order, illustrated breakdowns for "what it costs".
-- A single huge number is often the hero, with the chart supporting it.
-- Small, consistent logo; the source line always present.
+## Outside ideas - a FRESH SEARCH every run (user 5 Dec 23:17: "don't base it off what I sent, it needs to do a fresh search of similar data being represented")
+Nothing stored here is reused as a design. Each run searches anew for how THIS data (or data of the same shape) is being shown right now and logs what
+it found in playbook/inspiration_log.jsonl (date, series, queries, sources, the principle taken from each). Read the last 20 lines only to avoid repeating
+the same principle two posts running.

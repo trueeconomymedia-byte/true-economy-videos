@@ -852,8 +852,18 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 ## 5 Dec 2026 (23:15) - THREE NO-RULES DRAFTS WITH EVERY STILL POST (user: "when it schedules in the stills it could show three more no-rules posts based on what is currently working ... obviously without copying")
 Applies to every run that posts a STILL (still cards, still chart series). Not to moving posts.
 1. AFTER the post is scheduled and the options sheet is made, design THREE free drafts of the SAME post: same verified numbers, same claim, same source.
-   Each draft is built on ONE finding of "what is working" - read playbook/brain/insights.md (our own results) and playbook/inspiration.md (outside
-   patterns) - and the three use three DIFFERENT findings. Examples: a topic background colour with a dark surface; a big topic picture sharing the frame
+   Each draft is built on ONE finding, and the three use three DIFFERENT findings. Findings come from:
+   a) A FRESH WEB SEARCH EVERY RUN (user 23:17: "don't base it off what I sent, it needs to do a fresh search of similar data being represented"):
+      3 to 6 WebSearch queries for how this TOPIC is shown (e.g. "Italy vs Spain GDP per capita chart") and how data of the same SHAPE is shown
+      (e.g. "two countries compared over time chart", "share of total treemap", "ranking change bump chart"), aimed at data-visual outlets and
+      communities (Visual Capitalist, Voronoi, Our World in Data, Statista, Reuters / FT / Economist graphics, r/dataisbeautiful). Use image search too
+      when this session has it. Prefer examples with VISIBLE signs of doing well (upvotes, shares, view counts, "most popular" lists) and say which
+      had them; when none is visible, say "no engagement data" rather than guessing. WebFetch a page when the snippet is too thin.
+      From each useful example take ONE principle in a sentence (e.g. "two countries overlaid at the same scale", "the gap itself drawn as the shape",
+      "one huge ratio as the hero") - never its layout, artwork, wording or colours. Append the run's queries, sources and principles to
+      playbook/inspiration_log.jsonl.
+   b) Our own results in playbook/brain/insights.md (what formats and headlines win on our pages).
+   At least two of the three drafts must come from (a). Examples: a topic background colour with a dark surface; a big topic picture sharing the frame
    (halftone cutout style from the long-form videos, drawn or built from shapes - no stock photos of real people, no other brand's artwork); a huge single
    number as the hero; a different chart form (map, treemap / blocks, circles, rank lines); a display headline worked into the picture.
 2. NO RULES means: layout, background (dark allowed here), headline type and size, chart form, title length, logo place are all free.
@@ -861,7 +871,7 @@ Applies to every run that posts a STILL (still cards, still chart series). Not t
    every number exactly as verified; honest scales (bars from zero, one scale, no 3-D, no second axis); readable at phone size; nothing copied.
 3. Build each at 1080x1920 (SVG + rsvg-convert or the HTML renderer), look at it, fix anything clipped or unreadable, then:
    `python3 /tmp/tev/scripts/free_sheet.py /mnt/user-data/outputs/<slug>-free.png X.png "<finding it tests>" Y.png "<finding>" Z.png "<finding>"`
-   and send it right after the options sheet with one line: "Three no-rules drafts: reply X, Y or Z before <slot> to post one instead."
+   and send it right after the options sheet with one line: "Three no-rules drafts: reply X, Y or Z before <slot> to post one instead." Under each draft the sheet note names the idea and where it came from (the outlet, or "our results").
 4. IF THE USER REPLIES X, Y OR Z before the slot: that draft becomes the post - Facebook and Instagram pictures from it (feed_image.py rules), the TikTok
    video as a 10 s still with the same music; same captions; replace the media in the queued Buffer posts (edit, never duplicate). Log it in look_log.jsonl
    with "free": true, "finding": "...", "chosen_by": "user", so the weekly Brain can compare free drafts with template posts.
