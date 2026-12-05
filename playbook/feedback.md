@@ -761,3 +761,13 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - What it is (the user's choices on this card, in order): one-line title "A vs B" in the series font (Bitter), smaller; NO subtitle, NO takeaway line, NO key ("drop the key, there's no need for it": the bars are the flags); bars run LEFT TO RIGHT in two labelled sections ("Size of the economy", "Growth in <year>"), each section on its own scale with tick labels along the bottom and no dotted gridlines; each bar is drawn AS ITS COUNTRY'S FLAG (Italy green / white / red in thirds of the bar length, Spain red / yellow / red bands along the bar) with a thin ink outline; values outside the bar ends in ink; everything inset to 92.5% for a wider border; source line says "each chart has its own scale".
 - WHY: plain country colours (Italy green vs Spain red) read as good vs bad (user: "red and green is confusing because it seems like positive and negative"). Never use a plain green bar against a plain red bar for two countries.
 - Bar length must still carry the number; add a flagbar() pattern for each new country from its real flag; if a flag cannot be drawn clearly as a bar, leave this option off the sheet.
+
+## 5 Dec 2026 (13:55) - WHICH VIDEO TO SEND THE USER (user: "instead of sending the YouTube video we should send the Facebook or TikTok video: if it's animated the Facebook version, if it's a still the TikTok version")
+- This REPLACES the "YouTube for the user" send in every recipe (recipe_card.md step 10, recipe_anim.md step 8) and the "send them the file" note in league.md.
+- After scheduling, SendUserFile (status proactive) ONE video, the one that is actually going out:
+  - the post MOVES (flow, pulse, arrows, any animated series) -> the FACEBOOK version (<name>-fb.mp4: the fb_motion.py copy for flow cards, the solid copy otherwise);
+  - the post is a STILL (feed_image.py said STILL; Facebook and Instagram get pictures) -> the TIKTOK version (the <name>-tt.mp4 copy when one was made, else the main video).
+  Send it together with the options sheet and the font sheet when those apply.
+- Do NOT send the YouTube file, the YouTube thumbnail, or the YouTube title / description / tags message any more. The user posts only long-form clips on YouTube.
+  Do not build a YouTube-only file either (yt_build.py stays unused); files the recipe already hosts for the other platforms are unchanged.
+- The final message still says what was posted where and at what time, the look name, and anything that fell back.

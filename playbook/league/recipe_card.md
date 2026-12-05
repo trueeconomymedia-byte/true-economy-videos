@@ -56,6 +56,8 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    with the series id (the analytics read it); keep the newest 14 per series prefix (git rm older); commit, pull --rebase, push;
    each raw URL https://raw.githubusercontent.com/trueeconomymedia-byte/true-economy-videos/main/videos/<file> must answer 200/206 to
    `curl -s -o /dev/null -w '%{http_code}' -r 0-100 <url>` (retry 5 times, 20 s apart). Hosting failed -> do not post, tell the user.
+   [5 Dec 2026, feedback.md "WHICH VIDEO TO SEND THE USER": in step 10 send the FACEBOOK version when the post moves, the TIKTOK version when it is a still;
+   no YouTube file, thumbnail or YouTube title message any more.]
 10. SCHEDULE per league.md section 2. Then SendUserFile (status proactive): the main mp4 (display render) + a thumbnail PNG of
    its first frame, and SendUserMessage a ready-to-paste YouTube title (under 70 characters, ending #Shorts), 2-sentence
    description and 3 hashtags.

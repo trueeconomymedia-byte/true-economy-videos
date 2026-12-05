@@ -30,7 +30,7 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
 - LATE RUN: if the slot time is less than 20 minutes away or already past (e.g. the user fired the task by hand), use dueAt = now
   + 20 minutes instead, unless that lands within 75 minutes of another league slot time or after 22:00 UK: then post nothing.
 - Channels: the connected TikTok, Instagram and Facebook channels (list_channels, live; minus any platform
-  playbook/brain/routing.json excludes for the series). Never YouTube: the user uploads YouTube by hand (send them the file).
+  playbook/brain/routing.json excludes for the series). Never YouTube: the user posts only long-form clips there. Send the user the Facebook version (moving post) or the TikTok version (still post) instead - feedback.md 5 Dec 13:55.
 - What each platform gets, captions, picture-vs-reel, PNG pictures, the Facebook solid version and video quality: exactly as
   playbook/feedback.md (newest entries win) and playbook/brand.md say, and as the recipe says. Instagram at most 5 hashtags, no
   firstComment; Facebook news-article caption 900-1,300 characters with a title (reel title in the video metadata; picture

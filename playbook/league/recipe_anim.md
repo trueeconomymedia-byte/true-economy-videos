@@ -59,6 +59,8 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
 7. SCHEDULE per league.md section 2, with thumbnailOffset in the video metadata (funnel 33; thennow, h2h, hundred = thumb_ms from
    SLUG-build.json; still 0). ANIMATED captions never give away the answer in the first line (thennow: hook on the past value;
    h2h: on the matchup, never the winner; hundred: on the question). Facebook caption lists the figures, periods and sources.
+   [5 Dec 2026, feedback.md "WHICH VIDEO TO SEND THE USER": step 8 is REPLACED - send the FACEBOOK version when the post is animated, the TIKTOK version when it
+   is a still; no YouTube file, thumbnail or YouTube title message any more.]
 8. YOUTUBE FOR THE USER: SendUserFile (status proactive) animated = <slug>-youtube.mp4 + <slug>-thumb-tease.png; still =
    <slug>-4k-loop.mp4 + <slug>-thumb.png; then SendUserMessage a YouTube title (under 70 characters, ending #Shorts), 2-sentence
    description, 3 hashtags and the thumbnail file name.
