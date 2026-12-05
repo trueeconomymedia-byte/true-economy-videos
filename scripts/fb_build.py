@@ -87,7 +87,7 @@ while True:
             hide = np.maximum(hide, m * (1 - sh))
             start_side = np.clip(((lo + 120 * sgn) - coord) * sgn / 10 + 0.5, 0, 1)[..., None]                    # labels at the section's start are there from the first frame
             hide = np.maximum(hide, extra[i] * (1 - np.maximum(np.clip((edge - 6 * sgn - coord) * sgn / 26 + 0.5, 0, 1)[..., None] if p > 0 else 0, start_side)))
-        ink = np.clip((90 - fr.max(2, keepdims=True)) / 40, 0, 1)                          # dark text inside a ribbon's start zone (e.g. "$1,000") is never cut
+        ink = np.clip((175 - fr.max(2, keepdims=True)) / 60, 0, 1)                          # dark text inside a ribbon's start zone (e.g. "$1,000") is never cut
         hide = hide * (1 - ink * startzone)
         o = fr * (1 - hide) + bg * hide
     o = np.clip(o, 0, 255).astype(np.uint8)
