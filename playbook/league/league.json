@@ -90,60 +90,60 @@
   }
  },
  "moves": [],
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "ratings": {
   "how_company": {
    "name": "How (company) makes money?",
    "kind": "card",
    "posts": 5,
    "typical": 0.13,
-   "best": 12.6,
-   "rating": 1.27,
+   "best": 12.2,
+   "rating": 1.26,
    "last": "2026-11-17"
   },
   "country_vs_country": {
    "name": "Country vs country",
    "kind": "card",
    "posts": 4,
-   "typical": 1.37,
+   "typical": 1.34,
    "best": 2.2,
-   "rating": 1.75,
+   "rating": 1.71,
    "last": "2026-11-23"
   },
   "wave": {
    "name": "Wave visual: 8-10 countries compared",
    "kind": "card",
    "posts": 5,
-   "typical": 45.91,
+   "typical": 44.72,
    "best": 100,
-   "rating": 67.76,
+   "rating": 66.87,
    "last": "2026-11-29"
   },
   "explained": {
    "name": "Explained: Why are / Why do / What are",
    "kind": "card",
    "posts": 5,
-   "typical": 0.38,
+   "typical": 0.37,
    "best": 0.7,
-   "rating": 0.51,
+   "rating": 0.5,
    "last": "2026-11-21"
   },
   "who_owns": {
    "name": "Who owns...?",
    "kind": "card",
    "posts": 2,
-   "typical": 0.56,
-   "best": 0.8,
-   "rating": 0.76,
-   "last": "2026-11-14"
+   "typical": 0.55,
+   "best": 0.7,
+   "rating": 0.74,
+   "last": "2026-12-04"
   },
   "how_business": {
    "name": "How (business) makes money?",
    "kind": "card",
    "posts": 2,
-   "typical": 18.55,
-   "best": 33.1,
-   "rating": 8.5,
+   "typical": 18.1,
+   "best": 32.3,
+   "rating": 8.36,
    "last": "2026-11-22"
   },
   "how_finance": {
@@ -152,24 +152,24 @@
    "posts": 2,
    "typical": 2.8,
    "best": 4.7,
-   "rating": 2.36,
+   "rating": 2.37,
    "last": "2026-12-01"
   },
   "price_of": {
    "name": "Price of... comparisons",
    "kind": "card",
    "posts": 1,
-   "typical": 1.02,
+   "typical": 0.99,
    "best": 1.0,
-   "rating": 1.01,
-   "last": "2026-11-25"
+   "rating": 1.0,
+   "last": "2026-12-04"
   },
   "inflation_pocket": {
    "name": "What \u00a3100 / $100 bought then vs now",
    "kind": "card",
    "posts": 2,
-   "typical": 1.2,
-   "best": 2.2,
+   "typical": 1.19,
+   "best": 2.1,
    "rating": 1.37,
    "last": "2026-11-30"
   },
@@ -177,88 +177,88 @@
    "name": "US vs UK economy",
    "kind": "card",
    "posts": 3,
-   "typical": 0.28,
-   "best": 5.8,
-   "rating": 1.27,
+   "typical": 0.27,
+   "best": 8.8,
+   "rating": 1.54,
    "last": "2026-12-02"
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",
    "kind": "card",
    "posts": 1,
-   "typical": 124.12,
+   "typical": 120.73,
    "best": 100,
-   "rating": 4.81,
+   "rating": 4.79,
    "last": "2026-11-26"
   },
   "wealth_gap": {
    "name": "Wealth and inequality",
    "kind": "card",
    "posts": 2,
-   "typical": 2.77,
-   "best": 5.4,
-   "rating": 2.46,
-   "last": "2026-11-27"
+   "typical": 3.61,
+   "best": 7.1,
+   "rating": 2.95,
+   "last": "2026-12-04"
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "kind": "card",
    "posts": 2,
-   "typical": 8.44,
-   "best": 16.7,
-   "rating": 5.2,
+   "typical": 8.38,
+   "best": 16.6,
+   "rating": 5.18,
    "last": "2026-11-28"
   },
   "trend": {
    "name": "Trending now (economic)",
    "kind": "card",
-   "posts": 2,
-   "typical": 0.16,
-   "best": 0.2,
-   "rating": 0.32,
+   "posts": 3,
+   "typical": 0.2,
+   "best": 27.7,
+   "rating": 2.33,
    "last": "2026-12-03"
   },
   "funnel": {
    "name": "Funnel: where the money goes",
    "kind": "animated",
    "posts": 5,
-   "typical": 5.11,
+   "typical": 4.95,
    "best": 100,
-   "rating": 22.61,
+   "rating": 22.26,
    "last": "2026-11-29"
   },
   "thennow": {
    "name": "Then vs now (the line rides through time)",
    "kind": "animated",
    "posts": 4,
-   "typical": 0.71,
+   "typical": 0.7,
    "best": 0.8,
-   "rating": 0.77,
+   "rating": 0.75,
    "last": "2026-11-28"
   },
   "h2h": {
    "name": "Head to head (two rivals, rounds and a scoreboard)",
    "kind": "animated",
    "posts": 4,
-   "typical": 0.58,
-   "best": 1.3,
-   "rating": 0.86,
+   "typical": 0.56,
+   "best": 1.2,
+   "rating": 0.84,
    "last": "2026-11-25"
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "kind": "animated",
    "posts": 2,
-   "typical": 124.81,
+   "typical": 122.4,
    "best": 100,
-   "rating": 23.2,
+   "rating": 23.05,
    "last": "2026-11-26"
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",
    "kind": "still",
    "posts": 1,
-   "typical": 6.28,
+   "typical": 6.27,
    "best": 6.3,
    "rating": 1.84,
    "last": "2026-12-01"
@@ -267,33 +267,33 @@
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
    "kind": "still",
    "posts": 1,
-   "typical": 37.29,
-   "best": 37.3,
-   "rating": 3.34,
+   "typical": 94.01,
+   "best": 94.0,
+   "rating": 4.55,
    "last": "2026-11-30"
   },
   "worldshares": {
    "name": "Shares of the world (how a world total splits between the big players over decades)",
    "kind": "still",
-   "posts": 0,
-   "typical": null,
-   "best": null,
-   "rating": 1.0,
+   "posts": 1,
+   "typical": 1.38,
+   "best": 1.4,
+   "rating": 1.11,
    "last": "2026-12-03"
   },
   "longview": {
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
    "kind": "still",
    "posts": 1,
-   "typical": 11.65,
-   "best": 11.6,
-   "rating": 2.27,
+   "typical": 14.25,
+   "best": 14.3,
+   "rating": 2.42,
    "last": "2026-12-02"
   }
  },
  "baseline": {
-  "tiktok": 3462.0,
-  "instagram": 5128,
-  "facebook": 720.5
+  "tiktok": 3472.5,
+  "instagram": 5190,
+  "facebook": 780.5
  }
 }
