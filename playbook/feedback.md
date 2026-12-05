@@ -788,3 +788,8 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
   the style of arrival - one by one along each ribbon, one sweep across the whole chart, a fast fan-out all together). Never zoomed. Log "fb_move": "build:<pattern>".
 - Build it with scripts/fb_build.py (being built in a parallel chat on 5 Dec: start sections, --order). Where its docstring and this entry differ, this entry
   holds the user's approved look: start straight into the movement with the money-in already showing.
+
+## 5 Dec 2026 (15:20, same Ryanair chat) - COVER FIRST, THEN STRAIGHT INTO THE MOVEMENT (user: "Couldn't show the thumbnail of the chart for a tiny bit before the video?")
+- Refines the 15:10 entry: the Facebook flow reel opens on the WHOLE finished chart for about 0.2 s (Facebook uses the first frame as the cover, and Buffer
+  cannot set a Facebook cover frame), then cuts to the money-in-only start with the first section ALREADY MOVING (no still pause), then the sections build in.
+  This matches fb_build.py's default cover (0.0-0.2 s); never use --no-cover on these reels. Reference: videos/how_business-ryanair-per-passenger-2026-12-05-fb-v4.mp4.
