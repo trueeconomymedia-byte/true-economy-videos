@@ -48,9 +48,24 @@
   "how_business": {
    "name": "How (business) makes money?",
    "font": null,
-   "shown": [],
-   "last_offer": {},
-   "current": "Times-style"
+   "shown": [
+    "Zilla Slab",
+    "Playfair Display",
+    "DM Sans",
+    "Gloock",
+    "Domine",
+    "IBM Plex Serif"
+   ],
+   "last_offer": {
+    "A": "Zilla Slab",
+    "B": "Playfair Display",
+    "C": "DM Sans",
+    "D": "Gloock",
+    "E": "Domine",
+    "F": "IBM Plex Serif"
+   },
+   "current": "Times-style",
+   "asked": 1
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
