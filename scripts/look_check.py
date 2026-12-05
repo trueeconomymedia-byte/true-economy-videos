@@ -7,7 +7,7 @@ Register: playbook/league/looks.json.   Fonts: scripts/assets/fonts/ (all open l
   look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> when approved (export it for the build), else nothing
   look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> sheet of 6 options A-F the user has not been shown yet for
                                                             this series and no other series owns; records the offer in looks.json
-  look_check.py approve <series> <letter | font name>    -> sets the font (refused if another series owns it)
+  look_check.py approve <series> <letter | font name | keep>  -> sets the font (refused if another series owns it); "keep" = today's font
   look_check.py clear   <series>                         -> back to pending
   look_check.py list                                     -> every series and its font
 The builders honour TE_TITLE_FONT: te_lib cards (title key "cb"), still_chart.py (chart_title), make_flow.py / make_flow_detail.py.
@@ -47,7 +47,10 @@ def main():
         return 0
     if cmd == "clear": e["font"] = None; save(d); print("cleared"); return 0
     if cmd == "approve":
-        pick = " ".join(a[2:]).strip(); name = e.get("last_offer", {}).get(pick.upper()) if len(pick) == 1 else next((n for n in P if n.lower() == pick.lower()), None)
+        pick = " ".join(a[2:]).strip()
+        if pick.lower() in ("keep", "now", "current"):                          # keep today's font as the series default (may be shared: it is what the series already uses)
+            e["font"] = e.get("current", "Times-style"); e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {e['font']} (kept)"); return 0
+        name = e.get("last_offer", {}).get(pick.upper()) if len(pick) == 1 else next((n for n in P if n.lower() == pick.lower()), None)
         if not name or name not in P: print(f"unknown choice {pick!r}; last offer: {e.get('last_offer')}"); return 2
         o = owner(d, name)
         if o and o != s: print(f"{name} already belongs to series {o}; offer another"); return 3
@@ -55,17 +58,19 @@ def main():
     if cmd == "fontsheet":
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]
-        free = [n for n in P if not owner(d, n)]
+        cur = e.get("current", "Times-style"); free = [n for n in P if not owner(d, n) and n != cur]
         fresh = [n for n in free if n not in e.get("shown", [])]
         if len(fresh) < 6: e["shown"] = []; fresh = free                       # everything shown once: start the round again
         import random; random.Random(f"{s}{len(e.get('shown', []))}").shuffle(fresh); opts = fresh[:6]
         offer = dict(zip("ABCDEF", opts)); e["last_offer"] = offer; e["shown"] = e.get("shown", []) + opts; e["asked"] = e.get("asked", 0) + 1; save(d)
-        W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(opts) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
+        rows = [("NOW", cur)] + list(offer.items())
+        W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(rows) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
         ui = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34); us = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
         dr.text((50, 44), f"Title font options: {d['series'][s].get('name', s)}", font=ui, fill=(17, 17, 17)); dr.line((50, 110, W - 50, 110), fill=(17, 17, 17), width=3)
-        for i, (L, n) in enumerate(offer.items()):
-            y = 150 + i * RH; dr.ellipse((50, y + 4, 106, y + 60), fill=(17, 17, 17)); dr.text((78, y + 32), L, font=ui, fill=(250, 246, 240), anchor="mm")
-            dr.text((126, y + 18), n, font=us, fill=(85, 85, 85))
+        for i, (L, n) in enumerate(rows):
+            y = 150 + i * RH
+            if L == "NOW": dr.rounded_rectangle((50, y + 6, 122, y + 58), 10, fill=(240, 195, 58)); dr.text((86, y + 32), "NOW", font=us, fill=(17, 17, 17), anchor="mm"); dr.text((142, y + 18), f"{n}  -  used today. Reply KEEP to make it this series' font", font=us, fill=(85, 85, 85))
+            else: dr.ellipse((50, y + 4, 106, y + 60), fill=(17, 17, 17)); dr.text((78, y + 32), L, font=ui, fill=(250, 246, 240), anchor="mm"); dr.text((126, y + 18), n, font=us, fill=(85, 85, 85))
             size = 60
             while size > 30:
                 f = ImageFont.truetype(P[n], size)

@@ -4,155 +4,178 @@
   "Main title always ABOVE the chart, never at the bottom (user 5 Dec).",
   "Background never darker than the current cream; cream to white allowed.",
   "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
-  "Fonts: fixed per series, unique to the series, never random per post."
+  "Fonts: fixed per series, unique to the series, never random per post.",
+  "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec)."
  ],
  "series": {
   "wave": {
    "name": "Wave visual: 8-10 countries compared",
    "font": null,
    "shown": [
-    "Times-style",
-    "Domine",
-    "Gloock",
-    "Zilla Slab",
-    "Neuton",
+    "Abril Fatface",
+    "Frank Ruhl Libre",
+    "IBM Plex Serif",
+    "Spectral",
+    "Newsreader",
     "PT Serif"
    ],
    "last_offer": {
-    "A": "Times-style",
-    "B": "Domine",
-    "C": "Gloock",
-    "D": "Zilla Slab",
-    "E": "Neuton",
+    "A": "Abril Fatface",
+    "B": "Frank Ruhl Libre",
+    "C": "IBM Plex Serif",
+    "D": "Spectral",
+    "E": "Newsreader",
     "F": "PT Serif"
    },
+   "current": "Times-style",
    "asked": 1
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Lora"
   },
   "funnel": {
    "name": "Funnel: where the money goes",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Lora"
   },
   "how_business": {
    "name": "How (business) makes money?",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "wealth_gap": {
    "name": "Wealth and inequality",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "how_finance": {
    "name": "How (finance) works",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "longview": {
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "country_vs_country": {
    "name": "Country vs country",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "inflation_pocket": {
    "name": "What £100 / $100 bought then vs now",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "how_company": {
    "name": "How (company) makes money?",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Lora"
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "price_of": {
    "name": "Price of... comparisons",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "worldshares": {
    "name": "Shares of the world (how a world total splits between the big players over decades)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "h2h": {
    "name": "Head to head (two rivals, rounds and a scoreboard)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Lora"
   },
   "thennow": {
    "name": "Then vs now (the line rides through time)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Lora"
   },
   "who_owns": {
    "name": "Who owns...?",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "explained": {
    "name": "Explained: Why are / Why do / What are",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   },
   "trend": {
    "name": "Trending now (economic)",
    "font": null,
    "shown": [],
-   "last_offer": {}
+   "last_offer": {},
+   "current": "Times-style"
   }
  }
 }

@@ -614,6 +614,9 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
   2. SendUserFile the sheet (status proactive) and SendUserMessage a short checklist, for example:
      "Style checklist for <series name>:  [ ] Title font: not chosen yet. Reply with a letter (A to F) to set it for this series, or 'more' for six others."
   Do this on EVERY run of that series until a font is approved. Never pick a font for the user.
+  Until then the series keeps the font it uses today (user: "it should pick what it currently uses by default but keep showing me that
+  until I've approved it"). The sheet shows today's font first, marked NOW; the reply KEEP (`look_check.py approve <series> keep`) makes it
+  the series default. Say "KEEP, a letter A to F, or 'more'" in the checklist message.
 - WHEN THE USER REPLIES in that chat: a letter -> `look_check.py approve <series> <letter>`, commit + push, confirm in one line
   ("<Series> now uses <font> from the next post"); "more" -> run fontsheet again and send it. Do not re-render the post already
   queued unless the user asks. A font belongs to one series only (the tool refuses a taken font).
