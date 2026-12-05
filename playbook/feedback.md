@@ -778,3 +778,13 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
   normal way: fb_solid.py, as before 5 Dec. Do not improvise a build-in of your own.
 - Everything else from the 03:00 entry stands: every card video at least 10 seconds from a longer loop (never a loop played twice), the Facebook
   picture logo variation, rebuilt chart options.
+
+## 5 Dec 2026 (15:10, Premier League Ryanair chat) - SECTION BUILD APPROVED FOR FACEBOOK FLOW REELS, VARIED EVERY POST (user, after seeing the Ryanair build-on reel: "Perfect"; for future runs: "Yes but varied each time so a different animation style or pattern but not zoomed in")
+- This APPROVES the section-by-section Facebook copy that the 14:05 entry was waiting for. Reference: videos/how_business-ryanair-per-passenger-2026-12-05-fb-v3.mp4 (posted 5 Dec 19:30).
+- What the user approved on that reel: NO zoom or camera move; the money coming in (the first stage of ribbons, e.g. the green fares/extras) is on screen from the
+  first frame with its streaks running; "straight into the movement" (the user rejected a still-looking opening: the first section is already moving onto the
+  chart at frame 0); then each section joins the chart in place with its own label; then the full chart is held with the flow running; one straight music cut.
+- VARY IT EVERY POST: a different pattern from the series' previous Facebook flow reel (the order sections arrive - story order, reverse, biggest first - and
+  the style of arrival - one by one along each ribbon, one sweep across the whole chart, a fast fan-out all together). Never zoomed. Log "fb_move": "build:<pattern>".
+- Build it with scripts/fb_build.py (being built in a parallel chat on 5 Dec: start sections, --order). Where its docstring and this entry differ, this entry
+  holds the user's approved look: start straight into the movement with the money-in already showing.
