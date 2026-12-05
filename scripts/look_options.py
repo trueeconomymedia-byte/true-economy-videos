@@ -6,6 +6,8 @@ so the user can reply with a letter and have that look posted instead. The data,
       -> OUTPREFIX-opt-A.svg ... -opt-F.svg (+ .anim.json when the card has one), OUTPREFIX-options.png (the sheet to send),
          OUTPREFIX-options.json (what each letter changes)
   make ... --pick-first: the run's FIRST valid look becomes option P = the look that is POSTED (apply OUTPREFIX P ...); the sheet shows the other six, A to F
+  look_options.py merge OUT PRE:A,C:note PRE2:B:note ...   -> one sheet from several make runs (the same card REBUILT with other bar widths / axis styles)
+  look_options.py fblogo CARD.svg OUT.svg [--seed N]       -> the Facebook picture's own logo: another free corner and size, or left out
   look_options.py apply OUTPREFIX LETTER DEST.svg [--log LOG --series ID]
       -> copies that option over DEST.svg (+ DEST.anim.json) and prints the env the video step needs (TE_BG_RGB=..., TE_SOLID=...)
 
@@ -134,7 +136,11 @@ RECIPES = [("Poster", "stacked", "under chart", "out top left", (1.0, 0.94, 0.88
            ("Corner mark", "smaller", "under chart", "top right", (0.94, 0.88), "centre", "balanced", "light cream", False),
            ("Low and wide", "two lines", "under title", "top right", (1.0, 0.94), "left", "low", "cream", False),
            ("Top mark", "smaller", "under title", "out top left", (1.0, 0.94), "left", "balanced", "white", False),
-           ("Footer mark", "two lines", "under title", "out bottom centre", (1.0, 0.94), "left", "balanced", "cream", True)]
+           ("Footer mark", "two lines", "under title", "out bottom centre", (1.0, 0.94), "left", "balanced", "cream", True),
+           ("Tight", "two lines", "under chart", "bottom right", (0.94,), "centre", "balanced", "white", False),
+           ("Airy", "smaller", "under chart", "bottom right", (0.88,), "right", "balanced", "light cream", False),
+           ("Lifted", "smaller", "under title", "bottom right", (1.0, 0.94), "left", "high", "white", True),
+           ("Grounded", "two lines", "under chart", "bottom right", (0.9,), "left", "low", "cream", False)]
 OUT_LOGO = {"out top left": lambda lw, lh: (66, 236), "out top centre": lambda lw, lh: ((1080 - lw) / 2, 236), "out bottom centre": lambda lw, lh: ((1080 - lw) / 2, 1650)}   # frame px (1080x1920): OUTSIDE the safe zone, allowed as an option (user 5 Dec)
 def as_look(r):
     if isinstance(r, dict): return r
@@ -205,6 +211,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
         if tmode not in ("two lines", "smaller", "stacked") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
         if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
+        sizes = [float(z) for z in sizes] + [z for z in (0.9, 0.86, 0.82, 0.8) if z < min(float(q) for q in sizes) and tmode != "stacked"]   # if it does not fit as asked, try a little smaller before giving up
         if isinstance(bgname, (list, tuple)):
             if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
             BGS[str(list(bgname))] = tuple(int(v) for v in bgname); bgname = str(list(bgname))
@@ -327,6 +334,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 a = np.asarray(Image.open(pp[0]).convert("RGB"), np.float32); a = a - a.mean((0, 1)) + np.array(rgb, np.float32); tile = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         tile.paste(card, (66, 310), card)
         if o["_logo_out"] and logo_img: tile.paste(logo_img, (round(o["_logo_out"][0]), round(o["_logo_out"][1])), logo_img)
+        tile.save(f"{pre}-opt-{letter}.png")
         if letter != "P": tiles.append(tile)
     TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
@@ -339,6 +347,56 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
     print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
+def draw_sheet(tiles, metas, path):
+    TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
+    rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
+    for i, (letter, t, m) in enumerate(zip("ABCDEF", tiles, metas)):
+        x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); sheet.paste(t.resize((TW, TH), Image.LANCZOS), (x, y))
+        d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(17, 17, 17)); d.text((x + 25, y + TH + 37), letter, font=ui(28), fill=(250, 246, 240), anchor="mm")
+        d.text((x + 62, y + TH + 12), str(m.get("name", "")), font=ui(24), fill=(17, 17, 17))
+        d.text((x + 62, y + TH + 44), (str(m.get("chart", "")) + "  colours: " + str(m.get("colours", "")))[:60].strip(), font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 68), f"{m.get('title', '')} title · logo {m.get('logo', '')}"[:60], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 92), f"chart {m.get('chart size', '')} · {m.get('background', '')}"[:60], font=ui(17), fill=(85, 85, 85))
+    sheet.save(path)
+def merge(out, parts):
+    """merge OUT PRE:A,C[:note] PRE2:B ...  -> one sheet of up to six options taken from several `make` runs (e.g. the same card rebuilt with
+    wider bars or another axis style: bar width, axis style and element order live in the chart script, so the run REBUILDS the chart for those
+    and makes options from each build). The note (e.g. "wide bars, no axis") is shown on the sheet."""
+    metas = []; tiles = []; res = {}
+    for part in parts:
+        bits = part.split(":"); pre, letters, note = bits[0], bits[1].split(","), (bits[2] if len(bits) > 2 else "")
+        src = json.load(open(f"{pre}-options.json")); d_ = os.path.dirname(pre) or "."
+        for l_ in letters:
+            if len(tiles) >= 6 or l_.upper() not in src: continue
+            m = dict(src[l_.upper()]); new = "ABCDEF"[len(tiles)]; m["chart"] = note
+            for ext in (".svg", ".anim.json", ".png", "-logo.png"):
+                f_ = f"{pre}-opt-{l_.upper()}{ext}"
+                if os.path.exists(f_): shutil.copy(f_, f"{out}-opt-{new}{ext}")
+            if "LOGO_OUT" in m.get("env", {}): m["env"]["LOGO_OUT"] = ",".join(m["env"]["LOGO_OUT"].split(",")[:2] + [os.path.abspath(f"{out}-opt-{new}-logo.png")])
+            m["svg"] = os.path.basename(f"{out}-opt-{new}.svg"); res[new] = m; metas.append(m); tiles.append(Image.open(f"{out}-opt-{new}.png"))
+    draw_sheet(tiles, metas, f"{out}-options.png"); json.dump(res, open(f"{out}-options.json", "w"), indent=1); print(f"merged {len(tiles)} {out}-options.png"); return 0
+def fblogo(svg_path, out_path, seed):
+    """fblogo CARD.svg OUT.svg [--seed N]: the FACEBOOK PICTURE's own logo (user, 5 Dec 2026: "vary logo position and size on the Facebook post, go with
+    what looks best, it doesn't need to be on every post"). Moves and resizes the logo to a free corner of the card (80-150%), or leaves it out
+    (about one post in four). Nothing else changes. Build the -fb picture from OUT.svg."""
+    svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
+    if "logo" not in groups: shutil.copy(svg_path, out_path); print("logo: none on this card"); return 0
+    lm = np.asarray(raster(f"<g>{groups['logo']}</g>"))[..., 3] > 8; L = bbox(lm)
+    rest = grow(np.asarray(raster("".join(f"<g>{c}</g>" for g, c in groups.items() if g != "logo")))[..., 3] > 8, 14)
+    rng = random.Random(seed); lw, lh = L[2] - L[0], L[3] - L[1]; cands = []
+    for s_ in (0.8, 1.0, 1.25, 1.5):
+        w, h = lw * s_, lh * s_
+        for nm, (x, y) in (("top right", (W - w, 0)), ("bottom right", (W - w, H - h)), ("bottom left", (0, H - h)), ("where it was", (L[2] - w, L[3] - h))):
+            m, inside = placed(lm, L, s_, x, y)
+            if inside and not (m & rest).any() and not (nm == "where it was" and s_ == 1.0): cands.append((nm, s_, x, y))
+    if not cands or rng.random() < 0.25:
+        new = ""; what = "left out"
+    else:
+        nm, s_, x, y = rng.choice(cands); new = f'<g transform="translate({x - s_ * L[0]:.2f},{y - s_ * L[1]:.2f}) scale({s_:.3f})">{groups["logo"]}</g>'; what = f"{nm} at {round(s_ * 100)}%"
+    open(out_path, "w").write(svg.replace(f'<g id="logo">{groups["logo"]}\n</g>', f'<g id="logo">{new}\n</g>', 1))
+    a_ = svg_path.replace(".svg", ".anim.json")
+    if os.path.exists(a_) and a_ != out_path.replace(".svg", ".anim.json"): shutil.copy(a_, out_path.replace(".svg", ".anim.json"))
+    print(f"logo: {what}"); return 0
 def apply(pre, letter, dest, log=None, series=None):
     meta = json.load(open(f"{pre}-options.json")); m = meta.get(letter.upper())
     if not m: print(f"no option {letter}; have {list(meta)}"); return 2
@@ -354,6 +412,8 @@ if __name__ == "__main__":
         opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
         sp = json.load(open(opt("--spec"))) if opt("--spec") else None
         sys.exit(make(a[1], a[2], "--moving" in a, (opt("--lock", "") or "").split(","), "--free-red" in a, int(opt("--seed", "7")), opt("--title"), opt("--sub"), opt("--title-font"), sp, opt("--log"), opt("--series"), "--pick-first" in a))
+    if len(a) >= 3 and a[0] == "merge": sys.exit(merge(a[1], a[2:]))
+    if len(a) >= 3 and a[0] == "fblogo": sys.exit(fblogo(a[1], a[2], int(a[a.index("--seed") + 1]) if "--seed" in a else 7))
     if len(a) >= 4 and a[0] == "apply":
         opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
         sys.exit(apply(a[1], a[2], a[3], opt("--log"), opt("--series")))

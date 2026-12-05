@@ -675,3 +675,29 @@ Applies to every CARD and STILL-CHART post (anything built as a card SVG). Not t
   re-render every file with the printed env, QA, host under the same names with -v2, and replace the media in the queued Buffer posts on every platform
   (edit the existing posts; never create duplicates). After the slot has passed: do not change the published post; say the choice is noted for next time.
 - Fonts (the series font rule above), the no-highlight title rule, the TikTok copy and the Facebook / Instagram picture rules all still apply on top.
+
+## 5 Dec 2026 (03:00) - FACEBOOK MOTION COPY PER CHART, 10 SECOND MINIMUM, FACEBOOK PICTURE LOGO, REBUILT CHART OPTIONS (user)
+1. EVERY CARD VIDEO IS AT LEAST 10 SECONDS, on every platform (user: "yes 10 sec minimum"). The video is as long as its music loop, so: if the indexed
+   loop is shorter than 10 s, find a longer one in the same track: `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 14`
+   (no --at) and use that length as LOOP_LEN. NEVER play a short loop twice to fill the time (a repeated segment is what Meta calls a looping video).
+   Silent fallback: LOOP_LEN=10. The animated HTML series keep their own lengths.
+2. FACEBOOK COPY OF A FLOW CARD = A CAMERA MOVE CHOSEN FOR THAT CHART (user: "the Facebook animation should be what is most likely to work for that specific
+   chart. I liked what we built but can't just do that every time"). For a card with flow / vflow ribbons, make the Facebook reel with
+   `<same LOOP_LEN AUDIO SEED and look env> python3 /tmp/tev/scripts/fb_motion.py <slug>.svg <name>-fb.mp4 --move pullback|pan|pushin --focus X,Y [--focus2 X,Y] [--zoom 1.6-2.4]`
+   instead of fb_solid.py (read its docstring; X,Y are the card's own units). Decide like an editor, for THIS chart:
+   - growth over time, or a flow that starts small and fans out -> pullback from where the story starts;
+   - one number or bar is the whole point -> pushin to it;
+   - several stages left to right or top to bottom (money flow, many columns) -> pan from the first stage to the last, then out.
+   The first close-up must show readable labels, never an empty patch. Do not use the same move as this series' previous Facebook flow post when another
+   fits as well; log "fb_move". Look at the frames at 0 s, 1 s and the last second before hosting. Exit 5 or a bad frame -> fb_solid.py as before, and say so.
+   TikTok and Instagram keep the normal video. Other moving cards (pulse, arrows only) keep fb_solid.py.
+3. FACEBOOK PICTURE (still cards): its logo varies (user: "vary logo position and size on the Facebook post, go with what looks best, it doesn't need to be on
+   every post"). Before making the -fb picture: `python3 /tmp/tev/scripts/look_options.py fblogo <slug>.svg <slug>-fbl.svg --seed <YYYYMMDD mod 1000>`, then build
+   the Facebook picture from <slug>-fbl.svg (fb_solid.py, then `FEED_EQ=20-100 feed_image.py`). It prints what it did ("top right at 125%", "left out"); log "fb_logo".
+   Instagram's picture keeps the card's own logo.
+4. BAR WIDTH, AXIS STYLE, ELEMENT ORDER on the options sheet (user: "surely it can just rethink some optimal options on the still sheet"): these live in the
+   chart script, so REBUILD the chart for them. When the card has bars or an axis, build one or two more versions of the same chart with a different, equally
+   honest presentation (thicker or thinner bars and gaps; gridlines, a baseline only, or direct labels with no axis; largest first or last - a ranking keeps
+   its value order; never change a number, a scale or what is compared). Run `look_options.py make` on each build (two or three looks each, own OUTPREFIX),
+   then `look_options.py merge /mnt/user-data/outputs/<slug> <pre1>:A,B,C:<note> <pre2>:A,B:<note> ...` so the user gets ONE sheet of six with the note shown
+   (e.g. "wide bars, no axis"). `apply` works on the merged prefix. The posted pick (P) still comes from the first `make --pick-first` run.

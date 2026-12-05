@@ -25,6 +25,9 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 4d. LOOK (user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after the card SVG passes its check, design seven looks for this chart,
    run look_options.py make ... --spec --pick-first, apply P, and carry the printed env into every video command. Any failure -> normal look, say so.
    After step 10 send the options sheet and the reply-with-a-letter message.
+4e. (user 5 Dec 2026, feedback.md "FACEBOOK MOTION COPY PER CHART, 10 SECOND MINIMUM ..."): every card video >= 10 s (longer loop from the same track, never a loop played
+   twice); flow cards get their Facebook reel from fb_motion.py with a move chosen for the chart; still cards get the Facebook picture from the fblogo SVG;
+   charts with bars or an axis get one or two rebuilt versions merged into the options sheet.
 5. MUSIC: /tmp/loops_index.json (usable true), choose by mood among the top 3, never the previous post's track; download with
    mcp__Google_Drive__download_file_content (fileId = driveId; one call at a time; if the saved file is not already an mp3:
    `python3 /tmp/b64_extract.py <saved_file> /tmp/track.mp3`); `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --at <start_s>,<length_s>`;
