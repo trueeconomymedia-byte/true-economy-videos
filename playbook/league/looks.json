@@ -84,7 +84,7 @@
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
-   "font": null,
+   "font": "Fraunces",
    "shown": [
     "Fraunces",
     "Source Serif",
@@ -102,7 +102,8 @@
     "F": "Libre Baskerville"
    },
    "current": "Times-style",
-   "asked": 1
+   "asked": 1,
+   "approved_on": "2026-12-05"
   },
   "wealth_gap": {
    "name": "Wealth and inequality",
