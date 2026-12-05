@@ -5,7 +5,8 @@ so the user can reply with a letter and have that look posted instead. The data,
   look_options.py make CHART.svg OUTPREFIX [--moving] [--lock "#hex,#hex"] [--free-red] [--seed N] [--title "the title words" --sub "the subtitle"] [--title-font F.ttf]
       -> OUTPREFIX-opt-A.svg ... -opt-F.svg (+ .anim.json when the card has one), OUTPREFIX-options.png (the sheet to send),
          OUTPREFIX-options.json (what each letter changes)
-  look_options.py apply OUTPREFIX LETTER DEST.svg
+  make ... --pick-first: the run's FIRST valid look becomes option P = the look that is POSTED (apply OUTPREFIX P ...); the sheet shows the other six, A to F
+  look_options.py apply OUTPREFIX LETTER DEST.svg [--log LOG --series ID]
       -> copies that option over DEST.svg (+ DEST.anim.json) and prints the env the video step needs (TE_BG_RGB=..., TE_SOLID=...)
 
 Each option is one of the named LOOKS in RECIPES (Poster, Classic, Gallery, Headline, Masthead ...): a considered way of presenting
@@ -15,6 +16,10 @@ logo (a corner of the safe zone, or OUTSIDE the safe zone above or below the car
 never darker; paper texture only with --moving) and a colour scheme (te_lib.FAMILIES, approved 5 Dec 2026).
 Colour rules: red and its tints are never touched and never used as a scheme's family (red = the gap / the problem) unless --free-red;
 every hex in --lock keeps its colour (country and thing colours: China red, US blue ...); ink, greys and taupe are never touched.
+NEW EVERY TIME (user, 5 Dec 2026): the run DESIGNS its own six looks for the chart in front of it and passes them with --spec looks.json
+(a list of looks, see playbook/feedback.md for the fields); this tool checks each one (nothing overlaps, everything fits, colour and
+background rules) and says why it rejects one. The built-in RECIPES are examples and the fallback only. --log playbook/league/look_log.jsonl
+--series <id> makes sure no look repeats one used in the last 60 posts.
 Works on the finished card SVG (groups title / footer / source / logo, everything else = the chart), so it covers every card series.
 Not covered here (they live inside each chart template): bar width, axis style, element order."""
 import sys, os, re, json, subprocess, random, shutil, itertools
@@ -131,7 +136,12 @@ RECIPES = [("Poster", "stacked", "under chart", "out top left", (1.0, 0.94, 0.88
            ("Top mark", "smaller", "under title", "out top left", (1.0, 0.94), "left", "balanced", "white", False),
            ("Footer mark", "two lines", "under title", "out bottom centre", (1.0, 0.94), "left", "balanced", "cream", True)]
 OUT_LOGO = {"out top left": lambda lw, lh: (66, 236), "out top centre": lambda lw, lh: ((1080 - lw) / 2, 236), "out bottom centre": lambda lw, lh: ((1080 - lw) / 2, 1650)}   # frame px (1080x1920): OUTSIDE the safe zone, allowed as an option (user 5 Dec)
-def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None):
+def as_look(r):
+    if isinstance(r, dict): return r
+    return {"name": r[0], "title": r[1], "takeaway": r[2], "logo": r[3], "sizes": list(r[4]), "align": r[5], "vertical": r[6], "background": r[7], "texture": r[8]}
+def sig(o):
+    return "|".join(str(o.get(k)) for k in ("title", "takeaway", "logo", "chart size", "chart place", "colours", "background"))
+def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None, spec=None, log=None, series=None, pick=False):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
     if "title" not in groups or not CH: print("no title/chart groups: no options for this card"); return 3
@@ -191,13 +201,29 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     rng = random.Random(seed); rng.shuffle(schemes)
     # ---- build each look
     def build(rec):
-        name, tmode, foot, logo, sizes, align, vert, bgname, tex = rec
+        d_ = as_look(rec); name, tmode, foot, logo = d_.get("name", "Look"), d_.get("title", "two lines"), d_.get("takeaway", "under chart"), d_.get("logo", "bottom right")
+        sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
+        if tmode not in ("two lines", "smaller", "stacked") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
+        if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
+        if isinstance(bgname, (list, tuple)):
+            if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
+            BGS[str(list(bgname))] = tuple(int(v) for v in bgname); bgname = str(list(bgname))
+        elif bgname not in BGS: return "unknown background"
+        if isinstance(logo, dict):                                                    # the run's own logo spot, in 1080x1920 frame px, OUTSIDE the card
+            fx_, fy_ = logo.get("frame", (None, None))
+            if fx_ is None or not L: return "logo needs {'frame': [x, y]}"
+            lw_, lh_ = L[2] - L[0], L[3] - L[1]
+            if not (30 <= fx_ <= 1080 - lw_ - 30 and 120 <= fy_ <= 1920 - lh_ - 120): return "logo is off the frame"
+            if not (fy_ + lh_ <= 300 or fy_ >= 1620): return "a custom logo spot must sit above or below the card (use a named corner inside it)"
+            OUT_LOGO[f"out at {int(fx_)},{int(fy_)}"] = (lambda a_, b_: (lambda lw, lh: (a_, b_)))(fx_, fy_); logo = f"out at {int(fx_)},{int(fy_)}"
+        elif logo not in ("bottom right", "top right", "bottom left") and logo not in OUT_LOGO: return "unknown logo spot"
+        if logo.startswith("out") and not moving: return "logo outside the card is for moving posts only (still cards become 4:5 pictures)"
         if tmode == "stacked":
-            if not stacked: return None
+            if not stacked: return "no room or no --title words for a stacked title"
             tcontent, tmask, tb_, _n = stacked; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
-        else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (1.0 if tmode == "two lines" else 0.88, T[0], T[1])
+        else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (min(1.0, max(0.8, float(d_.get("title scale", 1.0 if tmode == "two lines" else 0.88)))), T[0], T[1])
         masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
-        if not inside: return None
+        if not inside: return "title does not fit"
         masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
         if F: pos["footer"] = (1.0, F[0], tbot + 20) if foot == "under title" else (1.0, F[0], F[1])
         if S: pos["source"] = (1.0, S[0], S[1])
@@ -207,15 +233,15 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if logo == "bottom right": pos["logo"] = (1.0, L[0], L[1])
             elif logo == "top right": pos["logo"] = (1.0, L[0], T[1] + 2)
             elif logo == "bottom left":
-                if foot != "under title" or not S: return None
+                if foot != "under title" or not S: return "logo bottom left needs the takeaway under the title"
                 pos["logo"] = (1.0, 0, L[1]); pos["source"] = (1.0, W - (S[2] - S[0]), S[1])
             else: logo_out = OUT_LOGO[logo](lw, lh)
         for k in ("footer", "source", "logo"):
             if k in pos:
                 masks[k], inside = placed(M[k], B[k], *pos[k])
-                if not inside: return None
+                if not inside: return f"{k} does not fit"
         for a_, b_ in itertools.combinations(list(masks), 2):
-            if (grow(masks[a_], 8) & masks[b_]).any(): return None
+            if (grow(masks[a_], 8) & masks[b_]).any(): return f"{a_} and {b_} would overlap"
         block = grow(np.logical_or.reduce(list(masks.values())), 18); cw, ch = C[2] - C[0], C[3] - C[1]
         for cs in sizes:
             w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
@@ -228,20 +254,44 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving)}
-        return None
-    order = RECIPES[seed % len(RECIPES):] + RECIPES[:seed % len(RECIPES)]; built = [o for o in (build(r) for r in order) if o]
-    want = [o for o in built if o["title"] == "stacked"][:2] + [o for o in built if "outside" in o["logo"] and o["title"] != "stacked"][:2]
-    picked = want + [o for o in built if o not in want]; picked = sorted(picked[:6], key=lambda o: [r[0] for r in RECIPES].index(o["name"]))
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "_colours": d_.get("colours")}
+        return "the chart does not fit at that size and place"
+    recent = []; mine = []
+    if log and os.path.exists(log):
+        rows_ = [json.loads(l_) for l_ in open(log) if l_.strip()]; recent = [r_.get("sig") for r_ in rows_[-60:]]; mine = [r_.get("name") for r_ in rows_ if r_.get("series") == series][-8:]
+    def scheme_of(o, i):
+        c_ = o.get("_colours")
+        if c_ in (None, "auto"): return ("keep", None, None, None) if not schemes else schemes[i % len(schemes)]
+        if c_ == "keep" or not cols: return ("keep", None, None, None)
+        k_ = c_.get("kind"); bad = [f for f in [c_.get("family"), c_.get("accent")] + list(c_.get("order") or []) if f and (f not in FAM or f in used_locked or (f == "red" and not free_red))]
+        if bad or k_ not in ("family", "two", "lead"): return None
+        return (k_, c_.get("family"), c_.get("accent"), c_.get("order")) if k_ != "lead" else ("lead", None, None, list(c_["order"]))
+    picked = []
+    def take(o, i):
+        sc = scheme_of(o, i)
+        if sc is None: return "colours: unknown, locked or red family"
+        o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = (o["_bg"][0] if not o["_bg"][0].startswith("[") else "custom " + o["_bg"][0]) + (", paper texture" if o["_bg"][1] else ""); o["sig"] = sig(o)
+        if o["sig"] in recent: return "this exact look was used in a recent post"
+        if any(p_["sig"] == o["sig"] for p_ in picked): return "same as another option on this sheet"
+        picked.append(o); return None
+    for i, sp in enumerate(spec or []):                                # 1. the looks the run designed today
+        if len(picked) >= (7 if pick else 6): break
+        o = build(sp); why = o if isinstance(o, str) else take(o, i)
+        if why: print(f"look {i + 1} '{as_look(sp).get('name', '')}': rejected - {why}")
+    order = RECIPES[seed % len(RECIPES):] + RECIPES[:seed % len(RECIPES)]; order = [r for r in order if r[0] not in mine] + [r for r in order if r[0] in mine]
+    for r in order:                                                    # 2. fill up from the built-in looks (the ones this series used least recently first)
+        if len(picked) >= (7 if pick else 6): break
+        o = build(r)
+        if not isinstance(o, str): take(o, len(picked))
     if not picked: print("no layout fits: no options for this card"); return 3
-    for i, o in enumerate(picked):
-        sc = ("keep", None, None, None) if (not schemes or i == len(picked) - 1) else schemes[i % len(schemes)]
-        o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = o["_bg"][0] + (", paper texture" if o["_bg"][1] else "")
+    if not spec and schemes and not any(p_["colours"] == "as now" for p_ in picked):       # keep one option in today's colours
+        picked[-1]["_scheme"] = ("keep", None, None, None); picked[-1]["colours"] = "as now"; picked[-1]["sig"] = sig(picked[-1])
     # ---- write each option
     def wrap(content, s, x, y, bb):
         return f'<g transform="translate({x - s * bb[0]:.2f},{y - s * bb[1]:.2f}) scale({s:.4f})">{content}</g>'
     meta = {}; tiles = []; logo_img = raster(f"<g>{groups['logo']}</g>").crop(L) if L else None
-    for letter, o in zip("ABCDEF", picked):
+    LET = "PABCDEF" if pick else "ABCDEF"                              # --pick-first: P = the look the run posts (its first valid look), A-F = the other six on the sheet
+    for letter, o in zip(LET, picked):
         mp = with_tints(scheme_map(cols, *o["_scheme"]), seen, cols); out = svg
         cs, cx, cy = o["_chart"]
         for g in groups:
@@ -264,7 +314,9 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if other and (cs != 1.0 or abs(tx) > 0.5 or abs(ty) > 0.5): o["_note"] = f"animation layers {other} are not moved by this tool yet"
             json.dump(a2, open(op.replace(".svg", ".anim.json"), "w"))
         rgb = BGS[o["_bg"][0]]; tex = o["_bg"][1]; env = {"TE_BG_RGB": ",".join(map(str, rgb)), "TE_SOLID": "0" if tex else "1"}
-        if o["_logo_out"]: env["LOGO_OUT"] = f"{o['_logo_out'][0]:.0f},{o['_logo_out'][1]:.0f}"
+        if o["_logo_out"]:
+            lp = os.path.abspath(f"{pre}-opt-{letter}-logo.png"); raster(f"<g>{groups['logo']}</g>", 2).crop(tuple(v * 2 for v in L)).save(lp)
+            env["LOGO_OUT"] = f"{o['_logo_out'][0]:.0f},{o['_logo_out'][1]:.0f},{lp}"
         meta[letter] = {k: v for k, v in o.items() if not k.startswith("_")} | {"svg": os.path.basename(op), "env": env, "colour_map": mp} | ({"note": o["_note"]} if "_note" in o else {})
         card = raster("".join(f'<g>{c}</g>' for c in dict(GROUP.findall(out)).values()), 1)
         tile = Image.new("RGB", (1080, 1920), rgb)
@@ -275,7 +327,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 a = np.asarray(Image.open(pp[0]).convert("RGB"), np.float32); a = a - a.mean((0, 1)) + np.array(rgb, np.float32); tile = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         tile.paste(card, (66, 310), card)
         if o["_logo_out"] and logo_img: tile.paste(logo_img, (round(o["_logo_out"][0]), round(o["_logo_out"][1])), logo_img)
-        tiles.append(tile)
+        if letter != "P": tiles.append(tile)
     TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t) in enumerate(zip("ABCDEF", tiles)):
@@ -287,9 +339,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
     print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
-def apply(pre, letter, dest):
+def apply(pre, letter, dest, log=None, series=None):
     meta = json.load(open(f"{pre}-options.json")); m = meta.get(letter.upper())
     if not m: print(f"no option {letter}; have {list(meta)}"); return 2
+    if log:
+        import datetime
+        open(log, "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": series, "name": m.get("name"), "sig": m.get("sig"), "chosen_by": "run" if letter.upper() == "P" else "user"}) + "\n")
     src = os.path.join(os.path.dirname(pre) or ".", m["svg"]); shutil.copy(src, dest)
     if os.path.exists(src.replace(".svg", ".anim.json")): shutil.copy(src.replace(".svg", ".anim.json"), dest.replace(".svg", ".anim.json"))
     print(" ".join(f"{k}={v}" for k, v in m["env"].items())); return 0
@@ -297,6 +352,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "make":
         opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
-        sys.exit(make(a[1], a[2], "--moving" in a, (opt("--lock", "") or "").split(","), "--free-red" in a, int(opt("--seed", "7")), opt("--title"), opt("--sub"), opt("--title-font")))
-    if len(a) == 4 and a[0] == "apply": sys.exit(apply(a[1], a[2], a[3]))
+        sp = json.load(open(opt("--spec"))) if opt("--spec") else None
+        sys.exit(make(a[1], a[2], "--moving" in a, (opt("--lock", "") or "").split(","), "--free-red" in a, int(opt("--seed", "7")), opt("--title"), opt("--sub"), opt("--title-font"), sp, opt("--log"), opt("--series"), "--pick-first" in a))
+    if len(a) >= 4 and a[0] == "apply":
+        opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
+        sys.exit(apply(a[1], a[2], a[3], opt("--log"), opt("--series")))
     print(__doc__); sys.exit(1)

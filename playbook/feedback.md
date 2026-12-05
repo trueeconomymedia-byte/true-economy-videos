@@ -643,3 +643,35 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - Approved colour SCHEMES for charts whose colours are not fixed by meaning (schemes are NOT built into the templates yet - until they are, keep today's
   assignment): one family dark to light with one accent colour on the leader; different colours leading (not always blue then red); two families.
   Red is never a scheme's main family (it stays for the gap / the problem). Country and thing colours (China red, US blue ...) always win over a scheme.
+
+## 5 Dec 2026 - A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS (user: "make sure these variations are completely new every time ... based on what the schedule thinks of on the day based on many different options"; "each of the sheets should be finding a potential aesthetic way of presenting the post")
+Applies to every CARD and STILL-CHART post (anything built as a card SVG). Not the animated HTML series (funnel, h2h, thennow, hundred, howbig) and not Stock Market Today.
+- Tool: `python3 /tmp/tev/scripts/look_options.py` (read its docstring). Log: playbook/league/look_log.jsonl (commit it with the post).
+- AFTER the card SVG is built and checked, BEFORE the video: DESIGN SEVEN LOOKS for THIS chart yourself, as an art director would - look at the
+  render, see where its empty space is, what the eye should hit first, what would make it feel different from the last posts of this series
+  (read the last 10 lines of look_log.jsonl). Write them to /tmp/looks.json: a list of
+  {"name": two or three words, "title": "two lines" | "smaller" | "stacked", "title scale": 0.8-1.0, "takeaway": "under chart" | "under title",
+   "logo": "bottom right" | "top right" | "bottom left" | "out top left" | "out top centre" | "out bottom centre" | {"frame": [x, y]} (1080x1920 px, above y 300 or below y 1620),
+   "chart scale": 0.8-1.0, "align": "left" | "centre" | "right", "vertical": "high" | "balanced" | "low",
+   "background": "cream" | "light cream" | "white" | [r, g, b] between the cream (251,249,240) and white, "texture": true/false (moving posts only),
+   "colours": "keep" | {"kind": "family", "family": F, "accent": A} | {"kind": "two", "family": F, "accent": A} | {"kind": "lead", "order": [F, F, ...]}}
+  with F and A from blue, green, gold, navy, plum, orange. The FIRST look is the one you would post; the other six are the alternatives.
+  Every look must be a considered composition (a stacked title only where the chart leaves real room; the logo outside the card only on moving
+  posts and prefer above the card - below it the caption covers it). Never random, never the same seven twice.
+- Run: `python3 /tmp/tev/scripts/look_options.py make <slug>.svg /mnt/user-data/outputs/<slug> --spec /tmp/looks.json --pick-first --log /tmp/tev/playbook/league/look_log.jsonl --series <series> --seed <YYYYMMDD mod 1000> --title "<title words>" --sub "<subtitle>" [--moving when the card has flow / pulse / other motion] --lock "<hex,hex>" [--free-red]`.
+  --lock = every colour that carries MEANING on this card (country and thing colours such as China red or US blue, green for a gain, the focal colour of a
+  comparison the caption names). Red stays untouched unless it is only a "focus" colour with no problem meaning (then --free-red). When in doubt, lock.
+  The tool rejects looks that overlap, leave the card, go darker than the cream, use a locked or red family, or repeat a look from the last 60 posts,
+  prints why, and fills the gaps with its built-in looks.
+- POST THE PICK: `python3 /tmp/tev/scripts/look_options.py apply /mnt/user-data/outputs/<slug> P <slug>.svg --log /tmp/tev/playbook/league/look_log.jsonl --series <series>`
+  (keep a copy of the original SVG first as <slug>-orig.svg). It prints env such as `TE_BG_RGB=... TE_SOLID=... LOGO_OUT=...`: put that env in front of EVERY
+  video command of this post (main video, fb_solid.py, the TikTok copy). Then continue the recipe as normal, QA included. Pictures (feed_image.py) need nothing extra.
+- NEVER LET THIS BLOCK A POST: if the tool exits non-zero, prints a note about animation layers it cannot move, or the applied look fails QA
+  (anything clipped, overlapping, a label unreadable, a colour that no longer matches its meaning), restore <slug>-orig.svg, build the normal look,
+  and say so in the final message.
+- TELL THE USER: SendUserFile /mnt/user-data/outputs/<slug>-options.png (status proactive) and SendUserMessage:
+  "Posted look: <name>. Six other looks are on the sheet. Reply with a letter (A to F) at least 15 minutes before <slot time> and I will swap it in."
+- IF THE USER REPLIES WITH A LETTER in that chat before the slot: copy <slug>-orig.svg back over <slug>.svg, `apply ... <LETTER> <slug>.svg --log ... --series ...`,
+  re-render every file with the printed env, QA, host under the same names with -v2, and replace the media in the queued Buffer posts on every platform
+  (edit the existing posts; never create duplicates). After the slot has passed: do not change the published post; say the choice is noted for next time.
+- Fonts (the series font rule above), the no-highlight title rule, the TikTok copy and the Facebook / Instagram picture rules all still apply on top.

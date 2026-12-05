@@ -44,6 +44,15 @@ print("animation layers:", list(anim), flush=True)
 
 PCOL = {"#3670D0": (54, 112, 208), "#B3CDEC": (54, 112, 208),
         "#D94437": (217, 68, 55), "#249972": (36, 153, 114), "#3B3A38": (70, 68, 64), "#C4BFB6": (140, 134, 124), "#FFF205": (217, 205, 0), "#EDE22E": (208, 199, 30), "#F0C33A": (232, 178, 36)}
+class _PC(dict):                                   # streak colour for ANY ribbon colour (look options recolour ribbons): the ribbon's own hex, a little deeper
+    def get(s, col, default=None):
+        if col in s: return s[col]
+        try: return tuple(int(int(str(col)[i:i + 2], 16) * 0.9) for i in (1, 3, 5))
+        except Exception: return default
+PCOL = _PC(PCOL)
+_LO = os.environ.get("LOGO_OUT"); _LO_IM = None    # look options: logo OUTSIDE the card, "x,y,logo.png" (x,y = top-left in 1080x1920 frame px; the png is at 2x)
+if _LO:
+    _lx, _ly, _lp = _LO.split(",", 2); _LO_IM = (int(round(float(_lx) * 2)), int(round(float(_ly) * 2)), np.asarray(Image.open(_lp).convert("RGBA")))
 parts = []
 for (xs, ys0, ys1, xd, yd0, yd1, col) in anim.get("flow", []):
     hgt = ((ys1 - ys0) + (yd1 - yd0)) / 2; ln = abs(xd - xs) + abs((yd0 - ys0)) * 0.3
@@ -202,6 +211,8 @@ def frame(t):
         cb = cb.resize((int(round(1896 * TT_S)), int(round(2600 * TT_S))), Image.LANCZOS)
         out = keep_img.copy(); out.alpha_composite(cb, TT_OFF); c = np.asarray(out)
     full = np.zeros((H, W, 4), np.uint8); full[CH_Y:CH_Y + 2600, CH_X:CH_X + 1896] = c
+    if _LO_IM:
+        x_, y_, li = _LO_IM; full[y_:y_ + li.shape[0], x_:x_ + li.shape[1]] = li
     return INK.compose(full)
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        *(["-i", AUDIO] if AUDIO else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]), "-t", f"{DUR:.4f}", "-c:v", "libx264", "-preset", "slow", "-crf", "10",

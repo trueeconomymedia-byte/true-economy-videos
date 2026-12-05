@@ -20,7 +20,8 @@ def paper_png(w, h):
     raise FileNotFoundError("assets_public/True-Economy_card-paper_*.png not found in the repo")
 
 SOLID = os.environ.get("TE_SOLID", "1") != "0"    # SOLID LOOK IS THE DEFAULT on every platform (user 1 Dec 2026; was Facebook-only since 30 Nov): flat cream background, flat ink, no texture/sharpening. TE_SOLID=0 restores the textured paper
-SOLID_RGB = np.array([255, 255, 255] if os.environ.get("TE_BG_WHITE") == "1" else [251, 249, 240], np.float32)  # user 1 Dec 2026: matches their sample #FAF7F0 (encoded videos decode to about 250,248,240; was #FAF6F0)
+_BG_ENV = os.environ.get("TE_BG_RGB")              # look options (user 5 Dec 2026): a background between the current cream and white, e.g. TE_BG_RGB=253,251,246
+SOLID_RGB = np.array([float(v) for v in _BG_ENV.split(",")] if _BG_ENV else ([255, 255, 255] if os.environ.get("TE_BG_WHITE") == "1" else [251, 249, 240]), np.float32)  # user 1 Dec 2026: matches their sample #FAF7F0 (encoded videos decode to about 250,248,240; was #FAF6F0)
 def solid_for(moving):
     """4 Dec 2026 (user): videos WITH MOVEMENT (flow streaks, pulses, chevrons, every animated Short) go back to the textured paper +
     printed-ink finish; videos with NO movement stay on the flat solid look. An explicit TE_SOLID=1/0 (e.g. fb_solid.py for Facebook)
@@ -37,6 +38,7 @@ class Inker:
         c = min(max(c, 0.0), 1.0); s.clean = c
         s.w, s.h, s.sharp = w, h, sharp * (1 - 0.6 * c)
         s.paper = paper_png(w, h)
+        if _BG_ENV: s.paper = np.clip(s.paper - s.paper.mean((0, 1)) + SOLID_RGB, 0, 255)     # same paper tooth, lifted to the chosen tone (only when a look option asks for it)
         L = s.paper.mean(2)
         rel = L - cv2.GaussianBlur(L, (0, 0), 6)                         # the tooth (fine relief) of the supplied sheet
         s.tooth = np.clip(rel / (rel.std() * 2 + 1e-6), -1, 1)[..., None]

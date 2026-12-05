@@ -33,6 +33,9 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    `python3 /tmp/tev/scripts/look_check.py env <series>` and prefix the still_chart.py command with the TE_TITLE_FONT it prints. Every
    series, after SCHEDULE: if `look_check.py status <series>` says PENDING, make the font sheet, send it with the checklist message,
    commit looks.json (animated HTML series: the choice is recorded, not applied yet).
+4a2. LOOK (STILL series only; user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after still_chart.py, design seven looks,
+   run look_options.py make ... --spec --pick-first (no --moving), apply P, carry the printed env into the video commands. Any failure -> normal look.
+   After SCHEDULE send the options sheet and the reply-with-a-letter message.
 4b. TIKTOK COPY (user rule 4 Dec 2026, feedback.md "TIKTOK COPY FOR EVERY SERIES"). STILL series: the video_card.py command once
    more with `TT_RIGHT=840` in front (output /tmp/<slug>-tt-raw.mp4), re-encode like the main video to <slug>-tt.mp4; "no TikTok copy
    needed" (exit 7) or "STOP" (exit 8) -> TikTok gets the main video. ANIMATED: hundred and thennow only (their numbers run into

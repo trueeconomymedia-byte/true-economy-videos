@@ -6,7 +6,7 @@
   "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
   "Fonts: fixed per series, unique to the series, never random per post.",
   "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec).",
-  "OPTIONS SHEET (agreed 5 Dec, NOT built yet - do not improvise): with each queued post send SIX other looks as stills, A to F; the user may reply with a letter before the slot to swap the queued post. Each option may vary: title style, chart position and size, logo spot, background (cream to white, flat or textured), chart colours chosen from the approved palette, element order, bar width, axis style. Limits: colour still follows meaning (country/thing colours, red only for the gap or problem), a ranking keeps its value order, numbers never change."
+  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet."
  ],
  "series": {
   "wave": {
