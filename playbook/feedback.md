@@ -877,3 +877,13 @@ Applies to every run that posts a STILL (still cards, still chart series). Not t
    with "free": true, "finding": "...", "chosen_by": "user", so the weekly Brain can compare free drafts with template posts.
 5. If the user says what they liked about a draft, add it to playbook/inspiration.md (dated) - that is how "what is working" grows.
 6. Never let this delay or block the scheduled post: if the drafts fail or time runs short, skip them and say so.
+
+## 5 Dec 2026 (23:30) - THE FRESH SEARCH ALSO SHAPES THE MAIN POST (user: "it's good for ideas without restrictions, also for finding how to best show the specific topic and layout")
+- Do the fresh search of how this topic / this shape of data is being shown (23:15 entry, step 1a) EARLY: after the numbers are verified and BEFORE the
+  card is built. Do it for every post that has a card or still chart (moving or still), not only stills.
+- Use what it finds three ways:
+  1. the MAIN POST: choose the chart form and the layout that show THIS topic best (inside the series' rules: a series whose identity is its form
+     keeps it, but may still take axis, direction, order, key and header ideas);
+  2. the LOOK OPTIONS: at least two of the seven looks take an idea from the search;
+  3. the NO-RULES DRAFTS (stills): unrestricted versions, as before.
+- Say in the final message, in one line, which idea from the search shaped the main post (or "none fitted"). Log it in inspiration_log.jsonl.
