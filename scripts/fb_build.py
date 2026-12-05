@@ -57,6 +57,10 @@ cm_ = Image.new("L", (FW, FH), 0); cm_.paste(Image.open("/tmp/_fbb.png").convert
 chart = np.asarray(cm_.filter(ImageFilter.MaxFilter(5)), np.float32)[..., None] / 255
 dists = np.stack([ndimage.distance_transform_edt(m[..., 0] < 0.5) for _, m, _, _ in masks]); owner = dists.argmin(0)
 extra = [(chart * (owner == i)[..., None] * (1 - m)).astype(np.float32) for i, (_, m, _, _) in enumerate(masks)]     # section i's own labels / bars outside its ribbon
+startzone = np.zeros((FH, FW, 1), np.float32)
+for kind, m, lo, hi in masks:
+    sg_ = 1 if hi >= lo else -1; c_ = (xx if kind == "h" else yy)
+    startzone = np.maximum(startzone, np.clip(((lo + 120 * sg_) - c_) * sg_ / 10 + 0.5, 0, 1)[..., None] * np.ones((FH, FW, 1), np.float32))
 ease = lambda x: (lambda x: 1 - (1 - x) ** 2.4)(min(max(x, 0.0), 1.0))                   # moves from its first frame, settles gently
 smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0.0), 1.0))
 N = int(round(dur * FPS)); NX = round(XF * FPS)
@@ -83,6 +87,8 @@ while True:
             hide = np.maximum(hide, m * (1 - sh))
             start_side = np.clip(((lo + 120 * sgn) - coord) * sgn / 10 + 0.5, 0, 1)[..., None]                    # labels at the section's start are there from the first frame
             hide = np.maximum(hide, extra[i] * (1 - np.maximum(np.clip((edge - 6 * sgn - coord) * sgn / 26 + 0.5, 0, 1)[..., None] if p > 0 else 0, start_side)))
+        ink = np.clip((90 - fr.max(2, keepdims=True)) / 40, 0, 1)                          # dark text inside a ribbon's start zone (e.g. "$1,000") is never cut
+        hide = hide * (1 - ink * startzone)
         o = fr * (1 - hide) + bg * hide
     o = np.clip(o, 0, 255).astype(np.uint8)
     if t > T0 + TB + 0.4 and fi % 6 == 0: samp.append(o)
