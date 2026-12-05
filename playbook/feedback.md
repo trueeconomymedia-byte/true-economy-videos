@@ -831,8 +831,8 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
    Instagram pictures stay 1080x1350 with 40 px top and bottom.
 2. FACEBOOK REELS (every moving card's Facebook version: the fb_solid.py copy or the fb_build.py sweep reel): after making it, run
    `python3 /tmp/tev/scripts/fb_split.py <name>-fb.mp4 <slug>.svg <name>-fb-split.mp4 --auto --series <series> --log /tmp/tev/playbook/league/fb_split_log.jsonl`
-   - exit 0 "ok split ...": post <name>-fb-split.mp4 to Facebook instead. The chart fills a middle band that stays inside the feed preview (band height drawn
-     1080 to 1350, inner margin 20 to 60, side margin 40 to 90); the title sits above the preview (top drawn 60 to 140), the takeaway, source and logo below it
+   - exit 0 "ok split ...": post <name>-fb-split.mp4 to Facebook instead. The chart fills the 4:5 feed preview, pushed up close to its top (gap drawn
+     6 to 36 px; side margin 18 to 56 px; user 22:51: never cropped square, "pan up closer ... vary how close"); the title sits above the preview (top drawn 60 to 140), the takeaway, source and logo below it
      (logo left, centre or right). Nothing is cropped or stretched.
    - exit 7 "SKIP": this post keeps the normal layout (about half the posts; never three the same in a row for a series). Post <name>-fb.mp4.
    - exit 4: it cannot fit; post <name>-fb.mp4 and say so.

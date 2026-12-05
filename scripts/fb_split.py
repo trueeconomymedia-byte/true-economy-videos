@@ -3,9 +3,9 @@
 outside the safe zone so in the Facebook feed it will just show the chart until they click on it ... give it different ranges so it's not
 exactly the same each time").
 
-Facebook's feed shows a reel cropped to about 4:5 or square around the middle. This re-lays the finished Facebook reel so that:
-  - the CHART fills a band in the middle that is inside BOTH crops (its height drawn per post from 1080 to 1350 px, centred, with an
-    inner margin of 20 to 60 px and side margins of 40 to 90 px);
+Facebook's feed shows a reel cropped to 4:5 around the middle. This re-lays the finished Facebook reel so that:
+  - the CHART fills the 4:5 preview (y 285 to 1635), coming close to its edges: a gap of 6 to 36 px from the TOP of the preview (the chart sits
+    up there) and 18 to 56 px at the sides, drawn per post; the chart is scaled up as a whole until the tighter limit is reached;
   - the TITLE (and subtitle) sits ABOVE y 273, the top drawn from 60 to 140 px;
   - the TAKEAWAY, SOURCE and LOGO sit BELOW y 1647 (the logo left, centre or right, drawn per post).
 So in the feed only the chart shows; tapped open, the full reel shows the headline above and the source below. Nothing is cropped or
@@ -48,10 +48,10 @@ FIX = ("title", "footer", "source", "logo"); CH = [g for g in groups if g not in
 B = {"title": box(["title"], "title"), "chart": box(CH, "chart"), "footer": box(["footer"], "footer"), "source": box(["source"], "source"), "logo": box(["logo"], "logo")}
 if not B["title"] or not B["chart"]: print("card has no title or chart group"); sys.exit(4)
 # ---- draw this post's layout
-band_h = rng.choice((1080, 1128, 1176, 1230, 1290, 1350)); band_top = (FH - band_h) // 2
-inner = rng.randint(20, 60); side = rng.randint(40, 90)
+band_h = 1350; band_top = (FH - band_h) // 2                     # the 4:5 feed preview (user 5 Dec: "I don't think it's ever cropped as a square")
+inner = rng.randint(6, 36); side = rng.randint(18, 56)                 # how close the chart comes to the preview's edges varies per post
 cw, ch = B["chart"][2] - B["chart"][0], B["chart"][3] - B["chart"][1]
-cs = min((FW - 2 * side) / cw, (band_h - 2 * inner) / ch); cx = (FW - cw * cs) / 2; cy = band_top + (band_h - ch * cs) / 2
+cs = min((FW - 2 * side) / cw, (band_h - 2 * inner) / ch); cx = (FW - cw * cs) / 2; cy = band_top + inner     # pushed up to the top of the preview (user 5 Dec: "the chart can pan up closer"); the gap is drawn per post
 t_top = rng.randint(60, 140); tw, th = B["title"][2] - B["title"][0], B["title"][3] - B["title"][1]
 ts = min(rng.uniform(0.85, 1.1), (TOP_LIMIT - t_top) / th, (FW - 2 * 66) / tw)
 if ts < 0.6:
