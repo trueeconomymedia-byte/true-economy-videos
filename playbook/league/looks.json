@@ -104,9 +104,24 @@
   "country_vs_country": {
    "name": "Country vs country",
    "font": null,
-   "shown": [],
-   "last_offer": {},
-   "current": "Times-style"
+   "shown": [
+    "Newsreader",
+    "Bitter",
+    "Source Serif",
+    "Libre Baskerville",
+    "Neuton",
+    "Young Serif"
+   ],
+   "last_offer": {
+    "A": "Newsreader",
+    "B": "Bitter",
+    "C": "Source Serif",
+    "D": "Libre Baskerville",
+    "E": "Neuton",
+    "F": "Young Serif"
+   },
+   "current": "Times-style",
+   "asked": 1
   },
   "inflation_pocket": {
    "name": "What £100 / $100 bought then vs now",
