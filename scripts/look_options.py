@@ -263,9 +263,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
                     "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "_colours": d_.get("colours")}
         return "the chart does not fit at that size and place"
-    recent = []; mine = []
+    recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
+    lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
     if log and os.path.exists(log):
         rows_ = [json.loads(l_) for l_ in open(log) if l_.strip()]; recent = [r_.get("sig") for r_ in rows_[-60:]]; mine = [r_.get("name") for r_ in rows_ if r_.get("series") == series][-8:]
+        for r_ in rows_:
+            if r_.get("chosen_by") == "user" and r_.get("series") and r_.get("series") != series and lay(r_.get("sig")): owned[lay(r_.get("sig"))] = r_["series"]
     def scheme_of(o, i):
         c_ = o.get("_colours")
         if c_ in (None, "auto"): return ("keep", None, None, None) if not schemes else schemes[i % len(schemes)]
@@ -279,6 +282,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if sc is None: return "colours: unknown, locked or red family"
         o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = (o["_bg"][0] if not o["_bg"][0].startswith("[") else "custom " + o["_bg"][0]) + (", paper texture" if o["_bg"][1] else ""); o["sig"] = sig(o)
         if o["sig"] in recent: return "this exact look was used in a recent post"
+        if lay(o["sig"]) in owned: return f"this layout is the signature look the user chose for the series {owned[lay(o['sig'])]}: not offered to other series"
         if any(p_["sig"] == o["sig"] for p_ in picked): return "same as another option on this sheet"
         picked.append(o); return None
     for i, sp in enumerate(spec or []):                                # 1. the looks the run designed today

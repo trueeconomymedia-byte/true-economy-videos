@@ -721,3 +721,15 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
    (merge note, e.g. "left to right, Italy first", "stacked key, y axis").
 5. LEARN FROM THE PICK. When the user chooses or edits a look, write what they asked for in the log line's "name" (as done: "Italy first (user edit of F)") and, on the
    next post of that series, start from that look's direction, key and axis choices instead of the template's - then vary the rest.
+
+## 5 Dec 2026 (12:35) - MINIMAL HEADER OPTION + A CHOSEN LOOK BELONGS TO ITS SERIES (user: "Simplify the title to Italy vs Spain then just have the key underneath and no subheading, let the chart and key do the talking"; "what style F is logged for that series make sure it doesn't show as a choice again for other series")
+1. MINIMAL HEADER is a rebuild option on every sheet where the chart can carry it: the title is only the subject in two to four words ("Italy vs Spain",
+   "Who pumps the oil"), NO subheading, and the key sits directly under the title. Units and the year move into the axis label, the key or the source line - never
+   dropped. The chart and key do the talking. Offer it as one of the rebuilt options; a run may also post it as its pick.
+2. SIGNATURE LOOKS. When the user chooses or edits a look for a series, that look belongs to THAT series: record it in playbook/league/looks.json under
+   series.<id>.signature_look (layout, description, rule) and log it with "chosen_by": "user". From then on:
+   - that series' own posts START from its signature look (direction, key, axis, header style) and vary the rest;
+   - NO OTHER SERIES offers it. look_options.py refuses its layout when you pass --series and --log (always pass both); you must also not rebuild another
+     series' chart into the same mix (read every signature_look description in looks.json before designing the seven looks).
+   Today: country_vs_country owns "minimal title, no subheading, stacked key under the title, left to right, y axis, inset ~92%, near-white".
+   The minimal header alone (rule 1) stays available to every series; the full signature mix does not.

@@ -6,7 +6,8 @@
   "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
   "Fonts: fixed per series, unique to the series, never random per post.",
   "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec).",
-  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet."
+  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet.",
+  "SIGNATURE LOOKS: a look the user chooses for a series belongs to that series (series[...].signature_look). Other series never offer it; the tool refuses its layout when --series and --log are given."
  ],
  "series": {
   "wave": {
@@ -152,7 +153,14 @@
    },
    "current": "Times-style",
    "asked": 1,
-   "approved_on": "2026-12-05"
+   "approved_on": "2026-12-05",
+   "signature_look": {
+    "chosen": "2026-12-05",
+    "from": "user edit of option F (Italy vs Spain)",
+    "layout": "two lines|under title|where it is now|balanced centre",
+    "description": "Minimal title that is just the comparison ('Italy vs Spain'), NO subheading, the key STACKED directly under the title, chart running LEFT TO RIGHT with a labelled Y axis, each country in its own colour, whole card inset to about 92% for more border, near-white background. The chart and key do the talking.",
+    "rule": "This combination belongs to country_vs_country. Its own posts start from it. No other series may offer it as an option: not the layout (the tool refuses it) and not the same mix of minimal title + stacked key under the title + left-to-right + y axis in a rebuild."
+   }
   },
   "inflation_pocket": {
    "name": "What £100 / $100 bought then vs now",
