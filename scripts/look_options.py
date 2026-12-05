@@ -297,10 +297,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     def wrap(content, s, x, y, bb):
         return f'<g transform="translate({x - s * bb[0]:.2f},{y - s * bb[1]:.2f}) scale({s:.4f})">{content}</g>'
     meta = {}; tiles = []; logo_img = raster(f"<g>{groups['logo']}</g>").crop(L) if L else None
+    INSET = {str(sp.get("name")): min(1.0, max(0.9, float(sp.get("inset", 1.0)))) for sp in (spec or []) if isinstance(sp, dict)}   # "inset": 0.9-1.0 = the whole design a little smaller inside the safe zone, so it has more border (user 5 Dec)
     LET = "PABCDEF" if pick else "ABCDEF"                              # --pick-first: P = the look the run posts (its first valid look), A-F = the other six on the sheet
     for letter, o in zip(LET, picked):
         mp = with_tints(scheme_map(cols, *o["_scheme"]), seen, cols); out = svg
-        cs, cx, cy = o["_chart"]
+        cs, cx, cy = o["_chart"]; kin = INSET.get(o["name"], 1.0)
+        if kin < 1 and "inset" not in o["chart size"]: o["chart size"] += f", whole card inset to {round(kin * 100)}%"
         for g in groups:
             if g == "title" and o["_title"]: new = o["_title"]
             elif g == "logo" and o["_logo_out"]: new = ""
@@ -308,11 +310,13 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 if g not in o["_pos"]: continue
                 s_, x, y = o["_pos"][g]; new = wrap(groups[g], s_, x, y, B[g])
             else: new = wrap(recolour(groups[g], mp), cs, cx, cy, C)
+            if kin < 1 and new: new = f'<g transform="translate({W * (1 - kin) / 2:.2f},{H * (1 - kin) / 2:.2f}) scale({kin:.4f})">{new}</g>'
             out = out.replace(f'<g id="{g}">{groups[g]}\n</g>', f'<g id="{g}">{new}\n</g>', 1)
         op = f"{pre}-opt-{letter}.svg"; open(op, "w").write(out)
         if anim is not None:
             tx, ty = cx - cs * C[0], cy - cs * C[1]; a2 = json.loads(json.dumps(anim))
-            fx = lambda v: tx + cs * v; fy = lambda v: ty + cs * v
+            cse = cs * kin; tx, ty = W * (1 - kin) / 2 + kin * tx, H * (1 - kin) / 2 + kin * ty
+            fx = lambda v: tx + cse * v; fy = lambda v: ty + cse * v
             a2["flow"] = [[fx(a), fy(b), fy(c), fx(d), fy(e), fy(f), mp.get(str(col).upper(), col)] for a, b, c, d, e, f, col in a2.get("flow", [])]
             a2["vflow"] = [[fy(a), fx(b), fx(c), fy(d), fx(e), fx(f), mp.get(str(col).upper(), col)] for a, b, c, d, e, f, col in a2.get("vflow", [])]
             for k in ("flow", "vflow"):

@@ -701,3 +701,23 @@ Applies to every CARD and STILL-CHART post (anything built as a card SVG). Not t
    its value order; never change a number, a scale or what is compared). Run `look_options.py make` on each build (two or three looks each, own OUTPREFIX),
    then `look_options.py merge /mnt/user-data/outputs/<slug> <pre1>:A,B,C:<note> <pre2>:A,B:<note> ...` so the user gets ONE sheet of six with the note shown
    (e.g. "wide bars, no axis"). `apply` works on the merged prefix. The posted pick (P) still comes from the first `make --pick-first` run.
+
+## 5 Dec 2026 (12:30) - WHAT THE USER ASKED FOR ON THE FIRST LOOK SHEET -> MAKE THESE PART OF EVERY RUN'S VARIATION (user feedback on Italy vs Spain: "make the title smaller", "incorporate Italy and Spain colors", "the chart should go from left to right rather than up to down", "do Italy first", "bring everything in the safe zone so there's a little more of a border", "a shorter title", "stack the key", "add a Y axis")
+All three picks on 5 Dec used a full-size two-line title with colours "as now" in the stock position: that is not variation. From now on:
+1. TITLE SIZE AND LENGTH. The chart is the hero. Across the seven looks use at least three different title sizes, and the posted pick is NOT always full size.
+   Write the title short first: aim for six words or fewer, two short lines. If today's title is longer, one rebuilt option carries a shorter wording of the same claim.
+2. COUNTRY AND THING COLOURS ARE THE DEFAULT, not an option. A chart that compares countries uses each country's own colour from the palette
+   (Italy green, Spain gold or red, China red, US blue, Germany navy or gold ... still_chart.py MEANING has the list; use the same choices in card scripts),
+   then pass those as --lock. A scheme may change only the colours that carry no meaning.
+3. INSET = MORE BORDER. A look may set "inset": 0.90-1.0 (look_options.py spec): the whole design sits a little smaller inside the safe zone. Use it on two or
+   three of the seven looks, more often on dense cards. The POSTED PICK always stays fully inside the safe zone (no logo outside the card); at most ONE
+   of the six alternatives puts the logo outside it.
+4. REBUILD OPTIONS (feedback.md rule 4 of the 03:00 entry) now also cover, whenever the chart type allows it and it stays honest:
+   - DIRECTION: the same chart running left to right instead of top to bottom (or the reverse) - flows, bars, timelines;
+   - WHO COMES FIRST: in a two-sided comparison, the other side first (the title names them in the same order as the chart);
+   - KEY: stacked (one item per line) or in one line; or no key with direct labels;
+   - Y AXIS: with a labelled axis (a few round ticks) or without, values on the marks;
+   plus bar width / gaps and the shorter title. Every sheet of six should include at least TWO options that come from a rebuild, each named for what changed
+   (merge note, e.g. "left to right, Italy first", "stacked key, y axis").
+5. LEARN FROM THE PICK. When the user chooses or edits a look, write what they asked for in the log line's "name" (as done: "Italy first (user edit of F)") and, on the
+   next post of that series, start from that look's direction, key and axis choices instead of the template's - then vary the rest.
