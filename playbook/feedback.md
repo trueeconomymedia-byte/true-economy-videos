@@ -848,3 +848,22 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - Exit 4 (no clear header / chart / footer, or a title too tall to sit above the preview) is normal for some layouts: post the normal -fb.mp4 and say so.
   Tested 5 Dec: Head to head, Then vs now and Who gets what split cleanly; a Funnel and a How big (title + logo too tall) fell back.
 - Look at a late frame of the split reel before hosting: header whole above the preview, chart whole, footer readable.
+
+## 5 Dec 2026 (23:15) - THREE NO-RULES DRAFTS WITH EVERY STILL POST (user: "when it schedules in the stills it could show three more no-rules posts based on what is currently working ... obviously without copying")
+Applies to every run that posts a STILL (still cards, still chart series). Not to moving posts.
+1. AFTER the post is scheduled and the options sheet is made, design THREE free drafts of the SAME post: same verified numbers, same claim, same source.
+   Each draft is built on ONE finding of "what is working" - read playbook/brain/insights.md (our own results) and playbook/inspiration.md (outside
+   patterns) - and the three use three DIFFERENT findings. Examples: a topic background colour with a dark surface; a big topic picture sharing the frame
+   (halftone cutout style from the long-form videos, drawn or built from shapes - no stock photos of real people, no other brand's artwork); a huge single
+   number as the hero; a different chart form (map, treemap / blocks, circles, rank lines); a display headline worked into the picture.
+2. NO RULES means: layout, background (dark allowed here), headline type and size, chart form, title length, logo place are all free.
+   STILL FIXED, always: the palette colours and their tints (+ black / near-black and white); the True Economy logo somewhere visible; the source line;
+   every number exactly as verified; honest scales (bars from zero, one scale, no 3-D, no second axis); readable at phone size; nothing copied.
+3. Build each at 1080x1920 (SVG + rsvg-convert or the HTML renderer), look at it, fix anything clipped or unreadable, then:
+   `python3 /tmp/tev/scripts/free_sheet.py /mnt/user-data/outputs/<slug>-free.png X.png "<finding it tests>" Y.png "<finding>" Z.png "<finding>"`
+   and send it right after the options sheet with one line: "Three no-rules drafts: reply X, Y or Z before <slot> to post one instead."
+4. IF THE USER REPLIES X, Y OR Z before the slot: that draft becomes the post - Facebook and Instagram pictures from it (feed_image.py rules), the TikTok
+   video as a 10 s still with the same music; same captions; replace the media in the queued Buffer posts (edit, never duplicate). Log it in look_log.jsonl
+   with "free": true, "finding": "...", "chosen_by": "user", so the weekly Brain can compare free drafts with template posts.
+5. If the user says what they liked about a draft, add it to playbook/inspiration.md (dated) - that is how "what is working" grows.
+6. Never let this delay or block the scheduled post: if the drafts fail or time runs short, skip them and say so.
