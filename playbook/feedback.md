@@ -624,3 +624,12 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
   and record the choice; say in the message that it starts once that series is wired.
 - Also agreed on 5 Dec, recorded in looks.json "rules", NOT built yet (do not improvise them): main title always above the chart; backgrounds
   never darker than the current cream; animated posts may later be textured or flat; per-post layout options with a no-repeat check.
+
+## 5 Dec 2026 - FACEBOOK PICTURE: RANDOM EQUAL BORDER, 20 TO 60 PX (user: "for the Facebook one it should vary it each post at random so it can be anywhere from 20-60px border but it should be equal on all 4 sides")
+- FACEBOOK pictures only (the <name>-fb.png made from the -fb solid copy): run feed_image.py with `FEED_EQ=20-60` in front, e.g.
+  `FEED_EQ=20-60 python3 /tmp/tev/scripts/feed_image.py <name>-fb.mp4 <name>-fb.png`. It draws one border between 20 and 60 px for
+  that post (fixed by the file name, so a re-run gives the same picture) and squeezes or opens the card's EMPTY gaps so the same border
+  fits on all four sides. Nothing is cropped or stretched; text and chart are untouched.
+- It prints `border <n> px equal on all four sides`. If it prints `NOT equal`, still post the picture and say so in the final message.
+- INSTAGRAM pictures are unchanged: no FEED_EQ, 40 px top and bottom as set on 2 Dec.
+- Log "fb_border": <n> with the post so the weekly Brain can compare border sizes.

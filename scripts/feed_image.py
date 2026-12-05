@@ -56,6 +56,11 @@ def main():
     TB = float(os.environ.get("FEED_TB", 40))     # 40 PX TOP AND BOTTOM (user, 2 Dec 2026: "a 40px border top and bottom would look the best"): the card
     if TB > 0: M = TB                             # fills the height with exactly TB px above the title and below the source; the sides get at least TB px
                                                   # (usually more: the card keeps its own shape). FEED_TB=0 restores the 1 Dec equal-border rule.
+    EQ = os.environ.get("FEED_EQ")                # FACEBOOK PICTURE (user, 5 Dec 2026): "vary it each post at random, anywhere from 20-60px border, equal on
+    if EQ:                                        # all 4 sides". FEED_EQ=20-60 (or one number): the border is drawn from that range, fixed per file name, and the
+        import random, zlib                       # card's empty gaps are squeezed or opened so the SAME border fits on all four sides. Instagram does not set it.
+        lo_, hi_ = (EQ.split("-") + [EQ])[:2] if "-" in EQ else (EQ, EQ)
+        M = float(random.Random(zlib.crc32(os.path.basename(out).encode())).randint(round(float(lo_)), round(float(hi_)))); TB = 0
     bw_, bh_ = bx1 - bx0, by1 - by0
     # TIGHTEN THE EMPTY GAPS FIRST (user 1 Dec 2026: the equal border alone looked "super zoomed out"): the tall card is
     # made 4:5-shaped by taking some height out of the EMPTY horizontal gaps inside it (subtitle -> chart, axis -> footer,
@@ -69,6 +74,10 @@ def main():
             if not rowc[y]: st = y if st is None else st
             elif st is not None: bands.append((st, y - st)); st = None
         rem = [(b0, bl, max(0, bl - max(8, -(-bl // 2)))) for b0, bl in bands if bl >= 12]
+        if EQ:                                    # equal border: squeeze only as hard as needed - gaps keep 50%, then 30%, then 15% (never under 6 px)
+            for kf in (0.5, 0.3, 0.15):
+                rem = [(b0, bl, max(0, bl - max(6, int(-(-bl * kf // 1))))) for b0, bl in bands if bl >= 8]
+                if sum(r for _, _, r in rem) >= need: break
         tot = sum(r for _, _, r in rem)
         if tot > 0:
             take = min(1.0, need / tot); drop = set()
@@ -77,18 +86,35 @@ def main():
                 drop.update(range(keep_from, keep_from + n))      # remove from the middle of the gap
             keep = [y for y in range(bh_) if y not in drop]
             arr = np.asarray(part)[keep]; part = Image.fromarray(arr); bh_ = arr.shape[0]
+    if EQ:                                        # card too short for the chosen border: open the empty gaps (background rows only) until it fits
+        need2 = bw_ * (OH - 2 * M) / (OW - 2 * M) - bh_
+        if need2 > 1:
+            arr = np.asarray(part); rc = (np.abs(arr.astype(np.float32) - bg).max(2) > 24).mean(1) > 0.0004; bands, st = [], None
+            for y in range(len(rc)):
+                if not rc[y]: st = y if st is None else st
+                elif st is not None: bands.append((st, y - st)); st = None
+            bands = [(b0, bl) for b0, bl in bands if bl >= 12]; tot = sum(bl for _, bl in bands)
+            if tot > 0:
+                idx = list(range(arr.shape[0])); ins = {b0 + bl // 2: int(round(need2 * bl / tot)) for b0, bl in bands}
+                rows_ = []
+                for y in idx: rows_.extend([y] * (1 + ins.get(y, 0)))
+                arr = arr[rows_]; part = Image.fromarray(arr); bh_ = arr.shape[0]
     bx1, by1 = bx0 + bw_, by0 + bh_
     # EQUAL BORDER ON ALL FOUR SIDES (user 1 Dec 2026: "the headline has more space to the left of it than on top"): solve
     # (OW - 2m) / (OH - 2m) = content width / content height for m, so top, bottom, left and right margins are the same.
     # Used when m lands between 5% and 18% of the width; otherwise the minimum-margin fit below.
     if bh_ != bw_:
         m_eq = (OW * bh_ - OH * bw_) / (2 * (bh_ - bw_))
-        if TB <= 0 and M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
+        if not EQ and TB <= 0 and M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
+        if EQ and abs(m_eq - M) > 1 and float(lo_) <= m_eq <= float(hi_): M = m_eq     # the drawn border did not fit this card: use the equal border that does, if it is inside the range
     k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
     pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
     part = part.resize((pw, ph), Image.LANCZOS)
     canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
     canvas.paste(part, ((OW - pw) // 2, (OH - ph) // 2))
     canvas.save(out, **_fmt(out))
+    if EQ:
+        mx, my = (OW - pw) // 2, (OH - ph) // 2
+        print(f"border {round(M)} px " + ("equal on all four sides" if abs(mx - my) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
     print(f"STILL ok 1080x1350 {out}")
 if __name__ == "__main__": main()
