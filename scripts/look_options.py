@@ -2,16 +2,17 @@
 """True Economy look options (user, 5 Dec 2026): with every queued post, show SIX other looks of the same card as stills, A to F,
 so the user can reply with a letter and have that look posted instead. The data, wording and numbers never change.
 
-  look_options.py make CHART.svg OUTPREFIX [--moving] [--lock "#hex,#hex"] [--free-red] [--seed N]
+  look_options.py make CHART.svg OUTPREFIX [--moving] [--lock "#hex,#hex"] [--free-red] [--seed N] [--title "the title words" --sub "the subtitle"] [--title-font F.ttf]
       -> OUTPREFIX-opt-A.svg ... -opt-F.svg (+ .anim.json when the card has one), OUTPREFIX-options.png (the sheet to send),
          OUTPREFIX-options.json (what each letter changes)
   look_options.py apply OUTPREFIX LETTER DEST.svg
       -> copies that option over DEST.svg (+ DEST.anim.json) and prints the env the video step needs (TE_BG_RGB=..., TE_SOLID=...)
 
-What an option may change (each option changes at least three of these, and no two options are alike):
-  title size (the main title ALWAYS stays above the chart), where the takeaway line sits (under the chart or under the title),
-  chart size (88-100%) and position inside the safe zone, logo corner, background (the current cream up to white, never darker;
-  paper texture only with --moving), and the colour scheme (te_lib.FAMILIES, approved 5 Dec 2026).
+Each option is one of the named LOOKS in RECIPES (Poster, Classic, Gallery, Headline, Masthead ...): a considered way of presenting
+the card, not a random mix. A look sets: the title (two lines, smaller, or STACKED big in three or four lines when --title is given
+and there is room; the main title ALWAYS stays above the chart), where the takeaway line sits, chart size (88-100%) and place, the
+logo (a corner of the safe zone, or OUTSIDE the safe zone above or below the card), the background (current cream up to white,
+never darker; paper texture only with --moving) and a colour scheme (te_lib.FAMILIES, approved 5 Dec 2026).
 Colour rules: red and its tints are never touched and never used as a scheme's family (red = the gap / the problem) unless --free-red;
 every hex in --lock keeps its colour (country and thing colours: China red, US blue ...); ink, greys and taupe are never touched.
 Works on the finished card SVG (groups title / footer / source / logo, everything else = the chart), so it covers every card series.
@@ -90,7 +91,47 @@ def scheme_map(cols, kind, fam, accent, rot):
         for i, c in enumerate(cols):
             f0, st = KNOWN.get(c, (None, 1)); tgt.append(FAM[order[i % len(order)]][st if st in (0, 1, 2) else 1])
     return {c: t for c, t in zip(cols, tgt) if c != t}
-def make(svg_path, pre, moving, lock, free_red, seed):
+def typeset(lines, size, font, fill, x0, y0, pitch):
+    """outlined text (same method as te_lib): one path per line, baseline of line i at y0 + i * pitch"""
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    f = TTFont(font); gs = f.getGlyphSet(); cm = f.getBestCmap(); k = size / f["head"].unitsPerEm; out = []
+    for i, ln in enumerate(lines):
+        pen = SVGPathPen(gs); cx = x0
+        for ch in ln:
+            n = cm.get(ord(ch))
+            if n: gs[n].draw(TransformPen(pen, (k, 0, 0, -k, cx, y0 + i * pitch))); cx += f["hmtx"][n][0] * k
+        out.append(f'<path d="{pen.getCommands()}" fill="{fill}"/>')
+    return "".join(out)
+def text_w(t, font):
+    from fontTools.ttLib import TTFont
+    f = _FC.setdefault(font, TTFont(font)); cm = f.getBestCmap(); return sum(f["hmtx"][cm[ord(c)]][0] for c in t if ord(c) in cm) / f["head"].unitsPerEm
+_FC = {}
+def wrap_words(text, n, font):
+    """split into n lines with the most even widths"""
+    ws = text.split(); best = None
+    if len(ws) < n: return None
+    for cuts in itertools.combinations(range(1, len(ws)), n - 1):
+        parts = [" ".join(ws[i:j]) for i, j in zip((0,) + cuts, cuts + (len(ws),))]; wd = [text_w(p_, font) for p_ in parts]
+        sc = max(wd) + 0.15 * (max(wd) - min(wd))
+        if best is None or sc < best[0]: best = (sc, parts)
+    return best[1]
+# The looks: each one is a considered way of presenting the card, not a random mix (user, 5 Dec 2026: "each of the sheets should be
+# finding a potential aesthetic way of presenting the post"). (name, title, takeaway, logo, chart sizes to try, align, vertical, background, texture when moving)
+RECIPES = [("Poster", "stacked", "under chart", "out top left", (1.0, 0.94, 0.88), "left", "low", "white", False),
+           ("Classic", "two lines", "under title", "bottom right", (1.0, 0.94), "left", "balanced", "cream", True),
+           ("Gallery", "smaller", "under chart", "out bottom centre", (0.88,), "centre", "balanced", "white", False),
+           ("Headline", "stacked", "under title", "bottom right", (1.0, 0.94, 0.88), "right", "low", "light cream", False),
+           ("Masthead", "two lines", "under chart", "out top centre", (1.0, 0.94), "left", "balanced", "light cream", False),
+           ("Right rail", "smaller", "under title", "bottom left", (0.94, 0.88), "right", "balanced", "white", True),
+           ("Stacked classic", "stacked", "under chart", "bottom right", (1.0, 0.94, 0.88), "left", "balanced", "cream", True),
+           ("Corner mark", "smaller", "under chart", "top right", (0.94, 0.88), "centre", "balanced", "light cream", False),
+           ("Low and wide", "two lines", "under title", "top right", (1.0, 0.94), "left", "low", "cream", False),
+           ("Top mark", "smaller", "under title", "out top left", (1.0, 0.94), "left", "balanced", "white", False),
+           ("Footer mark", "two lines", "under title", "out bottom centre", (1.0, 0.94), "left", "balanced", "cream", True)]
+OUT_LOGO = {"out top left": lambda lw, lh: (66, 236), "out top centre": lambda lw, lh: ((1080 - lw) / 2, 236), "out bottom centre": lambda lw, lh: ((1080 - lw) / 2, 1650)}   # frame px (1080x1920): OUTSIDE the safe zone, allowed as an option (user 5 Dec)
+def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
     if "title" not in groups or not CH: print("no title/chart groups: no options for this card"); return 3
@@ -100,6 +141,25 @@ def make(svg_path, pre, moving, lock, free_red, seed):
     anim_p = svg_path.replace(".svg", ".anim.json"); anim = json.load(open(anim_p)) if os.path.exists(anim_p) else None
     rib_p = svg_path.replace(".svg", ".ribbons.json")
     if anim is not None and "flow" not in anim and os.path.exists(rib_p): anim["flow"] = json.load(open(rib_p))
+    T, F, S, L, C = (B.get(k) for k in ("title", "footer", "source", "logo", "chart"))
+    # ---- stacked title (needs the words: --title "line one|line two" [--sub "..."])
+    stacked = None
+    if title:
+        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "LiberationSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
+        words = title.replace("|", " ")
+        for n in (3, 4):
+            lines = wrap_words(words, n, tf)
+            if not lines: continue
+            size = min(86.0, 610 / max(text_w(l_, tf) for l_ in lines))
+            if size < 56: continue
+            pitch = size * 1.04; y0 = T[1] + size * 0.74; body = typeset(lines, size, tf, "#111111", T[0], y0, pitch); yb = y0 + (n - 1) * pitch
+            if sub:
+                bw = max(text_w(l_, tf) for l_ in lines) * size; sl = None
+                for k in (1, 2, 3):
+                    sl = wrap_words(sub, k, itf)
+                    if sl and max(text_w(x_, itf) for x_ in sl) * 25 <= max(bw, 420): break
+                body += typeset(sl, 25, itf, "#5A554B", T[0], yb + 44, 31)
+            mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8; stacked = (body, mk, bbox(mk), n); break
     # ---- colours the schemes may touch
     chart_txt = "".join(groups[g] for g in CH); seen = []
     for m in re.finditer(r"#[0-9A-Fa-f]{6}\b", chart_txt):
@@ -111,97 +171,85 @@ def make(svg_path, pre, moving, lock, free_red, seed):
         f = KNOWN.get(h, (OLD.get(h),))[0]
         return f is not None and (free_red or f != "red")
     cols = [h for h in seen if ok(h)]
-    used_locked = {KNOWN[h][0] for h in seen if h in KNOWN and not ok(h)}             # families already on the card through locked colours
+    used_locked = {KNOWN[h][0] for h in seen if h in KNOWN and not ok(h)}
     fams = [f for f in ("blue", "green", "navy", "plum", "orange") if f not in used_locked]
     accents = [a for a in ("gold", "navy", "plum", "green") if a not in used_locked]
-    rng = random.Random(seed)
-    # ---- every layout that fits
-    T, F, S, L, C = (B.get(k) for k in ("title", "footer", "source", "logo", "chart"))
-    def fixed_layout(ts, foot, logo):
-        pos = {}; masks = {}
-        pos["title"] = (ts, T[0], T[1]); tb = T[1] + (T[3] - T[1]) * ts
-        if F:
-            pos["footer"] = (1.0, F[0], tb + 18) if foot == "under title" else (1.0, F[0], F[1])
-        if S: pos["source"] = (1.0, S[0], S[1])
-        if L:
-            lw, lh = L[2] - L[0], L[3] - L[1]
-            if logo == "bottom right": pos["logo"] = (1.0, L[0], L[1])
-            elif logo == "top right": pos["logo"] = (1.0, W - lw - (W - L[2]), T[1] + 2)
-            else:                                                                      # bottom left: the source line moves to the right edge
-                if foot != "under title" or not S: return None
-                pos["logo"] = (1.0, 0, H - lh - (H - L[3])); pos["source"] = (1.0, W - (S[2] - S[0]), S[1])
-        for k, (s, x, y) in pos.items():
-            masks[k], inside = placed(M[k], B[k], s, x, y)
-            if not inside: return None
-        ks = list(masks)
-        for a, b in itertools.combinations(ks, 2):
-            if (grow(masks[a], 8) & masks[b]).any(): return None
-        return pos, masks
-    layouts = []
-    for ts in (1.0, 0.88):
-        for foot in (["under chart", "under title"] if F else ["under chart"]):
-            for logo in (["bottom right", "top right", "bottom left"] if L else ["none"]):
-                fl = fixed_layout(ts, foot, logo)
-                if not fl: continue
-                pos, masks = fl; block = grow(np.logical_or.reduce(list(masks.values())), 12)
-                cw, ch = C[2] - C[0], C[3] - C[1]
-                for cs in (1.0, 0.94, 0.88):
-                    w, h = cw * cs, ch * cs
-                    for al, x in (("left", C[0]), ("centre", (W - w) / 2), ("right", W - w - (W - C[2]) * 0)):
-                        if cs == 1.0 and al != "left": continue
-                        good = []
-                        for y in range(0, H - int(h), 14):
-                            m, inside = placed(M["chart"], C, cs, x, y)
-                            if inside and not (m & block).any(): good.append(y)
-                        if cs == 1.0 and ts == 1.0 and foot == "under chart" and logo in ("bottom right", "none") and C[1] not in good: good.append(C[1])   # the original spot always counts
-                        if not good: continue
-                        for vn, y in (("high", min(good)), ("low", max(good)), ("middle", sorted(good)[len(good) // 2])):
-                            layouts.append({"title": "full size" if ts == 1.0 else "smaller", "takeaway": foot, "logo": logo, "chart size": f"{round(cs * 100)}%",
-                                            "chart place": f"{vn} {al}", "_pos": pos, "_chart": (cs, x, y)})
-    if not layouts: print("no layout fits: no options for this card"); return 3
-    schemes = [("keep", None, None, None)]
-    if cols and len(cols) <= 2:                                      # one or two colours: a ramp has nothing to work on -> change which clear colours they are
+    schemes = []
+    if cols and len(cols) <= 2:
         clear = [f for f in ("plum", "green", "navy", "orange", "blue") if f not in used_locked]
         for k in range(len(clear)): schemes.append(("lead", None, None, clear[k:] + clear[:k]))
     elif cols:
-        for f in fams:
-            for a in accents:
-                if a != f: schemes.append(("family", f, a, None))
-        for f, a in (("blue", "orange"), ("navy", "orange"), ("green", "navy"), ("plum", "gold"), ("blue", "plum")):
-            if f in fams and a not in used_locked and len(cols) >= 4: schemes.append(("two", f, a, None))
+        for f, a in zip(fams, accents + accents): 
+            if a != f: schemes.append(("family", f, a, None))
         clear = [f for f in ("plum", "green", "orange", "navy", "gold", "blue") if f not in used_locked]
-        for k in range(len(clear)): schemes.append(("lead", None, None, clear[k:] + clear[:k]))
+        for k in (0, 2): schemes.append(("lead", None, None, clear[k:] + clear[:k]))
+        for f, a in (("blue", "orange"), ("green", "navy")):
+            if f in fams and a not in used_locked and len(cols) >= 4: schemes.append(("two", f, a, None))
     def sname(sc):
         k, f, a, r = sc
         return "as now" if k == "keep" else f"{f} dark to light, {a} on the leader" if k == "family" else f"{f} then {a}" if k == "two" else (f"{r[0]} and {r[1]}" if len(cols) > 1 else f"{r[0]}")
-    bgs = [(n, False) for n in BGS] + ([(n, True) for n in ("cream", "white")] if moving else [])
-    DIMS = ("title", "takeaway", "logo", "chart size", "chart place", "colours", "background")
-    cur = {"title": "full size", "takeaway": "under chart", "logo": "bottom right" if L else "none", "chart size": "100%", "chart place": "", "colours": "as now", "background": "cream, textured" if moving else "cream"}
-    picked = []; tries = 0
-    while len(picked) < 6 and tries < 4000:
-        tries += 1; lay = rng.choice(layouts); sc = rng.choice(schemes) if rng.random() < 0.8 else schemes[0]; bg = rng.choice(bgs)
-        o = {k: v for k, v in lay.items()}; o["colours"] = sname(sc); o["_scheme"] = sc; o["background"] = bg[0] + (", textured" if bg[1] else ""); o["_bg"] = bg
-        diff = lambda a, b: sum(1 for d in DIMS if d != "chart place" and a[d] != b[d]) + (1 if a.get("_chart") != b.get("_chart") and a["chart size"] == b["chart size"] else 0)
-        need = 3 if tries < 2500 else 2
-        if diff(o, cur) < need or any(diff(o, p) < need for p in picked): continue
-        if any(p["colours"] == o["colours"] and o["colours"] != "as now" for p in picked): continue
-        lead = lambda q: (scheme_map(cols, *q["_scheme"]) or {}).get(cols[0]) if cols else None
-        if cols and o["colours"] != "as now" and tries < 3000 and any(lead(p) == lead(o) for p in picked if p["colours"] != "as now"): continue   # each option leads with a different colour
-        if sum(1 for p in picked if p["colours"] == "as now") >= (1 if cols else 6) and o["colours"] == "as now": continue
-        picked.append(o)
-    if not picked: print("could not build distinct options"); return 3
+    rng = random.Random(seed); rng.shuffle(schemes)
+    # ---- build each look
+    def build(rec):
+        name, tmode, foot, logo, sizes, align, vert, bgname, tex = rec
+        if tmode == "stacked":
+            if not stacked: return None
+            tcontent, tmask, tb_, _n = stacked; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
+        else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (1.0 if tmode == "two lines" else 0.88, T[0], T[1])
+        masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
+        if not inside: return None
+        masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
+        if F: pos["footer"] = (1.0, F[0], tbot + 20) if foot == "under title" else (1.0, F[0], F[1])
+        if S: pos["source"] = (1.0, S[0], S[1])
+        logo_out = None
+        if L:
+            lw, lh = L[2] - L[0], L[3] - L[1]
+            if logo == "bottom right": pos["logo"] = (1.0, L[0], L[1])
+            elif logo == "top right": pos["logo"] = (1.0, L[0], T[1] + 2)
+            elif logo == "bottom left":
+                if foot != "under title" or not S: return None
+                pos["logo"] = (1.0, 0, L[1]); pos["source"] = (1.0, W - (S[2] - S[0]), S[1])
+            else: logo_out = OUT_LOGO[logo](lw, lh)
+        for k in ("footer", "source", "logo"):
+            if k in pos:
+                masks[k], inside = placed(M[k], B[k], *pos[k])
+                if not inside: return None
+        for a_, b_ in itertools.combinations(list(masks), 2):
+            if (grow(masks[a_], 8) & masks[b_]).any(): return None
+        block = grow(np.logical_or.reduce(list(masks.values())), 18); cw, ch = C[2] - C[0], C[3] - C[1]
+        for cs in sizes:
+            w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
+            x = max(0, min(W - w, x)); good = []
+            for y in range(0, H - int(h), 8):
+                m, inside = placed(M["chart"], C, cs, x, y)
+                if inside and not (m & block).any(): good.append(y)
+            if not good: continue
+            runs = [[good[0]]]
+            for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
+            run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
+            return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving)}
+        return None
+    order = RECIPES[seed % len(RECIPES):] + RECIPES[:seed % len(RECIPES)]; built = [o for o in (build(r) for r in order) if o]
+    want = [o for o in built if o["title"] == "stacked"][:2] + [o for o in built if "outside" in o["logo"] and o["title"] != "stacked"][:2]
+    picked = want + [o for o in built if o not in want]; picked = sorted(picked[:6], key=lambda o: [r[0] for r in RECIPES].index(o["name"]))
+    if not picked: print("no layout fits: no options for this card"); return 3
+    for i, o in enumerate(picked):
+        sc = ("keep", None, None, None) if (not schemes or i == len(picked) - 1) else schemes[i % len(schemes)]
+        o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = o["_bg"][0] + (", paper texture" if o["_bg"][1] else "")
     # ---- write each option
     def wrap(content, s, x, y, bb):
         return f'<g transform="translate({x - s * bb[0]:.2f},{y - s * bb[1]:.2f}) scale({s:.4f})">{content}</g>'
-    paper = None
-    meta = {}; tiles = []
+    meta = {}; tiles = []; logo_img = raster(f"<g>{groups['logo']}</g>").crop(L) if L else None
     for letter, o in zip("ABCDEF", picked):
         mp = with_tints(scheme_map(cols, *o["_scheme"]), seen, cols); out = svg
         cs, cx, cy = o["_chart"]
         for g in groups:
-            if g in FIX:
+            if g == "title" and o["_title"]: new = o["_title"]
+            elif g == "logo" and o["_logo_out"]: new = ""
+            elif g in FIX:
                 if g not in o["_pos"]: continue
-                s, x, y = o["_pos"][g]; new = wrap(groups[g], s, x, y, B[g])
+                s_, x, y = o["_pos"][g]; new = wrap(groups[g], s_, x, y, B[g])
             else: new = wrap(recolour(groups[g], mp), cs, cx, cy, C)
             out = out.replace(f'<g id="{g}">{groups[g]}\n</g>', f'<g id="{g}">{new}\n</g>', 1)
         op = f"{pre}-opt-{letter}.svg"; open(op, "w").write(out)
@@ -215,27 +263,30 @@ def make(svg_path, pre, moving, lock, free_red, seed):
             other = [k for k in a2 if k not in ("flow", "vflow", "red_behind", "flow_arrows", "ink_clean")]
             if other and (cs != 1.0 or abs(tx) > 0.5 or abs(ty) > 0.5): o["_note"] = f"animation layers {other} are not moved by this tool yet"
             json.dump(a2, open(op.replace(".svg", ".anim.json"), "w"))
-        rgb = BGS[o["_bg"][0]]; tex = o["_bg"][1]
-        meta[letter] = {k: v for k, v in o.items() if not k.startswith("_")} | {"svg": os.path.basename(op), "env": {"TE_BG_RGB": ",".join(map(str, rgb)), "TE_SOLID": "0" if tex else "1"}, "colour_map": mp} | ({"note": o["_note"]} if "_note" in o else {})
+        rgb = BGS[o["_bg"][0]]; tex = o["_bg"][1]; env = {"TE_BG_RGB": ",".join(map(str, rgb)), "TE_SOLID": "0" if tex else "1"}
+        if o["_logo_out"]: env["LOGO_OUT"] = f"{o['_logo_out'][0]:.0f},{o['_logo_out'][1]:.0f}"
+        meta[letter] = {k: v for k, v in o.items() if not k.startswith("_")} | {"svg": os.path.basename(op), "env": env, "colour_map": mp} | ({"note": o["_note"]} if "_note" in o else {})
         card = raster("".join(f'<g>{c}</g>' for c in dict(GROUP.findall(out)).values()), 1)
+        tile = Image.new("RGB", (1080, 1920), rgb)
         if tex:
             import glob
             pp = sorted(glob.glob(os.path.join(HERE, "..", "assets_public", "*card-paper_1080x1920.png")))
             if pp:
                 a = np.asarray(Image.open(pp[0]).convert("RGB"), np.float32); a = a - a.mean((0, 1)) + np.array(rgb, np.float32); tile = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-            else: tile = Image.new("RGB", (1080, 1920), rgb)
-        else: tile = Image.new("RGB", (1080, 1920), rgb)
-        tile.paste(card, (66, 310), card); tiles.append(tile)
-    TW, TH = 600, 1067; ui = lambda s: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s)
+        tile.paste(card, (66, 310), card)
+        if o["_logo_out"] and logo_img: tile.paste(logo_img, (round(o["_logo_out"][0]), round(o["_logo_out"][1])), logo_img)
+        tiles.append(tile)
+    TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t) in enumerate(zip("ABCDEF", tiles)):
         x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); sheet.paste(t.resize((TW, TH), Image.LANCZOS), (x, y)); m = meta[letter]
         d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(17, 17, 17)); d.text((x + 25, y + TH + 37), letter, font=ui(28), fill=(250, 246, 240), anchor="mm")
-        d.text((x + 62, y + TH + 14), f"colours: {m['colours']}"[:52], font=ui(19), fill=(17, 17, 17))
-        d.text((x + 62, y + TH + 42), f"chart {m['chart size']} {m['chart place']} · logo {m['logo']}"[:56], font=ui(17), fill=(85, 85, 85))
-        d.text((x + 62, y + TH + 66), f"title {m['title']} · takeaway {m['takeaway']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 12), m["name"], font=ui(24), fill=(17, 17, 17))
+        d.text((x + 62, y + TH + 44), f"colours: {m['colours']}"[:58], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 68), f"{m['title']} title · logo {m['logo']}"[:60], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
-    print(f"options {len(tiles)} {pre}-options.png  recolourable colours: {cols}  layouts tried: {len(layouts)}"); return 0
+    print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
 def apply(pre, letter, dest):
     meta = json.load(open(f"{pre}-options.json")); m = meta.get(letter.upper())
     if not m: print(f"no option {letter}; have {list(meta)}"); return 2
@@ -246,6 +297,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "make":
         opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
-        sys.exit(make(a[1], a[2], "--moving" in a, (opt("--lock", "") or "").split(","), "--free-red" in a, int(opt("--seed", "7"))))
+        sys.exit(make(a[1], a[2], "--moving" in a, (opt("--lock", "") or "").split(","), "--free-red" in a, int(opt("--seed", "7")), opt("--title"), opt("--sub"), opt("--title-font")))
     if len(a) == 4 and a[0] == "apply": sys.exit(apply(a[1], a[2], a[3]))
     print(__doc__); sys.exit(1)
