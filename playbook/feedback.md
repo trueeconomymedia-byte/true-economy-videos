@@ -771,3 +771,10 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - Do NOT send the YouTube file, the YouTube thumbnail, or the YouTube title / description / tags message any more. The user posts only long-form clips on YouTube.
   Do not build a YouTube-only file either (yt_build.py stays unused); files the recipe already hosts for the other platforms are unchanged.
 - The final message still says what was posted where and at what time, the look name, and anything that fell back.
+
+## 5 Dec 2026 (14:05) - FACEBOOK FLOW COPY: NO ZOOM, NO CAMERA MOVES (user: "for the animated Facebook ones I'm thinking now I don't want any zoom. Instead sections should be added onto the chart separately or move themselves")
+- This OVERRIDES rule 2 of the 03:00 entry: do NOT use fb_motion.py (pullback / pan / pushin) any more. No zoom or camera move on any platform.
+- Until the section-by-section version is approved by the user (it is being built and shown to them first), make the Facebook copy of a flow card the
+  normal way: fb_solid.py, as before 5 Dec. Do not improvise a build-in of your own.
+- Everything else from the 03:00 entry stands: every card video at least 10 seconds from a longer loop (never a loop played twice), the Facebook
+  picture logo variation, rebuilt chart options.
