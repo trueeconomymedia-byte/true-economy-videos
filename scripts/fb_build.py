@@ -4,7 +4,9 @@ be added onto the chart separately or move themselves"). No zoom, no camera: the
 already carrying its moving streaks, one after another. Then the whole chart stays on screen and the video ends once (nothing plays twice, which is
 what Meta's "looping video" rule is about).
 
-  python3 fb_build.py CHART.svg OUT-fb.mp4 [--order 2,0,1] [--no-cover] [--src FLAT.mp4]
+  python3 fb_build.py CHART.svg OUT-fb.mp4 --style auto --series <id> --log playbook/league/fb_build_log.jsonl [--order 2,0,1] [--build 3.2] [--seed N] [--no-cover] [--src FLAT.mp4]
+  --style sweep | together | rise | widen | fade | auto (auto = the least used lately for this series, never the same as its previous post).
+  Build time and how sharply sections settle also vary a little per post. Every run appends what it used to the log.
   env: LOOP_LEN (>= 10), AUDIO, SEED and any look env, exactly as for the main video (it renders its own flat source with video_card_flat.py).
 
 What is on screen:
@@ -29,7 +31,30 @@ secs = [("h", f) for f in anim.get("flow", [])] + [("v", f) for f in anim.get("v
 if not secs: print("no flow sections on this card"); sys.exit(6)
 if opt("--order"): secs = [secs[int(i)] for i in opt("--order").split(",")]
 else: secs.sort(key=lambda s_: (round(s_[1][0] / 40), min(s_[1][1], s_[1][2])))          # by stage (start position), then top to bottom / left to right
-n = len(secs); TB = min(4.4, 1.5 * n); step = TB / (n + 0.35); dur_s = step * 1.35; T0 = 0.2 if COVER else 0.0
+# BUILD STYLES (user 5 Dec 2026: "each time should be animated slightly differently, just not zoomed in"). No style moves the camera.
+#   sweep     each section grows along its own direction, one after another (the approved Berkshire sample)
+#   together  all sections grow along their direction at once, slightly staggered
+#   rise      each section rises from its lowest edge upwards (vflow: from its left edge), one after another
+#   widen     each section opens out from its centre line to its full thickness, one after another
+#   fade      each section fades in, one after another, streaks already running
+STYLES = ("sweep", "together", "rise", "widen", "fade")
+import random, datetime
+STYLE = opt("--style", "sweep"); LOG = opt("--log"); SERIES = opt("--series", "")
+past = []
+if LOG and os.path.exists(LOG):
+    past = [json.loads(l_) for l_ in open(LOG) if l_.strip()]
+rng = random.Random(opt("--seed", os.path.basename(OUT)))
+if STYLE == "auto":                                    # least used lately for this series, never the same as its previous post
+    mine = [r_["style"] for r_ in past if r_.get("series") == SERIES][-6:]
+    cands = [st for st in STYLES if not mine or st != mine[-1]]
+    if len(secs) < 2: cands = [st for st in cands if st != "together"] or cands
+    rng.shuffle(cands); STYLE = min(cands, key=lambda st: mine.count(st))
+assert STYLE in STYLES, f"--style one of {STYLES} or auto"
+n = len(secs); T0 = 0.2 if COVER else 0.0
+TB = float(opt("--build", round(min(4.4, max(2.4, 1.3 * n)) * rng.uniform(0.85, 1.1), 2)))          # build time varies a little per post
+EXPO = rng.choice((2.0, 2.4, 3.0))                                                                   # how sharply each section settles
+if STYLE == "together": step = min(0.3, TB / (4 * n)); dur_s = TB - step * (n - 1)
+else: step = TB / (n + 0.35); dur_s = step * 1.35
 NEED = T0 + TB + 5.0 - HOLD
 if float(os.environ.get("LOOP_LEN", 10)) < NEED - 0.05 and not opt("--src"): print(f"too short: LOOP_LEN {os.environ.get('LOOP_LEN', 10)} s, needs {NEED:.1f} s"); sys.exit(5)
 src = opt("--src") or OUT[:-4] + "-flat.mp4"
@@ -57,11 +82,17 @@ cm_ = Image.new("L", (FW, FH), 0); cm_.paste(Image.open("/tmp/_fbb.png").convert
 chart = np.asarray(cm_.filter(ImageFilter.MaxFilter(5)), np.float32)[..., None] / 255
 dists = np.stack([ndimage.distance_transform_edt(m[..., 0] < 0.5) for _, m, _, _ in masks]); owner = dists.argmin(0)
 extra = [(chart * (owner == i)[..., None] * (1 - m)).astype(np.float32) for i, (_, m, _, _) in enumerate(masks)]     # section i's own labels / bars outside its ribbon
+norm = []; bounds = []
+for kind, m, lo, hi in masks:
+    inside = m[..., 0] > 0.5; ys_, xs_ = np.where(inside); bounds.append((xs_.min(), xs_.max(), ys_.min(), ys_.max()))
+    if STYLE == "widen":
+        dd = ndimage.distance_transform_edt(inside); mx = dd.max(0 if kind == "h" else 1, keepdims=True); norm.append(np.where(mx > 0, dd / np.maximum(mx, 1e-6), 0)[..., None].astype(np.float32))
+    else: norm.append(None)
 startzone = np.zeros((FH, FW, 1), np.float32)
 for kind, m, lo, hi in masks:
     sg_ = 1 if hi >= lo else -1; c_ = (xx if kind == "h" else yy)
     startzone = np.maximum(startzone, np.clip(((lo + 120 * sg_) - c_) * sg_ / 10 + 0.5, 0, 1)[..., None] * np.ones((FH, FW, 1), np.float32))
-ease = lambda x: (lambda x: 1 - (1 - x) ** 2.4)(min(max(x, 0.0), 1.0))                   # moves from its first frame, settles gently
+ease = lambda x: (lambda x: 1 - (1 - x) ** EXPO)(min(max(x, 0.0), 1.0))                   # moves from its first frame, settles gently
 smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0.0), 1.0))
 N = int(round(dur * FPS)); NX = round(XF * FPS)
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f"scale={FW}:{FH}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -81,12 +112,21 @@ while True:
             p = ease((t - T0 - i * step) / dur_s)
             if p >= 1: continue
             p = p * 1.04                                                                 # run slightly past the end so end labels and bars are fully in when it lands
-            edge = lo + (hi - lo) * p; coord = xx if kind == "h" else yy; sgn = 1 if hi >= lo else -1
-            shown = np.clip((edge - coord) * sgn / 26 + 0.5, 0, 1) if p > 0 else np.zeros_like(coord)          # soft leading edge
-            sh = shown[..., None] if shown.ndim == 2 else shown
-            hide = np.maximum(hide, m * (1 - sh))
+            coord = xx if kind == "h" else yy; sgn = 1 if hi >= lo else -1
             start_side = np.clip(((lo + 120 * sgn) - coord) * sgn / 10 + 0.5, 0, 1)[..., None]                    # labels at the section's start are there from the first frame
-            hide = np.maximum(hide, extra[i] * (1 - np.maximum(np.clip((edge - 6 * sgn - coord) * sgn / 26 + 0.5, 0, 1)[..., None] if p > 0 else 0, start_side)))
+            if STYLE in ("sweep", "together", "rise"):
+                if STYLE == "rise":                                                     # front moves across the section's thickness instead of its length
+                    x0, x1, y0, y1 = bounds[i]; lo_, hi_ = ((y1, y0) if kind == "h" else (x0, x1)); coord = yy if kind == "h" else xx
+                else: lo_, hi_ = lo, hi
+                sg = 1 if hi_ >= lo_ else -1; edge = lo_ + (hi_ - lo_) * p
+                sh = (np.clip((edge - coord) * sg / 26 + 0.5, 0, 1) if p > 0 else np.zeros_like(coord))[..., None] * np.ones((1, 1, 1), np.float32)
+                ex = (np.clip((edge - 6 * sg - coord) * sg / 26 + 0.5, 0, 1) if p > 0 else np.zeros_like(coord))[..., None]
+            elif STYLE == "widen":
+                sh = np.clip((norm[i] - (1 - p)) / 0.08 + 0.5, 0, 1) if p > 0 else np.zeros((FH, FW, 1), np.float32); ex = np.float32(min(max((p - 0.75) / 0.25, 0), 1))
+            else:                                                                       # fade
+                sh = np.float32(min(max(p, 0), 1)); ex = np.float32(min(max((p - 0.6) / 0.4, 0), 1))
+            hide = np.maximum(hide, m * (1 - sh))
+            hide = np.maximum(hide, extra[i] * (1 - np.maximum(ex, start_side)))
         ink = np.clip((175 - fr.max(2, keepdims=True)) / 60, 0, 1)                          # dark text inside a ribbon's start zone (e.g. "$1,000") is never cut
         hide = hide * (1 - ink * startzone)
         o = fr * (1 - hide) + bg * hide
@@ -101,4 +141,6 @@ sb = still.astype(np.uint8).tobytes()
 for _ in range(round(HOLD * FPS)): enc.stdin.write(sb)
 enc.stdin.close(); enc.wait()
 if not opt("--src"): os.remove(src)
-print(f"ok {fi / FPS + HOLD:.1f}s sections={n} build {TB:.1f}s full-chart hold {dur - T0 - TB + HOLD:.1f}s")
+order_ = opt("--order", "story")
+if LOG: open(LOG, "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": SERIES, "file": os.path.basename(OUT), "style": STYLE, "order": order_, "build_s": round(TB, 2), "settle": EXPO}) + "\n")
+print(f"ok {fi / FPS + HOLD:.1f}s style={STYLE} sections={n} build {TB:.1f}s full-chart hold {dur - T0 - TB + HOLD:.1f}s")

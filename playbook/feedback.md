@@ -805,3 +805,13 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - Takes about 4 to 5 minutes. Look at frames at 0.1 s, 0.5 s, mid-build and the last second before hosting: nothing from the end of the chart may show
   early, no start label may be cut. Exit 5 (too short), exit 6 (no flow sections) or a bad frame -> fb_solid.py as before, and say so.
 - TikTok and Instagram keep the normal video. Cards with only pulse / arrows keep fb_solid.py. fb_motion.py (camera moves) stays retired.
+
+## 5 Dec 2026 (15:00) - THE FACEBOOK BUILD-IN IS DIFFERENT EVERY POST (user: "Not every run! Each time should be animated slightly differently, just not zoomed in")
+- Always call fb_build.py with `--style auto --series <series> --log /tmp/tev/playbook/league/fb_build_log.jsonl` (commit the log with the post).
+  auto picks from five styles - sweep (sections grow along their direction one by one), together (all at once, slightly staggered), rise (each rises
+  from its lowest edge), widen (each opens out from its centre line), fade (each fades in) - choosing the least used lately for that series and never
+  the same as its previous Facebook flow post. Build time and how sharply sections settle also vary a little each post.
+- Also vary --order between posts of a series when more than one story order makes sense.
+- You may name a style yourself (`--style rise`) when it clearly suits the chart better, as long as it is not the series' previous style.
+- Still never zoom, never move the camera. Everything else in the 14:55 entry stands (0.2 s full-chart thumbnail, nothing from the end showing early,
+  whole chart at least 5 s, ends once, frame checks, fallback to fb_solid.py).
