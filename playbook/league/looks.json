@@ -133,7 +133,7 @@
   },
   "country_vs_country": {
    "name": "Country vs country",
-   "font": null,
+   "font": "Bitter",
    "shown": [
     "Newsreader",
     "Bitter",
@@ -151,7 +151,8 @@
     "F": "Young Serif"
    },
    "current": "Times-style",
-   "asked": 1
+   "asked": 1,
+   "approved_on": "2026-12-05"
   },
   "inflation_pocket": {
    "name": "What £100 / $100 bought then vs now",
