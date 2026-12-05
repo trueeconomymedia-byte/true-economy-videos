@@ -19,6 +19,9 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    card look from feedback.md; ONE big idea, clarity first, wave series with Card.alluvial; register animation only for the focal
    point (Card.ribbon / Card.pulse). Save /mnt/user-data/outputs/<slug>.svg, render a PNG and LOOK at it (nothing clipped,
    overlapping or colliding; numbers match post.json); fix until clean. Also export <slug>.png, <slug>-4x.png, <slug>.pdf.
+4c. SERIES FONT (user 5 Dec 2026, feedback.md "EACH SERIES GETS ITS OWN TITLE FONT"): before step 4 run `python3 /tmp/tev/scripts/look_check.py env <series>` and
+   prefix every build command with the TE_TITLE_FONT it prints (nothing printed = build as before). After step 10, if
+   `look_check.py status <series>` says PENDING: make the font sheet, send it with the checklist message, commit looks.json.
 5. MUSIC: /tmp/loops_index.json (usable true), choose by mood among the top 3, never the previous post's track; download with
    mcp__Google_Drive__download_file_content (fileId = driveId; one call at a time; if the saved file is not already an mp3:
    `python3 /tmp/b64_extract.py <saved_file> /tmp/track.mp3`); `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --at <start_s>,<length_s>`;

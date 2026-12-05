@@ -601,3 +601,23 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - QA: a title WITHOUT a highlight is correct. This replaces every older check that asks for "the gold marker on the right words".
   Write headlines so the surprising words still lead without it.
 - Trial: the weekly Brain should compare posts from 5 Dec onwards with the highlighted ones before them.
+
+## 5 Dec 2026 - EACH SERIES GETS ITS OWN TITLE FONT; ASK UNTIL APPROVED (user: "a schedule that doesn't have a definitive font or style should say that to me like a checklist, it asks me every time until I've approved a specific unique font for that series")
+- Register: playbook/league/looks.json. Tool: `python3 /tmp/tev/scripts/look_check.py` (run it from the clone, not from /tmp). Fonts: scripts/assets/fonts/.
+- BEFORE BUILDING the post: `python3 /tmp/tev/scripts/look_check.py env <series>`. If it prints `TE_TITLE_FONT=<path>`, put that in front of
+  EVERY build command of this post (card script / te_lib, still_chart.py, make_flow.py, make_flow_detail.py). Only the title changes face;
+  labels, numbers and the logo text keep their fonts. If it prints nothing, build exactly as before (today's font). Look at the render:
+  the title must not be clipped or touch the chart; if the font breaks the layout, build without it and say so.
+- AFTER SCHEDULING: `python3 /tmp/tev/scripts/look_check.py status <series>`. If it says `font: PENDING`:
+  1. `python3 /tmp/tev/scripts/look_check.py fontsheet <series> "<title line 1>" "<title line 2>" /mnt/user-data/outputs/<slug>-fonts.png`
+     (today's real title, six options A-F that no other series owns and this series has not been shown), commit + push looks.json.
+  2. SendUserFile the sheet (status proactive) and SendUserMessage a short checklist, for example:
+     "Style checklist for <series name>:  [ ] Title font: not chosen yet. Reply with a letter (A to F) to set it for this series, or 'more' for six others."
+  Do this on EVERY run of that series until a font is approved. Never pick a font for the user.
+- WHEN THE USER REPLIES in that chat: a letter -> `look_check.py approve <series> <letter>`, commit + push, confirm in one line
+  ("<Series> now uses <font> from the next post"); "more" -> run fontsheet again and send it. Do not re-render the post already
+  queued unless the user asks. A font belongs to one series only (the tool refuses a taken font).
+- Not wired yet: the animated HTML series (funnel, h2h, thennow, hundred, howbig) still render their own title font. Their runs still ask
+  and record the choice; say in the message that it starts once that series is wired.
+- Also agreed on 5 Dec, recorded in looks.json "rules", NOT built yet (do not improvise them): main title always above the chart; backgrounds
+  never darker than the current cream; animated posts may later be textured or flat; per-post layout options with a no-repeat check.
