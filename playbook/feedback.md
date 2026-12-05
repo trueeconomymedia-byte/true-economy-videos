@@ -793,3 +793,15 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - Refines the 15:10 entry: the Facebook flow reel opens on the WHOLE finished chart for about 0.2 s (Facebook uses the first frame as the cover, and Buffer
   cannot set a Facebook cover frame), then cuts to the money-in-only start with the first section ALREADY MOVING (no still pause), then the sections build in.
   This matches fb_build.py's default cover (0.0-0.2 s); never use --no-cover on these reels. Reference: videos/how_business-ryanair-per-passenger-2026-12-05-fb-v4.mp4.
+
+## 5 Dec 2026 (14:55) - FACEBOOK FLOW COPY = SECTIONS BUILD IN, APPROVED (user, after seeing the Berkshire sample: "Looks good")
+- This REPLACES the 14:05 holding rule. For every card with flow / vflow ribbons, make the Facebook reel with
+  `<same LOOP_LEN AUDIO SEED and look env> python3 /tmp/tev/scripts/fb_build.py <slug>.svg <name>-fb.mp4 [--order i,j,...]` instead of fb_solid.py.
+  No zoom, no camera move. What it does: the finished chart for 0.2 s (the thumbnail), then only the START of the chart (start labels, title, takeaway,
+  source, logo); each section grows in along its own direction already carrying its streaks, and its end labels, values and node bars arrive WITH it;
+  then the whole chart for at least 5 s; it ends once.
+- --order: the story order of the sections (indexes into the card's flow list, then vflow). Default = by stage, then top to bottom. Put the smaller /
+  baseline section first when the point is how far the other one outgrows it (Berkshire: S&P 500 first, then Berkshire).
+- Takes about 4 to 5 minutes. Look at frames at 0.1 s, 0.5 s, mid-build and the last second before hosting: nothing from the end of the chart may show
+  early, no start label may be cut. Exit 5 (too short), exit 6 (no flow sections) or a bad frame -> fb_solid.py as before, and say so.
+- TikTok and Instagram keep the normal video. Cards with only pulse / arrows keep fb_solid.py. fb_motion.py (camera moves) stays retired.
