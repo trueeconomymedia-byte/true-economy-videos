@@ -9,7 +9,8 @@ what Meta's "looping video" rule is about).
 
 What is on screen:
   0.0-0.2 s   the WHOLE finished chart (so the cover / thumbnail is the full card; skip with --no-cover)
-  then        title, takeaway, source, logo, EVERY label and number, and the node bars are there from the start - never an empty card - and the sections
+  then        title, takeaway, source, logo and the labels where each section STARTS are there from the first frame; nothing from the END of the chart is
+              shown before its section reaches it (end labels, values and node bars arrive with their section). The sections
               (the flow / vflow ribbons in CHART.anim.json, in --order or in story order: by stage, then top to bottom) grow in one by one,
               each moving from its first frame; all in within about 4.5 s
   then        the whole chart for at least 5 s, streaks still running
@@ -45,6 +46,17 @@ for kind, f in secs:
     poly = [(CX + x, CY + y) for x, y in np.vstack([top, bot])]; im = Image.new("L", (FW, FH), 0); ImageDraw.Draw(im).polygon(poly, fill=255)
     m = np.asarray(im.filter(ImageFilter.MaxFilter(7)), np.float32) / 255                # a little wider than the ribbon so its edge and inner labels come with it
     lo, hi = ((CX + s0, CX + s1) if kind == "h" else (CY + s0, CY + s1)); masks.append((kind, m[..., None], lo, hi))
+# every other chart pixel (end labels, values, node bars) belongs to the NEAREST section and arrives with that section's front, so nothing from the
+# end of the chart is on screen before its section gets there (user 5 Dec: "shouldn't show the end part to start with"). Start-side labels stay.
+from scipy import ndimage
+svg_ = open(SVG).read(); groups_ = dict(re.findall(r'<g id="(\w+)">(.*?)\n</g>', svg_, re.S))
+body_ = "".join(f"<g>{c}</g>" for g, c in groups_.items() if g not in ("title", "footer", "source", "logo"))
+open("/tmp/_fbb.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 948 1300" width="948" height="1300">{body_}</svg>')
+subprocess.run(["rsvg-convert", "-w", "948", "/tmp/_fbb.svg", "-o", "/tmp/_fbb.png"], check=True)
+cm_ = Image.new("L", (FW, FH), 0); cm_.paste(Image.open("/tmp/_fbb.png").convert("RGBA").split()[3].point(lambda v: 255 if v > 8 else 0), (CX, CY))
+chart = np.asarray(cm_.filter(ImageFilter.MaxFilter(5)), np.float32)[..., None] / 255
+dists = np.stack([ndimage.distance_transform_edt(m[..., 0] < 0.5) for _, m, _, _ in masks]); owner = dists.argmin(0)
+extra = [(chart * (owner == i)[..., None] * (1 - m)).astype(np.float32) for i, (_, m, _, _) in enumerate(masks)]     # section i's own labels / bars outside its ribbon
 ease = lambda x: (lambda x: 1 - (1 - x) ** 2.4)(min(max(x, 0.0), 1.0))                   # moves from its first frame, settles gently
 smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0.0), 1.0))
 N = int(round(dur * FPS)); NX = round(XF * FPS)
@@ -64,10 +76,13 @@ while True:
         for i, (kind, m, lo, hi) in enumerate(masks):
             p = ease((t - T0 - i * step) / dur_s)
             if p >= 1: continue
+            p = p * 1.04                                                                 # run slightly past the end so end labels and bars are fully in when it lands
             edge = lo + (hi - lo) * p; coord = xx if kind == "h" else yy; sgn = 1 if hi >= lo else -1
             shown = np.clip((edge - coord) * sgn / 26 + 0.5, 0, 1) if p > 0 else np.zeros_like(coord)          # soft leading edge
-            hide = np.maximum(hide, m * (1 - (shown[..., None] if shown.ndim == 2 else shown)))
-        hide = hide * np.clip((fr.max(2, keepdims=True) - 70) / 90, 0, 1)                 # black ink (labels, numbers) is never hidden: every label is there from the start
+            sh = shown[..., None] if shown.ndim == 2 else shown
+            hide = np.maximum(hide, m * (1 - sh))
+            start_side = np.clip(((lo + 120 * sgn) - coord) * sgn / 10 + 0.5, 0, 1)[..., None]                    # labels at the section's start are there from the first frame
+            hide = np.maximum(hide, extra[i] * (1 - np.maximum(np.clip((edge - 6 * sgn - coord) * sgn / 26 + 0.5, 0, 1)[..., None] if p > 0 else 0, start_side)))
         o = fr * (1 - hide) + bg * hide
     o = np.clip(o, 0, 255).astype(np.uint8)
     if t > T0 + TB + 0.4 and fi % 6 == 0: samp.append(o)
