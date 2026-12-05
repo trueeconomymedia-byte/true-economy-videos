@@ -9,7 +9,7 @@ Prints one line and exits:
   MOTION ...                        exit 2   something moves in the video -> NO picture; post the video as a reel as always
   OUTSIDE ...                       exit 3   the video is still, but text or chart would be cut off by the 4:5 crop -> NO picture; post the reel
 Never crops content: the strips that the crop removes must be empty background."""
-import sys, subprocess, numpy as np
+import os, sys, subprocess, numpy as np
 from PIL import Image
 def _fmt(out):   # 2 Dec 2026 (user): lossless PNG pictures when the file name ends .png; JPEG 95 otherwise
     return {"format": "PNG", "optimize": True} if out.lower().endswith(".png") else {"format": "JPEG", "quality": 95, "subsampling": 0, "optimize": True}
@@ -53,6 +53,11 @@ def main():
         im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS).save(out, **_fmt(out))
         print(f"STILL ok 1080x1350 {out}"); return
     OW, OH = 1080, 1350; M = float(os.environ.get("MARGIN", 0.07)) * OW
+    FH_ = os.environ.get("FEED_H")                # FACEBOOK PICTURE SIZE (user 5 Dec 2026: "different image dimensions for Facebook image posts"): FEED_H=1080-1350
+    if FH_:                                       # picks one height in that range per file name (square 1:1 up to 4:5); Facebook's feed shows 1:1 to 4:5 uncropped
+        import random as _r, zlib as _z
+        lo_h, hi_h = [int(float(v)) for v in (FH_.split("-") + [FH_])[:2]] if "-" in FH_ else (int(float(FH_)), int(float(FH_)))
+        OH = _r.Random(_z.crc32(("h" + os.path.basename(out)).encode())).choice([h for h in (1080, 1128, 1152, 1200, 1260, 1296, 1350) if lo_h <= h <= hi_h] or [hi_h])
     TB = float(os.environ.get("FEED_TB", 40))     # 40 PX TOP AND BOTTOM (user, 2 Dec 2026: "a 40px border top and bottom would look the best"): the card
     if TB > 0: M = TB                             # fills the height with exactly TB px above the title and below the source; the sides get at least TB px
                                                   # (usually more: the card keeps its own shape). FEED_TB=0 restores the 1 Dec equal-border rule.
@@ -116,5 +121,14 @@ def main():
     if EQ:
         mx, my = (OW - pw) // 2, (OH - ph) // 2
         print(f"border {round(M)} px " + ("equal on all four sides" if abs(mx - my) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
-    print(f"STILL ok 1080x1350 {out}")
-if __name__ == "__main__": main()
+    print(f"STILL ok {OW}x{OH} {out}")
+if __name__ == "__main__":
+    _fh = os.environ.get("FEED_H", "")
+    if "-" in _fh and len(sys.argv) > 2:          # size range: try the size drawn for this file first, then the next taller sizes, until the border can be equal
+        import random as _r, zlib as _z
+        lo_h, hi_h = [int(float(v)) for v in _fh.split("-")[:2]]; sizes = [h for h in (1080, 1128, 1152, 1200, 1260, 1296, 1350) if lo_h <= h <= hi_h] or [hi_h]
+        first = _r.Random(_z.crc32(("h" + os.path.basename(sys.argv[2])).encode())).choice(sizes); tried = [first] + [h for h in sizes if h > first]
+        for h in tried:
+            r = subprocess.run([sys.executable] + sys.argv, env=dict(os.environ, FEED_H=str(h)), capture_output=True, text=True)
+            if r.returncode != 0 or "NOT equal" not in r.stdout or h == tried[-1]: print(r.stdout, end=""); print(r.stderr, end="", file=sys.stderr); sys.exit(r.returncode)
+    main()

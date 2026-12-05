@@ -823,3 +823,18 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
     <name>-fb.png and the tool says so: post it to FACEBOOK AS A PICTURE (Buffer image asset with altText, facebook {type "post"}), not a reel.
 - together, rise, widen and fade are retired: never use them, even by name.
 - Instagram and TikTok are unchanged (the normal moving video). Log "fb_style" with the post.
+
+## 5 Dec 2026 (22:45) - FACEBOOK: PICTURE SIZES VARY, AND SOME REELS SHOW ONLY THE CHART IN THE FEED (user: "different image dimensions for Facebook image posts" and "some animated reels with the headline and source and logo outside the safe zone so in the Facebook feed it will just show the chart until they click on it ... give it different ranges to work with so it's not exactly the same each time")
+1. FACEBOOK PICTURES (still cards, and the "still" Facebook flow post): put `FEED_H=1080-1350` in front of feed_image.py together with `FEED_EQ=20-100`
+   (fb_build.py --style still already does). Each picture draws a size from square (1080x1080) to 4:5 (1080x1350) - the range Facebook's feed shows
+   without cropping - and steps up to the nearest taller size when the card is too tall to keep the border equal. It prints the size used; log "fb_size".
+   Instagram pictures stay 1080x1350 with 40 px top and bottom.
+2. FACEBOOK REELS (every moving card's Facebook version: the fb_solid.py copy or the fb_build.py sweep reel): after making it, run
+   `python3 /tmp/tev/scripts/fb_split.py <name>-fb.mp4 <slug>.svg <name>-fb-split.mp4 --auto --series <series> --log /tmp/tev/playbook/league/fb_split_log.jsonl`
+   - exit 0 "ok split ...": post <name>-fb-split.mp4 to Facebook instead. The chart fills a middle band that stays inside the feed preview (band height drawn
+     1080 to 1350, inner margin 20 to 60, side margin 40 to 90); the title sits above the preview (top drawn 60 to 140), the takeaway, source and logo below it
+     (logo left, centre or right). Nothing is cropped or stretched.
+   - exit 7 "SKIP": this post keeps the normal layout (about half the posts; never three the same in a row for a series). Post <name>-fb.mp4.
+   - exit 4: it cannot fit; post <name>-fb.mp4 and say so.
+   Look at one frame of the split video before hosting (title fully above, chart whole, source readable). Commit the log. Instagram and TikTok unchanged.
+   Note for the caption: on a split post the headline is not visible in the feed preview, so the Facebook post title and first caption line carry it.
