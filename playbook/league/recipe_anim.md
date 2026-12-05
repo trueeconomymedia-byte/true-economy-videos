@@ -28,7 +28,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    (mcp__Google_Drive__download_file_content, one call at a time) with `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`;
    `SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length_s> AUDIO=/tmp/loop.wav nohup python3 -I video_card.py /mnt/user-data/outputs/<slug>.svg /tmp/<slug>-raw.mp4 graph > /tmp/vid.log 2>&1 &`,
    poll for "done", then `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`,
-   a first-frame <slug>-thumb.png, `fb_solid.py` for the -fb.mp4 and `feed_image.py` for the PNG pictures (feedback.md) [Facebook picture: `FEED_EQ=20-60` in front, random equal border, feedback.md 5 Dec; Instagram without it].
+   a first-frame <slug>-thumb.png, `fb_solid.py` for the -fb.mp4 and `feed_image.py` for the PNG pictures (feedback.md) [Facebook picture: `FEED_EQ=20-100` in front, random equal border, feedback.md 5 Dec; Instagram without it].
 4a. SERIES FONT (user 5 Dec 2026, feedback.md "EACH SERIES GETS ITS OWN TITLE FONT"): STILL series: before MAKE run
    `python3 /tmp/tev/scripts/look_check.py env <series>` and prefix the still_chart.py command with the TE_TITLE_FONT it prints. Every
    series, after SCHEDULE: if `look_check.py status <series>` says PENDING, make the font sheet, send it with the checklist message,
