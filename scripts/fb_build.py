@@ -5,7 +5,9 @@ already carrying its moving streaks, one after another. Then the whole chart sta
 what Meta's "looping video" rule is about).
 
   python3 fb_build.py CHART.svg OUT-fb.mp4 --style auto --series <id> --log playbook/league/fb_build_log.jsonl [--order 2,0,1] [--build 3.2] [--seed N] [--no-cover] [--src FLAT.mp4]
-  --style sweep | together | rise | widen | fade | auto (auto = the least used lately for this series, never the same as its previous post).
+  --style sweep | still | auto. sweep = sections grow in one by one (the approved look); still = a PICTURE of the finished chart for Facebook
+  (written as OUT with .png, 4:5 with a random equal border 20-100 px; post it as a picture, not a reel). auto = one of the two at random, never
+  three the same in a row for a series. together / rise / widen / fade were retired by the user on 5 Dec (only if named, never auto).
   Build time and how sharply sections settle also vary a little per post. Every run appends what it used to the log.
   env: LOOP_LEN (>= 10), AUDIO, SEED and any look env, exactly as for the main video (it renders its own flat source with video_card_flat.py).
 
@@ -37,7 +39,8 @@ else: secs.sort(key=lambda s_: (round(s_[1][0] / 40), min(s_[1][1], s_[1][2]))) 
 #   rise      each section rises from its lowest edge upwards (vflow: from its left edge), one after another
 #   widen     each section opens out from its centre line to its full thickness, one after another
 #   fade      each section fades in, one after another, streaks already running
-STYLES = ("sweep", "together", "rise", "widen", "fade")
+STYLES = ("sweep", "still")                     # user 5 Dec 15:08: rise, widen, fade and together "don't look good" -> retired (still callable by name, never auto);
+OLD_STYLES = ("together", "rise", "widen", "fade")  # "still" = the Facebook post is a PICTURE of the finished chart instead of a reel
 import random, datetime
 STYLE = opt("--style", "sweep"); LOG = opt("--log"); SERIES = opt("--series", "")
 past = []
@@ -46,10 +49,10 @@ if LOG and os.path.exists(LOG):
 rng = random.Random(opt("--seed", os.path.basename(OUT)))
 if STYLE == "auto":                                    # least used lately for this series, never the same as its previous post
     mine = [r_["style"] for r_ in past if r_.get("series") == SERIES][-6:]
-    cands = [st for st in STYLES if not mine or st != mine[-1]]
-    if len(secs) < 2: cands = [st for st in cands if st != "together"] or cands
-    rng.shuffle(cands); STYLE = min(cands, key=lambda st: mine.count(st))
-assert STYLE in STYLES, f"--style one of {STYLES} or auto"
+    cands = list(STYLES)
+    if len(mine) >= 2 and mine[-1] == mine[-2]: cands = [st for st in cands if st != mine[-1]]          # never three the same in a row
+    STYLE = rng.choice(cands)
+assert STYLE in STYLES + OLD_STYLES, f"--style one of {STYLES} or auto"
 n = len(secs); T0 = 0.2 if COVER else 0.0
 TB = float(opt("--build", round(min(4.4, max(2.4, 1.3 * n)) * rng.uniform(0.85, 1.1), 2)))          # build time varies a little per post
 EXPO = rng.choice((2.0, 2.4, 3.0))                                                                   # how sharply each section settles
@@ -61,6 +64,22 @@ src = opt("--src") or OUT[:-4] + "-flat.mp4"
 if not opt("--src"): subprocess.check_call([sys.executable, "-I", os.path.join(here, "video_card_flat.py"), SVG, src], env=dict(os.environ, TE_SOLID="1", OUT_H="1920"), stdout=subprocess.DEVNULL)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
 if dur < NEED - 0.05: print(f"too short: {dur:.1f} s video, needs {NEED:.1f} s"); sys.exit(5)
+if STYLE == "still":
+    # a clean picture of the finished chart (streaks removed by taking the median of many frames), then the normal Facebook picture rules
+    # the card file itself has no streaks (they are added by the video), so draw it directly on the video's own background: no smudges
+    r0 = subprocess.run(["ffmpeg", "-v", "error", "-ss", "0.5", "-i", src, "-frames:v", "1", "-vf", f"scale={FW}:{FH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    f0 = np.frombuffer(r0.stdout, np.uint8).reshape(FH, FW, 3); bgc = tuple(int(v) for v in f0[20:40, 20:40].reshape(-1, 3).mean(0))
+    subprocess.run(["rsvg-convert", "-w", "1896", SVG, "-o", "/tmp/_fbcard.png"], check=True)
+    card = Image.open("/tmp/_fbcard.png").convert("RGBA").resize((948, 1300), Image.LANCZOS)
+    canvas = Image.new("RGB", (FW, FH), bgc); canvas.paste(card, (CX, CY), card)
+    png = OUT[:-4] + ".png"; tmpv = OUT[:-4] + "-still.mp4"; canvas.save("/tmp/_fbstill.png")
+    subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", "/tmp/_fbstill.png", "-vf", "format=yuv420p,loop=-1:1,trim=duration=2", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", tmpv])
+    r_ = subprocess.run([sys.executable, os.path.join(here, "feed_image.py"), tmpv, png], env=dict(os.environ, FEED_EQ=os.environ.get("FEED_EQ", "20-100")), capture_output=True, text=True)
+    os.remove(tmpv)
+    if not opt("--src"): os.remove(src)
+    if r_.returncode != 0: print("still picture failed: " + (r_.stdout + r_.stderr).strip()[-200:]); sys.exit(8)
+    if LOG: open(LOG, "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": SERIES, "file": os.path.basename(png), "style": "still"}) + "\n")
+    print(f"ok style=still picture {png} (post it to Facebook as a PICTURE, not a reel) | " + r_.stdout.strip().splitlines()[-1]); sys.exit(0)
 def bez(p0, p1, p2, p3, k=40):
     t = np.linspace(0, 1, k)[:, None]; return ((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3)
 masks = []; xx = np.arange(FW, dtype=np.float32)[None, :]; yy = np.arange(FH, dtype=np.float32)[:, None]

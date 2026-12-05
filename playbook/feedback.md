@@ -815,3 +815,11 @@ All three picks on 5 Dec used a full-size two-line title with colours "as now" i
 - You may name a style yourself (`--style rise`) when it clearly suits the chart better, as long as it is not the series' previous style.
 - Still never zoom, never move the camera. Everything else in the 14:55 entry stands (0.2 s full-chart thumbnail, nothing from the end showing early,
   whole chart at least 5 s, ends once, frame checks, fallback to fb_solid.py).
+
+## 5 Dec 2026 (15:10) - FACEBOOK FLOW POST = SWEEP REEL OR A STILL PICTURE (user: rise / widen / fade / together "don't look good. I think for the flow charts we could also have an option to use just a still post for Facebook")
+- REPLACES the 15:00 style list. fb_build.py `--style auto` now picks between only two, at random, never three the same in a row for a series:
+  - sweep: the approved reel (sections grow in one by one; build time, settle and --order still vary a little each post);
+  - still: a PICTURE of the finished chart (drawn from the card file, no streaks, 4:5 with a random equal border 20 to 100 px). It is written as
+    <name>-fb.png and the tool says so: post it to FACEBOOK AS A PICTURE (Buffer image asset with altText, facebook {type "post"}), not a reel.
+- together, rise, widen and fade are retired: never use them, even by name.
+- Instagram and TikTok are unchanged (the normal moving video). Log "fb_style" with the post.
