@@ -31,7 +31,13 @@ TITLE_MARK = os.environ.get("TE_TITLE_MARK", "0") == "1"
 GREEN = "#249972"; GREEN_L = "#B2DCCE"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
 BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3CDEC", "#B3CDEC"
 # EXPANDED PALETTE (user-approved 29 Nov 2026, for charts with many parts): the base colours above stay the base; these are tuned to sit on the paper.
-NAVY, PLUM, ORANGE, ROSE, OLIVE = "#22387F", "#84509F", "#E58A2E", "#D4688F", "#8A9A46"
+NAVY, PLUM, ORANGE, ROSE, OLIVE = "#22387F", "#A8479B", "#E58A2E", "#D4688F", "#8A9A46"
+# PALETTE CHECK (user approved 5 Dec 2026): 8 clear colours = blue, red, green, gold, navy, light blue + MAGENTA PLUM #A8479B (replaces the old plum
+# #84509F, which was too close to blue) + orange (never next to gold). ROSE and OLIVE are RETIRED (confusable with red/green/orange, worst for
+# colour-blind viewers): the names stay defined for old data only, never pick them. Each colour also has a light and a dark strength:
+FAMILIES = {"blue": ("#B3CDEC", "#3670D0", "#0F4498"), "red": ("#EFA9A3", "#D94437", "#9F130E"), "green": ("#B2DCCE", "#249972", "#006A49"),
+            "gold": ("#F7E5B6", "#F0C33A", "#BC9400"), "navy": ("#C2D1F4", "#22387F", "#0E1D5C"), "plum": ("#EDC1E4", "#A8479B", "#751D6B"),
+            "orange": ("#F0C8A8", "#E58A2E", "#AE5F00")}      # (light, main, dark); more than 8 parts in one chart -> group the smallest into "Other" (taupe)
 TAUPE, SAND, RED_L = "#A3978A", "#D9CFBF", "#EFA9A3"      # taupe/sand = "rest of world" / "other" (never a cool grey); RED_L = light red tint
 INK, GREY, PALE = "#111111", "#5A554B", "#EEEEEC"      # GREY is a warm dark grey (user 9 Nov); PALE is retired: do not use cool grey fills on the paper cards
 X0, CW = 0, 948                                             # left margin, content width (right edge = 948)

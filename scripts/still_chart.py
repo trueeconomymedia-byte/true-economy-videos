@@ -31,7 +31,7 @@ from te_lib import *
 import te_lib
 PAL = {"blue": BLUE, "red": RED, "gold": YEL, "teal": GREEN, "navy": te_lib.NAVY, "plum": te_lib.PLUM, "orange": te_lib.ORANGE, "rose": te_lib.ROSE,
        "olive": te_lib.OLIVE, "taupe": te_lib.TAUPE, "sand": te_lib.SAND, "lightblue": BLUE_L, "lightred": te_lib.RED_L, "lightteal": GREEN_L}
-ORDER = ["blue", "red", "teal", "gold", "navy", "lightblue", "plum", "orange", "rose", "olive"]   # the True Economy colours FIRST (user, 30 Nov 2026); the extra colours only once those four are used
+ORDER = ["blue", "red", "teal", "gold", "navy", "lightblue", "plum", "orange", "lightred", "lightteal"]   # rose and olive retired 5 Dec 2026 (palette check); the two light tints only after the 8 clear colours;   # the True Economy colours FIRST (user, 30 Nov 2026); the extra colours only once those four are used
 CORE = ["blue", "red", "teal", "gold"]; NEUTRAL = {"taupe", "sand"}
 LIGHT = {YEL, te_lib.SAND, BLUE_L, te_lib.RED_L, GREEN_L}
 GRID = "#CFC8B8"
@@ -185,7 +185,7 @@ def colours(items):
     pool = want + [c for c in ORDER if c not in taken and c not in want][:len(todo) - len(want)]
     if len(pool) < len(todo): fail("too many parts for the palette")
     CLASH = {frozenset(("blue", "navy")): 6.0, frozenset(("blue", "lightblue")): 2.0, frozenset(("gold", "lightblue")): 1.5, frozenset(("gold", "orange")): 4.0,
-             frozenset(("red", "orange")): 4.0, frozenset(("red", "rose")): 5.0, frozenset(("plum", "navy")): 3.0, frozenset(("teal", "olive")): 4.0}
+             frozenset(("red", "orange")): 4.0, frozenset(("red", "rose")): 5.0, frozenset(("red", "lightred")): 2.0, frozenset(("teal", "lightteal")): 2.0, frozenset(("plum", "navy")): 3.0, frozenset(("teal", "olive")): 4.0}
     mean = {j: _meaning(items[j]["name"]) for j in todo}
     def score(perm):
         full = pick[:]; sc = 0.0

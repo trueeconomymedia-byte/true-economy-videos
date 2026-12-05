@@ -633,3 +633,13 @@ New default Stock Market Today card (replaces the old price-line + flashing tile
 - It prints `border <n> px equal on all four sides`. If it prints `NOT equal`, still post the picture and say so in the final message.
 - INSTAGRAM pictures are unchanged: no FEED_EQ, 40 px top and bottom as set on 2 Dec.
 - Log "fb_border": <n> with the post so the weekly Brain can compare border sizes.
+
+## 5 Dec 2026 - PALETTE CHECK: 8 CLEAR COLOURS, THREE STRENGTHS EACH (user approved: "I like those 8", "I like all of that you've shown")
+- The clear colours, in every series: blue #3670D0, red #D94437, green #249972, gold #F0C33A, navy #22387F, light blue #B3CDEC,
+  MAGENTA PLUM #A8479B (replaces the old plum #84509F everywhere) and orange #E58A2E. Taupe #A3978A stays for "rest / other" only.
+- ROSE #D4688F and OLIVE #8A9A46 are retired: never choose them (they are confusable with red, green and orange, worst for colour-blind viewers).
+- Orange never sits next to gold. Red and green side by side always carry their labels. Gold and light blue are fills only, never thin lines or small text.
+- Every colour has a light and a dark strength (te_lib.FAMILIES: light, main, dark). More than 8 parts in one chart: group the smallest into "Other" (taupe).
+- Approved colour SCHEMES for charts whose colours are not fixed by meaning (schemes are NOT built into the templates yet - until they are, keep today's
+  assignment): one family dark to light with one accent colour on the leader; different colours leading (not always blue then red); two families.
+  Red is never a scheme's main family (it stays for the gap / the problem). Country and thing colours (China red, US blue ...) always win over a scheme.
