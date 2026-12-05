@@ -36,6 +36,8 @@ class F:
         return s.f['hmtx'][n][0]
 fonts = {"b": F(IF % "Bold"), "sb": F(IF % "SemiBold"), "m": F(IF % "Medium"), "xb": F(IF % "ExtraBold"),
          "cb": F(os.path.join(_assets(), "Lora-%s.ttf") % "Bold")}
+_TF_ENV = os.environ.get("TE_TITLE_FONT")     # series title font (user 5 Dec 2026, scripts/look_check.py)
+fonts["tt"] = F(_TF_ENV) if _TF_ENV and os.path.exists(_TF_ENV) else fonts["cb"]
 if os.environ.get("TE_TYPE", "textbook") != "inter":   # textbook type (user 29 Nov): Lora for every label; grey medium text in Lora italic
     _L = lambda n: F(os.path.join(_assets(), n))
     fonts.update({"b": _L("Lora-Bold.ttf"), "xb": _L("Lora-Bold.ttf"), "sb": _L("Lora-SemiBold.ttf"), "m": _L("Lora-MediumItalic.ttf")})
@@ -85,14 +87,14 @@ X0 = 0
 line1 = f"How {co} makes"
 NOBAR = d.get("accent") == "none"
 TX = 0 if NOBAR else 38
-size = min(92.0, (948 - TX) / width("cb", line1, 1))
+size = min(92.0, (948 - TX) / width("tt", line1, 1))
 b1 = max(66, __import__("math").ceil(size * 0.76) + 3); pitch = size * 0.93   # keep ascenders inside the canvas
 out.append('<g id="title">')
-wp = width("cb", "How ", size); wn = width("cb", co, size)
+wp = width("tt", "How ", size); wn = width("tt", co, size)
 if not NOBAR: rect(X0, b1 - size * 0.70, 12, size * 0.70, INK)   # short black bar beside line 1 (3 options: short / tall / none; user 9 Nov)
 if __import__("os").environ.get("TE_TITLE_MARK", "0") == "1": rect(X0 + TX + wp - 6, b1 - size * 0.25, wn + 12, size * 0.40, YEL, 1, 3)      # no title highlight by default (user rule 4 Dec 2026)
-text(X0 + TX, b1, line1, size, INK, "cb")
-text(X0 + TX, b1 + pitch, "money?", size, INK, "cb")
+text(X0 + TX, b1, line1, size, INK, "tt")
+text(X0 + TX, b1 + pitch, "money?", size, INK, "tt")
 text(X0, b1 + pitch + 52, f"Where each quarter’s revenue goes · {d['period']}", 24, GREY, "m")
 out.append('</g>')
 

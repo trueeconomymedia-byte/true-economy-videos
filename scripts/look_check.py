@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""True Economy series style register (user, 5 Dec 2026): every series gets its OWN fixed title font, chosen by the user.
+Until a series has an approved font, each scheduled run of that series sends a checklist + a sheet of options and asks again.
+Register: playbook/league/looks.json.   Fonts: scripts/assets/fonts/ (all open licence, static bold) + Lora + Liberation Serif.
+
+  look_check.py status  <series>                         -> "font: approved <name>" or "font: PENDING" (+ checklist lines)
+  look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> when approved (export it for the build), else nothing
+  look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> sheet of 6 options A-F the user has not been shown yet for
+                                                            this series and no other series owns; records the offer in looks.json
+  look_check.py approve <series> <letter | font name>    -> sets the font (refused if another series owns it)
+  look_check.py clear   <series>                         -> back to pending
+  look_check.py list                                     -> every series and its font
+The builders honour TE_TITLE_FONT: te_lib cards (title key "cb"), still_chart.py (chart_title), make_flow.py / make_flow_detail.py.
+The animated HTML series (funnel, h2h, thennow, hundred, howbig) are NOT wired yet: the choice is recorded and applies once they are."""
+import json, os, sys, datetime
+HERE = os.path.dirname(os.path.abspath(__file__)); REG = os.path.join(HERE, "..", "playbook", "league", "looks.json")
+A = os.path.join(HERE, "assets"); FD = os.path.join(A, "fonts")
+NICE = {"AbrilFatface": "Abril Fatface", "CrimsonText": "Crimson Text", "DMSans": "DM Sans", "DMSerifDisplay": "DM Serif Display", "FrankRuhlLibre": "Frank Ruhl Libre",
+        "IBMPlexSerif": "IBM Plex Serif", "LibreBaskerville": "Libre Baskerville", "OldStandard": "Old Standard", "PTSerif": "PT Serif", "PlayfairDisplay": "Playfair Display",
+        "SourceSerif4": "Source Serif", "YoungSerif": "Young Serif", "ZillaSlab": "Zilla Slab"}
+def pool():
+    p = {"Lora": os.path.join(A, "Lora-Bold.ttf"), "Times-style": os.path.join(A, "LiberationSerif-Bold.ttf")}
+    for f in sorted(os.listdir(FD)) if os.path.isdir(FD) else []:
+        if f.endswith(".ttf"): k = f.split("-")[0]; p[NICE.get(k, k)] = os.path.join(FD, f)
+    return p
+def load(): return json.load(open(REG))
+def save(d): json.dump(d, open(REG, "w"), indent=1, ensure_ascii=False); open(REG, "a").write("\n")
+def entry(d, s):
+    return d["series"].setdefault(s, {"font": None, "shown": [], "last_offer": {}})
+def owner(d, name): return next((k for k, v in d["series"].items() if v.get("font") == name), None)
+def main():
+    a = sys.argv[1:]
+    if not a: print(__doc__); return 1
+    d = load(); P = pool(); cmd = a[0]
+    if cmd == "list":
+        for k, v in d["series"].items(): print(f"{k:22s} {v.get('font') or 'PENDING'}")
+        return 0
+    s = a[1]; e = entry(d, s)
+    if cmd == "status":
+        if e.get("font"): print(f"font: approved {e['font']}")
+        else:
+            print("font: PENDING")
+            print(f"CHECKLIST for {s}: [ ] Title font not chosen yet - send the font sheet and ask the user to reply with a letter (or 'more').")
+        return 0
+    if cmd == "env":
+        if e.get("font") and e["font"] in P: print(f"TE_TITLE_FONT={os.path.abspath(P[e['font']])}")
+        return 0
+    if cmd == "clear": e["font"] = None; save(d); print("cleared"); return 0
+    if cmd == "approve":
+        pick = " ".join(a[2:]).strip(); name = e.get("last_offer", {}).get(pick.upper()) if len(pick) == 1 else next((n for n in P if n.lower() == pick.lower()), None)
+        if not name or name not in P: print(f"unknown choice {pick!r}; last offer: {e.get('last_offer')}"); return 2
+        o = owner(d, name)
+        if o and o != s: print(f"{name} already belongs to series {o}; offer another"); return 3
+        e["font"] = name; e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {name}"); return 0
+    if cmd == "fontsheet":
+        from PIL import Image, ImageDraw, ImageFont
+        l1, l2, out = a[2], a[3], a[4]
+        free = [n for n in P if not owner(d, n)]
+        fresh = [n for n in free if n not in e.get("shown", [])]
+        if len(fresh) < 6: e["shown"] = []; fresh = free                       # everything shown once: start the round again
+        import random; random.Random(f"{s}{len(e.get('shown', []))}").shuffle(fresh); opts = fresh[:6]
+        offer = dict(zip("ABCDEF", opts)); e["last_offer"] = offer; e["shown"] = e.get("shown", []) + opts; e["asked"] = e.get("asked", 0) + 1; save(d)
+        W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(opts) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
+        ui = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34); us = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
+        dr.text((50, 44), f"Title font options: {d['series'][s].get('name', s)}", font=ui, fill=(17, 17, 17)); dr.line((50, 110, W - 50, 110), fill=(17, 17, 17), width=3)
+        for i, (L, n) in enumerate(offer.items()):
+            y = 150 + i * RH; dr.ellipse((50, y + 4, 106, y + 60), fill=(17, 17, 17)); dr.text((78, y + 32), L, font=ui, fill=(250, 246, 240), anchor="mm")
+            dr.text((126, y + 18), n, font=us, fill=(85, 85, 85))
+            size = 60
+            while size > 30:
+                f = ImageFont.truetype(P[n], size)
+                if max(dr.textlength(l1, font=f), dr.textlength(l2, font=f)) <= W - 176: break
+                size -= 2
+            dr.text((126, y + 62), l1, font=f, fill=(17, 17, 17)); dr.text((126, y + 62 + size * 1.08), l2, font=f, fill=(17, 17, 17))
+            if i: dr.line((50, y - 14, W - 50, y - 14), fill=(215, 210, 200), width=1)
+        im.save(out); print("offer " + json.dumps(offer)); return 0
+    print(__doc__); return 1
+if __name__ == "__main__": sys.exit(main())

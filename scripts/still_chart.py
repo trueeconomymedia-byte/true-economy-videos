@@ -105,9 +105,11 @@ def chart_title(c, l1, l2, mark, sub):
     gw = lw + ((gap * 2 + 2 if div else gap) + tw if tw else 0)
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
     room = 948 - (right - gw) + 28
-    size = min(TITLE_MAX, (948 - room) / width("zb", l1, 1), (948 - room) / width("zb", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
+    _tfe = os.environ.get("TE_TITLE_FONT")                                   # series title font (user 5 Dec 2026, scripts/look_check.py); logo text keeps "zb"
+    te_lib.fonts["zt"] = te_lib._F(_tfe) if _tfe and os.path.exists(_tfe) else te_lib.fonts["zb"]
+    size = min(TITLE_MAX, (948 - room) / width("zt", l1, 1), (948 - room) / width("zt", l2, 1)); b1 = math.ceil(size * 0.72) + 2; pitch = size * 1.02
     with c.group("title"):
-        for ln, by in ((l1, b1), (l2, b1 + pitch)): c.text(0, by, ln, size, INK, "zb")
+        for ln, by in ((l1, b1), (l2, b1 + pitch)): c.text(0, by, ln, size, INK, "zt")
         c.text(0, b1 + pitch + 40, sub, fit("zi", sub, 26, 948), "#3A3A3A", "zi")
     c.top = b1 + pitch + 40 + 46
     cy = ((b1 - size * 0.66) + (b1 + pitch)) / 2                                 # vertical centre of the two title lines

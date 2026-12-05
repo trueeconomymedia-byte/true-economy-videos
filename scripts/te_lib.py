@@ -86,6 +86,10 @@ if LOOK == "news":
         for _k_ in ("ci", "tmi", "tm"): fonts[_k_] = _LI
         if _LBI: fonts["tbi"] = _LBI
     else: LOOK = "textbook"
+# ---- SERIES TITLE FONT (user, 5 Dec 2026): each series has its own approved title font (playbook/league/looks.json, scripts/look_check.py).
+# TE_TITLE_FONT=<path to a static bold .ttf/.otf> swaps the TITLE face only (key "tt", used by Card.title); every label, number and the logo text keep their fonts.
+_TF_ENV = os.environ.get("TE_TITLE_FONT")
+fonts["tt"] = _F(_TF_ENV) if _TF_ENV and os.path.exists(_TF_ENV) else fonts["cb"]     # "tt" = the title face, used by Card.title only
 LOGO_TIKTOK_R = 872     # right edge of the logo block in the VIDEO (TikTok's button column covers x > ~890 of the card)
 _NUM = re.compile(r"[^A-Za-z]*\d[^A-Za-z]*(bn|tn|m|k|x|B|T|M|K|pts?|pp|yrs?|bps|YoY|a year)?[^A-Za-z]*")
 def _k(fk, t):
@@ -302,25 +306,25 @@ class Card:
         if not line2:
             ws = line1.split(); best = None
             for i in range(1, len(ws)):
-                a_, b_ = " ".join(ws[:i]), " ".join(ws[i:]); d_ = abs(width("cb", a_, 1) - width("cb", b_, 1))
+                a_, b_ = " ".join(ws[:i]), " ".join(ws[i:]); d_ = abs(width("tt", a_, 1) - width("tt", b_, 1))
                 if best is None or d_ < best[0]: best = (d_, a_, b_)
             assert best, "title needs at least two words (or give line1 and line2)"
             _, line1, line2 = best
         if LOOK == "news":
-            size = min(60.0, 948 / width("cb", line1, 1), 948 / width("cb", line2, 1)); b1 = math.ceil(size * 0.76) + 4; pitch = size * 1.05
+            size = min(60.0, 948 / width("tt", line1, 1), 948 / width("tt", line2, 1)); b1 = math.ceil(size * 0.76) + 4; pitch = size * 1.05
             with s.group("title"):
                 if mark:
                     for ln, by in ((line1, b1), (line2, b1 + pitch)):
                         if ln and mark in ln:
-                            i = ln.index(mark); wp = width("cb", ln[:i], size); wn = width("cb", mark, size)
+                            i = ln.index(mark); wp = width("tt", ln[:i], size); wn = width("tt", mark, size)
                             s.rect(X0 + wp - 6, by - size * 0.74, wn + 12, size * 0.96, YEL, 1, 3)    # full-height gold highlight (user 2 Dec)
                             break
-                s.text(X0, b1, line1, size, INK, "cb"); s.text(X0, b1 + pitch, line2, size, INK, "cb")
+                s.text(X0, b1, line1, size, INK, "tt"); s.text(X0, b1 + pitch, line2, size, INK, "tt")
             s._ty = b1 + pitch; return
         num = bool(mark and re.fullmatch(r"[£$€+\-−–]?\d[\d,.]*\s?(%|bn|tn|m|k|x)?", mark.strip()))   # highlighted number -> italic, not bold
         if accent not in ("short", "tall", "none"): accent = "short"     # only 3 options (user 9 Nov): short one-line black bar, tall two-line black bar, none
         TX = 0 if accent == "none" else 38        # "none" = no bar, headline flush left on the chart edge
-        size = min(92.0, (948 - TX) / width("cb", line1, 1), (948 - TX) / width("cb", line2, 1))
+        size = min(92.0, (948 - TX) / width("tt", line1, 1), (948 - TX) / width("tt", line2, 1))
         asc = 0.84 if "$" in (line1 + line2) else 0.76           # tallest Lora Bold glyph (ascender / $ sign) in em
         b1 = max(66, math.ceil(size * asc) + 3); pitch = size * 0.93   # baseline low enough that nothing is cut off at the top of the canvas (fixed 9 Nov)
         with s.group("title"):
@@ -329,14 +333,14 @@ class Card:
             if mark:
                 for ln, by in ((line1, b1), (line2, b1 + pitch)):
                     if ln and mark in ln:
-                        i = ln.index(mark); wp = width("cb", ln[:i], size); mk = "ci" if num else "cb"; wn = width(mk, mark, size)
+                        i = ln.index(mark); wp = width("tt", ln[:i], size); mk = "ci" if num else "tt"; wn = width(mk, mark, size)
                         s.rect(X0 + TX + wp - 6, by - size * 0.25, wn + 12, size * 0.40, YEL, 1, 3)   # marker band across the lower part of the word (user 9 Nov)
             for ln, by in ((line1, b1), (line2, b1 + pitch)):
                 if num and mark and mark in ln:      # highlighted NUMBER: regular-weight italic (user rule, 7 Nov)
-                    i = ln.index(mark); wp = width("cb", ln[:i], size); wn = width("ci", mark, size)
-                    s.text(X0 + TX, by, ln[:i], size, INK, "cb"); s.text(X0 + TX + wp, by, mark, size, INK, "ci")
-                    s.text(X0 + TX + wp + wn, by, ln[i + len(mark):], size, INK, "cb")
-                else: s.text(X0 + TX, by, ln, size, INK, "cb")
+                    i = ln.index(mark); wp = width("tt", ln[:i], size); wn = width("ci", mark, size)
+                    s.text(X0 + TX, by, ln[:i], size, INK, "tt"); s.text(X0 + TX + wp, by, mark, size, INK, "ci")
+                    s.text(X0 + TX + wp + wn, by, ln[i + len(mark):], size, INK, "tt")
+                else: s.text(X0 + TX, by, ln, size, INK, "tt")
         s._ty = b1 + pitch
     def subtitle(s, t):
         if LOOK == "news":                # italic subtitle right under the headline; extra room below it (user 2 Dec: key was too close)
