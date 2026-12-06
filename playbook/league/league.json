@@ -21,11 +21,11 @@
    "since": "2026-12-04"
   },
   "where_tax_goes": {
-   "league": "league_one",
+   "league": "championship",
    "since": "2026-12-06"
   },
   "bycountry": {
-   "league": "league_one",
+   "league": "championship",
    "since": "2026-12-06"
   },
   "wealth_gap": {
@@ -33,20 +33,20 @@
    "since": "2026-12-06"
   },
   "how_finance": {
-   "league": "league_one",
+   "league": "championship",
    "since": "2026-12-06"
   },
   "longview": {
-   "league": "league_one",
+   "league": "championship",
    "since": "2026-12-06"
   },
   "country_vs_country": {
    "league": "league_one",
-   "since": "2026-12-04"
+   "since": "2026-12-06"
   },
   "inflation_pocket": {
    "league": "league_one",
-   "since": "2026-12-04"
+   "since": "2026-12-06"
   },
   "how_company": {
    "league": "league_one",
@@ -75,17 +75,17 @@
    "new": true
   },
   "wedges": {
-   "league": "championship",
+   "league": "league_one",
    "since": "2026-12-06",
    "new": true
   },
   "sizedpie": {
-   "league": "championship",
+   "league": "league_one",
    "since": "2026-12-06",
    "new": true
   },
   "scorewheel": {
-   "league": "championship",
+   "league": "league_one",
    "since": "2026-12-06",
    "new": true
   },
@@ -100,7 +100,7 @@
    "new": true
   },
   "figures": {
-   "league": "championship",
+   "league": "league_one",
    "since": "2026-12-06",
    "new": true
   },
@@ -110,7 +110,7 @@
    "new": true
   },
   "spread": {
-   "league": "championship",
+   "league": "league_one",
    "since": "2026-12-06",
    "new": true
   },

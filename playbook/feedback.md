@@ -1152,3 +1152,11 @@ Replaces the "not live" lines of the 23:20 and 23:25 entries. Applies to EVERY s
 - Topics: anything that is a percentage for both countries from one cross-country source: renewables share, home ownership, tax take,
   workers in unions, adults with degrees, people over 65, savings rate, public spending share, women in work, debt held abroad.
 - Dot maps and maps sized to their value are later variants; build them only when the user asks.
+
+## 6 Dec 2026 (23:50) - LEAGUES MIXED: PROVEN AND NEW SERIES IN BOTH (user: "We could mix for now and then once things have more data we can tighten the leagues")
+Replaces point 3 of the 23:40 entry.
+- Premier League (19:30), 7: unchanged.
+- Championship (17:00), 10: Country by country, Where does the tax go, How (finance) works, The long view, Country in colour + Half fan, Donut, Crossing waves, Joined bubbles, Stacked columns.
+- League One (12:30), 10: Wealth, How (company) makes money, Price of, £100 then vs now, Country vs country (map vs map) + Layered wedges, Sized pie, Score wheel, Rows of figures, Highlighted spread.
+- Promotion/relegation rules unchanged. New series stay protected until 3 posts. No faster first week (not asked for).
+- TIGHTEN LATER: when every new series has 3+ rated posts (roughly early-mid January 2027), the weekly Brain report proposes tightened leagues from the data (smaller Championship, weakest series rested) and ASKS the user before changing anything.
