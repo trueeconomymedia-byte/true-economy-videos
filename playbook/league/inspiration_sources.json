@@ -1,0 +1,12 @@
+{
+ "_note": "User 6 Dec 2026: for the R-Z style experiments and J-M remixes, check these trusted sources for the series' chart type FIRST, then open (WebFetch) the 2-3 best pages in full before designing. Search each with the chart type and/or topic, e.g. '<source> sankey income statement'.",
+ "all": ["Information is Beautiful Awards shortlists (informationisbeautifulawards.com)", "Kantar Information is Beautiful winners", "Datawrapper blog: Weekly Chart / Data Vis Dispatch (datawrapper.de/blog)", "FT Visual Vocabulary and FT graphics", "Reuters Graphics (graphics.reuters.com)", "The Economist Graphic Detail", "Visual Capitalist and its Voronoi app (voronoiapp.com, shows views)", "Top-voted r/dataisbeautiful posts (upvotes visible)", "Our World in Data charts", "The Pudding"],
+ "flow chart / Sankey": ["SankeyMATIC news and data diagrams (sankeymatic.com/news)", "Junk Charts posts on Sankey diagrams", "RAWGraphs and Flourish Sankey/alluvial galleries", "earnings Sankeys from finance accounts (search '<company> earnings sankey')"],
+ "income-statement Sankey": ["SankeyMATIC quarterly company diagrams", "Junk Charts 'Graphing highly structured data' (P&L Sankey vs waterfall)", "income-statement waterfall galleries (AnyChart, Zhenmao waterfall vs Sankey)", "earnings Sankeys from finance accounts"],
+ "bar chart": ["Datawrapper bar chart blog posts", "FT Visual Vocabulary 'ranking' and 'magnitude'", "Visual Capitalist 'Ranked' posts", "Storytelling with Data bar chart makeovers"],
+ "line chart": ["FT Visual Vocabulary 'change over time'", "Datawrapper line chart posts", "Our World in Data line charts", "The Economist line charts"],
+ "stacked area / shares over time": ["Our World in Data stacked area charts", "Visual Capitalist 'X years of Y' share charts", "FT Visual Vocabulary 'part-to-whole' over time"],
+ "diverging / comparison": ["FT Visual Vocabulary 'deviation'", "Datawrapper diverging bar posts", "Pew Research charts"],
+ "breakdown / treemap / donut": ["Visual Capitalist breakdowns", "Information is Beautiful 'part-to-whole' entries", "Flourish treemap and pie galleries"],
+ "explainer diagram / process": ["Visual Capitalist explainers", "The Pudding", "Reuters Graphics explainers", "Scriberia process graphics"]
+}

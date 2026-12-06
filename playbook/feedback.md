@@ -1022,3 +1022,12 @@ Replaces the "four different ideas" part of 12:30. The four J-M drafts:
   Either the circle mark with the stacked "True / Economy" words, or the circle mark alone.
 - `from te_logo import logo` (scripts/te_logo.py): logo(right_x, top_y, height, text=True|False, dark=True on dark backgrounds).
   Bottom right or top right only (02:48 rule); never over a label, legend or the source line: render and look.
+
+## 6 Dec 2026 (12:49) - BETTER RESEARCH FOR THE DRAFTS (user chose 1 and 2) + NO ALL-CAPS HEADLINES (user)
+1. TRUSTED SOURCES FIRST: for R-Z and J-M, read playbook/league/inspiration_sources.json and search the sources listed under "all" plus the
+   series' chart_type (closest key) BEFORE any open search, e.g. "SankeyMATIC Nvidia", "Datawrapper weekly chart ranking", "Visual Capitalist ranked banks".
+2. READ THE BEST PAGES IN FULL: WebFetch the 2-3 most relevant results (not just snippets) and note what each does (layout, colour logic, labels,
+   annotation, shape) before designing. Name them under each draft.
+3. NO ALL-CAPS HEADLINES anywhere (main posts and every draft): headlines and big titles in normal sentence or title case. Small labels and
+   short acronyms (US, UK, AI, GDP, R&D) are fine. Before sending, run `python3 /tmp/tev/scripts/caps_check.py <every draft and post>.svg`
+   (exit 3 = fix the wording).
