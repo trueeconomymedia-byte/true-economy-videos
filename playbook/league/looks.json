@@ -81,11 +81,26 @@
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "Frank Ruhl Libre",
+    "Libre Baskerville",
+    "Cardo",
+    "Vollkorn",
+    "Old Standard",
+    "Abril Fatface"
+   ],
+   "last_offer": {
+    "A": "Frank Ruhl Libre",
+    "B": "Libre Baskerville",
+    "C": "Cardo",
+    "D": "Vollkorn",
+    "E": "Old Standard",
+    "F": "Abril Fatface"
+   },
    "current": "Times-style",
    "chart_type": "ranked bar chart",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",

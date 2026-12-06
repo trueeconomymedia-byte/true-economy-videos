@@ -7,3 +7,12 @@
 {"date": "2026-12-06", "series": "how_company", "letter": "X", "idea": "One stacked column with every part named beside it; 4:5 (direct-labelled stacked bar)", "size": "1080x1350"}
 {"date": "2026-12-06", "series": "how_company", "letter": "Y", "idea": "Flow turned top to bottom, costs peel off to the right (vertical Sankey examples)", "size": "1080x1920"}
 {"date": "2026-12-06", "series": "how_company", "letter": "Z", "idea": "Blocks sized by dollars; 4:5 (treemap, Mekko-style profit charts)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "R", "idea": "R: bubbles, circle area = assets; square for the Facebook feed (Visual Capitalist / Voronoi bank rankings use sized circles)", "size": "1080x1080"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "S", "idea": "S: unit chart, each square = $100bn; 4:5 (pictorial unit charts, newsroom graphics desks)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "T", "idea": "T: one share strip of the whole top-10 total, China 63%; landscape 1.91:1 because a part-of-whole strip reads wide", "size": "1080x566"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "U", "idea": "U: lollipop / dot plot instead of bars (classic alternative to ranked bars in chart galleries)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "V", "idea": "V: nested bars, banks inside their country's bar (Information is Beautiful Awards showcase: Nested Bar Charts)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "W", "idea": "W: dark navy surface, gold headline words, 9:16 (dark-mode newsroom social graphics)", "size": "1080x1920"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "X", "idea": "X: engraved print, hatched ink bars, masthead title (classic newspaper chart style)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "Y", "idea": "Y: bank towers, column height = assets (pictorial skyline columns)", "size": "1080x1350"}
+{"date": "2026-12-06", "series": "biggest_companies", "letter": "Z", "idea": "Z: one huge number as hero, big four vs next six blocks (our results: number-led hooks win)", "size": "1080x1350"}
