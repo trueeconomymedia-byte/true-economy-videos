@@ -148,11 +148,26 @@
   "how_finance": {
    "name": "How (finance) works",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "DM Sans",
+    "Vollkorn",
+    "DM Serif Display",
+    "Archivo",
+    "Gloock",
+    "Young Serif"
+   ],
+   "last_offer": {
+    "A": "DM Sans",
+    "B": "Vollkorn",
+    "C": "DM Serif Display",
+    "D": "Archivo",
+    "E": "Gloock",
+    "F": "Young Serif"
+   },
    "current": "Times-style",
    "chart_type": "explainer diagram / process",
-   "still_ok": false
+   "still_ok": false,
+   "asked": 1
   },
   "longview": {
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
