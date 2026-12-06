@@ -943,3 +943,15 @@ Newest wins over every older Instagram rule (Instagram reels, the Instagram pict
   uncropped, onto 1080x1350 with an equal border. LOOK at the refitted picture before scheduling.
 - Instagram captions unchanged (max 5 hashtags). Series that normally need motion follow the Facebook rule (finished frame, or skip and say so).
 - Final message: "Instagram: picture".
+
+## 6 Dec 2026 (00:32) - TIKTOK = MOTION ONLY, 6-10 SECONDS; SEND ME ONLY THE TIKTOK VIDEO (user: "the only video you should send me is the TikTok video not YouTube ... 6-10 seconds max (other than the longer animated series) as they are for growth ... if it's a still image series skip TikTok, I want TikTok to be motion only")
+Newest wins over the 5 Dec "10 second minimum" and "send the Facebook or TikTok version" rules (Facebook and Instagram are pictures now).
+1. TIKTOK ONLY FOR POSTS THAT MOVE. Check the finished main video with `python3 /tmp/tev/scripts/feed_image.py <video> /tmp/x.png`:
+   MOTION (exit 2) -> post to TikTok. STILL (exit 0) -> the post is a still: NO TikTok post (Facebook and Instagram pictures only).
+   Still series (bycountry, worldshares, longview, onevsrest and every still_chart post) never go to TikTok. Card posts with flow / pulse animation do.
+2. TIKTOK LENGTH 6-10 SECONDS for every motion post EXCEPT the long animated series, which keep their own built lengths:
+   funnel (about 26-38 s), h2h Head to head (about 34 s), thennow Then vs now (about 28-30 s), howbig How big (about 28 s, paused), hundred Who gets what (about 17 s).
+   Card videos: loop_music.py `--min 6 --max 10`; silent fallback LOOP_LEN=8. Never longer than 10 s, never a loop played twice.
+3. WHAT TO SEND ME: only the TikTok video (motion posts), plus the Facebook/Instagram picture, the options sheet and the style experiments. Never the
+   YouTube version. A still post: send the picture only.
+4. Final message: "TikTok: posted (N s)" or "TikTok: skipped (still post)".

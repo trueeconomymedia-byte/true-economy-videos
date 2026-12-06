@@ -25,7 +25,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    sound. Then the Facebook version: the same command again with env `TE_SOLID=1 TE_OUT_W=1080` into a separate OUTDIR, then
    `python3 /tmp/tev/scripts/fb_copy.py <that SLUG-auto.mp4> <final name>-fb.mp4`. STILL: stills.md sections 2-3:
    `cd /tmp && python3 -I still_chart.py data.json /mnt/user-data/outputs/<slug>.svg`, LOOK at a PNG; music from /tmp/loops_index.json
-   (mcp__Google_Drive__download_file_content, one call at a time) with `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`;
+   (mcp__Google_Drive__download_file_content, one call at a time) with `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 6 --max 10`;
    `SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length_s> AUDIO=/tmp/loop.wav nohup python3 -I video_card.py /mnt/user-data/outputs/<slug>.svg /tmp/<slug>-raw.mp4 graph > /tmp/vid.log 2>&1 &`,
    poll for "done", then `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`,
    a first-frame <slug>-thumb.png, `fb_solid.py` for the -fb.mp4 and `feed_image.py` for the PNG pictures (feedback.md) [Facebook picture: `FEED_EQ=20-100` in front, random equal border, feedback.md 5 Dec; Instagram without it].
@@ -75,3 +75,5 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
 4g. (user 6 Dec 2026, feedback.md "THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE"): options sheet A-C;
    six style experiments U-Z of the series' chart_type from a fresh chart-type search (style_log.jsonl, no repeats); animated series roll
    fb_dice.py for the Facebook picture-or-reel choice. That entry wins over older steps here.
+4h. (user 6 Dec 2026 00:32, feedback.md "TIKTOK = MOTION ONLY, 6-10 SECONDS"): Facebook and Instagram = pictures; TikTok only when the video moves, 6-10 s
+   (long animated series keep their length); send the user only the TikTok video, never YouTube. Wins over 4e and the 10 s minimum.

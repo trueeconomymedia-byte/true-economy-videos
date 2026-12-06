@@ -32,7 +32,7 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 5. MUSIC: /tmp/loops_index.json (usable true), choose by mood among the top 3, never the previous post's track; download with
    mcp__Google_Drive__download_file_content (fileId = driveId; one call at a time; if the saved file is not already an mp3:
    `python3 /tmp/b64_extract.py <saved_file> /tmp/track.mp3`); `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --at <start_s>,<length_s>`;
-   LOOP_LEN = length_s. Three failures -> silent video, LOOP_LEN=10, say so.
+   LOOP_LEN = length_s. Three failures -> silent video, LOOP_LEN=8, say so (TikTok 6-10 s, feedback.md 6 Dec 00:32).
 6. VIDEO: `cd /tmp && SEED=<YYYYMMDD mod 1000> LOOP_LEN=<length_s> AUDIO=/tmp/loop.wav nohup python3 -I video_card.py /mnt/user-data/outputs/<slug>.svg /tmp/<slug>-raw.mp4 graph > /tmp/vid.log 2>&1 &`
    (video_card_seq.py for a station-path card); poll until /tmp/vid.log has a line starting "done". Then
    `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`
@@ -70,3 +70,5 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 4g. (user 6 Dec 2026, feedback.md "THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE"): options sheet A-C;
    six style experiments U-Z of the series' chart_type from a fresh chart-type search (style_log.jsonl, no repeats); animated series roll
    fb_dice.py for the Facebook picture-or-reel choice. That entry wins over older steps here.
+4h. (user 6 Dec 2026 00:32, feedback.md "TIKTOK = MOTION ONLY, 6-10 SECONDS"): Facebook and Instagram = pictures; TikTok only when the video moves, 6-10 s
+   (long animated series keep their length); send the user only the TikTok video, never YouTube. Wins over 4e and the 10 s minimum.

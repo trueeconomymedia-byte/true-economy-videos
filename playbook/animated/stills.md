@@ -120,7 +120,7 @@ Built into still_chart.py; never work around it.
 
 ## 3. Video: 10-12 seconds (user rule)
 - Music: choose a track from loops_index.json by mood as the Daily Post does, download it, then SEARCH for a longer loop:
-  `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 10 --max 12`. Use it if "score" in loop.json is
+  `python3 /tmp/loop_music.py /tmp/track.mp3 /tmp/loop.wav /tmp/loop.json --min 6 --max 10`. Use it if "score" in loop.json is
   0.80 or more. Otherwise try the next ranked track (up to 4 tracks). If none reaches 0.80, take the best 5-6 s loop
   (`--min 5 --max 6`) and play it exactly twice: `ffmpeg -y -stream_loop 1 -i /tmp/loop.wav -c copy /tmp/loop2.wav` (LOOP_LEN =
   twice its length). Never the same track as the previous 5pm or 7:30pm post. If music fails entirely, a silent 11 s video.
