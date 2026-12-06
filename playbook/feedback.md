@@ -915,3 +915,14 @@ Newest wins: this replaces "six other options" and "three no-rules drafts" in th
    - When the roll is STILL, the six style experiments may use ANY picture shape from landscape 1.91:1 (1080x566) through square to portrait 4:5
      (1080x1350), each chosen to suit the inspiration it is built on; the sheet notes the size. (Reels keep 9:16 drafts.)
    - Say in the final message: "Facebook: picture (dice)" or "Facebook: reel (dice)".
+
+## 6 Dec 2026 (00:11) - FACEBOOK IS PICTURES ONLY (user: "my reels are more risky than the reward, I'm going to just do images now for Facebook")
+Newest wins over every older Facebook reel rule (fb_build sweep, fb_split, the dice 50/50, fb_solid / fb_copy reels for Facebook).
+- Every series, every run: Facebook gets ONE PICTURE post, never a reel. `fb_dice.py roll` now always prints STILL (looks.json facebook_pictures_only).
+- How: card series `fb_build.py CARD.svg OUT --style still`; HTML-rendered series `fb_dice.py still <finished video> OUT.png` (the finished frame);
+  still series as before (feed_image.py / fblogo picture). Square to 4:5, random equal 20-100 px border, logo varied (fblogo rules).
+- Series that normally need motion (h2h, how_finance, explained): use the finished frame if it shows the whole result; if it does not read on its
+  own, skip Facebook for that post and say so (never post a reel instead).
+- Do not render Facebook reel versions any more (saves time). The six style experiments may use any shape from 1.91:1 to 4:5 for Facebook.
+- Facebook caption rules unchanged (post title, long news-style write-up). TikTok, Instagram and YouTube keep their videos.
+- Final message: "Facebook: picture".

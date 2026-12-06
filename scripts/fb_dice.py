@@ -19,6 +19,10 @@ if not a: print(__doc__); sys.exit(1)
 if a[0] == "roll":
     s = a[1]; series = json.load(open(os.path.join(ROOT, "playbook/league/looks.json")))["series"].get(s, {})
     ok = series.get("still_ok", True)
+    if json.load(open(os.path.join(ROOT, "playbook/league/looks.json"))).get("facebook_pictures_only"):   # user 6 Dec 2026 00:11: Facebook = pictures only, no reels
+        res = "STILL"; why = "Facebook pictures only (user 6 Dec)" + ("" if ok else "; finished frame used although this series normally needs motion")
+        if opt("--log"): open(opt("--log"), "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": s, "result": "still", "why": why}) + "\n")
+        print(res, "|", why); sys.exit(0)
     seed = opt("--seed"); rng = random.Random(seed) if seed else random.SystemRandom()
     if not ok: res, why = "REEL", "still_ok false: this series needs the motion"
     else: d = rng.randint(1, 6); res, why = ("STILL" if d <= 3 else "REEL"), f"dice {d} (1-3 picture, 4-6 reel)"
