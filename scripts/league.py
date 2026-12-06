@@ -6,7 +6,8 @@ usage: python3 league.py table [--init] [--dry]   refresh the table from playboo
                                                   playbook/league/league.json + table.md
        python3 league.py plan SLOT [--date D]     ordered candidate series for premier|championship|league_one today (JSON)
 RATING  each post = its primary metric / that platform's median over all league posts in the window, averaged (geometric) over
-        platforms. A series' rating = sqrt(typical x best): typical = RECENCY-WEIGHTED median of its last 8 posts (a post 14 days old
+        platforms, WEIGHTED Facebook 50% / Instagram 25% / TikTok 25% (re-normalised when a post skipped a platform; 6 Dec 2026).
+        A series' rating = sqrt(typical x best): typical = RECENCY-WEIGHTED median of its last 8 posts (a post 14 days old
         counts half), best = its best post fading with a 42-day half-life (capped 100x). (Recency added 6 Dec 2026.)
         Under 3 matured posts the rating is pulled towards 1.0 (unknown, not bad). 1.0 = an average post.
 MOVES   checked every day, at most one swap per boundary per 7 days: the best series of the lower league swaps with the worst of
@@ -19,6 +20,7 @@ B = os.path.join(ROOT, "playbook", "brain"); L = os.path.join(ROOT, "playbook", 
 SLOTS = {"premier": ("Premier League", "19:30", 7), "championship": ("Championship", "17:00", 8), "league_one": ("League One", "12:30", 99)}   # opened up 6 Dec 2026 (was 5 / 6)
 ORDER = ["premier", "championship", "league_one"]
 PRIM = {"tiktok": "views", "instagram": "views", "facebook": "impressions"}
+PW = {"facebook": 0.5, "instagram": 0.25, "tiktok": 0.25}   # platform weights (user 6 Dec 2026); re-normalised over the platforms a post went to
 WINDOW, MATURE, MINP, EDGE, COOL = 42, 2, 3, 1.15, 7
 HALF = 14            # recency (user 6 Dec 2026): a post HALF days old counts half as much as a new one in "typical"
 FILLP = 2            # an empty seat can be filled by a series with 2+ matured posts
@@ -49,10 +51,10 @@ def ratings(now):
     win = [p for p in P if MATURE <= (now - p["day"]).days <= WINDOW and p["v"]]
     med = {pl: st.median([p["v"] for p in win if p["platform"] == pl] or [1]) for pl in PRIM}
     by = {}
-    for p in win: by.setdefault((p["series"], p["day"]), []).append(math.log(max(p["v"], 1) / med[p["platform"]]))
+    for p in win: by.setdefault((p["series"], p["day"]), []).append((PW[p["platform"]], math.log(max(p["v"], 1) / med[p["platform"]])))
     T = {}
     for s in R:
-        pts = [(d, math.exp(st.mean(v))) for (ss, d), v in sorted(by.items(), key=lambda x: x[0][1]) if ss == s]
+        pts = [(d, math.exp(sum(w * x for w, x in v) / sum(w for w, _ in v))) for (ss, d), v in sorted(by.items(), key=lambda x: x[0][1]) if ss == s]
         idx = [x for _, x in pts]
         last = max([p["day"] for p in P if p["series"] == s], default=None)
         if idx:
