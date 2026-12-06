@@ -1050,3 +1050,21 @@ Replaces the "build" half of the 6 Dec 02:31 entry (rule 1). Background choice (
   fb_build sweep and says so: mention it in the final message.
 - QA for a build video: look at frames at 0.1 s, 0.4 s, mid-build and the last second. Nothing may be half-wiped, no label may appear before its
   section, and the first column must be moving from 0.2 s.
+
+## 6 Dec 2026 (14:41) - LOOK OPTIONS ARE BACK: SIX (A-F), SHOWN AS THE FACEBOOK PICTURE (user: "bring back the adjustment cards ... top 6 variations just for Facebook post")
+Replaces 02:31 point 2 ("no look options sheet").
+- `look_options.py make ... --pick-first` again designs P + SIX options (TE_LOOK_OPTIONS default 6) and the sheet shows A-F as the
+  1080x1350 Facebook picture each look would post (flat background, equal 20-100 px border; TE_LOOK_FB=1 default). Spec SEVEN looks (P + 6).
+- They are "top 6 suggested ways of editing the series' current saved style": each changes the variables below, different from each other,
+  scored as before (no repeats from look_log, signature looks stay with their series).
+- A reply A-F changes ONLY the Facebook (and Instagram, via ig_fit) picture: `look_options.py apply <pre> <letter> post.svg` then rebuild the
+  picture. TikTok keeps its video. Log the pick in look_log.jsonl as before.
+- Send the sheet with: "Six Facebook looks: reply A-F before <slot> to swap."
+- Fixed the colour bug: a colour scheme now moves only real tints of the recolourable colour, so locked highlights (e.g. India's blue
+  ribbon) and flag colours never change.
+VARIABLES (what the options may change): title size / short title / stacked two-line title / minimal header (never title at the bottom, never
+all caps); takeaway under the title or under the chart; colour scheme of the non-locked colours (palette families with light/dark strengths;
+country and meaning colours locked; red never a scheme; orange never beside gold); background white to cream (flat on pictures); chart size /
+whole-card inset 0.90-1.0, alignment left/centre/right, vertical position; logo bottom right or top right, 80-150%, sometimes none;
+chart rebuilds: direction, order, key position/stacking, Y axis on/off, bar width, axis style, second-choice chart type. Fonts are the series'
+approved font (the font sheet handles changes).

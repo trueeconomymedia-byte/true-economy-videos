@@ -24,7 +24,7 @@ background rules) and says why it rejects one. The built-in RECIPES are examples
 --series <id> makes sure no look repeats one used in the last 60 posts.
 Works on the finished card SVG (groups title / footer / source / logo, everything else = the chart), so it covers every card series.
 Not covered here (they live inside each chart template): bar width, axis style, element order."""
-import sys, os, re, json, subprocess, random, shutil, itertools
+import random, sys, os, re, json, subprocess, random, shutil, itertools
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -57,10 +57,16 @@ def with_tints(mp, seen, cols):
     if not mp: return mp
     out = dict(mp); hue = lambda h: math.atan2(_oklab(h)[2], _oklab(h)[1]); chroma = lambda h: math.hypot(_oklab(h)[1], _oklab(h)[2])
     for h in seen:
-        if h in KNOWN or h in OLD or h in out or chroma(h) < 0.035: continue
-        best = min(cols, key=lambda c: abs(math.atan2(math.sin(hue(h) - hue(c)), math.cos(hue(h) - hue(c)))), default=None)
-        if best is None or best not in mp: continue
-        if abs(math.atan2(math.sin(hue(h) - hue(best)), math.cos(hue(h) - hue(best)))) > 0.45: continue
+        if h in OLD or h in out or chroma(h) < 0.012: continue           # palette tints (e.g. #CFDFF2) may move too, but only as real tints (below)
+        # only a real TINT of a recolourable colour moves (the colour mixed with white). Fixed 6 Dec 2026: the old hue match also
+        # recoloured tints of LOCKED colours (India's #84A7E1 ribbon of locked #3670D0) and flag blues (#000080, #0057B7 ...).
+        def tint(hx, b):
+            c = [int(hx[i:i + 2], 16) for i in (1, 3, 5)]; bb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+            ts = [(c[i] - bb[i]) / max(1, 255 - bb[i]) for i in range(3)]
+            return (sum(ts) / 3) if max(ts) - min(ts) < 0.06 and -0.02 <= min(ts) and max(ts) <= 0.97 else None
+        best = next((c for c in cols if c in mp and tint(h, c) is not None), None)
+        if best is None: continue
+        if any(tint(h, k) is not None and abs(tint(h, k)) < abs(tint(h, best)) for k in list(KNOWN) + list(seen) if k not in cols and k != h): continue
         Lh, Lb, (Lt, at, bt) = _oklab(h)[0], _oklab(best)[0], _oklab(mp[best]); r = chroma(h) / max(chroma(best), 1e-6)
         out[h] = _hex(min(0.95, max(0.2, Lh + (Lt - Lb) * 0.6)), at * r, bt * r)
     return out
@@ -147,7 +153,8 @@ def as_look(r):
     return {"name": r[0], "title": r[1], "takeaway": r[2], "logo": r[3], "sizes": list(r[4]), "align": r[5], "vertical": r[6], "background": r[7], "texture": r[8]}
 def sig(o):
     return "|".join(str(o.get(k)) for k in ("title", "takeaway", "logo", "chart size", "chart place", "colours", "background"))
-NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "0"))   # options on the sheet (user 6 Dec 2026 02:31: no A-C sheet any more; only P, the posted look)
+NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "6"))   # options on the sheet (user 6 Dec 2026 14:41: back, SIX options A-F, shown as FACEBOOK pictures)
+FBSHEET = os.environ.get("TE_LOOK_FB", "1") == "1"    # tiles drawn as the 1080x1350 Facebook picture (equal 20-100 px border), not the 9:16 video
 def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None, spec=None, log=None, series=None, pick=False):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
@@ -346,10 +353,16 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         tile.paste(card, (66, 310), card)
         if o["_logo_out"] and logo_img: tile.paste(logo_img, (round(o["_logo_out"][0]), round(o["_logo_out"][1])), logo_img)
         tile.save(f"{pre}-opt-{letter}.png")
+        if FBSHEET:                                                      # the Facebook picture this look would post: flat background, 4:5, equal border
+            al = np.asarray(card)[..., 3] > 8; ys_, xs_ = np.where(al)
+            part = card.crop((xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1)); Bd = random.Random(f"{pre}{letter}").randint(20, 100)
+            sc_ = min((1080 - 2 * Bd) / part.width, (1350 - 2 * Bd) / part.height); part = part.resize((round(part.width * sc_), round(part.height * sc_)), Image.LANCZOS)
+            tile = Image.new("RGB", (1080, 1350), rgb); tile.paste(part, ((1080 - part.width) // 2, (1350 - part.height) // 2), part)
+            tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = Bd
         if letter != "P": tiles.append(tile)
     if not tiles:                                                         # no options sheet (user 6 Dec 2026): just the posted look P
         json.dump(meta, open(f"{pre}-options.json", "w"), indent=1); print(f"options 0 (no sheet)  posted look: {picked[0]['name']}"); return 0
-    TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
+    TW, TH = (600, 750) if FBSHEET else (600, 1067); ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t) in enumerate(zip("ABCDEF", tiles)):
         x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); sheet.paste(t.resize((TW, TH), Image.LANCZOS), (x, y)); m = meta[letter]
@@ -357,7 +370,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         d.text((x + 62, y + TH + 12), m["name"], font=ui(24), fill=(17, 17, 17))
         d.text((x + 62, y + TH + 44), f"colours: {m['colours']}"[:58], font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 68), f"{m['title']} title · logo {m['logo']}"[:60], font=ui(17), fill=(85, 85, 85))
-        d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}".replace(", paper texture", "" if FBSHEET else ", paper texture")[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
     print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
 def draw_sheet(tiles, metas, path):
