@@ -88,5 +88,19 @@
   "hour_to": 24,
   "match": "60/40",
   "series": "documentary_link"
+ },
+ {
+  "date": "2026-12-04",
+  "hour_from": 16,
+  "hour_to": 18,
+  "match": "gender pay",
+  "series": "wealth_gap"
+ },
+ {
+  "date": "2026-12-06",
+  "hour_from": 16,
+  "hour_to": 18,
+  "match": "State Pension",
+  "series": "how_finance"
  }
 ]

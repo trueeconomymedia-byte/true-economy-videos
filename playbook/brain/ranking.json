@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-29T23:09Z",
- "week": "2026-W48",
+ "generated": "2026-12-06T20:50Z",
+ "week": "2026-W49",
  "data": {
   "fresh": true,
   "why": [],
-  "snapshot_at": "2026-11-29T20:51Z",
-  "coverage": 1.0,
-  "expected": 117,
-  "found": 117
+  "snapshot_at": "2026-12-06T20:50Z",
+  "coverage": 0.977,
+  "expected": 133,
+  "found": 130
  },
  "pools": {
   "animated": {
@@ -19,78 +19,78 @@
    "unused": 0,
    "waiting": [],
    "max_live": 21,
-   "live": 8,
+   "live": 9,
    "slots_applied": true,
    "baseline": {
     "views": {
-     "tiktok": 1134,
-     "facebook": 479,
-     "instagram": 4045
+     "instagram": 5806,
+     "tiktok": 2483,
+     "facebook": 1148
     },
     "watch": {
-     "tiktok": 8.0,
-     "instagram": 11.3
+     "instagram": 12.2,
+     "tiktok": 8.1
     }
    },
    "series": {
     "funnel": {
      "name": "Funnel",
      "group": "new",
-     "score": 89.6,
-     "raw_score": 121.2,
-     "videos": 3,
+     "score": 107.9,
+     "raw_score": 117.9,
+     "videos": 5,
      "videos_all": 5,
-     "typical_index": 9.1,
-     "watch_index": 1.75,
+     "typical_index": 7.76,
+     "watch_index": 1.53,
      "by_platform": {
+      "instagram": {
+       "index": 2.35,
+       "n": 5
+      },
       "tiktok": {
-       "index": 48.42,
-       "n": 3
+       "index": 22.2,
+       "n": 5
       },
       "facebook": {
-       "index": 4.76,
-       "n": 3
-      },
-      "instagram": {
-       "index": 3.27,
-       "n": 3
+       "index": 8.97,
+       "n": 5
       }
      },
      "hit": {
-      "points": 21.5,
-      "index": 378.1,
+      "points": 20.5,
+      "index": 292.3,
       "platform": "instagram",
       "day": "2026-11-21",
-      "value": 1529289,
+      "value": 1697515,
       "fade": 1.0
      },
      "recent_hit": true,
      "last_posted": "2026-11-29",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "howbig": {
      "name": "How big is it really?",
      "group": "rested",
-     "score": 40.9,
-     "raw_score": 32.4,
+     "score": 28.0,
+     "raw_score": 13.0,
      "videos": 4,
      "videos_all": 4,
-     "typical_index": 0.71,
-     "watch_index": 0.65,
+     "typical_index": 0.37,
+     "watch_index": 0.61,
      "by_platform": {
+      "instagram": {
+       "index": 0.51,
+       "n": 4
+      },
       "tiktok": {
-       "index": 0.61,
+       "index": 0.3,
        "n": 4
       },
       "facebook": {
-       "index": 0.82,
-       "n": 4
-      },
-      "instagram": {
-       "index": 0.71,
+       "index": 0.34,
        "n": 4
       }
      },
@@ -105,24 +105,24 @@
     "thennow": {
      "name": "Then vs now",
      "group": "new",
-     "score": 55.9,
-     "raw_score": 53.8,
-     "videos": 3,
+     "score": 40.6,
+     "raw_score": 31.8,
+     "videos": 4,
      "videos_all": 4,
-     "typical_index": 1.18,
-     "watch_index": 0.95,
+     "typical_index": 0.58,
+     "watch_index": 0.86,
      "by_platform": {
-      "tiktok": {
+      "instagram": {
        "index": 0.77,
-       "n": 3
+       "n": 4
+      },
+      "tiktok": {
+       "index": 0.39,
+       "n": 4
       },
       "facebook": {
-       "index": 1.85,
-       "n": 3
-      },
-      "instagram": {
-       "index": 1.15,
-       "n": 3
+       "index": 0.66,
+       "n": 4
       }
      },
      "hit": null,
@@ -136,23 +136,23 @@
     "h2h": {
      "name": "Head to head",
      "group": "new",
-     "score": 51.6,
-     "raw_score": 48.4,
+     "score": 39.0,
+     "raw_score": 29.5,
      "videos": 4,
      "videos_all": 4,
-     "typical_index": 0.91,
-     "watch_index": 1.07,
+     "typical_index": 0.5,
+     "watch_index": 0.97,
      "by_platform": {
+      "instagram": {
+       "index": 0.69,
+       "n": 4
+      },
       "tiktok": {
-       "index": 1.23,
+       "index": 0.64,
        "n": 4
       },
       "facebook": {
-       "index": 0.68,
-       "n": 4
-      },
-      "instagram": {
-       "index": 0.9,
+       "index": 0.28,
        "n": 4
       }
      },
@@ -167,54 +167,74 @@
     "hundred": {
      "name": "Who gets what",
      "group": "new",
-     "score": 67.3,
-     "raw_score": 113.7,
-     "videos": 1,
+     "score": 77.2,
+     "raw_score": 115.5,
+     "videos": 2,
      "videos_all": 2,
-     "typical_index": 119.15,
-     "watch_index": 1.39,
+     "typical_index": 63.58,
+     "watch_index": 1.21,
      "by_platform": {
+      "instagram": {
+       "index": 87.29,
+       "n": 2
+      },
       "tiktok": {
-       "index": 88.59,
-       "n": 1
+       "index": 43.24,
+       "n": 2
       },
       "facebook": {
-       "index": 150.51,
-       "n": 1
-      },
-      "instagram": {
-       "index": 126.86,
-       "n": 1
+       "index": 68.1,
+       "n": 2
       }
      },
      "hit": {
-      "points": 18.1,
-      "index": 150.5,
+      "points": 22.2,
+      "index": 457.9,
       "platform": "facebook",
-      "day": "2026-11-24",
-      "value": 72096,
+      "day": "2026-11-26",
+      "value": 525923,
       "fade": 1.0
      },
      "recent_hit": true,
      "last_posted": "2026-11-26",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "onevsrest": {
      "name": "One vs the rest",
      "group": "new",
-     "score": 58,
-     "raw_score": null,
-     "videos": 0,
-     "videos_all": 0,
-     "typical_index": null,
-     "watch_index": null,
-     "by_platform": {},
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": null,
+     "score": 64.5,
+     "raw_score": 97.3,
+     "videos": 1,
+     "videos_all": 1,
+     "typical_index": 6.12,
+     "watch_index": 0.93,
+     "by_platform": {
+      "instagram": {
+       "index": 10.8,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 2.47,
+       "n": 1
+      },
+      "facebook": {
+       "index": 8.58,
+       "n": 1
+      }
+     },
+     "hit": {
+      "points": 8.6,
+      "index": 10.8,
+      "platform": "instagram",
+      "day": "2026-12-01",
+      "value": 62695,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-01",
      "relaunch": false,
      "suggested_slots": 2,
      "slots": 2,
@@ -223,16 +243,36 @@
     "bycountry": {
      "name": "Country by country",
      "group": "new",
-     "score": 58,
-     "raw_score": null,
-     "videos": 0,
-     "videos_all": 0,
-     "typical_index": null,
-     "watch_index": null,
-     "by_platform": {},
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": null,
+     "score": 67.7,
+     "raw_score": 116.1,
+     "videos": 1,
+     "videos_all": 2,
+     "typical_index": 116.59,
+     "watch_index": 1.5,
+     "by_platform": {
+      "instagram": {
+       "index": 195.07,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 95.83,
+       "n": 1
+      },
+      "facebook": {
+       "index": 84.78,
+       "n": 1
+      }
+     },
+     "hit": {
+      "points": 19.1,
+      "index": 195.1,
+      "platform": "instagram",
+      "day": "2026-11-30",
+      "value": 1132645,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-05",
      "relaunch": false,
      "suggested_slots": 2,
      "slots": 2,
@@ -244,13 +284,13 @@
      "score": 58,
      "raw_score": null,
      "videos": 0,
-     "videos_all": 0,
+     "videos_all": 1,
      "typical_index": null,
      "watch_index": null,
      "by_platform": {},
      "hit": null,
      "recent_hit": false,
-     "last_posted": null,
+     "last_posted": "2026-12-03",
      "relaunch": false,
      "suggested_slots": 2,
      "slots": 2,
@@ -258,6 +298,44 @@
     },
     "longview": {
      "name": "The long view",
+     "group": "new",
+     "score": 67.7,
+     "raw_score": 116.4,
+     "videos": 1,
+     "videos_all": 1,
+     "typical_index": 14.8,
+     "watch_index": 1.82,
+     "by_platform": {
+      "instagram": {
+       "index": 3.27,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 11.86,
+       "n": 1
+      },
+      "facebook": {
+       "index": 83.44,
+       "n": 1
+      }
+     },
+     "hit": {
+      "points": 16.0,
+      "index": 83.4,
+      "platform": "facebook",
+      "day": "2026-12-02",
+      "value": 95834,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-02",
+     "relaunch": false,
+     "suggested_slots": 2,
+     "slots": 2,
+     "bottom_weeks": 0
+    },
+    "mapfill": {
+     "name": "Country in colour",
      "group": "new",
      "score": 58,
      "raw_score": null,
@@ -275,7 +353,10 @@
      "bottom_weeks": 0
     }
    },
-   "changes": []
+   "changes": [
+    "Funnel: 2 -> 1",
+    "Who gets what: 2 -> 1"
+   ]
   },
   "daily": {
    "window_days": 21,
@@ -286,53 +367,53 @@
    "unused": 0,
    "waiting": [],
    "max_live": 21,
-   "live": 14,
+   "live": 13,
    "slots_applied": true,
    "baseline": {
     "views": {
-     "tiktok": 982,
-     "facebook": 381,
-     "instagram": 2394
+     "instagram": 6511,
+     "tiktok": 9229,
+     "facebook": 998
     },
     "watch": {
-     "tiktok": 6.2,
-     "instagram": 6.8
+     "instagram": 8.3,
+     "tiktok": 8.7
     }
    },
    "series": {
     "how_company": {
      "name": "How (company) makes money?",
      "group": "new",
-     "score": 37.1,
-     "raw_score": 32.9,
+     "score": 27.7,
+     "raw_score": 21.6,
      "videos": 5,
-     "videos_all": 5,
-     "typical_index": 0.28,
-     "watch_index": 1.06,
+     "videos_all": 6,
+     "typical_index": 0.07,
+     "watch_index": 0.8,
      "by_platform": {
+      "instagram": {
+       "index": 0.12,
+       "n": 5
+      },
       "tiktok": {
-       "index": 0.39,
+       "index": 0.04,
        "n": 6
       },
       "facebook": {
-       "index": 0.17,
-       "n": 5
-      },
-      "instagram": {
-       "index": 0.31,
+       "index": 0.07,
        "n": 5
       }
      },
      "hit": {
-      "points": 19.0,
-      "index": 190.7,
+      "points": 15.5,
+      "index": 72.8,
       "platform": "facebook",
       "day": "2026-11-17",
       "value": 72644,
       "fade": 1.0
      },
      "recent_hit": true,
-     "last_posted": "2026-11-17",
+     "last_posted": "2026-12-06",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
@@ -341,36 +422,29 @@
     "country_vs_country": {
      "name": "Country vs country",
      "group": "new",
-     "score": 68.6,
-     "raw_score": 73.8,
+     "score": 33.1,
+     "raw_score": 20.6,
      "videos": 4,
-     "videos_all": 4,
-     "typical_index": 1.55,
-     "watch_index": 1.0,
+     "videos_all": 5,
+     "typical_index": 0.42,
+     "watch_index": 0.78,
      "by_platform": {
+      "instagram": {
+       "index": 0.74,
+       "n": 4
+      },
       "tiktok": {
-       "index": 1.71,
+       "index": 0.21,
        "n": 4
       },
       "facebook": {
-       "index": 1.26,
-       "n": 4
-      },
-      "instagram": {
-       "index": 1.74,
+       "index": 0.48,
        "n": 4
       }
      },
-     "hit": {
-      "points": 11.1,
-      "index": 21.5,
-      "platform": "tiktok",
-      "day": "2026-11-23",
-      "value": 21054,
-      "fade": 1.0
-     },
-     "recent_hit": true,
-     "last_posted": "2026-11-23",
+     "hit": null,
+     "recent_hit": false,
+     "last_posted": "2026-12-05",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
@@ -379,61 +453,61 @@
     "wave": {
      "name": "Wave visual: 8-10 countries compared",
      "group": "new",
-     "score": 102.3,
-     "raw_score": 124.4,
-     "videos": 4,
+     "score": 107.2,
+     "raw_score": 117.1,
+     "videos": 5,
      "videos_all": 5,
-     "typical_index": 33.33,
-     "watch_index": 1.78,
+     "typical_index": 21.0,
+     "watch_index": 1.41,
      "by_platform": {
+      "instagram": {
+       "index": 8.12,
+       "n": 5
+      },
       "tiktok": {
-       "index": 110.06,
-       "n": 4
+       "index": 11.91,
+       "n": 5
       },
       "facebook": {
-       "index": 37.59,
-       "n": 4
-      },
-      "instagram": {
-       "index": 8.95,
-       "n": 4
+       "index": 95.68,
+       "n": 5
       }
      },
      "hit": {
-      "points": 24.4,
-      "index": 851.2,
-      "platform": "tiktok",
+      "points": 21.1,
+      "index": 344.9,
+      "platform": "instagram",
       "day": "2026-11-24",
-      "value": 835408,
+      "value": 2245704,
       "fade": 1.0
      },
      "recent_hit": true,
      "last_posted": "2026-11-29",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 7,
+     "slots": 7,
      "bottom_weeks": 0
     },
     "explained": {
      "name": "Explained: Why are / Why do / What are",
-     "group": "new",
-     "score": 46.0,
-     "raw_score": 43.7,
+     "group": "rested",
+     "score": 11.8,
+     "raw_score": 2.5,
      "videos": 5,
      "videos_all": 5,
-     "typical_index": 0.89,
-     "watch_index": 0.83,
+     "typical_index": 0.22,
+     "watch_index": 0.65,
      "by_platform": {
+      "instagram": {
+       "index": 0.46,
+       "n": 5
+      },
       "tiktok": {
-       "index": 0.6,
+       "index": 0.06,
        "n": 5
       },
       "facebook": {
-       "index": 0.99,
-       "n": 5
-      },
-      "instagram": {
-       "index": 1.19,
+       "index": 0.38,
        "n": 5
       }
      },
@@ -441,36 +515,36 @@
      "recent_hit": false,
      "last_posted": "2026-11-21",
      "relaunch": false,
-     "suggested_slots": 1,
-     "slots": 1,
+     "suggested_slots": 0,
+     "slots": 0,
      "bottom_weeks": 0
     },
     "who_owns": {
      "name": "Who owns...?",
      "group": "new",
-     "score": 51.6,
-     "raw_score": 38.8,
+     "score": 41.1,
+     "raw_score": 7.2,
      "videos": 2,
-     "videos_all": 2,
-     "typical_index": 0.63,
-     "watch_index": 1.12,
+     "videos_all": 3,
+     "typical_index": 0.16,
+     "watch_index": 0.85,
      "by_platform": {
+      "instagram": {
+       "index": 0.08,
+       "n": 2
+      },
       "tiktok": {
-       "index": 3.0,
+       "index": 0.32,
        "n": 2
       },
       "facebook": {
-       "index": 0.39,
-       "n": 2
-      },
-      "instagram": {
-       "index": 0.22,
+       "index": 0.15,
        "n": 2
       }
      },
      "hit": null,
      "recent_hit": false,
-     "last_posted": "2026-11-14",
+     "last_posted": "2026-12-04",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
@@ -479,36 +553,36 @@
     "how_business": {
      "name": "How (business) makes money?",
      "group": "new",
-     "score": 78.2,
-     "raw_score": 118.6,
+     "score": 70.4,
+     "raw_score": 95.2,
      "videos": 2,
-     "videos_all": 2,
-     "typical_index": 7.63,
-     "watch_index": 1.54,
+     "videos_all": 3,
+     "typical_index": 2.47,
+     "watch_index": 1.2,
      "by_platform": {
+      "instagram": {
+       "index": 1.42,
+       "n": 2
+      },
       "tiktok": {
-       "index": 33.94,
+       "index": 3.64,
        "n": 2
       },
       "facebook": {
-       "index": 7.31,
-       "n": 2
-      },
-      "instagram": {
-       "index": 1.79,
+       "index": 2.9,
        "n": 2
       }
      },
      "hit": {
-      "points": 21.1,
-      "index": 340.0,
-      "platform": "tiktok",
+      "points": 16.0,
+      "index": 84.3,
+      "platform": "facebook",
       "day": "2026-11-12",
-      "value": 333729,
+      "value": 84088,
       "fade": 1.0
      },
      "recent_hit": true,
-     "last_posted": "2026-11-22",
+     "last_posted": "2026-12-05",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
@@ -517,60 +591,67 @@
     "how_finance": {
      "name": "How (finance) works",
      "group": "new",
-     "score": 60.5,
-     "raw_score": 73.1,
-     "videos": 1,
-     "videos_all": 1,
-     "typical_index": 2.03,
-     "watch_index": 1.17,
+     "score": 50.5,
+     "raw_score": 35.5,
+     "videos": 2,
+     "videos_all": 3,
+     "typical_index": 0.4,
+     "watch_index": 0.88,
      "by_platform": {
+      "instagram": {
+       "index": 0.4,
+       "n": 2
+      },
       "tiktok": {
-       "index": 0.95,
-       "n": 1
+       "index": 0.11,
+       "n": 2
       },
       "facebook": {
-       "index": 3.77,
-       "n": 1
-      },
-      "instagram": {
-       "index": 2.32,
-       "n": 1
+       "index": 1.44,
+       "n": 2
       }
      },
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": "2026-11-19",
+     "hit": {
+      "points": 14.1,
+      "index": 49.6,
+      "platform": "facebook",
+      "day": "2026-12-01",
+      "value": 49503,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-06",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "price_of": {
      "name": "Price of... comparisons",
      "group": "new",
-     "score": 59.9,
-     "raw_score": 69.2,
+     "score": 53.3,
+     "raw_score": 29.6,
      "videos": 1,
-     "videos_all": 1,
-     "typical_index": 2.03,
-     "watch_index": 0.93,
+     "videos_all": 2,
+     "typical_index": 0.62,
+     "watch_index": 0.67,
      "by_platform": {
+      "instagram": {
+       "index": 0.7,
+       "n": 1
+      },
       "tiktok": {
-       "index": 4.0,
+       "index": 0.48,
        "n": 1
       },
       "facebook": {
-       "index": 1.55,
-       "n": 1
-      },
-      "instagram": {
-       "index": 1.36,
+       "index": 0.72,
        "n": 1
       }
      },
      "hit": null,
      "recent_hit": false,
-     "last_posted": "2026-11-25",
+     "last_posted": "2026-12-04",
      "relaunch": false,
      "suggested_slots": 2,
      "slots": 2,
@@ -579,60 +660,67 @@
     "inflation_pocket": {
      "name": "What \u00a3100 / $100 bought then vs now",
      "group": "new",
-     "score": 53.4,
-     "raw_score": 30.6,
-     "videos": 1,
-     "videos_all": 1,
-     "typical_index": 0.56,
-     "watch_index": 0.85,
+     "score": 39.5,
+     "raw_score": 2.4,
+     "videos": 2,
+     "videos_all": 2,
+     "typical_index": 0.19,
+     "watch_index": 0.64,
      "by_platform": {
+      "instagram": {
+       "index": 0.13,
+       "n": 2
+      },
       "tiktok": {
-       "index": 0.44,
-       "n": 1
+       "index": 0.05,
+       "n": 2
       },
       "facebook": {
-       "index": 1.28,
-       "n": 1
-      },
-      "instagram": {
-       "index": 0.32,
-       "n": 1
+       "index": 0.99,
+       "n": 3
       }
      },
      "hit": null,
      "recent_hit": false,
-     "last_posted": "2026-11-08",
+     "last_posted": "2026-11-30",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "us_vs_uk": {
      "name": "US vs UK economy",
      "group": "new",
-     "score": 50.0,
-     "raw_score": 33.9,
-     "videos": 2,
-     "videos_all": 2,
-     "typical_index": 0.61,
-     "watch_index": 0.89,
+     "score": 38.2,
+     "raw_score": 18.3,
+     "videos": 3,
+     "videos_all": 3,
+     "typical_index": 0.26,
+     "watch_index": 0.69,
      "by_platform": {
+      "instagram": {
+       "index": 0.1,
+       "n": 3
+      },
       "tiktok": {
-       "index": 6.01,
-       "n": 1
+       "index": 0.64,
+       "n": 2
       },
       "facebook": {
-       "index": 0.18,
-       "n": 2
-      },
-      "instagram": {
-       "index": 0.21,
-       "n": 2
+       "index": 0.28,
+       "n": 3
       }
      },
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": "2026-11-07",
+     "hit": {
+      "points": 13.3,
+      "index": 39.5,
+      "platform": "facebook",
+      "day": "2026-12-02",
+      "value": 39382,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-02",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
@@ -641,15 +729,35 @@
     "where_tax_goes": {
      "name": "Where does the tax go?",
      "group": "new",
-     "score": 58,
-     "raw_score": null,
-     "videos": 0,
+     "score": 67.0,
+     "raw_score": 112.3,
+     "videos": 1,
      "videos_all": 1,
-     "typical_index": null,
-     "watch_index": null,
-     "by_platform": {},
-     "hit": null,
-     "recent_hit": false,
+     "typical_index": 74.85,
+     "watch_index": 1.33,
+     "by_platform": {
+      "instagram": {
+       "index": 119.78,
+       "n": 1
+      },
+      "tiktok": {
+       "index": 35.52,
+       "n": 1
+      },
+      "facebook": {
+       "index": 98.59,
+       "n": 1
+      }
+     },
+     "hit": {
+      "points": 17.3,
+      "index": 119.8,
+      "platform": "instagram",
+      "day": "2026-11-26",
+      "value": 779916,
+      "fade": 1.0
+     },
+     "recent_hit": true,
      "last_posted": "2026-11-26",
      "relaunch": false,
      "suggested_slots": 2,
@@ -659,98 +767,119 @@
     "wealth_gap": {
      "name": "Wealth and inequality",
      "group": "new",
-     "score": 52.2,
-     "raw_score": 23.1,
-     "videos": 1,
-     "videos_all": 2,
-     "typical_index": 0.36,
-     "watch_index": 1.13,
+     "score": 46.3,
+     "raw_score": 22.8,
+     "videos": 2,
+     "videos_all": 3,
+     "typical_index": 0.09,
+     "watch_index": 1.04,
      "by_platform": {
-      "tiktok": {
-       "index": 0.4,
+      "instagram": {
+       "index": 0.05,
        "n": 2
       },
-      "facebook": {
-       "index": 0.99,
-       "n": 1
+      "tiktok": {
+       "index": 0.04,
+       "n": 3
       },
-      "instagram": {
-       "index": 0.12,
-       "n": 1
+      "facebook": {
+       "index": 0.38,
+       "n": 2
       }
      },
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": "2026-11-27",
+     "hit": {
+      "points": 12.0,
+      "index": 27.5,
+      "platform": "facebook",
+      "day": "2026-11-27",
+      "value": 27486,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-04",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "biggest_companies": {
      "name": "Biggest companies / rankings",
      "group": "new",
-     "score": 53.3,
-     "raw_score": 29.8,
-     "videos": 1,
-     "videos_all": 2,
-     "typical_index": 0.44,
-     "watch_index": 1.22,
+     "score": 45.1,
+     "raw_score": 19.2,
+     "videos": 2,
+     "videos_all": 3,
+     "typical_index": 0.11,
+     "watch_index": 0.85,
      "by_platform": {
+      "instagram": {
+       "index": 0.1,
+       "n": 2
+      },
       "tiktok": {
-       "index": 0.7,
-       "n": 1
+       "index": 0.08,
+       "n": 2
       },
       "facebook": {
-       "index": 0.48,
-       "n": 1
-      },
-      "instagram": {
-       "index": 0.26,
-       "n": 1
+       "index": 0.18,
+       "n": 2
       }
      },
-     "hit": null,
-     "recent_hit": false,
-     "last_posted": "2026-11-28",
+     "hit": {
+      "points": 12.1,
+      "index": 28.4,
+      "platform": "facebook",
+      "day": "2026-11-28",
+      "value": 28372,
+      "fade": 1.0
+     },
+     "recent_hit": true,
+     "last_posted": "2026-12-06",
      "relaunch": false,
-     "suggested_slots": 2,
-     "slots": 2,
+     "suggested_slots": 1,
+     "slots": 1,
      "bottom_weeks": 0
     },
     "trend": {
      "name": "Trending now (economic)",
      "group": "new",
-     "score": 40.9,
-     "raw_score": 6.6,
+     "score": 38.0,
+     "raw_score": -2,
      "videos": 2,
-     "videos_all": 2,
-     "typical_index": 0.3,
-     "watch_index": 0.61,
+     "videos_all": 3,
+     "typical_index": 0.07,
+     "watch_index": 0.47,
      "by_platform": {
+      "instagram": {
+       "index": 0.04,
+       "n": 3
+      },
       "tiktok": {
-       "index": 0.37,
+       "index": 0.04,
        "n": 2
       },
       "facebook": {
-       "index": 0.64,
-       "n": 3
-      },
-      "instagram": {
-       "index": 0.11,
+       "index": 0.25,
        "n": 3
       }
      },
      "hit": null,
      "recent_hit": false,
-     "last_posted": "2026-10-27",
+     "last_posted": "2026-12-03",
      "relaunch": false,
      "suggested_slots": 1,
      "slots": 1,
      "bottom_weeks": 0
     }
    },
-   "changes": []
+   "changes": [
+    "Wave visual: 8-10 countries compared: 2 -> 7",
+    "Explained: Why are / Why do / What are: 1 -> 0",
+    "How (finance) works: 2 -> 1",
+    "What \u00a3100 / $100 bought then vs now: 2 -> 1",
+    "Wealth and inequality: 2 -> 1",
+    "Biggest companies / rankings: 2 -> 1"
+   ]
   }
  }
 }
