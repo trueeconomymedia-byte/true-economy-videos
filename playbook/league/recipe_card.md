@@ -74,3 +74,4 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    (long animated series keep their length); send the user only the TikTok video, never YouTube. Wins over 4e and the 10 s minimum.
 4i. (user 6 Dec 2026 02:31, feedback.md "TIKTOK FLOW VIDEOS PICK ANIMATION + BACKGROUND AT RANDOM"): flow cards' TikTok video from tt_flow.py
    (coin flip: plain flow loop or the smooth build of tt_build.py - cover, first column moving, then stage by stage; white-to-cream or paper background; feedback.md 6 Dec 13:10); NO A-C options sheet; NINE style experiments R-Z. Wins over 4d/4g.
+4j. (user 6 Dec 2026 23:35, feedback.md "STYLE KITS ARE LIVE FOR THE NO-RULES DRAFTS"): every R-Z and J-M draft is built in one approved kit from playbook/league/kits.json, picked with scripts/kit_pick.py; A-F look options and the default post are unchanged.

@@ -1121,3 +1121,14 @@ The build-in (tt_build.py) is kept but used only when the user asks for it (`--a
 - User kept kits 1, 2, 6, 7, 11, 14, 18 (status "approved" in kits.json = liked; still NOT wired into runs until the user says to switch kits on). Rejected 3, 4, 5, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20.
 - Taste learned (kits.json "taste"): light backgrounds only, classic editorial, plain solid bars, several distinct colours, serif or clean sans headlines. No dark kits, no outlined/glowing/pill/lollipop/hatched marks, no monospace or condensed type, no gradients, no near-mono kits.
 - Kits 21-33 are replacements in that direction, status "proposed", awaiting the user's picks.
+
+## 6 Dec 2026 (23:35) - STYLE KITS ARE LIVE FOR THE NO-RULES DRAFTS (R-Z AND J-M) (user: "Okay let's save this"; 20 kits approved: 1, 2, 6, 7, 11, 14, 18 and 21-33)
+Replaces the "not live" lines of the 23:20 and 23:25 entries. Applies to EVERY scheduled run that builds R-Z experiments or J-M remixes.
+1. Before designing the drafts: mkdir -p ~/.fonts/kits && cp scripts/assets/fonts/kits/*.ttf ~/.fonts/kits/ && fc-cache -f
+2. python3 scripts/kit_pick.py <series chart type> 13 --log <series>   -> 13 approved kits, best fit for the chart first, least recently used first. Give the first 9 to R-Z and the next 4 to J-M (one kit per draft, no kit twice in one run).
+3. Each draft is built ENTIRELY in its kit: background, text, the story colour (main), second/third/rest, accent, the kit's title and body fonts, header device and headline highlight, bar radius. Never fall back to the house red/blue/navy, never mix two kits, never invent a look outside kits.json. The LAYOUT and chart form still come from the research (trusted sources, 12:49 entry); the kit only decides the look.
+4. Still required: Facebook shapes only (R-Z) / 4:5 (J-M), real logo bottom right or top right (te_logo, dark=False - all approved kits are light), no all-caps headlines, every mark labelled directly with its name and value, colour = meaning within a draft.
+5. Sheet caption per draft adds the kit name, e.g. "S: unit chart · kit: Mint ledger". Log the kit in style_log (free_sheet --log) too.
+6. Look at every draft at full size before the sheet goes out; rebuild any with clashing colours, cramped text or overlaps.
+7. NOT affected: the default post, the posted look P and the six A-F Facebook look options (look_options.py: fonts, sizes, title spacing, colour directions). Those keep the house palette and rules exactly as before.
+8. New kits: at most one new kit idea a week, shown to the user as a sample (kit_sample.py) and added only on approval. Rejected kits and the "taste" note in kits.json say what to avoid.
