@@ -151,3 +151,17 @@ picture a first-time viewer understands in one sentence. If an idea fits two ser
   is the surprising fact or the question; no financial advice, no verdict on a country.
 - File name when hosting: `videos/anim_<id>_<episode>-<slug>-<YYYY-MM-DD>.mp4` (the "anim_" prefix is how the weekly ranking
   knows it belongs to the 5pm schedule).
+
+## 5. Country in colour (series id mapfill; user 6 Dec 2026)
+An economic statistic about ONE country given as one or more percentages (at least one), drawn as the country's own map filled with
+straight horizontal bands, one per share, top to bottom, largest first. Each band covers exactly its share of the country's AREA
+(make_mapfill.py cuts the outline by area and prints the check). One percentage: add "rest" so the remainder is a plain grey band.
+- Layout (user's references: a filled-region chart + a big-title map post): big two-line title (sized to fit), simple one-line
+  subheading under it, labels coming off the right side with thin leader lines ("30.4%" big, name under it), source bottom left,
+  True Economy logo bottom right. No all-caps. Colours from the palette, one per share, by meaning where it has one.
+- The bands show the SHARE, not where things happen: never pick a topic where a band could be read as a real region (e.g. a regional
+  split of the same country); prefer national totals (where power comes from, where tax goes, what households spend, who owns homes).
+- Data: national statistics office or the government department as the primary source + a second source; percentages must add to 100.
+- `python3 /tmp/tev/scripts/make_mapfill.py data.json <slug>` -> <slug>.png (1080x1350 Facebook/Instagram picture; "paper": true for the
+  paper background option). Countries use Natural Earth names ("United Kingdom", "United States of America", "Germany"...).
+- Still series: Facebook and Instagram pictures only, no TikTok, no video. Look options / style experiments as for every still.

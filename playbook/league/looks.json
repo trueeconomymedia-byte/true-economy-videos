@@ -324,6 +324,11 @@
    "current": "Times-style",
    "chart_type": "line or bar chart (topic decides)",
    "still_ok": true
+  },
+  "mapfill": {
+   "name": "Country in colour",
+   "chart_type": "country map filled with straight area-true bands (one per share)",
+   "still_ok": true
   }
  },
  "facebook_pictures_only": true

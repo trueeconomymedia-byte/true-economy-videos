@@ -572,6 +572,49 @@
     }
    },
    "idea_bank": "playbook/animated/longview_bank.jsonl"
+  },
+  "mapfill": {
+   "name": "Country in colour (a country's map filled with straight bands, one per percentage)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/stills.md section 5 (Country in colour)",
+   "chart_type": "map_fill",
+   "title_zone": "big two-line title, sized to fit the width; simple one-line subheading; series font on the checklist (sample used DM Sans)",
+   "render": "STILL PICTURE: python3 make_mapfill.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook and Instagram pictures only; no TikTok (still).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)"
+   },
+   "episodes": {
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money and tax",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "homes": {
+     "name": "Homes and living",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    }
+   }
   }
  }
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """True Economy LEAGUE (user design, 4 Dec 2026): three daily slots, one pyramid.
-  premier 19:30 UK (5 series) > championship 17:00 UK (6 series) > league_one 12:30 UK (everything else + new series)
+  premier 19:30 UK (5 series) > championship 17:00 UK (6 series) > league_one 12:30 UK (everything else). NEW series start in the
+  Championship (user 6 Dec 2026); the Championship's worst established series drops to make room. Paused series leave the table.
 usage: python3 league.py table [--init] [--dry]   refresh the table from playbook/brain data, apply promotion/relegation, write
                                                   playbook/league/league.json + table.md
        python3 league.py plan SLOT [--date D]     ordered candidate series for premier|championship|league_one today (JSON)
@@ -22,7 +23,7 @@ def jl(p): return [json.loads(x) for x in open(p) if x.strip()] if os.path.exist
 def roster():
     r = {}
     for k, s in json.load(open(os.path.join(ROOT, "playbook", "series.json")))["series"].items():
-        r[k] = {"name": s.get("name", k), "kind": "card"}
+        if s.get("status") != "paused": r[k] = {"name": s.get("name", k), "kind": "card"}       # paused (rested) card series leave the table
     for k, v in json.load(open(os.path.join(ROOT, "playbook", "animated", "registry.json")))["series"].items():
         if v.get("status") != "paused": r[k] = {"name": v.get("name", k), "kind": "still" if v.get("kind") == "still" else "animated"}
     return r
@@ -64,13 +65,20 @@ def table(now, init=False, dry=False):
         for i, s in enumerate(rank):            # starting table: by rating (ratings of series with few posts are already pulled towards 1.0)
             S["series"][s] = {"league": "premier" if i < 5 else "championship" if i < 11 else "league_one", "since": now.isoformat()}
     for s in T:
-        S["series"].setdefault(s, {"league": "league_one", "since": now.isoformat()})      # new series start in League One
+        S["series"].setdefault(s, {"league": "championship", "since": now.isoformat(), "new": True})   # new series start in the CHAMPIONSHIP (user 6 Dec 2026)
     S["series"] = {s: v for s, v in S["series"].items() if s in T}
     moved = []
     for up, lo in (("premier", "championship"), ("championship", "league_one")):
         if any(m["boundary"] == up and (now - dt.date.fromisoformat(m["date"])).days < COOL for m in S["moves"]): continue
         ok = lambda s: T[s]["posts"] >= MINP and (now - dt.date.fromisoformat(S["series"][s]["since"])).days >= COOL
         U = [s for s in S["series"] if S["series"][s]["league"] == up]; D = [s for s in S["series"] if S["series"][s]["league"] == lo]
+        while len(U) > SLOTS[up][2]:                                                       # too many (a new series joined): the worst established one drops
+            est = [s for s in U if not (S["series"][s].get("new") and T[s]["posts"] < MINP)]
+            if not est: break
+            w = min(est, key=lambda s: T[s]["rating"]); S["series"][w] = {"league": lo, "since": now.isoformat()}; U.remove(w); D.append(w)
+            moved.append({"date": now.isoformat(), "boundary": up, "up": None, "down": w})
+        for s in U:
+            if S["series"][s].get("new") and T[s]["posts"] >= MINP: S["series"][s].pop("new")
         if len(U) < SLOTS[up][2]:                                                           # empty seat: promote the best eligible
             c = sorted([s for s in D if T[s]["posts"] >= MINP], key=lambda s: -T[s]["rating"])
             if c: S["series"][c[0]] = {"league": up, "since": now.isoformat()}; moved.append({"date": now.isoformat(), "boundary": up, "up": c[0], "down": None})
@@ -86,7 +94,7 @@ def table(now, init=False, dry=False):
         for i, s in enumerate(sorted([x for x in S["series"] if S["series"][x]["league"] == lg], key=lambda x: -T[x]["rating"]), 1):
             t = T[s]; md.append(f"| {i} | {t['name']} | {t['kind']} | {t['rating']} | {t['typical'] or '-'} | {t['best'] or '-'} | {t['posts']} | {t['last'] or '-'} |")
         md.append("")
-    md += ["Moves today: " + ("; ".join(f"{T[m['up']]['name']} up to {SLOTS[m['boundary']][0]}" + (f", {T[m['down']]['name']} down" if m["down"] else "") for m in moved) or "none")]
+    md += ["Moves today: " + ("; ".join((f"{T[m['up']]['name']} up to {SLOTS[m['boundary']][0]}" if m["up"] else f"{T[m['down']]['name']} down from {SLOTS[m['boundary']][0]}") + (f", {T[m['down']]['name']} down" if m["down"] and m["up"] else "") for m in moved) or "none")]
     if not dry:
         os.makedirs(L, exist_ok=True); json.dump(S, open(fp, "w"), indent=1); open(os.path.join(L, "table.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md)); return S
