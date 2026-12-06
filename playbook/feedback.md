@@ -999,3 +999,8 @@ With every post that has a card or chart, after the nine style experiments, make
   annotated photo-style card), none from this series' last 30 entries in style_log.jsonl.
 - Sheet: `free_sheet.py OUT.png J.png "idea (Instagram source)" ... M.png "idea" --letters JKLM --heading "INSTAGRAM-INSPIRED, NO HOUSE RULES" --log .../style_log.jsonl --series <id>`
   Message: "Four Instagram-inspired drafts: reply J-M before <slot> to post one instead." A reply works like R-Z.
+
+## 6 Dec 2026 (12:37) - INSTAGRAM-INSPIRED DRAFTS J-M: ALWAYS 1080x1350 (user: "Instagram posts are usually a certain dimension so they should all be the same size")
+- All four J-M drafts are exactly 1080x1350 (4:5), every time. (Shape still varies only in the R-Z style experiments.)
+- User also said the 12:30 test drafts (big number, coins, circles, hand-drawn) did not look good as data visualisation next to the default
+  post: a draft must carry at least the information of the default post, not a simplified fact card. Rework of J-M pending the user's answer.
