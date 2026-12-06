@@ -1111,3 +1111,8 @@ option among white-to-cream shades. Choose it for some posts, not every post (ro
 Replaces the coin flip in 02:31 rule 1 and 13:10. tt_flow.py now always makes ANIMATION = "flow" (the plain streak loop on the whole chart).
 The build-in (tt_build.py) is kept but used only when the user asks for it (`--anim build`). The background still varies per post
 (any shade from white to cream, or the textured paper about 1 in 3). Length 6-10 s from the music loop.
+
+## 6 Dec 2026 (23:20) - STYLE KITS FOR THE NO-RULES DRAFTS: 20 PROPOSED, NOT LIVE YET (user: drafts "still choosing primarily within a similar colour palette"; wants styles that "actually look good and well put together, not just randomised"; asked for 20 kits researched from successful data visualisation pages)
+- playbook/league/kits.json holds 20 complete looks (background, colour roles, font pair, mark style, headline treatment), each built from a researched tradition (FT, Economist, Bloomberg, Chartr, Our World in Data, Guardian, Pudding, Visual Capitalist, Reuters, NYT, Swiss posters, banknotes, 2026 social trends...). Fonts: scripts/assets/fonts/kits (install to ~/.fonts/kits, fc-cache -f). Sample builder: scripts/kit_sample.py.
+- STATUS: every kit is "proposed". Scheduled runs change NOTHING until the user approves kits (status "approved") and approves how runs use them. Do not use proposed kits in a run.
+- Planned use once approved (told to the user, awaiting the go-ahead): each R-Z / J-M draft picks ONE approved kit that suits the series' chart type ("suits"), layout still comes from the research; build ~14, score, send the best; log the kit per draft; one new kit idea researched per week, added only on approval.
