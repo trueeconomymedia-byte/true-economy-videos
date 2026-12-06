@@ -933,3 +933,13 @@ Newest wins over every older Facebook reel rule (fb_build sweep, fb_split, the d
 - Picture SIZE varies ONLY in the six style experiments (U-Z): each draft's shape (landscape 1.91:1 through square to 4:5, or 9:16) is CHOSEN
   from the research, never at random: use the shape the inspiring examples use or that suits this chart best (wide flows and timelines can go
   landscape, rankings and tall lists portrait). Put the reason in the sheet note, e.g. "landscape: award-winning Sankeys run wide".
+
+## 6 Dec 2026 (00:22) - INSTAGRAM IS PICTURES ONLY, THE SAME PICTURE AS FACEBOOK (user: "Instagram pictures only now ... the same as the Facebook ones, but if it's chosen a different size for Facebook it should be re-adjusted for Instagram's size")
+Newest wins over every older Instagram rule (Instagram reels, the Instagram picture "without FEED_EQ").
+- Every series, every run: Instagram gets ONE PICTURE post (Buffer image post), never a reel. TikTok and YouTube keep their videos.
+- The Instagram picture is the Facebook picture: `python3 /tmp/tev/scripts/ig_fit.py <facebook picture> <instagram picture>`.
+  Normal posts: the Facebook picture is 1080x1350, so it is copied unchanged (same border, same logo place).
+  When a U-Z style experiment with another shape (landscape, square, 9:16) is posted, Facebook keeps that shape and ig_fit refits the content,
+  uncropped, onto 1080x1350 with an equal border. LOOK at the refitted picture before scheduling.
+- Instagram captions unchanged (max 5 hashtags). Series that normally need motion follow the Facebook rule (finished frame, or skip and say so).
+- Final message: "Instagram: picture".
