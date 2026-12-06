@@ -1016,3 +1016,9 @@ Replaces the "four different ideas" part of 12:30. The four J-M drafts:
    with one bold colour, line-by-line waterfall with subtotals, stacked columns from zero. House colours, fonts and layout NOT required.
 4. ALWAYS 1080x1350. Exact numbers, honest scales, source line, TRUE ECONOMY. Check every label for overlaps before sending.
 5. Sheet: free_sheet.py ... --letters JKLM --heading "REMIXES OF TODAY'S POST, NO HOUSE RULES".
+
+## 6 Dec 2026 (12:45) - DRAFTS USE THE REAL LOGO (user: "it should always either use my logo with my logo's True Economy text or just the logo without the text")
+- Every draft (R-Z style experiments, J-M remixes, any hand-built picture): the True Economy logo itself, never plain "TRUE ECONOMY" lettering.
+  Either the circle mark with the stacked "True / Economy" words, or the circle mark alone.
+- `from te_logo import logo` (scripts/te_logo.py): logo(right_x, top_y, height, text=True|False, dark=True on dark backgrounds).
+  Bottom right or top right only (02:48 rule); never over a label, legend or the source line: render and look.
