@@ -58,10 +58,10 @@ TB = float(opt("--build", round(min(4.4, max(2.4, 1.3 * n)) * rng.uniform(0.85, 
 EXPO = rng.choice((2.0, 2.4, 3.0))                                                                   # how sharply each section settles
 if STYLE == "together": step = min(0.3, TB / (4 * n)); dur_s = TB - step * (n - 1)
 else: step = TB / (n + 0.35); dur_s = step * 1.35
-NEED = T0 + TB + 5.0 - HOLD
+NEED = T0 + TB + float(os.environ.get("FB_MINHOLD", 5.0)) - HOLD          # FB_MINHOLD: whole-chart hold (TikTok build uses 3.5 to stay <= 10 s)
 if float(os.environ.get("LOOP_LEN", 10)) < NEED - 0.05 and not opt("--src"): print(f"too short: LOOP_LEN {os.environ.get('LOOP_LEN', 10)} s, needs {NEED:.1f} s"); sys.exit(5)
 src = opt("--src") or OUT[:-4] + "-flat.mp4"
-if not opt("--src"): subprocess.check_call([sys.executable, "-I", os.path.join(here, "video_card_flat.py"), SVG, src], env=dict(os.environ, TE_SOLID="1", OUT_H="1920"), stdout=subprocess.DEVNULL)
+if not opt("--src"): subprocess.check_call([sys.executable, "-I", os.path.join(here, "video_card_flat.py"), SVG, src], env=dict(os.environ, TE_SOLID=os.environ.get("FB_SRC_SOLID", "1"), OUT_H="1920"), stdout=subprocess.DEVNULL)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
 if dur < NEED - 0.05: print(f"too short: {dur:.1f} s video, needs {NEED:.1f} s"); sys.exit(5)
 if STYLE == "still":
@@ -119,6 +119,8 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                         "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                         "-af", f"afade=t=out:st={dur - 0.3:.2f}:d={HOLD + 0.2:.2f}", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 fi = 0; tail = []; samp = []; bg = None
+BGIMG = os.environ.get("FB_BGIMG")               # paper background: hide with the empty paper itself, not a flat colour
+if BGIMG: bg = np.asarray(Image.open(BGIMG).convert("RGB").resize((FW, FH)), np.float32)
 while True:
     raw = dec.stdout.read(FW * FH * 3)
     if len(raw) < FW * FH * 3: break

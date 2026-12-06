@@ -12,11 +12,11 @@ def opt(k, d=None): return a[a.index(k) + 1] if k in a else d
 LOG, SERIES = opt("--log"), opt("--series")
 for k in ("--log", "--series"):
     if k in a: i = a.index(k); del a[i:i + 2]
-out = a[0]; items = list(zip(a[1::2], a[2::2]))[:6]; LET = "UVWXYZ"
+out = a[0]; items = list(zip(a[1::2], a[2::2]))[:9]; LET = "RSTUVWXYZ"[9 - len(items):] if len(items) <= 6 else "RSTUVWXYZ"   # 6 Dec 02:31: up to NINE, R-Z (R-T = still-for-Facebook research, U-Z = chart-type styles)
 TW, TH = 600, 1067; ui = lambda s: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s)
 cols = min(3, len(items)); rows = (len(items) + 2) // 3
 sheet = Image.new("RGB", (cols * (TW + 30) + 30, 64 + rows * (TH + 140)), (34, 34, 34)); d = ImageDraw.Draw(sheet)
-d.text((30, 18), "NO-RULES STYLE EXPERIMENTS  -  reply U, V, W, X, Y or Z to post one instead", font=ui(26), fill=(240, 195, 58))
+d.text((30, 18), f"NO-RULES STYLE EXPERIMENTS  -  reply {LET[0]}-{LET[len(items) - 1]} to post one instead", font=ui(26), fill=(240, 195, 58))
 for i, ((path, note), L) in enumerate(zip(items, LET)):
     x = 30 + (i % 3) * (TW + 30); y = 64 + (i // 3) * (TH + 140)
     im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"; im.thumbnail((TW, TH), Image.LANCZOS)

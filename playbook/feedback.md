@@ -955,3 +955,23 @@ Newest wins over the 5 Dec "10 second minimum" and "send the Facebook or TikTok 
 3. WHAT TO SEND ME: only the TikTok video (motion posts), plus the Facebook/Instagram picture, the options sheet and the style experiments. Never the
    YouTube version. A still post: send the picture only.
 4. Final message: "TikTok: posted (N s)" or "TikTok: skipped (still post)".
+
+## 6 Dec 2026 (02:31) - TIKTOK FLOW VIDEOS PICK ANIMATION + BACKGROUND AT RANDOM; NO A-C SHEET; NINE STYLE EXPERIMENTS (user)
+Newest wins over 6 Dec 00:05 (A-C sheet, six experiments).
+1. TIKTOK FLOW VIDEOS (any card with flow ribbons, e.g. wave, hundred, how_business, how_company, where_tax_goes, trend flows):
+   `AUDIO=/tmp/loop.wav LOOP_LEN=<6-10> python3 /tmp/tev/scripts/tt_flow.py <posted card>.svg <name>-tt.mp4 --series <id> --log /tmp/tev/playbook/league/tt_flow_log.jsonl`
+   It picks at random: ANIMATION = "flow" (the plain streak animation, as now) or "build" (0.2 s flash of the finished card for the thumbnail,
+   then each section grows in one at a time; always 10.0 s); BACKGROUND = any flat shade between white and cream (a random point, not just the
+   ends) or the textured card paper (1 in 3). Never three of the same animation in a row. Chart kept clear of TikTok's buttons. Commit the log.
+   Say in the final message: "TikTok: build on #FDFBF6 (10 s)" or similar. Non-flow motion series keep their own renderers.
+2. NO LOOK OPTIONS SHEET. `look_options.py make ... --pick-first` now designs only P (the posted look, still a fresh look every post) and makes
+   no A-C sheet. Do not send an options sheet or ask for A-C.
+3. NINE NO-RULES STYLE EXPERIMENTS, R to Z:
+   - U-Z (six): as 6 Dec 00:05 step 2 (fresh search for well-regarded examples of the series' chart type, style_log no repeats).
+   - R, S, T (three more): an EXTRA search layer for UNIQUE ways to show THIS chart's data as a STILL PICTURE for Facebook (infographics,
+     pictorial / icon charts, maps, proportional shapes, editorial illustration-led charts, annotated single images; award winners, newsroom
+     graphics desks, r/dataisbeautiful top posts). Same fixed rules (palette, logo, source, exact numbers, honest scales). Shape chosen from the
+     research (1.91:1 to 4:5). Note the idea and source under each.
+   - `free_sheet.py OUT.png R.png "idea" S.png "idea" T.png "idea" U.png ... Z.png "idea" --log .../style_log.jsonl --series <id>` (up to 9).
+   - Message: "Nine style experiments: reply R-Z before <slot> to post one instead." Replies work as before (Facebook keeps the shape,
+     ig_fit.py makes Instagram 4:5; TikTok is not changed by a still draft).

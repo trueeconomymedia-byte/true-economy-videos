@@ -147,7 +147,7 @@ def as_look(r):
     return {"name": r[0], "title": r[1], "takeaway": r[2], "logo": r[3], "sizes": list(r[4]), "align": r[5], "vertical": r[6], "background": r[7], "texture": r[8]}
 def sig(o):
     return "|".join(str(o.get(k)) for k in ("title", "takeaway", "logo", "chart size", "chart place", "colours", "background"))
-NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "3"))   # options on the sheet (user 6 Dec 2026: A-C)
+NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "0"))   # options on the sheet (user 6 Dec 2026 02:31: no A-C sheet any more; only P, the posted look)
 def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None, spec=None, log=None, series=None, pick=False):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
@@ -346,6 +346,8 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if o["_logo_out"] and logo_img: tile.paste(logo_img, (round(o["_logo_out"][0]), round(o["_logo_out"][1])), logo_img)
         tile.save(f"{pre}-opt-{letter}.png")
         if letter != "P": tiles.append(tile)
+    if not tiles:                                                         # no options sheet (user 6 Dec 2026): just the posted look P
+        json.dump(meta, open(f"{pre}-options.json", "w"), indent=1); print(f"options 0 (no sheet)  posted look: {picked[0]['name']}"); return 0
     TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t) in enumerate(zip("ABCDEF", tiles)):
