@@ -269,7 +269,9 @@
     "Who owns the big four banks in the UK?",
     "Who owns US farmland?",
     "Who owns gold?"
-   ]
+   ],
+   "status": "paused",
+   "paused_note": "Rested 6 Dec 2026 to make room for the chart-format series (user approved; League One rating 0.72). Ownership splits now fit halffan / sizedpie / donut."
   },
   "how_business": {
    "name": "How (business) makes money?",

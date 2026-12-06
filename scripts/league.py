@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """True Economy LEAGUE (user design, 4 Dec 2026): three daily slots, one pyramid.
-  premier 19:30 UK (7 series) > championship 17:00 UK (8 series) > league_one 12:30 UK (everything else). NEW series start in the
+  premier 19:30 UK (7 series) > championship 17:00 UK (11 series: the home of new chart-format series, 6 Dec 2026 23:30) > league_one 12:30 UK (everything else). NEW series start in the
   Championship (user 6 Dec 2026); the Championship's worst established series drops to make room. Paused series leave the table.
 usage: python3 league.py table [--init] [--dry]   refresh the table from playbook/brain data, apply promotion/relegation, write
                                                   playbook/league/league.json + table.md
@@ -17,7 +17,7 @@ PLAN    never the same series two days running in a slot, never a series twice o
 import json, os, sys, math, statistics as st, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "playbook", "brain"); L = os.path.join(ROOT, "playbook", "league")
-SLOTS = {"premier": ("Premier League", "19:30", 7), "championship": ("Championship", "17:00", 8), "league_one": ("League One", "12:30", 99)}   # opened up 6 Dec 2026 (was 5 / 6)
+SLOTS = {"premier": ("Premier League", "19:30", 7), "championship": ("Championship", "17:00", 11), "league_one": ("League One", "12:30", 99)}   # opened up 6 Dec 2026 (was 5 / 6)
 ORDER = ["premier", "championship", "league_one"]
 PRIM = {"tiktok": "views", "instagram": "views", "facebook": "impressions"}
 PW = {"facebook": 0.5, "instagram": 0.25, "tiktok": 0.25}   # platform weights (user 6 Dec 2026); re-normalised over the platforms a post went to

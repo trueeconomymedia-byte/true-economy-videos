@@ -34,7 +34,10 @@
    "current": "Times-style",
    "asked": 1,
    "chart_type": "flow chart / Sankey bump (rank and size between two years)",
-   "still_ok": true
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ]
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
@@ -43,7 +46,10 @@
    "last_offer": {},
    "current": "Lora",
    "chart_type": "Sankey / flow share-out",
-   "still_ok": true
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ]
   },
   "funnel": {
    "name": "Funnel: where the money goes",
@@ -76,7 +82,10 @@
    "current": "Times-style",
    "asked": 1,
    "chart_type": "income-statement Sankey",
-   "still_ok": true
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ]
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
@@ -177,7 +186,11 @@
    "last_offer": {},
    "current": "Times-style",
    "chart_type": "stacked area (shares over time) with event markers",
-   "still_ok": true
+   "still_ok": true,
+   "style_variants": [
+    "highlighted stack with a half-of-total line",
+    "highlighted lines (one colour among grey)"
+   ]
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",
@@ -251,7 +264,10 @@
    "current": "Lora",
    "chart_type": "income-statement Sankey",
    "still_ok": true,
-   "asked": 1
+   "asked": 1,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ]
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
@@ -328,7 +344,70 @@
   "mapfill": {
    "name": "Country in colour",
    "chart_type": "country map filled with straight area-true bands (one per share)",
-   "still_ok": true
+   "still_ok": true,
+   "style_variants": [
+    "dot map (formats.md, style variants)"
+   ]
+  },
+  "halffan": {
+   "name": "Half fan",
+   "chart_type": "half ring, angle = share",
+   "still_ok": true,
+   "main_style": null
+  },
+  "wedges": {
+   "name": "Layered wedges",
+   "chart_type": "equal-angle wedges, inner and outer area-true",
+   "still_ok": true,
+   "main_style": null
+  },
+  "sizedpie": {
+   "name": "Sized pie",
+   "chart_type": "equal-angle wedges, length area-true",
+   "still_ok": true,
+   "main_style": null
+  },
+  "scorewheel": {
+   "name": "Score wheel",
+   "chart_type": "polar wedges on a 0-100 scale",
+   "still_ok": true,
+   "main_style": null
+  },
+  "crossing": {
+   "name": "Crossing waves",
+   "chart_type": "two overlapping filled lines with the crossover marked",
+   "still_ok": true,
+   "main_style": null
+  },
+  "donut": {
+   "name": "Donut",
+   "chart_type": "ring with 5-10 parts, total in the centre",
+   "still_ok": true,
+   "main_style": null
+  },
+  "figures": {
+   "name": "Rows of figures",
+   "chart_type": "Isotype pictogram rows",
+   "still_ok": true,
+   "main_style": null
+  },
+  "bubbles": {
+   "name": "Joined bubbles",
+   "chart_type": "packed area-true circles",
+   "still_ok": true,
+   "main_style": null
+  },
+  "spread": {
+   "name": "Highlighted spread",
+   "chart_type": "histogram with a highlighted part",
+   "still_ok": true,
+   "main_style": null
+  },
+  "stackcols": {
+   "name": "Stacked columns",
+   "chart_type": "stacked column chart",
+   "still_ok": true,
+   "main_style": null
   }
  },
  "facebook_pictures_only": true

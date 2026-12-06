@@ -1,0 +1,108 @@
+# Chart-format series (user, 6 Dec 2026 23:15)
+
+The user sent 15 reference charts and wants "a separate series each ... with loads of future possibilities ... not too rigid".
+So these series are defined by their CHART, not by a topic. Any economic or money subject is allowed if its numbers fit the chart's
+"fits when" rule. Ten new still series start in the Championship; four more references became style variants of existing series (end).
+
+## How a run handles a chart-format series
+1. Find 3 candidate stories (trending first, then evergreen, then the starter list) whose data fits the "fits when" rule. Pick the one
+   a first-time viewer would find most surprising. Same two-source rule as every post; a candidate that fails is replaced, never forced.
+2. Build ONE picture, 1080x1350, by hand as an SVG (rsvg-convert to PNG), to the layout below. Until the user has saved a main style
+   for the series, use the house look: cream background, palette colours by meaning, Lora headline (two lines, no all-caps, no
+   highlighted words), simple one-line subheading, every part labelled directly with name + value, source bottom left, real logo
+   (te_logo) bottom right, equal borders. Run caps_check.py. Look at the PNG at full size before sending.
+3. Send it with the usual A-F look options and the R-Z / J-M drafts (in style kits). FIRST RUNS ARE THE SAMPLES: the user approves on
+   the day. When the user says to save a look as the main style, write it to playbook/league/looks.json series.<id>.main_style
+   (what was approved, in words, plus the file name) and follow it from then on.
+4. Still series: Facebook and Instagram pictures only. No TikTok, no video.
+5. Log series id, topic, chart numbers and sources as for every still; add the topic to playbook/animated/<id>_bank.jsonl as used.
+
+## Accuracy rules for these shapes (never relaxed)
+- AREA carries the value, never the radius or the height of a curved shape. Circle radius = k * sqrt(value). A wedge with a fixed
+  angle: outer radius = sqrt(r0^2 + k * value) (r0 = inner hole, 0 if none). A wedge with a fixed radius: angle = share * sweep.
+- Print the arithmetic check in the run log (each drawn area / value must give the same k, within 1%).
+- Shares must add to 100 (+-0.6) or the picture names the remainder ("Other").
+- Pictograms: one symbol = one stated amount, whole symbols plus at most one part-symbol per row, the key printed on the picture.
+- Time charts: real yearly/quarterly points, never smoothed or estimated; zero baseline for filled areas and columns.
+- If the honest picture is dull or misleading in this chart, the story does not fit: choose another story, not another scale.
+
+## The ten series
+
+### 1. halffan - Half fan (ref: 48% / 36% / 16% half ring)
+One total split into 2-5 parts, drawn as a half ring; each part's ANGLE is its share of 180 degrees. Big percentage labels on thin
+leader lines. Fits when: 2-5 parts adding to 100, one part clearly the story. Not when: more than 5 parts (use donut), change over time.
+Starters: who holds UK government debt; how a UK pay rise is split by tax; US federal revenue by source; who owns US shares;
+where a streaming pound goes; UK electricity by fossil / renewable / nuclear; household spending needs vs wants vs saving.
+
+### 2. wedges - Layered wedges (ref: Denmark / Sweden / Norway, two rings each)
+3-5 rivals, each a wedge of equal angle, with TWO numbers each: an inner wedge (then, or part) and an outer wedge (now, or whole),
+both area-true from the centre. Fits when: the same two measures for 3-5 comparable players and the gap between the two is the
+story. Not when: one number each (use sizedpie), more than 5 players.
+Starters: G7 debt 2000 vs 2025; house prices 2015 vs 2025 in five cities; Big Tech revenue vs profit; minimum wage then vs now in
+five countries; defence spending 2014 vs 2025; supermarket market share then vs now.
+
+### 3. sizedpie - Sized pie (ref: "Origin of requests", wedges of different length)
+4-7 parts of one total, each wedge the same angle, its LENGTH area-true to the value, largest first clockwise, labels inside big
+wedges and beside small ones. Fits when: parts differ a lot in size (the biggest at least 5x the smallest). Not when: parts are similar.
+Starters: where UK tax comes from; biggest holders of US Treasuries; world's reserve currencies; where Apple's revenue comes from;
+UK government spending by department; global arms exporters.
+
+### 4. scorewheel - Score wheel (ref: football player polar chart)
+ONE subject rated on 5-8 measures, each a wedge whose length is its percentile or score against a named peer group (0-100, rings
+at 25/50/75/100, value printed on each wedge). Fits when: every measure can be put on the same 0-100 scale from one source or
+ranking, and higher = better is stated (flip and say so where lower is better). Not when: measures cannot share a scale.
+Starters: the UK economy against the G7 (growth, inflation, jobs, debt, productivity, investment); a company against its sector
+(margin, growth, debt, cash, valuation); a city against others (pay, rent, commute, jobs); a currency's year.
+
+### 5. crossing - Crossing waves (ref: film vs digital camera sales)
+Two (at most three) overlapping filled lines over time where one thing overtakes or replaces another; the crossing point is marked
+and dated, one short annotation. Fits when: yearly data for both, same unit, a real crossover. Not when: no crossover, shares of one
+total (use longview).
+Starters: cash vs card payments UK; streaming vs CD/vinyl revenue; coal vs wind+solar generation UK; China vs US car exports;
+landlines vs mobiles; online vs high-street share of retail; petrol vs electric car sales in Norway.
+
+### 6. donut - Donut with the total in the middle (ref: 850 tCO2e donut)
+One total with 5-10 parts as a ring, the total (number + unit) in the centre, parts ordered largest first, every part labelled
+outside with percent + name (group anything under 1.5% into "Other"). Fits when: many parts of one named total. Not when: fewer
+than 5 parts (use halffan), parts that overlap.
+Starters: where a GBP 100 supermarket shop goes; what makes up a UK energy bill; a pint's price; a Premier League club's costs;
+the UK inflation basket; what a US household spends in a year; where a concert ticket's price goes.
+
+### 7. figures - Rows of figures (ref: Isotype "World Imperia")
+Counts of people (or homes, cars, jobs) as rows of identical simple figures, one figure = one stated amount, the story group in
+colour inside a neutral row; 2-4 rows compare years or places. Fits when: the subject is people or countable things and the share
+of a group is the story. Not when: money amounts, more than about 120 figures in total.
+Starters: UK workers by sector 1950 vs today; who pays higher-rate tax then vs now; renters vs owners by generation; public vs
+private sector workers; share of world population by continent 1950 / 2000 / 2050; millionaires per 1,000 adults by country.
+
+### 8. bubbles - Joined bubbles (ref: "Size matters", most expensive Olympics)
+5-10 amounts as circles, AREA-true, one colour, packed so they touch (soft bridges allowed between neighbours), name + value inside
+or beside each. Fits when: the same kind of amount for 5-10 named things with a huge range (largest at least 20x smallest). Not
+when: values are close (bars read better), more than 10 items.
+Starters: biggest bank bailouts; most expensive infrastructure projects; biggest company fines; richest people vs a country's GDP;
+biggest IPOs; cost of recent wars or disasters; biggest lottery or sports contracts.
+
+### 9. spread - Highlighted spread (ref: months above the temperature baseline)
+A histogram: how many people / years / companies fall in each band, grey columns with ONE part in colour (the top 1%, the last
+decade, the UK) and one or two short annotations. Fits when: a published distribution with 15+ bands and a story about where a
+group sits. Not when: only an average is published.
+Starters: UK salaries and where the top 1% starts; US household incomes; house prices by English local authority with London in
+colour; yearly stock-market returns since 1926 with the last decade in colour; inflation by month since 1990; company sizes by staff.
+
+### 10. stackcols - Stacked columns (refs: Economist "populists", "Web traffic")
+A total and its mix as stacked columns, one per year or per category (6-40 columns), 2-5 layers, the story layer at the bottom in
+the strongest colour, zero baseline. Fits when: both the total AND the mix matter. Not when: only shares matter over 60+ years
+(use longview), or only the total matters.
+Starters: UK tax take by type since 2000; a company's revenue by segment per year; UK energy by source per year; government debt
+by holder; jobs by sector per decade; car sales by fuel type per year; streaming subscribers by service.
+
+## Style variants added to existing series (the four references that matched a series we already have)
+Recorded in looks.json series.<id>.style_variants. A variant may be used as one of the A-F options or drafts; it becomes the series'
+main style only when the user saves it.
+- mapfill: DOT MAP - the country's outline filled with a grid of equal dots, coloured in horizontal bands by share (dots counted so
+  each band has its share of all dots, within 1 dot), legend entries placed beside their band.
+- longview (now also covers the old worldshares and onevsrest stories): HIGHLIGHTED STACK - stacked area with the story layer(s) in
+  colour, everything else one grey layer, a dashed "half of the total" line, direct labels with value + share at the right edge.
+  HIGHLIGHTED LINES - one coloured line among grey lines, end labels with name + value, one dated annotation.
+- wave / hundred / how_company / how_business (flows): TINTED FLOW - tinted paper page, source column left and target column right,
+  ribbons that blend from the source colour to the target colour, value before the name on the left and after it on the right.
