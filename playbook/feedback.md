@@ -1038,3 +1038,15 @@ Replaces the "four different ideas" part of 12:30. The four J-M drafts:
 - Families built today: DM Sans (how_finance), Fraunces (bycountry), Bitter (country_vs_country). Reference: videos/how_finance-triple-lock-april-2027-2026-12-06-v5-fb.png.
 - QA: a sans or wider font can run longer than the serif: check every label, big number and the note lines for clipping at the right edge and shrink with fit() when needed (the triple lock card's £250.70 had to be fitted).
 - Not wired: the animated HTML series (their fonts live in the HTML templates); record the choice as before.
+## 6 Dec 2026 (13:10) - TIKTOK FLOW VIDEOS: COIN FLIP BETWEEN THE SMOOTH BUILD AND THE PLAIN FLOW LOOP (user, after the Nvidia League One card: the old build "was just glitchy and not smooth")
+Replaces the "build" half of the 6 Dec 02:31 entry (rule 1). Background choice (white-to-cream or paper) and everything else there stands.
+- tt_flow.py still flips a coin per post: ANIMATION = "flow" (the plain streak loop on the whole chart) or "build". It never picks the same one three times in a row for a series.
+- "build" is now scripts/tt_build.py (the user's spec): the WHOLE finished chart for 0.2 s (the thumbnail) -> the FIRST column already on screen with its
+  streaks moving -> each later stage (the ribbons that start at the same column) grows along its length one stage at a time with a smooth ease
+  (about 0.85 s each, 0.95 s apart) -> its node bars and labels fade in WHOLE as it lands (text is never wiped through, nothing from a later stage
+  shows early) -> the whole chart holds with the flow running. Cards whose ribbons all start in one column (wave): ribbons grow in one at a time,
+  top to bottom. Length = the music loop (6-10 s); it needs about 0.7 s + 0.95 s per stage + 2.5 s.
+- Reference: videos/how_company-nvidia-q3-fy27-2026-12-06-tt-v3.mp4 (approved direction). If tt_build.py fails, tt_flow.py falls back to the
+  fb_build sweep and says so: mention it in the final message.
+- QA for a build video: look at frames at 0.1 s, 0.4 s, mid-build and the last second. Nothing may be half-wiped, no label may appear before its
+  section, and the first column must be moving from 0.2 s.

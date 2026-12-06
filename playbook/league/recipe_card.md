@@ -73,4 +73,4 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 4h. (user 6 Dec 2026 00:32, feedback.md "TIKTOK = MOTION ONLY, 6-10 SECONDS"): Facebook and Instagram = pictures; TikTok only when the video moves, 6-10 s
    (long animated series keep their length); send the user only the TikTok video, never YouTube. Wins over 4e and the 10 s minimum.
 4i. (user 6 Dec 2026 02:31, feedback.md "TIKTOK FLOW VIDEOS PICK ANIMATION + BACKGROUND AT RANDOM"): flow cards' TikTok video from tt_flow.py
-   (random flow/build animation, white-to-cream or paper background); NO A-C options sheet; NINE style experiments R-Z. Wins over 4d/4g.
+   (coin flip: plain flow loop or the smooth build of tt_build.py - cover, first column moving, then stage by stage; white-to-cream or paper background; feedback.md 6 Dec 13:10); NO A-C options sheet; NINE style experiments R-Z. Wins over 4d/4g.

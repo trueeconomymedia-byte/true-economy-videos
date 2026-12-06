@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """TikTok video for FLOW cards (user, 6 Dec 2026): each post picks at random
   ANIMATION  flow  = the plain card animation (streaks moving along the flows, as before)
-             build = each flow section grows in one at a time after a 0.2 s flash of the finished card (the thumbnail), fb_build.py "sweep"
+             build = tt_build.py (user approved 6 Dec 2026): 0.2 s of the finished card (the thumbnail), then the first column already flowing, then each
+                    stage grows in one at a time with a smooth ease, its labels fading in whole; then the whole chart holds. Falls back to fb_build "sweep".
   BACKGROUND any flat shade from white to cream (a random point between the two, not just the ends), or the textured card paper (1 in 3)
 and keeps TikTok's 6-10 s and the right-hand button column clear (the chart part ends at card x 840, like TT_RIGHT).
 
   python3 tt_flow.py CARD.svg OUT.mp4 --series <id> [--log playbook/league/tt_flow_log.jsonl] [--anim flow|build] [--bg paper|0.0-1.0] [--seed N]
-  env AUDIO=<loop.wav> (music), LOOP_LEN=<6-10> for the flow animation (build always makes 10.0 s).
+  env AUDIO=<loop.wav> (music), LOOP_LEN=<6-10> for both animations (build needs about 0.7 s + 0.95 s per stage + 2.5 s).
 Prints: ok tt <seconds>s anim=<flow|build> bg=<paper|#hex>. Never three of the same animation in a row for a series (from the log)."""
 import os, sys, re, json, random, datetime, subprocess, shutil
 import numpy as np
@@ -48,6 +49,11 @@ else:
         if an.get("vflow"): an["vflow"] = [[fy(q[0]), fx(q[1]), fx(q[2]), fy(q[3]), fx(q[4]), fx(q[5])] + list(q[6:]) for q in an["vflow"]]
         if not an["flow"]: an.pop("flow")
     open(f"{tmp}/tt.svg", "w").write(svg); json.dump(an, open(f"{tmp}/tt.anim.json", "w"))
+    r = subprocess.run([sys.executable, os.path.join(HERE, "tt_build.py"), f"{tmp}/tt.svg", OUT], env=env, capture_output=True, text=True)
+    print((r.stdout + r.stderr).strip()[-300:])
+    if r.returncode == 0: built = True
+    else: built = False; print("tt_build failed, falling back to the fb_build sweep")
+if anim == "build" and not built:
     e2 = dict(env, LOOP_LEN="8.8"); r = vcf(f"{tmp}/tt.svg", f"{tmp}/src.mp4", e2)
     if r.returncode: print("source render failed:", (r.stdout + r.stderr)[-300:]); sys.exit(1)
     fe = dict(env, FB_MINHOLD="3.5")
