@@ -121,6 +121,9 @@ def main():
     if EQ:
         mx, my = (OW - pw) // 2, (OH - ph) // 2
         print(f"border {round(M)} px " + ("equal on all four sides" if abs(mx - my) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
+    if os.environ.get("FB_PAPER") == "1":                     # paper background option for Facebook/Instagram stills (user 6 Dec 2026)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from paperize import paperize
+        paperize(Image.open(out), bg).save(out, **_fmt(out)); print("paper background")
     print(f"STILL ok {OW}x{OH} {out}")
 if __name__ == "__main__":
     _fh = os.environ.get("FEED_H", "")

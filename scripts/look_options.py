@@ -279,7 +279,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "_colours": d_.get("colours"), **extra_}
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
         return "the chart does not fit at that size and place"
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
     lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
@@ -298,7 +298,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     def take(o, i):
         sc = scheme_of(o, i)
         if sc is None: return "colours: unknown, locked or red family"
-        o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = (o["_bg"][0] if not o["_bg"][0].startswith("[") else "custom " + o["_bg"][0]) + (", paper texture" if o["_bg"][1] else ""); o["sig"] = sig(o)
+        o["_scheme"] = sc; o["colours"] = sname(sc); o["background"] = (o["_bg"][0] if not o["_bg"][0].startswith("[") else "custom " + o["_bg"][0]) + (", paper texture" if o["_bg"][1] else (", paper" if o.get("paper") and FBSHEET else "")); o["sig"] = sig(o)
         if o["sig"] in recent: return "this exact look was used in a recent post"
         if lay(o["sig"]) in owned: return f"this layout is the signature look the user chose for the series {owned[lay(o['sig'])]}: not offered to other series"
         if any(p_["sig"] == o["sig"] for p_ in picked): return "same as another option on this sheet"
@@ -370,6 +370,8 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for Bt in [Bd] + [b_ for b_ in (100, 80, 60, 40, 20) if b_ != Bd]:
                 tile, inf_ = _eqfit(card, rgb, PW, PH, Bt)
                 if inf_["ok"]: break
+            if o.get("texture") or o.get("paper"):                                 # paper background option for stills (user 6 Dec 2026 17:24)
+                from paperize import paperize as _pap; tile = _pap(tile, rgb, f"{pre}{letter}"); meta[letter]["paper"] = True
             tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = inf_["border"]; meta[letter]["post size"] = f"{PW}x{PH}"
             if not inf_["ok"]: meta[letter]["note"] = inf_["note"]; print(f"look {letter} '{o['name']}': {inf_['note']}")
         if letter != "P": tiles.append(tile)
@@ -384,7 +386,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         d.text((x + 62, y + TH + 12), (m["name"] + (f"  ·  {m['post size']}" if m.get("post size") else ""))[:44], font=ui(24), fill=(17, 17, 17))
         d.text((x + 62, y + TH + 44), (f"font {m['font']} · " if m.get("font") else "") + f"colours: {m['colours']}"[:58], font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 68), f"{m['title']} title · logo {m['logo']}"[:60], font=ui(17), fill=(85, 85, 85))
-        d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}".replace(", paper texture", "" if FBSHEET else ", paper texture")[:60], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}"[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
     print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
 def draw_sheet(tiles, metas, path):

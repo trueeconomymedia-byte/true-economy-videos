@@ -1096,3 +1096,13 @@ chart size/place, chart rebuild). Pick each combination because it suits THIS ch
   look_options reads the card's own height). Then make the look from that build. If equal_border still reports "NOT equal", do not send that
   option: rebuild or choose another size. Check small labels stay readable in square builds (crowded rows: choose 4:5 instead).
 - Instagram for a non-4:5 option: ig_fit refits with equal borders; if the gaps open up a lot, use the 4:5 build of the same look instead.
+
+## 6 Dec 2026 (17:24) - PAPER BACKGROUND IS AN OPTION FOR FACEBOOK / INSTAGRAM STILLS (user: "add paper background as a background option for Facebook and Instagram stills")
+Updates the 1 Dec / 4 Dec "stills stay flat solid" rule: stills MAY now use the textured card paper (printed-ink look), as one background
+option among white-to-cream shades. Choose it for some posts, not every post (roughly one in three for the posted look P, and on some A-F options).
+- Main picture: `FB_PAPER=1` in front of fb_build.py --style still / fb_dice.py still / feed_image.py prints the finished flat picture onto
+  the paper (scripts/paperize.py: background becomes the paper exactly, ink takes its light and shade). Borders and layout unchanged.
+- Look options: spec key "paper": true (or "texture": true) makes that option's Facebook tile a paper picture; the sheet line says "paper".
+- Instagram: the same picture (copied at 4:5). If an option needs refitting for Instagram, refit the FLAT version with ig_fit.py first, then
+  `python3 /tmp/tev/scripts/paperize.py IG_flat.png IG.png`.
+- Note it in the final message: "Facebook/Instagram: picture on paper".
