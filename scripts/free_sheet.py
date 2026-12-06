@@ -9,14 +9,15 @@ import sys, json, datetime
 from PIL import Image, ImageDraw, ImageFont
 a = sys.argv[1:]
 def opt(k, d=None): return a[a.index(k) + 1] if k in a else d
-LOG, SERIES = opt("--log"), opt("--series")
-for k in ("--log", "--series"):
+LOG, SERIES, LETTERS, HEAD = opt("--log"), opt("--series"), opt("--letters"), opt("--heading")
+for k in ("--log", "--series", "--letters", "--heading"):
     if k in a: i = a.index(k); del a[i:i + 2]
-out = a[0]; items = list(zip(a[1::2], a[2::2]))[:9]; LET = "RSTUVWXYZ"[9 - len(items):] if len(items) <= 6 else "RSTUVWXYZ"   # 6 Dec 02:31: up to NINE, R-Z (R-T = still-for-Facebook research, U-Z = chart-type styles)
+out = a[0]; items = list(zip(a[1::2], a[2::2]))[:9]; LET0 = LETTERS; LET = "RSTUVWXYZ"[9 - len(items):] if len(items) <= 6 else "RSTUVWXYZ"   # 6 Dec 02:31: up to NINE, R-Z (R-T = still-for-Facebook research, U-Z = chart-type styles)
+if LET0: LET = LET0                                                    # e.g. --letters JKLM for the four Instagram-inspired drafts (6 Dec 12:30)
 TW, TH = 600, 1067; ui = lambda s: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s)
 cols = min(3, len(items)); rows = (len(items) + 2) // 3
 sheet = Image.new("RGB", (cols * (TW + 30) + 30, 64 + rows * (TH + 140)), (34, 34, 34)); d = ImageDraw.Draw(sheet)
-d.text((30, 18), f"NO-RULES STYLE EXPERIMENTS  -  reply {LET[0]}-{LET[len(items) - 1]} to post one instead", font=ui(26), fill=(240, 195, 58))
+d.text((30, 18), (HEAD or "NO-RULES STYLE EXPERIMENTS") + f"  -  reply {LET[0]}-{LET[len(items) - 1]} to post one instead", font=ui(26), fill=(240, 195, 58))
 for i, ((path, note), L) in enumerate(zip(items, LET)):
     x = 30 + (i % 3) * (TW + 30); y = 64 + (i // 3) * (TH + 140)
     im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"

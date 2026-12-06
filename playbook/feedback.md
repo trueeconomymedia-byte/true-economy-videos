@@ -985,3 +985,17 @@ Newest wins over 6 Dec 00:05 (A-C sheet, six experiments).
 - Every no-rules style experiment (R-Z) is drawn as a Facebook picture post: landscape 1.91:1 (1080x566) up to portrait 4:5 (1080x1350),
   shape chosen from the research. NEVER 1080x1920 / 9:16. Lay the design out for that canvas from the start (do not squash a 9:16 layout).
 - free_sheet.py refuses (exit 4) anything taller than 4:5 or wider than 1.91:1.
+
+## 6 Dec 2026 (12:30) - FOUR INSTAGRAM-INSPIRED DRAFTS, NO HOUSE RULES, EVERY RUN (user chose option 1: "four drafts built from Instagram-focused articles and roundups (indirect, but automatic)")
+With every post that has a card or chart, after the nine style experiments, make FOUR more drafts, letters J, K, L, M:
+- Inspiration ONLY from Instagram: a separate fresh search of Instagram-focused sources (roundups of top Instagram data-viz / infographic
+  accounts and examples, e.g. DesignRush "Instagram infographic examples", Print "data visualization artists to follow on Instagram",
+  Social Media Examiner / Venngage Instagram infographic guides, influencer stats pages showing an account's average likes). Instagram itself
+  cannot be opened from the runs; say "Instagram, via roundups" and name the accounts/examples each idea comes from.
+- IGNORE the house rules: own colours, own fonts (scripts/assets/fonts has Anton, Caveat, Space Grotesk plus the others), own layout,
+  backgrounds, logo treatment. Still fixed: the exact verified numbers, honest scales (areas by sqrt, bars from zero), a source line,
+  "TRUE ECONOMY" somewhere, Facebook shape 1.91:1 to 4:5 chosen to suit the idea, nothing copied.
+- Four DIFFERENT ideas (e.g. big-number statistic, pictogram, proportional circles, hand-drawn process, carousel-style single slide,
+  annotated photo-style card), none from this series' last 30 entries in style_log.jsonl.
+- Sheet: `free_sheet.py OUT.png J.png "idea (Instagram source)" ... M.png "idea" --letters JKLM --heading "INSTAGRAM-INSPIRED, NO HOUSE RULES" --log .../style_log.jsonl --series <id>`
+  Message: "Four Instagram-inspired drafts: reply J-M before <slot> to post one instead." A reply works like R-Z.
