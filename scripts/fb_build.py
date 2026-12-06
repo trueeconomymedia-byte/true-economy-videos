@@ -30,7 +30,7 @@ for p_ in (SVG.replace(".svg", ".anim.json"), SVG.replace(".svg", ".ribbons.json
     if os.path.exists(p_):
         d_ = json.load(open(p_)); anim.update(d_ if isinstance(d_, dict) else ({"flow": d_} if "flow" not in anim else {}))
 secs = [("h", f) for f in anim.get("flow", [])] + [("v", f) for f in anim.get("vflow", [])]
-if not secs: print("no flow sections on this card"); sys.exit(6)
+if not secs and opt("--style") != "still": print("no flow sections on this card"); sys.exit(6)   # a still picture works for any card (Facebook pictures only, 6 Dec)
 if opt("--order"): secs = [secs[int(i)] for i in opt("--order").split(",")]
 else: secs.sort(key=lambda s_: (round(s_[1][0] / 40), min(s_[1][1], s_[1][2])))          # by stage (start position), then top to bottom / left to right
 # BUILD STYLES (user 5 Dec 2026: "each time should be animated slightly differently, just not zoomed in"). No style moves the camera.
