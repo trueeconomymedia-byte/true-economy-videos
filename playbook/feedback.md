@@ -1004,3 +1004,15 @@ With every post that has a card or chart, after the nine style experiments, make
 - All four J-M drafts are exactly 1080x1350 (4:5), every time. (Shape still varies only in the R-Z style experiments.)
 - User also said the 12:30 test drafts (big number, coins, circles, hand-drawn) did not look good as data visualisation next to the default
   post: a draft must carry at least the information of the default post, not a simplified fact card. Rework of J-M pending the user's answer.
+
+## 6 Dec 2026 (12:40) - J-M ARE REMIXES OF THE DEFAULT POST (user approved: "sounds good, let's give it a try"; tested on Nvidia Q3 FY2027)
+Replaces the "four different ideas" part of 12:30. The four J-M drafts:
+1. START FROM THE FINISHED DEFAULT POST: same chart job and AT LEAST the same information (every segment, cost, subtotal, cents per $1,
+   growth). Never a simplified fact card.
+2. SEARCH how the SAME KIND OF DATA is shown elsewhere (e.g. income statements: earnings Sankeys from finance accounts, SankeyMATIC's quarterly
+   company diagrams, income-statement waterfalls, stacked-columns-from-zero; for rankings, other ranking charts; and so on), Instagram-focused
+   sources first. Name the inspiration under each draft.
+3. FOUR REMIXES, each a different visual approach to that information, e.g. dark-mode Sankey with the cost/profit colour code, top-to-bottom flow
+   with one bold colour, line-by-line waterfall with subtotals, stacked columns from zero. House colours, fonts and layout NOT required.
+4. ALWAYS 1080x1350. Exact numbers, honest scales, source line, TRUE ECONOMY. Check every label for overlaps before sending.
+5. Sheet: free_sheet.py ... --letters JKLM --heading "REMIXES OF TODAY'S POST, NO HOUSE RULES".
