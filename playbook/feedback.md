@@ -980,3 +980,8 @@ Newest wins over 6 Dec 00:05 (A-C sheet, six experiments).
 - Every post, every platform (posted look P, Facebook / Instagram picture via fblogo, TikTok video, style experiments R-Z): the True Economy logo
   sits bottom right or top right only. No bottom left, top left, top centre or outside-the-card spots. look_options.py refuses other spots;
   fblogo picks only those two corners (size 80-150%, or left out about one post in four, as before).
+
+## 6 Dec 2026 (12:25) - STYLE EXPERIMENTS ARE FACEBOOK POSTS, NEVER 9:16 SHORTS (user: "the no rules ones end up rendering like the length of a short, it should be rendering possible Facebook posts not Shorts stills")
+- Every no-rules style experiment (R-Z) is drawn as a Facebook picture post: landscape 1.91:1 (1080x566) up to portrait 4:5 (1080x1350),
+  shape chosen from the research. NEVER 1080x1920 / 9:16. Lay the design out for that canvas from the start (do not squash a 9:16 layout).
+- free_sheet.py refuses (exit 4) anything taller than 4:5 or wider than 1.91:1.

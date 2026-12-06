@@ -19,7 +19,10 @@ sheet = Image.new("RGB", (cols * (TW + 30) + 30, 64 + rows * (TH + 140)), (34, 3
 d.text((30, 18), f"NO-RULES STYLE EXPERIMENTS  -  reply {LET[0]}-{LET[len(items) - 1]} to post one instead", font=ui(26), fill=(240, 195, 58))
 for i, ((path, note), L) in enumerate(zip(items, LET)):
     x = 30 + (i % 3) * (TW + 30); y = 64 + (i // 3) * (TH + 140)
-    im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"; im.thumbnail((TW, TH), Image.LANCZOS)
+    im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"
+    if im.height / im.width > 1.26 or im.width / im.height > 1.92:            # user 6 Dec 2026 12:25: Facebook post shapes only, never a 9:16 Short
+        print(f"REFUSED {path}: {size} is not a Facebook post shape (1.91:1 landscape to 4:5 portrait)"); sys.exit(4)
+    im.thumbnail((TW, TH), Image.LANCZOS)
     d.rectangle((x, y, x + TW, y + TH), fill=(48, 48, 48)); sheet.paste(im, (x + (TW - im.width) // 2, y + (TH - im.height) // 2))
     d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(240, 195, 58)); d.text((x + 25, y + TH + 37), L, font=ui(28), fill=(17, 17, 17), anchor="mm")
     words = (note + f"  [{size}]").split(); line = ""; ly = y + TH + 14
