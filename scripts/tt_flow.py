@@ -19,7 +19,7 @@ WHITE, CREAM = np.array((255, 255, 255)), np.array((251, 249, 240))
 rng = random.Random(opt("--seed")) if opt("--seed") else random.SystemRandom()
 past = [json.loads(l) for l in open(LOG)] if LOG and os.path.exists(LOG) else []
 mine = [p["anim"] for p in past if p.get("series") == SERIES][-2:]
-anim = opt("--anim") or rng.choice([x for x in ("flow", "build") if not (len(mine) == 2 and mine[0] == mine[1] == x)])
+anim = opt("--anim") or "flow"          # user 6 Dec 2026 20:43: the plain flow loop is the default (proven to work); build only with --anim build
 bgo = opt("--bg") or ("paper" if rng.random() < 1 / 3 else f"{rng.random():.3f}")
 env = dict(os.environ, OUT_H="1920")
 if bgo == "paper": env["TE_SOLID"] = "0"; env.pop("TE_BG_RGB", None); bgname = "paper"

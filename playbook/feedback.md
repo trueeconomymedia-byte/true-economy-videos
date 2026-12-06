@@ -1106,3 +1106,8 @@ option among white-to-cream shades. Choose it for some posts, not every post (ro
 - Instagram: the same picture (copied at 4:5). If an option needs refitting for Instagram, refit the FLAT version with ig_fit.py first, then
   `python3 /tmp/tev/scripts/paperize.py IG_flat.png IG.png`.
 - Note it in the final message: "Facebook/Instagram: picture on paper".
+
+## 6 Dec 2026 (20:43) - TIKTOK FLOW VIDEOS: THE PLAIN FLOW LOOP IS THE DEFAULT (user: "let's just keep the flow loop as the default as it's already proven to work")
+Replaces the coin flip in 02:31 rule 1 and 13:10. tt_flow.py now always makes ANIMATION = "flow" (the plain streak loop on the whole chart).
+The build-in (tt_build.py) is kept but used only when the user asks for it (`--anim build`). The background still varies per post
+(any shade from white to cream, or the textured paper about 1 in 3). Length 6-10 s from the music loop.
