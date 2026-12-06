@@ -53,16 +53,16 @@
    "since": "2026-12-04"
   },
   "how_company": {
-   "league": "league_one",
-   "since": "2026-12-04"
+   "league": "championship",
+   "since": "2026-12-06"
   },
   "us_vs_uk": {
-   "league": "league_one",
-   "since": "2026-12-04"
+   "league": "premier",
+   "since": "2026-12-06"
   },
   "price_of": {
-   "league": "league_one",
-   "since": "2026-12-04"
+   "league": "championship",
+   "since": "2026-12-06"
   },
   "worldshares": {
    "league": "league_one",
@@ -81,8 +81,8 @@
    "since": "2026-12-04"
   },
   "trend": {
-   "league": "league_one",
-   "since": "2026-12-04"
+   "league": "premier",
+   "since": "2026-12-06"
   },
   "mapfill": {
    "league": "championship",
@@ -96,6 +96,34 @@
    "boundary": "championship",
    "up": null,
    "down": "onevsrest"
+  },
+  {
+   "date": "2026-12-06",
+   "boundary": "premier",
+   "up": "trend",
+   "down": null,
+   "seat": true
+  },
+  {
+   "date": "2026-12-06",
+   "boundary": "premier",
+   "up": "us_vs_uk",
+   "down": null,
+   "seat": true
+  },
+  {
+   "date": "2026-12-06",
+   "boundary": "championship",
+   "up": "how_company",
+   "down": null,
+   "seat": true
+  },
+  {
+   "date": "2026-12-06",
+   "boundary": "championship",
+   "up": "price_of",
+   "down": null,
+   "seat": true
   }
  ],
  "updated": "2026-12-06",
@@ -104,81 +132,81 @@
    "name": "How (company) makes money?",
    "kind": "card",
    "posts": 5,
-   "typical": 0.1,
-   "best": 9.3,
-   "rating": 0.96,
+   "typical": 0.34,
+   "best": 6.8,
+   "rating": 1.52,
    "last": "2026-11-17"
   },
   "country_vs_country": {
    "name": "Country vs country",
    "kind": "card",
    "posts": 4,
-   "typical": 1.02,
-   "best": 1.7,
-   "rating": 1.31,
+   "typical": 1.54,
+   "best": 1.3,
+   "rating": 1.41,
    "last": "2026-12-05"
   },
   "wave": {
    "name": "Wave visual: 8-10 countries compared",
    "kind": "card",
    "posts": 5,
-   "typical": 34.15,
+   "typical": 44.5,
    "best": 100,
-   "rating": 58.44,
+   "rating": 66.71,
    "last": "2026-11-29"
   },
   "who_owns": {
    "name": "Who owns...?",
    "kind": "card",
    "posts": 3,
-   "typical": 0.57,
-   "best": 0.8,
-   "rating": 0.66,
+   "typical": 0.77,
+   "best": 0.7,
+   "rating": 0.76,
    "last": "2026-12-04"
   },
   "how_business": {
    "name": "How (business) makes money?",
    "kind": "card",
    "posts": 2,
-   "typical": 13.82,
-   "best": 24.7,
-   "rating": 6.99,
+   "typical": 2.99,
+   "best": 16.6,
+   "rating": 3.67,
    "last": "2026-12-05"
   },
   "how_finance": {
    "name": "How (finance) works",
    "kind": "card",
    "posts": 2,
-   "typical": 2.17,
-   "best": 3.7,
-   "rating": 2.0,
+   "typical": 3.67,
+   "best": 3.4,
+   "rating": 2.31,
    "last": "2026-12-01"
   },
   "price_of": {
    "name": "Price of... comparisons",
    "kind": "card",
    "posts": 2,
-   "typical": 1.29,
+   "typical": 1.82,
    "best": 1.8,
-   "rating": 1.33,
+   "rating": 1.47,
    "last": "2026-12-04"
   },
   "inflation_pocket": {
    "name": "What \u00a3100 / $100 bought then vs now",
    "kind": "card",
    "posts": 2,
-   "typical": 0.92,
-   "best": 1.7,
-   "rating": 1.15,
+   "typical": 1.67,
+   "best": 1.5,
+   "rating": 1.36,
    "last": "2026-11-30"
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
    "kind": "card",
    "posts": 3,
-   "typical": 0.2,
-   "best": 7.4,
-   "rating": 1.22,
+   "typical": 7.36,
+   "best": 6.9,
+   "rating": 7.12,
    "last": "2026-12-02"
   },
   "where_tax_goes": {
@@ -186,8 +214,8 @@
    "kind": "card",
    "posts": 1,
    "typical": 92.08,
-   "best": 92.1,
-   "rating": 4.52,
+   "best": 78.1,
+   "rating": 4.39,
    "last": "2026-11-26"
   },
   "wealth_gap": {
@@ -195,26 +223,26 @@
    "kind": "card",
    "posts": 3,
    "typical": 0.83,
-   "best": 5.4,
-   "rating": 2.12,
+   "best": 4.7,
+   "rating": 1.97,
    "last": "2026-12-04"
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "kind": "card",
    "posts": 2,
-   "typical": 6.43,
-   "best": 12.7,
-   "rating": 4.34,
+   "typical": 12.73,
+   "best": 11.2,
+   "rating": 5.22,
    "last": "2026-11-28"
   },
   "trend": {
    "name": "Trending now (economic)",
    "kind": "card",
    "posts": 3,
-   "typical": 0.15,
-   "best": 29.3,
-   "rating": 2.09,
+   "typical": 29.31,
+   "best": 27.9,
+   "rating": 28.6,
    "last": "2026-12-03"
   },
   "funnel": {
@@ -222,35 +250,35 @@
    "kind": "animated",
    "posts": 5,
    "typical": 3.77,
-   "best": 81.6,
-   "rating": 17.54,
+   "best": 63.7,
+   "rating": 15.5,
    "last": "2026-11-29"
   },
   "thennow": {
    "name": "Then vs now (the line rides through time)",
    "kind": "animated",
    "posts": 4,
-   "typical": 0.54,
-   "best": 0.6,
-   "rating": 0.58,
+   "typical": 0.49,
+   "best": 0.5,
+   "rating": 0.48,
    "last": "2026-11-28"
   },
   "h2h": {
    "name": "Head to head (two rivals, rounds and a scoreboard)",
    "kind": "animated",
    "posts": 4,
-   "typical": 0.43,
-   "best": 1.0,
-   "rating": 0.64,
+   "typical": 0.48,
+   "best": 0.8,
+   "rating": 0.62,
    "last": "2026-11-25"
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "kind": "animated",
    "posts": 2,
-   "typical": 93.81,
+   "typical": 131.27,
    "best": 100,
-   "rating": 21.09,
+   "rating": 23.59,
    "last": "2026-11-26"
   },
   "onevsrest": {
@@ -258,8 +286,8 @@
    "kind": "still",
    "posts": 1,
    "typical": 4.83,
-   "best": 4.8,
-   "rating": 1.69,
+   "best": 4.4,
+   "rating": 1.67,
    "last": "2026-12-01"
   },
   "bycountry": {
@@ -267,8 +295,8 @@
    "kind": "still",
    "posts": 1,
    "typical": 92.53,
-   "best": 92.5,
-   "rating": 4.52,
+   "best": 83.8,
+   "rating": 4.45,
    "last": "2026-12-05"
   },
   "worldshares": {
@@ -276,8 +304,8 @@
    "kind": "still",
    "posts": 1,
    "typical": 1.16,
-   "best": 1.2,
-   "rating": 1.05,
+   "best": 1.1,
+   "rating": 1.04,
    "last": "2026-12-03"
   },
   "longview": {
@@ -285,8 +313,8 @@
    "kind": "still",
    "posts": 1,
    "typical": 11.39,
-   "best": 11.4,
-   "rating": 2.25,
+   "best": 10.7,
+   "rating": 2.23,
    "last": "2026-12-02"
   },
   "mapfill": {

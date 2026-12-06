@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """True Economy LEAGUE (user design, 4 Dec 2026): three daily slots, one pyramid.
-  premier 19:30 UK (5 series) > championship 17:00 UK (6 series) > league_one 12:30 UK (everything else). NEW series start in the
+  premier 19:30 UK (7 series) > championship 17:00 UK (8 series) > league_one 12:30 UK (everything else). NEW series start in the
   Championship (user 6 Dec 2026); the Championship's worst established series drops to make room. Paused series leave the table.
 usage: python3 league.py table [--init] [--dry]   refresh the table from playbook/brain data, apply promotion/relegation, write
                                                   playbook/league/league.json + table.md
        python3 league.py plan SLOT [--date D]     ordered candidate series for premier|championship|league_one today (JSON)
 RATING  each post = its primary metric / that platform's median over all league posts in the window, averaged (geometric) over
-        platforms. A series' rating = sqrt(typical x best): typical = median of its last 6 posts, best = its best post (capped 100x).
+        platforms. A series' rating = sqrt(typical x best): typical = RECENCY-WEIGHTED median of its last 8 posts (a post 14 days old
+        counts half), best = its best post fading with a 42-day half-life (capped 100x). (Recency added 6 Dec 2026.)
         Under 3 matured posts the rating is pulled towards 1.0 (unknown, not bad). 1.0 = an average post.
 MOVES   checked every day, at most one swap per boundary per 7 days: the best series of the lower league swaps with the worst of
         the upper league when it beats it by 15%+, both have 3+ matured posts, and neither moved in the last 7 days.
@@ -15,10 +16,12 @@ PLAN    never the same series two days running in a slot, never a series twice o
 import json, os, sys, math, statistics as st, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "playbook", "brain"); L = os.path.join(ROOT, "playbook", "league")
-SLOTS = {"premier": ("Premier League", "19:30", 5), "championship": ("Championship", "17:00", 6), "league_one": ("League One", "12:30", 99)}
+SLOTS = {"premier": ("Premier League", "19:30", 7), "championship": ("Championship", "17:00", 8), "league_one": ("League One", "12:30", 99)}   # opened up 6 Dec 2026 (was 5 / 6)
 ORDER = ["premier", "championship", "league_one"]
 PRIM = {"tiktok": "views", "instagram": "views", "facebook": "impressions"}
 WINDOW, MATURE, MINP, EDGE, COOL = 42, 2, 3, 1.15, 7
+HALF = 14            # recency (user 6 Dec 2026): a post HALF days old counts half as much as a new one in "typical"
+FILLP = 2            # an empty seat can be filled by a series with 2+ matured posts
 def jl(p): return [json.loads(x) for x in open(p) if x.strip()] if os.path.exists(p) else []
 def roster():
     r = {}
@@ -49,10 +52,17 @@ def ratings(now):
     for p in win: by.setdefault((p["series"], p["day"]), []).append(math.log(max(p["v"], 1) / med[p["platform"]]))
     T = {}
     for s in R:
-        idx = [math.exp(st.mean(v)) for (ss, d), v in sorted(by.items(), key=lambda x: x[0][1]) if ss == s]
+        pts = [(d, math.exp(st.mean(v))) for (ss, d), v in sorted(by.items(), key=lambda x: x[0][1]) if ss == s]
+        idx = [x for _, x in pts]
         last = max([p["day"] for p in P if p["series"] == s], default=None)
         if idx:
-            typ = st.median(idx[-6:]); best = min(max(idx), 100); raw = math.sqrt(typ * best)
+            ws = [(x, 0.5 ** ((now - d).days / HALF)) for d, x in pts[-8:]]           # recency-weighted median of the last 8 posts
+            ws.sort(); half = sum(w for _, w in ws) / 2; acc = 0; typ = ws[-1][0]
+            for x, w in ws:
+                acc += w
+                if acc >= half: typ = x; break
+            best = min(max(x * (0.5 ** ((now - d).days / (3 * HALF))) for d, x in pts), 100)   # best post fades slowly (42-day half-life)
+            raw = math.sqrt(typ * best)
             rt = raw ** min(1, len(idx) / MINP)
         else: typ = best = None; rt = 1.0
         T[s] = dict(R[s], posts=len(idx), typical=typ and round(typ, 2), best=best and round(best, 1), rating=round(rt, 2), last=last and last.isoformat())
@@ -68,8 +78,14 @@ def table(now, init=False, dry=False):
         S["series"].setdefault(s, {"league": "championship", "since": now.isoformat(), "new": True})   # new series start in the CHAMPIONSHIP (user 6 Dec 2026)
     S["series"] = {s: v for s, v in S["series"].items() if s in T}
     moved = []
+    for up in ("premier", "championship"):                                                   # empty seats first, top down, from ANY lower league
+        below = ORDER[ORDER.index(up) + 1:]
+        while sum(1 for v in S["series"].values() if v["league"] == up) < SLOTS[up][2]:
+            c = sorted([s for s, v in S["series"].items() if v["league"] in below and T[s]["posts"] >= FILLP], key=lambda s: -T[s]["rating"])
+            if not c: break
+            S["series"][c[0]] = {"league": up, "since": now.isoformat()}; moved.append({"date": now.isoformat(), "boundary": up, "up": c[0], "down": None, "seat": True})
     for up, lo in (("premier", "championship"), ("championship", "league_one")):
-        if any(m["boundary"] == up and (now - dt.date.fromisoformat(m["date"])).days < COOL for m in S["moves"]): continue
+        if any(m["boundary"] == up and not m.get("seat") and (now - dt.date.fromisoformat(m["date"])).days < COOL for m in S["moves"] + moved): continue
         ok = lambda s: T[s]["posts"] >= MINP and (now - dt.date.fromisoformat(S["series"][s]["since"])).days >= COOL
         U = [s for s in S["series"] if S["series"][s]["league"] == up]; D = [s for s in S["series"] if S["series"][s]["league"] == lo]
         while len(U) > SLOTS[up][2]:                                                       # too many (a new series joined): the worst established one drops
@@ -80,8 +96,10 @@ def table(now, init=False, dry=False):
         for s in U:
             if S["series"][s].get("new") and T[s]["posts"] >= MINP: S["series"][s].pop("new")
         if len(U) < SLOTS[up][2]:                                                           # empty seat: promote the best eligible
-            c = sorted([s for s in D if T[s]["posts"] >= MINP], key=lambda s: -T[s]["rating"])
-            if c: S["series"][c[0]] = {"league": up, "since": now.isoformat()}; moved.append({"date": now.isoformat(), "boundary": up, "up": c[0], "down": None})
+            for _ in range(SLOTS[up][2] - len(U)):                                     # fill every empty seat with the best eligible
+                c = sorted([s for s in D if T[s]["posts"] >= FILLP], key=lambda s: -T[s]["rating"])
+                if not c: break
+                S["series"][c[0]] = {"league": up, "since": now.isoformat()}; moved.append({"date": now.isoformat(), "boundary": up, "up": c[0], "down": None}); D.remove(c[0])
             continue
         U = sorted([s for s in U if ok(s)], key=lambda s: T[s]["rating"]); D = sorted([s for s in D if ok(s)], key=lambda s: -T[s]["rating"])
         if U and D and T[D[0]]["rating"] >= T[U[0]]["rating"] * EDGE:

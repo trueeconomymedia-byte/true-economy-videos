@@ -3,9 +3,9 @@
 Three slots, one pyramid. Every series (cards, still charts, animated Shorts) lives in ONE pool; its league decides its slot.
 | League | slot id | Posts at (UK) | Series |
 |---|---|---|---|
-| Premier League | premier | 19:30 | 5 best |
-| Championship | championship | 17:00 | next 6 |
-| League One | league_one | 12:30 | everything else + new series |
+| Premier League | premier | 19:30 | 7 best (opened up from 5 on 6 Dec 2026) |
+| Championship | championship | 17:00 | next 8 (from 6) + NEW series start here |
+| League One | league_one | 12:30 | everything else |
 The table (playbook/league/league.json, table.md) is refreshed every morning by the "League Table" task (scripts/league.py table):
 promotion/relegation is automatic (rules in the script docstring). Never edit league.json by hand. Markets Daily and Stock Market
 Today are BINNED (4 Dec 2026): never post them. The old per-schedule choosing (series.json rotation, daily_plan.py, anim_plan.py
