@@ -4,7 +4,7 @@ Until a series has an approved font, each scheduled run of that series sends a c
 Register: playbook/league/looks.json.   Fonts: scripts/assets/fonts/ (all open licence, static bold) + Lora + Liberation Serif.
 
   look_check.py status  <series>                         -> "font: approved <name>" or "font: PENDING" (+ checklist lines)
-  look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> when approved (export it for the build), else nothing
+  look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> (+ TE_TEXT_FONT_DIR=<dir>: ALL card text in the series font, user 6 Dec 2026) when approved; export BOTH for every build command
   look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> sheet of 6 options A-F the user has not been shown yet for
                                                             this series and no other series owns; records the offer in looks.json
   look_check.py approve <series> <letter | font name | keep>  -> sets the font (refused if another series owns it); "keep" = today's font
@@ -43,7 +43,10 @@ def main():
             print(f"CHECKLIST for {s}: [ ] Title font not chosen yet - send the font sheet and ask the user to reply with a letter (or 'more').")
         return 0
     if cmd == "env":
-        if e.get("font") and e["font"] in P: print(f"TE_TITLE_FONT={os.path.abspath(P[e['font']])}")
+        if e.get("font") and e["font"] in P:
+            print(f"TE_TITLE_FONT={os.path.abspath(P[e['font']])}")
+            fam = os.path.join(FD, "family", os.path.basename(P[e["font"]]).split("-")[0])     # whole-card text in the series font (user 6 Dec 2026)
+            if os.path.exists(os.path.join(fam, "Bold.ttf")): print(f"TE_TEXT_FONT_DIR={os.path.abspath(fam)}")
         return 0
     if cmd == "clear": e["font"] = None; save(d); print("cleared"); return 0
     if cmd == "approve":
@@ -54,7 +57,10 @@ def main():
         if not name or name not in P: print(f"unknown choice {pick!r}; last offer: {e.get('last_offer')}"); return 2
         o = owner(d, name)
         if o and o != s: print(f"{name} already belongs to series {o}; offer another"); return 3
-        e["font"] = name; e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {name}"); return 0
+        e["font"] = name; e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {name}")
+        import subprocess                                                     # build the whole text family for the series (user 6 Dec 2026)
+        subprocess.run([sys.executable, os.path.join(HERE, "font_family.py"), "build", os.path.basename(P[name]).split("-")[0]])
+        return 0
     if cmd == "fontsheet":
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]

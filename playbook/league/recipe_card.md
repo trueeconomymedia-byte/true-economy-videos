@@ -20,7 +20,7 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    point (Card.ribbon / Card.pulse). Save /mnt/user-data/outputs/<slug>.svg, render a PNG and LOOK at it (nothing clipped,
    overlapping or colliding; numbers match post.json); fix until clean. Also export <slug>.png, <slug>-4x.png, <slug>.pdf.
 4c. SERIES FONT (user 5 Dec 2026, feedback.md "EACH SERIES GETS ITS OWN TITLE FONT"): before step 4 run `python3 /tmp/tev/scripts/look_check.py env <series>` and
-   prefix every build command with the TE_TITLE_FONT it prints (nothing printed = build as before). After step 10, if
+   prefix every build command with EVERY env line it prints (TE_TITLE_FONT and TE_TEXT_FONT_DIR: the whole card in the series font, feedback.md 6 Dec 13:30; nothing printed = build as before). After step 10, if
    `look_check.py status <series>` says PENDING: make the font sheet, send it with the checklist message, commit looks.json.
 4d. LOOK (user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after the card SVG passes its check, design FOUR looks (P + A-C; 6 Dec) for this chart,
    run look_options.py make ... --spec --pick-first, apply P, and carry the printed env into every video command. Any failure -> normal look, say so.

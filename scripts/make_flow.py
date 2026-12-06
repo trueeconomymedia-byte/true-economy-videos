@@ -41,6 +41,10 @@ fonts["tt"] = F(_TF_ENV) if _TF_ENV and os.path.exists(_TF_ENV) else fonts["cb"]
 if os.environ.get("TE_TYPE", "textbook") != "inter":   # textbook type (user 29 Nov): Lora for every label; grey medium text in Lora italic
     _L = lambda n: F(os.path.join(_assets(), n))
     fonts.update({"b": _L("Lora-Bold.ttf"), "xb": _L("Lora-Bold.ttf"), "sb": _L("Lora-SemiBold.ttf"), "m": _L("Lora-MediumItalic.ttf")})
+_TXT_DIR = os.environ.get("TE_TEXT_FONT_DIR")   # series text font family (user 6 Dec 2026): every label in the series font; logo/title handled elsewhere
+if _TXT_DIR and os.path.exists(os.path.join(_TXT_DIR, "Bold.ttf")):
+    _G = lambda n: F(os.path.join(_TXT_DIR, n + ".ttf"))
+    fonts.update({"b": _G("Bold"), "xb": _G("Bold"), "sb": _G("SemiBold"), "m": _G("Italic")})
 def width(fk, t, size):
     f = fonts[fk]; return sum(f.adv(f.name(c)) for c in t) * size / f.upem
 out = []

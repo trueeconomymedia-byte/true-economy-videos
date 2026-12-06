@@ -1031,3 +1031,10 @@ Replaces the "four different ideas" part of 12:30. The four J-M drafts:
 3. NO ALL-CAPS HEADLINES anywhere (main posts and every draft): headlines and big titles in normal sentence or title case. Small labels and
    short acronyms (US, UK, AI, GDP, R&D) are fine. Before sending, run `python3 /tmp/tev/scripts/caps_check.py <every draft and post>.svg`
    (exit 3 = fix the wording).
+
+## 6 Dec 2026 (13:30) - A SERIES FONT MEANS ALL THE TEXT, NOT JUST THE TITLE (user, on the How (finance) works triple lock card after choosing DM Sans: "Nice in future when I pick a font for a series this is what I mean")
+- When the user picks a font for a series, EVERY piece of text on that series' cards is set in that font family: title, subtitle, step labels, values, big numbers, notes, footer takeaway and source. Only the True Economy logo artwork keeps its own lettering.
+- Built in: `look_check.py env <series>` now prints TWO lines, `TE_TITLE_FONT=...` and `TE_TEXT_FONT_DIR=...` (Bold / SemiBold / Medium / Italic made by scripts/font_family.py from the Google Fonts family). Put BOTH in front of EVERY build command of the post (card script / te_lib, still_chart.py, make_flow.py, make_flow_detail.py, make_post_flagbars.py). `look_check.py approve` builds the family automatically; if it prints "NO FAMILY" (single-weight display faces) only the title changes, say so.
+- Families built today: DM Sans (how_finance), Fraunces (bycountry), Bitter (country_vs_country). Reference: videos/how_finance-triple-lock-april-2027-2026-12-06-v5-fb.png.
+- QA: a sans or wider font can run longer than the serif: check every label, big number and the note lines for clipping at the right edge and shrink with fit() when needed (the triple lock card's £250.70 had to be fitted).
+- Not wired: the animated HTML series (their fonts live in the HTML templates); record the choice as before.

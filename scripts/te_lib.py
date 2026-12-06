@@ -96,6 +96,14 @@ if LOOK == "news":
 # TE_TITLE_FONT=<path to a static bold .ttf/.otf> swaps the TITLE face only (key "tt", used by Card.title); every label, number and the logo text keep their fonts.
 _TF_ENV = os.environ.get("TE_TITLE_FONT")
 fonts["tt"] = _F(_TF_ENV) if _TF_ENV and os.path.exists(_TF_ENV) else fonts["cb"]     # "tt" = the title face, used by Card.title only
+# SERIES TEXT FONT (user, 6 Dec 2026: "when I pick a font for a series this is what I mean"): TE_TEXT_FONT_DIR=<scripts/assets/fonts/family/<Font>>
+# (printed by look_check.py env) sets EVERY label, number, subtitle, note, footer and source to the series font family. The logo lettering ("cb", "zb") is untouched.
+_TXT_DIR = os.environ.get("TE_TEXT_FONT_DIR")
+if _TXT_DIR and os.path.exists(os.path.join(_TXT_DIR, "Bold.ttf")):
+    _fam = {n: _F(os.path.join(_TXT_DIR, n + ".ttf")) for n in ("Bold", "SemiBold", "Medium", "Italic")}
+    for _k_, _n_ in (("b", "Bold"), ("xb", "Bold"), ("tb", "Bold"), ("tbi", "Bold"), ("zbi", "Bold"), ("sb", "SemiBold"), ("tsb", "SemiBold"),
+                     ("tm", "Medium"), ("m", "Italic"), ("tmi", "Italic"), ("ci", "Italic"), ("zi", "Italic")):
+        fonts[_k_] = _fam[_n_]
 LOGO_TIKTOK_R = 872     # right edge of the logo block in the VIDEO (TikTok's button column covers x > ~890 of the card)
 _NUM = re.compile(r"[^A-Za-z]*\d[^A-Za-z]*(bn|tn|m|k|x|B|T|M|K|pts?|pp|yrs?|bps|YoY|a year)?[^A-Za-z]*")
 def _k(fk, t):

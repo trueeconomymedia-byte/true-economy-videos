@@ -30,7 +30,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    poll for "done", then `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`,
    a first-frame <slug>-thumb.png, `fb_solid.py` for the -fb.mp4 and `feed_image.py` for the PNG pictures (feedback.md) [Facebook picture: `FEED_EQ=20-100` in front, random equal border, feedback.md 5 Dec; Instagram without it].
 4a. SERIES FONT (user 5 Dec 2026, feedback.md "EACH SERIES GETS ITS OWN TITLE FONT"): STILL series: before MAKE run
-   `python3 /tmp/tev/scripts/look_check.py env <series>` and prefix the still_chart.py command with the TE_TITLE_FONT it prints. Every
+   `python3 /tmp/tev/scripts/look_check.py env <series>` and prefix the still_chart.py command with EVERY env line it prints (TE_TITLE_FONT and TE_TEXT_FONT_DIR, feedback.md 6 Dec 13:30). Every
    series, after SCHEDULE: if `look_check.py status <series>` says PENDING, make the font sheet, send it with the checklist message,
    commit looks.json (animated HTML series: the choice is recorded, not applied yet).
 4a2. LOOK (STILL series only; user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after still_chart.py, design FOUR looks (P + A-C; 6 Dec),
