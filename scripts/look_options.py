@@ -163,6 +163,8 @@ NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "6"))   # options on the sheet (use
 FBSHEET = os.environ.get("TE_LOOK_FB", "1") == "1"    # tiles drawn as the 1080x1350 Facebook picture (equal 20-100 px border), not the 9:16 video
 def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None, spec=None, log=None, series=None, pick=False):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
+    global H; _vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    if _vb: H = int(float(_vb.group(2)))                                  # cards rebuilt at another shape (TE_CARD_H) keep their own height
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
     if "title" not in groups or not CH: print("no title/chart groups: no options for this card"); return 3
     M = {g: np.asarray(raster(f"<g>{groups[g]}</g>"))[..., 3] > 8 for g in FIX}
@@ -362,11 +364,14 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         tile.save(f"{pre}-opt-{letter}.png")
         if FBSHEET:                                                      # the Facebook picture this look would post: flat background, 4:5, equal border
             al = np.asarray(card)[..., 3] > 8; ys_, xs_ = np.where(al)
-            part = card.crop((xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1)); Bd = random.Random(f"{pre}{letter}").randint(20, 100)
+            Bd = random.Random(f"{pre}{letter}").randint(20, 100)
             PW, PH = (int(v) for v in str(o.get("size", "1080x1350")).lower().split("x"))      # user 6 Dec 14:58: options may use other post sizes
-            sc_ = min((PW - 2 * Bd) / part.width, (PH - 2 * Bd) / part.height); part = part.resize((round(part.width * sc_), round(part.height * sc_)), Image.LANCZOS)
-            tile = Image.new("RGB", (PW, PH), rgb); tile.paste(part, ((PW - part.width) // 2, (PH - part.height) // 2), part)
-            tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = Bd; meta[letter]["post size"] = f"{PW}x{PH}"
+            from equal_border import fit as _eqfit                              # user 6 Dec 15:09: borders ALWAYS equal; gaps squeezed/opened to fit
+            for Bt in [Bd] + [b_ for b_ in (100, 80, 60, 40, 20) if b_ != Bd]:
+                tile, inf_ = _eqfit(card, rgb, PW, PH, Bt)
+                if inf_["ok"]: break
+            tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = inf_["border"]; meta[letter]["post size"] = f"{PW}x{PH}"
+            if not inf_["ok"]: meta[letter]["note"] = inf_["note"]; print(f"look {letter} '{o['name']}': {inf_['note']}")
         if letter != "P": tiles.append(tile)
     if not tiles:                                                         # no options sheet (user 6 Dec 2026): just the posted look P
         json.dump(meta, open(f"{pre}-options.json", "w"), indent=1); print(f"options 0 (no sheet)  posted look: {picked[0]['name']}"); return 0

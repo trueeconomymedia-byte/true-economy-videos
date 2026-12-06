@@ -1086,3 +1086,13 @@ chart size/place, chart rebuild). Pick each combination because it suits THIS ch
    "pair" (two families alternating). Locked meaning colours never change; a family next to a locked colour of the same hue group is
    refused (no navy beside a locked blue). Background rule unchanged (white to cream).
 4. Sheet line shows: name · post size, font, colours. A reply A-F posts that option's picture at its own size (Facebook) and 4:5 (Instagram).
+
+## 6 Dec 2026 (15:09) - BORDERS ALWAYS EQUAL ON ALL FOUR SIDES, AT EVERY SIZE (user: "the borders should always be even either side so things will need stretching to fit")
+- Every Facebook / Instagram picture, every look option A-F and every refit: the gap from the content to the edge is the SAME on all four
+  sides. scripts/equal_border.py does it: it squeezes the empty gaps inside the card when the content is too tall for the size, or opens them
+  when it is too wide (text and chart never distorted or cropped). look_options.py tiles and ig_fit.py use it; feed_image.py already does.
+- For a size whose shape is far from the card's (square, 1080x1200, landscape), REBUILD the card at that shape first:
+  `TE_CARD_H=<948 x (PH - 2B) / (PW - 2B), e.g. 948 for square, about 1066 for 1080x1200> python3 <builder> ...` (te_lib honours TE_CARD_H;
+  look_options reads the card's own height). Then make the look from that build. If equal_border still reports "NOT equal", do not send that
+  option: rebuild or choose another size. Check small labels stay readable in square builds (crowded rows: choose 4:5 instead).
+- Instagram for a non-4:5 option: ig_fit refits with equal borders; if the gaps open up a lot, use the 4:5 build of the same look instead.

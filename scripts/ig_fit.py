@@ -19,8 +19,11 @@ rows, cols = np.where(diff.any(1))[0], np.where(diff.any(0))[0]
 if rows.size == 0: print("no content found"); sys.exit(3)
 y0, y1, x0, x1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
 B = int(a[a.index("--border") + 1]) if "--border" in a else int(min(100, max(20, round(min(x0, y0, W - x1, H - y1) * 1080 / W))))
-part = im.crop((x0, y0, x1, y1)); s = min((1080 - 2 * B) / part.width, (1350 - 2 * B) / part.height)
-part = part.resize((round(part.width * s), round(part.height * s)), Image.LANCZOS)
-canvas = Image.new("RGB", (1080, 1350), tuple(int(v) for v in bg)); canvas.paste(part, ((1080 - part.width) // 2, (1350 - part.height) // 2))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__))); from equal_border import fit   # equal border on all four sides (user 6 Dec 15:09)
+canvas, info = fit(im.crop((x0, y0, x1, y1)), tuple(int(v) for v in bg), 1080, 1350, B)
+if not info["ok"]:
+    for B2 in (100, 80, 60, 40, 20):
+        canvas, info = fit(im.crop((x0, y0, x1, y1)), tuple(int(v) for v in bg), 1080, 1350, B2)
+        if info["ok"]: B = B2; break
 canvas.save(out, **({"format": "PNG", "optimize": True} if out.lower().endswith(".png") else {"format": "JPEG", "quality": 95, "subsampling": 0}))
 print(f"IG ok 1080x1350 {out} (refitted from {W}x{H}, border {B})")

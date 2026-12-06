@@ -22,7 +22,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.basePen import NullPen
 
-W, H = 948, 1300
+W, H = 948, int(os.environ.get("TE_CARD_H", "1300"))   # TE_CARD_H (user 6 Dec 2026): rebuild a card at another shape for a square or 1080x1200 post, so the border stays equal
 RED, BLUE, YEL = "#D94437", "#3670D0", "#F0C33A"           # True Economy red / blue / yellow (gold #F0C33A from the user's reference, 9 Nov)
 # TITLE HIGHLIGHT (user, 4 Dec 2026: "it can come across as an ad ... rather than focusing on the chart first", set "as a rule for now"):
 # no gold block behind words in any headline. Gold stays for the key number / answer INSIDE the chart. To bring the highlight
