@@ -1068,3 +1068,21 @@ country and meaning colours locked; red never a scheme; orange never beside gold
 whole-card inset 0.90-1.0, alignment left/centre/right, vertical position; logo bottom right or top right, 80-150%, sometimes none;
 chart rebuilds: direction, order, key position/stacking, Y axis on/off, bar width, axis style, second-choice chart type. Fonts are the series'
 approved font (the font sheet handles changes).
+
+## 6 Dec 2026 (14:58) - THE SIX FACEBOOK LOOKS MIX FONTS, POST SIZES AND BOLDER COLOUR, EACH A DIFFERENT ANGLE (user: "try different overall fonts, overall post size not just 4:5 and also more experimental on the colour palette. Each should be built to look optimal and take a different angle from the rest by matching certain variations together")
+Builds on 14:41. Each of A-F is a coherent DIRECTION (give it a name and an "angle" line), combining choices from every variable group so no
+two options feel alike: at least three groups differ between any two options (font, post size, colour scheme, title, takeaway, logo, background,
+chart size/place, chart rebuild). Pick each combination because it suits THIS chart, then check it looks finished.
+1. FONTS: two options per font, three fonts per sheet: the series' approved font plus two contrasting families from
+   scripts/assets/fonts/family (Fraunces = soft editorial serif, DM Sans = clean modern sans, Bitter = sturdy slab; build others with
+   font_family.py). Rebuild the card per font: `TE_TEXT_FONT_DIR=<family dir> TE_TITLE_FONT=<family dir>/Bold.ttf python3 <builder> ...`,
+   run `look_options.py make <that svg> <pre_font> --spec <spec with "font": "<name>"> --pick-first ...` per font, then
+   `look_options.py merge <out> <pre_a>:A,B <pre_b>:P,A <pre_c>:P,A` (merge carries the Facebook tiles). Builders that draw titles with "cb"
+   must use "tt" (title) and "tb"/"b" (labels) so the font actually changes.
+2. POST SIZE per option: spec "size": "1080x1350" | "1080x1200" | "1080x1080" (landscape "1200x628" only for wide charts). Choose the size
+   that suits the chart's shape: tall charts stay 4:5 or 1080x1200; use square only when the chart is wide or the card is REBUILT square
+   (a tall card shrunk into a square looks small: do not send that). Instagram still gets 4:5 via ig_fit.py.
+3. COLOUR, bolder: new scheme kinds besides "lead"/"family"/"two": "mono" (one family dark to light), "deep" (dark strengths),
+   "pair" (two families alternating). Locked meaning colours never change; a family next to a locked colour of the same hue group is
+   refused (no navy beside a locked blue). Background rule unchanged (white to cream).
+4. Sheet line shows: name · post size, font, colours. A reply A-F posts that option's picture at its own size (Facebook) and 4:5 (Instagram).

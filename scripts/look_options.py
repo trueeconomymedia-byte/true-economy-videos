@@ -99,6 +99,12 @@ def scheme_map(cols, kind, fam, accent, rot):
         tgt = ([FAM[accent][1]] + ramp(fam, n - 1)) if n > 1 else [FAM[fam][1]]
     elif kind == "two":                                            # two families: first half / second half
         a = (n + 1) // 2; tgt = ramp(fam, a) + ramp(accent, n - a)
+    elif kind == "mono":                                           # one family only, darkest first (user 6 Dec 14:58: more experimental colour)
+        tgt = ramp(fam, n)
+    elif kind == "deep":                                           # every re-colourable colour in the DARK strength of rotating families
+        tgt = [FAM[rot[i % len(rot)]][2] for i in range(n)]
+    elif kind == "pair":                                           # two families alternating item by item
+        tgt = [FAM[fam if i % 2 == 0 else accent][1 if KNOWN.get(c, (None, 1))[1] == 1 else 0] for i, c in enumerate(cols)]
     else:                                                          # "lead": different clear colours lead, same strength as the original
         order = [f for f in rot]; tgt = []
         for i, c in enumerate(cols):
@@ -196,6 +202,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         return f is not None and (free_red or f != "red")
     cols = [h for h in seen if ok(h)]
     used_locked = {KNOWN[h][0] for h in seen if h in KNOWN and not ok(h)}
+    if used_locked & {"blue", "navy"}: used_locked |= {"blue", "navy"}       # navy beside a locked blue (or blue beside navy) reads as the same thing
     fams = [f for f in ("blue", "green", "navy", "plum", "orange") if f not in used_locked]
     accents = [a for a in ("gold", "navy", "plum", "green") if a not in used_locked]
     schemes = []
@@ -211,12 +218,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if f in fams and a not in used_locked and len(cols) >= 4: schemes.append(("two", f, a, None))
     def sname(sc):
         k, f, a, r = sc
-        return "as now" if k == "keep" else f"{f} dark to light, {a} on the leader" if k == "family" else f"{f} then {a}" if k == "two" else (f"{r[0]} and {r[1]}" if len(cols) > 1 else f"{r[0]}")
+        return "as now" if k == "keep" else f"{f} dark to light, {a} on the leader" if k == "family" else f"{f} then {a}" if k == "two" else f"all {f}, dark to light" if k == "mono" else f"deep {' / '.join(r[:3])}" if k == "deep" else f"{f} and {a} alternating" if k == "pair" else (f"{r[0]} and {r[1]}" if len(cols) > 1 else f"{r[0]}")
     rng = random.Random(seed); rng.shuffle(schemes)
     # ---- build each look
     def build(rec):
         d_ = as_look(rec); name, tmode, foot, logo = d_.get("name", "Look"), d_.get("title", "two lines"), d_.get("takeaway", "under chart"), d_.get("logo", "bottom right")
-        sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
+        sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; extra_ = {k: d_[k] for k in ("size", "font", "angle") if k in d_}; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
         if tmode not in ("two lines", "smaller", "stacked") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
         if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
         sizes = [float(z) for z in sizes] + [z for z in (0.9, 0.86, 0.82, 0.8) if z < min(float(q) for q in sizes) and tmode != "stacked"]   # if it does not fit as asked, try a little smaller before giving up
@@ -270,7 +277,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "_colours": d_.get("colours")}
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "_colours": d_.get("colours"), **extra_}
         return "the chart does not fit at that size and place"
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
     lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
@@ -283,8 +290,8 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if c_ in (None, "auto"): return ("keep", None, None, None) if not schemes else schemes[i % len(schemes)]
         if c_ == "keep" or not cols: return ("keep", None, None, None)
         k_ = c_.get("kind"); bad = [f for f in [c_.get("family"), c_.get("accent")] + list(c_.get("order") or []) if f and (f not in FAM or f in used_locked or (f == "red" and not free_red))]
-        if bad or k_ not in ("family", "two", "lead"): return None
-        return (k_, c_.get("family"), c_.get("accent"), c_.get("order")) if k_ != "lead" else ("lead", None, None, list(c_["order"]))
+        if bad or k_ not in ("family", "two", "lead", "mono", "deep", "pair"): return None
+        return (k_, c_.get("family"), c_.get("accent"), c_.get("order")) if k_ not in ("lead", "deep") else (k_, None, None, list(c_["order"]))
     picked = []
     def take(o, i):
         sc = scheme_of(o, i)
@@ -356,31 +363,33 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if FBSHEET:                                                      # the Facebook picture this look would post: flat background, 4:5, equal border
             al = np.asarray(card)[..., 3] > 8; ys_, xs_ = np.where(al)
             part = card.crop((xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1)); Bd = random.Random(f"{pre}{letter}").randint(20, 100)
-            sc_ = min((1080 - 2 * Bd) / part.width, (1350 - 2 * Bd) / part.height); part = part.resize((round(part.width * sc_), round(part.height * sc_)), Image.LANCZOS)
-            tile = Image.new("RGB", (1080, 1350), rgb); tile.paste(part, ((1080 - part.width) // 2, (1350 - part.height) // 2), part)
-            tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = Bd
+            PW, PH = (int(v) for v in str(o.get("size", "1080x1350")).lower().split("x"))      # user 6 Dec 14:58: options may use other post sizes
+            sc_ = min((PW - 2 * Bd) / part.width, (PH - 2 * Bd) / part.height); part = part.resize((round(part.width * sc_), round(part.height * sc_)), Image.LANCZOS)
+            tile = Image.new("RGB", (PW, PH), rgb); tile.paste(part, ((PW - part.width) // 2, (PH - part.height) // 2), part)
+            tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = Bd; meta[letter]["post size"] = f"{PW}x{PH}"
         if letter != "P": tiles.append(tile)
     if not tiles:                                                         # no options sheet (user 6 Dec 2026): just the posted look P
         json.dump(meta, open(f"{pre}-options.json", "w"), indent=1); print(f"options 0 (no sheet)  posted look: {picked[0]['name']}"); return 0
     TW, TH = (600, 750) if FBSHEET else (600, 1067); ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t) in enumerate(zip("ABCDEF", tiles)):
-        x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); sheet.paste(t.resize((TW, TH), Image.LANCZOS), (x, y)); m = meta[letter]
+        x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); m = meta[letter]
+        t = t.copy(); t.thumbnail((TW, TH), Image.LANCZOS); sheet.paste(t, (x + (TW - t.width) // 2, y + (TH - t.height) // 2))
         d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(17, 17, 17)); d.text((x + 25, y + TH + 37), letter, font=ui(28), fill=(250, 246, 240), anchor="mm")
-        d.text((x + 62, y + TH + 12), m["name"], font=ui(24), fill=(17, 17, 17))
-        d.text((x + 62, y + TH + 44), f"colours: {m['colours']}"[:58], font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 12), (m["name"] + (f"  ·  {m['post size']}" if m.get("post size") else ""))[:44], font=ui(24), fill=(17, 17, 17))
+        d.text((x + 62, y + TH + 44), (f"font {m['font']} · " if m.get("font") else "") + f"colours: {m['colours']}"[:58], font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 68), f"{m['title']} title · logo {m['logo']}"[:60], font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 92), f"chart {m['chart size']} · {m['background']}".replace(", paper texture", "" if FBSHEET else ", paper texture")[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(f"{pre}-options.png"); json.dump(meta, open(f"{pre}-options.json", "w"), indent=1)
     print(f"options {len(tiles)} {pre}-options.png  looks: {[o['name'] for o in picked]}  recolourable colours: {cols}"); return 0
 def draw_sheet(tiles, metas, path):
-    TW, TH = 600, 1067; ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
+    TW, TH = (600, 750) if FBSHEET else (600, 1067); ui = lambda s_: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s_)
     rows = (len(tiles) + 2) // 3; sheet = Image.new("RGB", (3 * TW + 4 * 30, rows * (TH + 150) + 30), (222, 222, 222)); d = ImageDraw.Draw(sheet)
     for i, (letter, t, m) in enumerate(zip("ABCDEF", tiles, metas)):
-        x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); sheet.paste(t.resize((TW, TH), Image.LANCZOS), (x, y))
+        x, y = 30 + (i % 3) * (TW + 30), 30 + (i // 3) * (TH + 150); t = t.copy(); t.thumbnail((TW, TH), Image.LANCZOS); sheet.paste(t, (x + (TW - t.width) // 2, y + (TH - t.height) // 2))
         d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(17, 17, 17)); d.text((x + 25, y + TH + 37), letter, font=ui(28), fill=(250, 246, 240), anchor="mm")
-        d.text((x + 62, y + TH + 12), str(m.get("name", "")), font=ui(24), fill=(17, 17, 17))
-        d.text((x + 62, y + TH + 44), (str(m.get("chart", "")) + "  colours: " + str(m.get("colours", "")))[:60].strip(), font=ui(17), fill=(85, 85, 85))
+        d.text((x + 62, y + TH + 12), (str(m.get("name", "")) + (f"  ·  {m['post size']}" if m.get("post size") else ""))[:44], font=ui(24), fill=(17, 17, 17))
+        d.text((x + 62, y + TH + 44), ((f"font {m['font']} · " if m.get("font") else "") + (str(m.get("chart", "")) if str(m.get("chart", "")).replace(" ", "") != str(m.get("font", "")).replace(" ", "") else "") + "  colours: " + str(m.get("colours", "")))[:60].strip(), font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 68), f"{m.get('title', '')} title · logo {m.get('logo', '')}"[:60], font=ui(17), fill=(85, 85, 85))
         d.text((x + 62, y + TH + 92), f"chart {m.get('chart size', '')} · {m.get('background', '')}"[:60], font=ui(17), fill=(85, 85, 85))
     sheet.save(path)
@@ -395,11 +404,12 @@ def merge(out, parts):
         for l_ in letters:
             if len(tiles) >= NOPT or l_.upper() not in src: continue
             m = dict(src[l_.upper()]); new = "ABCDEF"[len(tiles)]; m["chart"] = note
-            for ext in (".svg", ".anim.json", ".png", "-logo.png"):
+            for ext in (".svg", ".anim.json", ".png", "-logo.png", "-fb.png"):
                 f_ = f"{pre}-opt-{l_.upper()}{ext}"
                 if os.path.exists(f_): shutil.copy(f_, f"{out}-opt-{new}{ext}")
             if "LOGO_OUT" in m.get("env", {}): m["env"]["LOGO_OUT"] = ",".join(m["env"]["LOGO_OUT"].split(",")[:2] + [os.path.abspath(f"{out}-opt-{new}-logo.png")])
-            m["svg"] = os.path.basename(f"{out}-opt-{new}.svg"); res[new] = m; metas.append(m); tiles.append(Image.open(f"{out}-opt-{new}.png"))
+            m["svg"] = os.path.basename(f"{out}-opt-{new}.svg"); res[new] = m; metas.append(m)
+            fbp = f"{out}-opt-{new}-fb.png"; tiles.append(Image.open(fbp if FBSHEET and os.path.exists(fbp) else f"{out}-opt-{new}.png"))
     draw_sheet(tiles, metas, f"{out}-options.png"); json.dump(res, open(f"{out}-options.json", "w"), indent=1); print(f"merged {len(tiles)} {out}-options.png"); return 0
 def fblogo(svg_path, out_path, seed):
     """fblogo CARD.svg OUT.svg [--seed N]: the FACEBOOK PICTURE's own logo (user, 5 Dec 2026: "vary logo position and size on the Facebook post, go with
