@@ -1140,3 +1140,15 @@ Replaces the "not live" lines of the 23:20 and 23:25 entries. Applies to EVERY s
 4. RESTED / MERGED (user approved): worldshares and onevsrest merged into longview (one "shares and totals over time" series); thennow, h2h and who_owns rested (the three lowest League One ratings: 0.57, 0.59, 0.72). Ownership splits now run as halffan / sizedpie / donut.
 5. STYLE VARIANTS (looks.json style_variants, described at the end of formats.md): dot map for mapfill; highlighted stack and highlighted lines for longview; tinted flow for wave / hundred / how_company / how_business. A variant may appear among the A-F options or drafts; it becomes a main style only when the user saves it.
 6. Accuracy for the new shapes is in formats.md and is never relaxed: area carries the value (circle radius and wedge length by square root), shares add to 100, pictogram key printed, real data points only. If the honest picture is dull in that chart, pick another story.
+
+## 6 Dec 2026 (23:45) - COUNTRY VS COUNTRY IS NOW MAP VS MAP (user: "Let's replace it then")
+- The series keeps its name, slot (League One), font (Bitter) and two-source rule; its chart changes from grouped bars to two country maps.
+- Build: python3 scripts/make_mapvs.py DATA.json OUT [--anim]  (data format in the script header). Mode "fill" (default): one percentage per
+  country, each map fills from the bottom to exactly that share of its AREA (area check printed; must match within 1 point). Mode "bands":
+  the same 3-5 part breakdown in both maps. Maps are mainland only (overseas parts and specks dropped) and drawn the same size, with
+  "Maps drawn the same size, not to scale" on the picture. Long thin countries are refused (exit 5) - choose another pair.
+- Big number in each country's colour under its map, country name, one-line verdict, source bottom left, logo bottom right.
+- Platforms: Facebook + Instagram picture. TikTok gets the --anim version (8 s, the maps fill up), so this series is NOT skipped on TikTok.
+- Topics: anything that is a percentage for both countries from one cross-country source: renewables share, home ownership, tax take,
+  workers in unions, adults with degrees, people over 65, savings rate, public spending share, women in work, debt held abroad.
+- Dot maps and maps sized to their value are later variants; build them only when the user asks.

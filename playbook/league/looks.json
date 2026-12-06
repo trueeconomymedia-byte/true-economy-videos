@@ -230,7 +230,7 @@
     "description": "Minimal title that is just the comparison ('Italy vs Spain'), NO subheading, the key STACKED directly under the title, chart running LEFT TO RIGHT with a labelled Y axis, each country in its own colour, whole card inset to about 92% for more border, near-white background. The chart and key do the talking.",
     "rule": "This combination belongs to country_vs_country. Its own posts start from it. No other series may offer it as an option: not the layout (the tool refuses it) and not the same mix of minimal title + stacked key under the title + left-to-right + y axis in a rebuild."
    },
-   "chart_type": "grouped bar chart",
+   "chart_type": "map vs map: two country outlines the same size, each filled by area to its share (or the same band breakdown)",
    "still_ok": true
   },
   "inflation_pocket": {
