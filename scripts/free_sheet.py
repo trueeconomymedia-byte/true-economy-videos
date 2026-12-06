@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
-"""Sheet for the three NO-RULES drafts (user, 5 Dec 2026). Labels them X, Y, Z so they never clash with the look options A-F.
-  python3 free_sheet.py OUT.png X.png "idea it tests" Y.png "idea" Z.png "idea"
-Each draft is a 1080x1920 (or any portrait) PNG; the note under it names the finding it is built on."""
-import sys
+"""Sheet for the SIX no-rules STYLE EXPERIMENTS (user 5 Dec 2026, raised from three to six on 6 Dec 2026). Labelled U, V, W, X, Y, Z so they
+never clash with the look options A-C.
+  python3 free_sheet.py OUT.png U.png "idea it tests (where from)" V.png "idea" ... (up to six) [--log playbook/league/style_log.jsonl --series <id>]
+Drafts may be any shape: portrait 9:16 / 4:5, square, or landscape (1.91:1) when the Facebook post is a picture (feedback.md 6 Dec).
+Each is fitted into its tile without cropping, and its size is written under it. With --log, each idea is appended (date, series, letter, idea)
+so the next runs can avoid repeating it (read the series' recent lines before choosing ideas)."""
+import sys, json, datetime
 from PIL import Image, ImageDraw, ImageFont
-a = sys.argv[1:]; out = a[0]; items = list(zip(a[1::2], a[2::2]))[:3]
+a = sys.argv[1:]
+def opt(k, d=None): return a[a.index(k) + 1] if k in a else d
+LOG, SERIES = opt("--log"), opt("--series")
+for k in ("--log", "--series"):
+    if k in a: i = a.index(k); del a[i:i + 2]
+out = a[0]; items = list(zip(a[1::2], a[2::2]))[:6]; LET = "UVWXYZ"
 TW, TH = 600, 1067; ui = lambda s: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", s)
-sheet = Image.new("RGB", (len(items) * (TW + 30) + 30, TH + 190), (34, 34, 34)); d = ImageDraw.Draw(sheet)
-d.text((30, 18), "NO-RULES DRAFTS  -  reply X, Y or Z to post one instead", font=ui(26), fill=(240, 195, 58))
-for i, ((path, note), L) in enumerate(zip(items, "XYZ")):
-    x = 30 + i * (TW + 30); y = 64; im = Image.open(path).convert("RGB"); im.thumbnail((TW, TH), Image.LANCZOS)
-    sheet.paste(im, (x + (TW - im.width) // 2, y + (TH - im.height) // 2))
+cols = min(3, len(items)); rows = (len(items) + 2) // 3
+sheet = Image.new("RGB", (cols * (TW + 30) + 30, 64 + rows * (TH + 140)), (34, 34, 34)); d = ImageDraw.Draw(sheet)
+d.text((30, 18), "NO-RULES STYLE EXPERIMENTS  -  reply U, V, W, X, Y or Z to post one instead", font=ui(26), fill=(240, 195, 58))
+for i, ((path, note), L) in enumerate(zip(items, LET)):
+    x = 30 + (i % 3) * (TW + 30); y = 64 + (i // 3) * (TH + 140)
+    im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"; im.thumbnail((TW, TH), Image.LANCZOS)
+    d.rectangle((x, y, x + TW, y + TH), fill=(48, 48, 48)); sheet.paste(im, (x + (TW - im.width) // 2, y + (TH - im.height) // 2))
     d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(240, 195, 58)); d.text((x + 25, y + TH + 37), L, font=ui(28), fill=(17, 17, 17), anchor="mm")
-    words = note.split(); line = ""; ly = y + TH + 14
+    words = (note + f"  [{size}]").split(); line = ""; ly = y + TH + 14
     for w in words:
         if d.textlength(line + " " + w, font=ui(18)) > TW - 70: d.text((x + 62, ly), line.strip(), font=ui(18), fill=(230, 230, 230)); ly += 24; line = ""
         line += " " + w
     d.text((x + 62, ly), line.strip(), font=ui(18), fill=(230, 230, 230))
-sheet.save(out); print("ok", out)
+    if LOG: open(LOG, "a").write(json.dumps({"date": datetime.date.today().isoformat(), "series": SERIES, "letter": L, "idea": note, "size": size}) + "\n")
+sheet.save(out); print("ok", out, len(items), "drafts")

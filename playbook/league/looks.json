@@ -6,8 +6,9 @@
   "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
   "Fonts: fixed per series, unique to the series, never random per post.",
   "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec).",
-  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet.",
-  "SIGNATURE LOOKS: a look the user chooses for a series belongs to that series (series[...].signature_look). Other series never offer it; the tool refuses its layout when --series and --log are given."
+  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS (now THREE, A-C, 6 Dec)'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet.",
+  "SIGNATURE LOOKS: a look the user chooses for a series belongs to that series (series[...].signature_look). Other series never offer it; the tool refuses its layout when --series and --log are given.",
+  "6 Dec 2026: look sheet = THREE options A-C; no-rules drafts = SIX style experiments U-Z of the series' chart_type; Facebook picture-or-reel dice for animated series with still_ok true (fb_dice.py). See feedback.md 6 Dec."
  ],
  "series": {
   "wave": {
@@ -30,21 +31,27 @@
     "F": "PT Serif"
    },
    "current": "Times-style",
-   "asked": 1
+   "asked": 1,
+   "chart_type": "flow chart / Sankey bump (rank and size between two years)",
+   "still_ok": true
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Lora"
+   "current": "Lora",
+   "chart_type": "Sankey / flow share-out",
+   "still_ok": true
   },
   "funnel": {
    "name": "Funnel: where the money goes",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Lora"
+   "current": "Lora",
+   "chart_type": "funnel / waterfall flow",
+   "still_ok": true
   },
   "how_business": {
    "name": "How (business) makes money?",
@@ -66,21 +73,27 @@
     "F": "IBM Plex Serif"
    },
    "current": "Times-style",
-   "asked": 1
+   "asked": 1,
+   "chart_type": "income-statement Sankey",
+   "still_ok": true
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "ranked bar chart",
+   "still_ok": true
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "spending breakdown (Sankey / treemap)",
+   "still_ok": true
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
@@ -103,35 +116,45 @@
    },
    "current": "Times-style",
    "asked": 1,
-   "approved_on": "2026-12-05"
+   "approved_on": "2026-12-05",
+   "chart_type": "100% stacked bar chart",
+   "still_ok": true
   },
   "wealth_gap": {
    "name": "Wealth and inequality",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "comparison bar / proportion chart",
+   "still_ok": true
   },
   "how_finance": {
    "name": "How (finance) works",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "explainer diagram / process",
+   "still_ok": false
   },
   "longview": {
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "stacked area (shares over time) with event markers",
+   "still_ok": true
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "area / line chart, one vs the rest over time",
+   "still_ok": true
   },
   "country_vs_country": {
    "name": "Country vs country",
@@ -161,77 +184,99 @@
     "layout": "two lines|under title|where it is now|balanced centre",
     "description": "Minimal title that is just the comparison ('Italy vs Spain'), NO subheading, the key STACKED directly under the title, chart running LEFT TO RIGHT with a labelled Y axis, each country in its own colour, whole card inset to about 92% for more border, near-white background. The chart and key do the talking.",
     "rule": "This combination belongs to country_vs_country. Its own posts start from it. No other series may offer it as an option: not the layout (the tool refuses it) and not the same mix of minimal title + stacked key under the title + left-to-right + y axis in a rebuild."
-   }
+   },
+   "chart_type": "grouped bar chart",
+   "still_ok": true
   },
   "inflation_pocket": {
    "name": "What £100 / $100 bought then vs now",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "then vs now basket (pictogram / bars)",
+   "still_ok": true
   },
   "how_company": {
    "name": "How (company) makes money?",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Lora"
+   "current": "Lora",
+   "chart_type": "income-statement Sankey",
+   "still_ok": true
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "diverging bar chart",
+   "still_ok": true
   },
   "price_of": {
    "name": "Price of... comparisons",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "comparison bar chart",
+   "still_ok": true
   },
   "worldshares": {
    "name": "Shares of the world (how a world total splits between the big players over decades)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "stacked area, world shares over decades",
+   "still_ok": true
   },
   "h2h": {
    "name": "Head to head (two rivals, rounds and a scoreboard)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Lora"
+   "current": "Lora",
+   "chart_type": "head-to-head bars with rounds and a scoreboard",
+   "still_ok": false
   },
   "thennow": {
    "name": "Then vs now (the line rides through time)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Lora"
+   "current": "Lora",
+   "chart_type": "line chart through time",
+   "still_ok": true
   },
   "who_owns": {
    "name": "Who owns...?",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "ownership breakdown (stacked bar / donut / treemap)",
+   "still_ok": true
   },
   "explained": {
    "name": "Explained: Why are / Why do / What are",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "explainer diagram",
+   "still_ok": false
   },
   "trend": {
    "name": "Trending now (economic)",
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style"
+   "current": "Times-style",
+   "chart_type": "line or bar chart (topic decides)",
+   "still_ok": true
   }
  }
 }

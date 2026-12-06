@@ -33,7 +33,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    `python3 /tmp/tev/scripts/look_check.py env <series>` and prefix the still_chart.py command with the TE_TITLE_FONT it prints. Every
    series, after SCHEDULE: if `look_check.py status <series>` says PENDING, make the font sheet, send it with the checklist message,
    commit looks.json (animated HTML series: the choice is recorded, not applied yet).
-4a2. LOOK (STILL series only; user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after still_chart.py, design seven looks,
+4a2. LOOK (STILL series only; user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after still_chart.py, design FOUR looks (P + A-C; 6 Dec),
    run look_options.py make ... --spec --pick-first (no --moving), apply P, carry the printed env into the video commands. Any failure -> normal look.
    After SCHEDULE send the options sheet and the reply-with-a-letter message.
 4a3. (STILL series; user 5 Dec 2026, feedback.md "FACEBOOK MOTION COPY PER CHART, 10 SECOND MINIMUM ..."): still videos >= 10 s; the Facebook picture is built
@@ -71,3 +71,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    save the bank, data-library, events and rivalry additions; league log (league.md 3). Memory: append
    "- <date>: <league> - <series>/<episode> - <topic>, <time> UK" to /areas/motion-graphic-shorts.md; funnel earnings also
    "Charted (funnel Short): <Company>, <quarter>, made <date>" to /areas/money-flow-series.md.
+
+4g. (user 6 Dec 2026, feedback.md "THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE"): options sheet A-C;
+   six style experiments U-Z of the series' chart_type from a fresh chart-type search (style_log.jsonl, no repeats); animated series roll
+   fb_dice.py for the Facebook picture-or-reel choice. That entry wins over older steps here.

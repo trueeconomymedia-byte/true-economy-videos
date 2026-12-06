@@ -887,3 +887,31 @@ Applies to every run that posts a STILL (still cards, still chart series). Not t
   2. the LOOK OPTIONS: at least two of the seven looks take an idea from the search;
   3. the NO-RULES DRAFTS (stills): unrestricted versions, as before.
 - Say in the final message, in one line, which idea from the search shaped the main post (or "none fitted"). Log it in inspiration_log.jsonl.
+
+## 6 Dec 2026 (00:05) - THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE (user, after the steel example run)
+Newest wins: this replaces "six other options" and "three no-rules drafts" in the 5 Dec entries.
+1. LOOK OPTIONS: design FOUR looks (P + three). `look_options.py make ... --pick-first` now writes P plus A-C and the sheet shows THREE (A-C).
+   At least one of A-C takes an idea from the topic search (5 Dec 23:30). Reply letters are A, B or C.
+2. NO-RULES DRAFTS -> SIX STYLE EXPERIMENTS (U, V, W, X, Y, Z), with every post that has a card or chart (still or moving):
+   a) Read the series' chart type: looks.json series[<id>].chart_type (e.g. Wave = flow chart / Sankey bump).
+   b) Fresh web search for WELL-REGARDED examples of THAT CHART TYPE (not the topic): award winners (Information is Beautiful awards, Kantar),
+      top-voted r/dataisbeautiful posts, newsroom graphics desks (FT, Reuters, The Economist, Bloomberg, NYT, Visual Capitalist), classic charts
+      (Minard, Sankey), chart galleries (R graph gallery, Datawrapper, Flourish). Say when no engagement sign was visible.
+   c) Read the series' recent lines in playbook/league/style_log.jsonl and do NOT reuse an idea from its last 30 runs.
+   d) Build SIX completely new styles of the SAME chart with the SAME verified numbers: each a different styling idea (e.g. bubble bump, engraved
+      print, neon on dark, hand-drawn, isometric blocks, lines only, a different form of the same chart type). Rules as the 5 Dec no-rules drafts
+      (palette and tints + black/white, logo, source line, exact numbers, honest scales, readable on a phone, nothing copied).
+   e) `python3 /tmp/tev/scripts/free_sheet.py OUT.png U.png "idea (where from)" ... Z.png "idea" --log /tmp/tev/playbook/league/style_log.jsonl --series <id>`
+      and send it after the options sheet: "Six style experiments: reply U-Z before <slot> to post one instead." Commit style_log.jsonl.
+   f) The topic search (5 Dec 23:30) still shapes the MAIN post and the looks; it no longer feeds the drafts.
+   g) A reply U-Z: as the 5 Dec rule for X/Y/Z (that draft becomes the post; log it in look_log.jsonl with "free": true). If the user likes one,
+      offer to add that style to the series' looks.
+3. FACEBOOK DICE (animated series): `python3 /tmp/tev/scripts/fb_dice.py roll <series> --log /tmp/tev/playbook/league/fb_dice_log.jsonl`.
+   - still_ok false in looks.json (the story needs the motion: h2h rounds, explainers, process paths) -> always REEL.
+   - STILL -> Facebook gets a PICTURE post, not a reel. Card series: `fb_build.py CARD.svg OUT --style still`; series rendered from HTML:
+     `fb_dice.py still <finished -fb.mp4> OUT.png`. Main picture 1:1 to 4:5, random equal border (unchanged). TikTok, Instagram and YouTube
+     keep their videos. If the picture fails (exit 8), post the reel and say so.
+   - REEL -> as before (fb_build sweep for flow cards, fb_split about half the time).
+   - When the roll is STILL, the six style experiments may use ANY picture shape from landscape 1.91:1 (1080x566) through square to portrait 4:5
+     (1080x1350), each chosen to suit the inspiration it is built on; the sheet notes the size. (Reels keep 9:16 drafts.)
+   - Say in the final message: "Facebook: picture (dice)" or "Facebook: reel (dice)".

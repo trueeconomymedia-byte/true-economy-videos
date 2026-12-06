@@ -22,7 +22,7 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
 4c. SERIES FONT (user 5 Dec 2026, feedback.md "EACH SERIES GETS ITS OWN TITLE FONT"): before step 4 run `python3 /tmp/tev/scripts/look_check.py env <series>` and
    prefix every build command with the TE_TITLE_FONT it prints (nothing printed = build as before). After step 10, if
    `look_check.py status <series>` says PENDING: make the font sheet, send it with the checklist message, commit looks.json.
-4d. LOOK (user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after the card SVG passes its check, design seven looks for this chart,
+4d. LOOK (user 5 Dec 2026, feedback.md "A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS"): after the card SVG passes its check, design FOUR looks (P + A-C; 6 Dec) for this chart,
    run look_options.py make ... --spec --pick-first, apply P, and carry the printed env into every video command. Any failure -> normal look, say so.
    After step 10 send the options sheet and the reply-with-a-letter message.
 4e. (user 5 Dec 2026, feedback.md "FACEBOOK MOTION COPY PER CHART, 10 SECOND MINIMUM ..."): every card video >= 10 s (longer loop from the same track, never a loop played
@@ -66,3 +66,7 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    "ig_image","fb_image","fb_file","company_quarter" (how_company)} + league log (league.md 3). Memory: append
    "- <date>: <league> - <series> - <topic>, track: <title>" to /areas/true-economy-series.md (read first for the version);
    how_company also "Charted: <Company>, <quarter>, made <date>" to /areas/money-flow-series.md.
+
+4g. (user 6 Dec 2026, feedback.md "THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE"): options sheet A-C;
+   six style experiments U-Z of the series' chart_type from a fresh chart-type search (style_log.jsonl, no repeats); animated series roll
+   fb_dice.py for the Facebook picture-or-reel choice. That entry wins over older steps here.

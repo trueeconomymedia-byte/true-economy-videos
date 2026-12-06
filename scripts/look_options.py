@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""True Economy look options (user, 5 Dec 2026): with every queued post, show SIX other looks of the same card as stills, A to F,
+"""True Economy look options (user, 5 Dec 2026; cut to THREE, A-C, on 6 Dec 2026): with every queued post, show THREE other looks of the same card as stills, A to F,
 so the user can reply with a letter and have that look posted instead. The data, wording and numbers never change.
 
   look_options.py make CHART.svg OUTPREFIX [--moving] [--lock "#hex,#hex"] [--free-red] [--seed N] [--title "the title words" --sub "the subtitle"] [--title-font F.ttf]
@@ -147,6 +147,7 @@ def as_look(r):
     return {"name": r[0], "title": r[1], "takeaway": r[2], "logo": r[3], "sizes": list(r[4]), "align": r[5], "vertical": r[6], "background": r[7], "texture": r[8]}
 def sig(o):
     return "|".join(str(o.get(k)) for k in ("title", "takeaway", "logo", "chart size", "chart place", "colours", "background"))
+NOPT = int(os.environ.get("TE_LOOK_OPTIONS", "3"))   # options on the sheet (user 6 Dec 2026: A-C)
 def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfont=None, spec=None, log=None, series=None, pick=False):
     svg = open(svg_path).read(); groups = dict(GROUP.findall(svg))
     FIX = [g for g in ("title", "footer", "source", "logo") if g in groups]; CH = [g for g in groups if g not in FIX]
@@ -295,6 +296,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         o = build(r)
         if not isinstance(o, str): take(o, len(picked))
     if not picked: print("no layout fits: no options for this card"); return 3
+    picked = picked[:(1 if pick else 0) + NOPT]                       # user 6 Dec 2026: the sheet shows THREE options, A-C (was six)
     if not spec and schemes and not any(p_["colours"] == "as now" for p_ in picked):       # keep one option in today's colours
         picked[-1]["_scheme"] = ("keep", None, None, None); picked[-1]["colours"] = "as now"; picked[-1]["sig"] = sig(picked[-1])
     # ---- write each option
@@ -375,7 +377,7 @@ def merge(out, parts):
         bits = part.split(":"); pre, letters, note = bits[0], bits[1].split(","), (bits[2] if len(bits) > 2 else "")
         src = json.load(open(f"{pre}-options.json")); d_ = os.path.dirname(pre) or "."
         for l_ in letters:
-            if len(tiles) >= 6 or l_.upper() not in src: continue
+            if len(tiles) >= NOPT or l_.upper() not in src: continue
             m = dict(src[l_.upper()]); new = "ABCDEF"[len(tiles)]; m["chart"] = note
             for ext in (".svg", ".anim.json", ".png", "-logo.png"):
                 f_ = f"{pre}-opt-{l_.upper()}{ext}"
