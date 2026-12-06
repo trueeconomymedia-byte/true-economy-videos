@@ -147,7 +147,7 @@
   },
   "how_finance": {
    "name": "How (finance) works",
-   "font": null,
+   "font": "DM Sans",
    "shown": [
     "DM Sans",
     "Vollkorn",
@@ -167,7 +167,8 @@
    "current": "Times-style",
    "chart_type": "explainer diagram / process",
    "still_ok": false,
-   "asked": 1
+   "asked": 1,
+   "approved_on": "2026-12-06"
   },
   "longview": {
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
