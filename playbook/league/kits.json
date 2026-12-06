@@ -9,164 +9,1507 @@
   "Colour check (dataviz validate_palette.js, 6 Dec 2026): every kit's main/second/third pass the colour-blind and normal-vision separation checks on its own background. Kits that use black, white or grey as a role fail the validator's lightness/chroma bands on purpose; those kits must always label every mark directly (name + value), never rely on a colour key alone."
  ],
  "kits": [
-  {"id": "salmon-ledger", "n": 1, "name": "Salmon ledger", "status": "proposed", "dark": false,
+  {
+   "id": "salmon-ledger",
+   "n": 1,
+   "name": "Salmon ledger",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "Financial Times: pink paper, claret, oxford blue and teal; serif headline, short black bar top left",
-   "mood": "authoritative finance", "bg": "#FFF1E5", "ink": "#33302E", "muted": "#66605C", "grid": "#E6D5C3",
-   "main": "#990F3D", "second": "#0F5499", "third": "#2BA6A0", "rest": "#C2B5A7", "accent": "#990F3D",
-   "fonts": {"title": ["Newsreader", 600], "body": ["Libre Franklin", 500], "num": ["Libre Franklin", 600]},
-   "title_size": 66, "header": "shortbar", "highlight": "none", "bar": "solid", "bar_h": 26, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "line", "flow", "shares", "map"]},
-
-  {"id": "red-rule", "n": 2, "name": "Red rule", "status": "proposed", "dark": false,
+   "mood": "authoritative finance",
+   "bg": "#FFF1E5",
+   "ink": "#33302E",
+   "muted": "#66605C",
+   "grid": "#E6D5C3",
+   "main": "#990F3D",
+   "second": "#0F5499",
+   "third": "#2BA6A0",
+   "rest": "#C2B5A7",
+   "accent": "#990F3D",
+   "fonts": {
+    "title": [
+     "Newsreader",
+     600
+    ],
+    "body": [
+     "Libre Franklin",
+     500
+    ],
+    "num": [
+     "Libre Franklin",
+     600
+    ]
+   },
+   "title_size": 66,
+   "header": "shortbar",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 26,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "flow",
+    "shares",
+    "map"
+   ]
+  },
+  {
+   "id": "red-rule",
+   "n": 2,
+   "name": "Red rule",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "The Economist: thin red rule and red tab across the top, bold sans headline, blue/cyan/red data colours, warm greys",
-   "mood": "crisp, confident weekly", "bg": "#FFFFFF", "ink": "#121212", "muted": "#6B6B5E", "grid": "#D6D8CC",
-   "main": "#DB444B", "second": "#006BA2", "third": "#3EBCD2", "rest": "#B8BAAA", "accent": "#E3120B",
-   "fonts": {"title": ["Libre Franklin", 800], "body": ["Libre Franklin", 500], "num": ["Libre Franklin", 700]},
-   "title_size": 62, "header": "redrule", "highlight": "none", "bar": "solid", "bar_h": 30, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "line", "comparison", "shares"]},
-
-  {"id": "terminal-night", "n": 3, "name": "Terminal night", "status": "proposed", "dark": true,
+   "mood": "crisp, confident weekly",
+   "bg": "#FFFFFF",
+   "ink": "#121212",
+   "muted": "#6B6B5E",
+   "grid": "#D6D8CC",
+   "main": "#DB444B",
+   "second": "#006BA2",
+   "third": "#3EBCD2",
+   "rest": "#B8BAAA",
+   "accent": "#E3120B",
+   "fonts": {
+    "title": [
+     "Libre Franklin",
+     800
+    ],
+    "body": [
+     "Libre Franklin",
+     500
+    ],
+    "num": [
+     "Libre Franklin",
+     700
+    ]
+   },
+   "title_size": 62,
+   "header": "redrule",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "comparison",
+    "shares"
+   ]
+  },
+  {
+   "id": "terminal-night",
+   "n": 3,
+   "name": "Terminal night",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "Bloomberg terminal screens: pure black, amber text, monospace type, cyan and blue signals",
-   "mood": "markets insider, late-night trading desk", "bg": "#070707", "ink": "#F2F2F2", "muted": "#9B9B9B", "grid": "#262626",
-   "main": "#FB8B1E", "second": "#4AF6C3", "third": "#4D9BFF", "rest": "#5A5A5A", "accent": "#FB8B1E",
-   "fonts": {"title": ["JetBrains Mono", 800], "body": ["JetBrains Mono", 500], "num": ["JetBrains Mono", 700]},
-   "title_size": 50, "header": "prompt", "highlight": "color", "bar": "solid", "bar_h": 22, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "line", "markets", "flow"]},
-
-  {"id": "loud-weekly", "n": 4, "name": "Loud weekly", "status": "proposed", "dark": false,
+   "mood": "markets insider, late-night trading desk",
+   "bg": "#070707",
+   "ink": "#F2F2F2",
+   "muted": "#9B9B9B",
+   "grid": "#262626",
+   "main": "#FB8B1E",
+   "second": "#4AF6C3",
+   "third": "#4D9BFF",
+   "rest": "#5A5A5A",
+   "accent": "#FB8B1E",
+   "fonts": {
+    "title": [
+     "JetBrains Mono",
+     800
+    ],
+    "body": [
+     "JetBrains Mono",
+     500
+    ],
+    "num": [
+     "JetBrains Mono",
+     700
+    ]
+   },
+   "title_size": 50,
+   "header": "prompt",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 22,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "markets",
+    "flow"
+   ]
+  },
+  {
+   "id": "loud-weekly",
+   "n": 4,
+   "name": "Loud weekly",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Bloomberg Businessweek after its 2010 relaunch: cream page, orange, yellow and black, heavy grotesque type, hard black outlines",
-   "mood": "cheeky, bold, magazine cover", "bg": "#FFF6E0", "ink": "#0B0B0B", "muted": "#4A4A4A", "grid": "#0B0B0B",
-   "main": "#FA7900", "second": "#0B0B0B", "third": "#FFD21F", "rest": "#FFFFFF", "accent": "#FA7900",
-   "fonts": {"title": ["Bricolage Grotesque", 800], "body": ["Bricolage Grotesque", 500], "num": ["Bricolage Grotesque", 800]},
-   "title_size": 68, "header": "plain", "highlight": "block", "bar": "brutal", "bar_h": 30, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "comparison", "big-number", "shares"]},
-
-  {"id": "one-story", "n": 5, "name": "One pink story", "status": "proposed", "dark": false,
+   "mood": "cheeky, bold, magazine cover",
+   "bg": "#FFF6E0",
+   "ink": "#0B0B0B",
+   "muted": "#4A4A4A",
+   "grid": "#0B0B0B",
+   "main": "#FA7900",
+   "second": "#0B0B0B",
+   "third": "#FFD21F",
+   "rest": "#FFFFFF",
+   "accent": "#FA7900",
+   "fonts": {
+    "title": [
+     "Bricolage Grotesque",
+     800
+    ],
+    "body": [
+     "Bricolage Grotesque",
+     500
+    ],
+    "num": [
+     "Bricolage Grotesque",
+     800
+    ]
+   },
+   "title_size": 68,
+   "header": "plain",
+   "highlight": "block",
+   "bar": "brutal",
+   "bar_h": 30,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "comparison",
+    "big-number",
+    "shares"
+   ]
+  },
+  {
+   "id": "one-story",
+   "n": 5,
+   "name": "One pink story",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Chartr / Sherwood: one colour for the story and grey for everything else, no gridlines, conclusion as the headline, one callout",
-   "mood": "instant read, built for sharing", "bg": "#FAFAF8", "ink": "#1D1F23", "muted": "#70757D", "grid": "#E7E8EA",
-   "main": "#FF2E88", "second": "#C4C8CE", "third": "#C4C8CE", "rest": "#C4C8CE", "accent": "#FF2E88",
-   "fonts": {"title": ["Manrope", 800], "body": ["Manrope", 500], "num": ["Manrope", 800]},
-   "title_size": 62, "header": "plain", "highlight": "color", "bar": "solid", "bar_h": 34, "radius": 8, "hierarchy": "one",
-   "suits": ["ranking", "line", "comparison", "big-number"]},
-
-  {"id": "open-data", "n": 6, "name": "Open data", "status": "proposed", "dark": false,
+   "mood": "instant read, built for sharing",
+   "bg": "#FAFAF8",
+   "ink": "#1D1F23",
+   "muted": "#70757D",
+   "grid": "#E7E8EA",
+   "main": "#FF2E88",
+   "second": "#C4C8CE",
+   "third": "#C4C8CE",
+   "rest": "#C4C8CE",
+   "accent": "#FF2E88",
+   "fonts": {
+    "title": [
+     "Manrope",
+     800
+    ],
+    "body": [
+     "Manrope",
+     500
+    ],
+    "num": [
+     "Manrope",
+     800
+    ]
+   },
+   "title_size": 62,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 34,
+   "radius": 8,
+   "hierarchy": "one",
+   "suits": [
+    "ranking",
+    "line",
+    "comparison",
+    "big-number"
+   ]
+  },
+  {
+   "id": "open-data",
+   "n": 6,
+   "name": "Open data",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "Our World in Data: white page, Playfair Display headline in deep blue, Lato labels, calm earthy data colours, dotted guides",
-   "mood": "trustworthy, educational", "bg": "#FFFFFF", "ink": "#1D3D63", "muted": "#5B6770", "grid": "#D8DDE2",
-   "main": "#B13507", "second": "#286BBB", "third": "#2C8465", "rest": "#B9C0C7", "accent": "#1D3D63",
-   "fonts": {"title": ["Playfair Display", 700], "body": ["Lato", 400], "num": ["Lato", 700]},
-   "title_size": 62, "header": "plain", "highlight": "none", "bar": "solid", "bar_h": 26, "radius": 2, "hierarchy": "three", "guides": "dotted",
-   "suits": ["line", "ranking", "shares", "map", "long-view"]},
-
-  {"id": "marker-navy", "n": 7, "name": "Marker and navy", "status": "proposed", "dark": false,
+   "mood": "trustworthy, educational",
+   "bg": "#FFFFFF",
+   "ink": "#1D3D63",
+   "muted": "#5B6770",
+   "grid": "#D8DDE2",
+   "main": "#B13507",
+   "second": "#286BBB",
+   "third": "#2C8465",
+   "rest": "#B9C0C7",
+   "accent": "#1D3D63",
+   "fonts": {
+    "title": [
+     "Playfair Display",
+     700
+    ],
+    "body": [
+     "Lato",
+     400
+    ],
+    "num": [
+     "Lato",
+     700
+    ]
+   },
+   "title_size": 62,
+   "header": "plain",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 26,
+   "radius": 2,
+   "hierarchy": "three",
+   "guides": "dotted",
+   "suits": [
+    "line",
+    "ranking",
+    "shares",
+    "map",
+    "long-view"
+   ]
+  },
+  {
+   "id": "marker-navy",
+   "n": 7,
+   "name": "Marker and navy",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "The Guardian: chunky serif headline, deep navy, news red and a bright yellow highlighter",
-   "mood": "newsy, opinionated", "bg": "#F6F6F6", "ink": "#121212", "muted": "#606060", "grid": "#DCDCDC",
-   "main": "#C70000", "second": "#052962", "third": "#4D8FD6", "rest": "#BDBDBD", "accent": "#FFE500",
-   "fonts": {"title": ["Gloock", 400], "body": ["Work Sans", 500], "num": ["Work Sans", 700]},
-   "title_size": 66, "header": "plain", "highlight": "marker", "bar": "solid", "bar_h": 30, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "comparison", "shares", "line"]},
-
-  {"id": "soft-sorbet", "n": 8, "name": "Soft sorbet", "status": "proposed", "dark": false,
+   "mood": "newsy, opinionated",
+   "bg": "#F6F6F6",
+   "ink": "#121212",
+   "muted": "#606060",
+   "grid": "#DCDCDC",
+   "main": "#C70000",
+   "second": "#052962",
+   "third": "#4D8FD6",
+   "rest": "#BDBDBD",
+   "accent": "#FFE500",
+   "fonts": {
+    "title": [
+     "Gloock",
+     400
+    ],
+    "body": [
+     "Work Sans",
+     500
+    ],
+    "num": [
+     "Work Sans",
+     700
+    ]
+   },
+   "title_size": 66,
+   "header": "plain",
+   "highlight": "marker",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "comparison",
+    "shares",
+    "line"
+   ]
+  },
+  {
+   "id": "soft-sorbet",
+   "n": 8,
+   "name": "Soft sorbet",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "The Pudding and Mailchimp: warm off-white, sorbet colours, soft rounded shapes with a dark ink outline, friendly serif",
-   "mood": "playful, human, approachable", "bg": "#FBF3E9", "ink": "#2B2140", "muted": "#6A5F7D", "grid": "#EADFD2",
-   "main": "#F2706B", "second": "#6FAEEA", "third": "#3FB58F", "rest": "#E6DCCF", "accent": "#FFCF5C",
-   "fonts": {"title": ["Fraunces", 700], "body": ["DM Sans", 500], "num": ["DM Sans", 700]},
-   "title_size": 64, "header": "plain", "highlight": "marker", "bar": "pill", "bar_h": 32, "radius": 16, "hierarchy": "three",
-   "suits": ["ranking", "shares", "people", "explainer"]},
-
-  {"id": "poster-dark", "n": 9, "name": "Big poster", "status": "proposed", "dark": true,
+   "mood": "playful, human, approachable",
+   "bg": "#FBF3E9",
+   "ink": "#2B2140",
+   "muted": "#6A5F7D",
+   "grid": "#EADFD2",
+   "main": "#F2706B",
+   "second": "#6FAEEA",
+   "third": "#3FB58F",
+   "rest": "#E6DCCF",
+   "accent": "#FFCF5C",
+   "fonts": {
+    "title": [
+     "Fraunces",
+     700
+    ],
+    "body": [
+     "DM Sans",
+     500
+    ],
+    "num": [
+     "DM Sans",
+     700
+    ]
+   },
+   "title_size": 64,
+   "header": "plain",
+   "highlight": "marker",
+   "bar": "pill",
+   "bar_h": 32,
+   "radius": 16,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "shares",
+    "people",
+    "explainer"
+   ]
+  },
+  {
+   "id": "poster-dark",
+   "n": 9,
+   "name": "Big poster",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "Visual Capitalist / Voronoi: dark teal poster, tall condensed headline, bright yellow, teal and coral, rank numbers in circles",
-   "mood": "infographic poster, made to be saved", "bg": "#0C2230", "bg2": "#143B4F", "ink": "#FFFFFF", "muted": "#A9C0CC", "grid": "#24495C",
-   "main": "#FFC83D", "second": "#2ED3B7", "third": "#FF7A6B", "rest": "#5F7F8F", "accent": "#FFC83D",
-   "fonts": {"title": ["Oswald", 700], "body": ["Lato", 400], "num": ["Oswald", 600]},
-   "title_size": 82, "header": "plain", "highlight": "color", "bar": "solid", "bar_h": 30, "radius": 4, "hierarchy": "three", "rank": "circle",
-   "suits": ["ranking", "shares", "map", "big-number"]},
-
-  {"id": "newsprint-signal", "n": 10, "name": "Newsprint signal", "status": "proposed", "dark": false,
+   "mood": "infographic poster, made to be saved",
+   "bg": "#0C2230",
+   "bg2": "#143B4F",
+   "ink": "#FFFFFF",
+   "muted": "#A9C0CC",
+   "grid": "#24495C",
+   "main": "#FFC83D",
+   "second": "#2ED3B7",
+   "third": "#FF7A6B",
+   "rest": "#5F7F8F",
+   "accent": "#FFC83D",
+   "fonts": {
+    "title": [
+     "Oswald",
+     700
+    ],
+    "body": [
+     "Lato",
+     400
+    ],
+    "num": [
+     "Oswald",
+     600
+    ]
+   },
+   "title_size": 82,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 4,
+   "hierarchy": "three",
+   "rank": "circle",
+   "suits": [
+    "ranking",
+    "shares",
+    "map",
+    "big-number"
+   ]
+  },
+  {
+   "id": "newsprint-signal",
+   "n": 10,
+   "name": "Newsprint signal",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Old broadsheet front pages and the 'mono plus one signal' chart scheme: greys on newsprint with a single red",
-   "mood": "serious, timeless, one loud fact", "bg": "#F1ECE2", "ink": "#151515", "muted": "#5A564F", "grid": "#D5CEC0",
-   "main": "#C0182B", "second": "#8A867E", "third": "#BDB8AD", "rest": "#C9C3B6", "accent": "#C0182B",
-   "fonts": {"title": ["Old Standard TT", 700], "body": ["Newsreader", 500], "num": ["Newsreader", 700]},
-   "title_size": 66, "header": "doublerule", "highlight": "none", "bar": "solid", "bar_h": 24, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "long-view", "line", "big-number"]},
-
-  {"id": "lab-clean", "n": 11, "name": "Lab clean", "status": "proposed", "dark": false,
+   "mood": "serious, timeless, one loud fact",
+   "bg": "#F1ECE2",
+   "ink": "#151515",
+   "muted": "#5A564F",
+   "grid": "#D5CEC0",
+   "main": "#C0182B",
+   "second": "#8A867E",
+   "third": "#BDB8AD",
+   "rest": "#C9C3B6",
+   "accent": "#C0182B",
+   "fonts": {
+    "title": [
+     "Old Standard TT",
+     700
+    ],
+    "body": [
+     "Newsreader",
+     500
+    ],
+    "num": [
+     "Newsreader",
+     700
+    ]
+   },
+   "title_size": 66,
+   "header": "doublerule",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 24,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "long-view",
+    "line",
+    "big-number"
+   ]
+  },
+  {
+   "id": "lab-clean",
+   "n": 11,
+   "name": "Lab clean",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "Science journals and the Okabe-Ito colour-blind-safe standard: white page, thin axis with ticks, vermilion, blue and green",
-   "mood": "precise, evidence first", "bg": "#FFFFFF", "ink": "#1A1A1A", "muted": "#606468", "grid": "#D9DCDF",
-   "main": "#D55E00", "second": "#0072B2", "third": "#009E73", "rest": "#BFC3C7", "accent": "#D55E00",
-   "fonts": {"title": ["Inter", 700], "body": ["Inter", 400], "num": ["Inter", 600]},
-   "title_size": 58, "header": "plain", "highlight": "none", "bar": "solid", "bar_h": 24, "radius": 0, "hierarchy": "three", "guides": "axis",
-   "suits": ["line", "ranking", "comparison", "shares"]},
-
-  {"id": "midnight-neon", "n": 12, "name": "Midnight neon", "status": "proposed", "dark": true,
+   "mood": "precise, evidence first",
+   "bg": "#FFFFFF",
+   "ink": "#1A1A1A",
+   "muted": "#606468",
+   "grid": "#D9DCDF",
+   "main": "#D55E00",
+   "second": "#0072B2",
+   "third": "#009E73",
+   "rest": "#BFC3C7",
+   "accent": "#D55E00",
+   "fonts": {
+    "title": [
+     "Inter",
+     700
+    ],
+    "body": [
+     "Inter",
+     400
+    ],
+    "num": [
+     "Inter",
+     600
+    ]
+   },
+   "title_size": 58,
+   "header": "plain",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 24,
+   "radius": 0,
+   "hierarchy": "three",
+   "guides": "axis",
+   "suits": [
+    "line",
+    "ranking",
+    "comparison",
+    "shares"
+   ]
+  },
+  {
+   "id": "midnight-neon",
+   "n": 12,
+   "name": "Midnight neon",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "2026 social design trend (Spotify Wrapped, tech dashboards): charcoal background with electric lime, magenta and blue that glow",
-   "mood": "high energy, stops the scroll", "bg": "#101216", "ink": "#F4F4F5", "muted": "#9AA0AB", "grid": "#252932",
-   "main": "#C8FF2E", "second": "#FF4FA3", "third": "#45C4FF", "rest": "#4A505C", "accent": "#C8FF2E",
-   "fonts": {"title": ["Space Grotesk", 700], "body": ["Space Grotesk", 500], "num": ["Space Grotesk", 700]},
-   "title_size": 62, "header": "plain", "highlight": "color", "bar": "glow", "bar_h": 26, "radius": 13, "hierarchy": "three",
-   "suits": ["ranking", "flow", "line", "big-number", "comparison"]},
-
-  {"id": "blueprint", "n": 13, "name": "Blueprint", "status": "proposed", "dark": true,
+   "mood": "high energy, stops the scroll",
+   "bg": "#101216",
+   "ink": "#F4F4F5",
+   "muted": "#9AA0AB",
+   "grid": "#252932",
+   "main": "#C8FF2E",
+   "second": "#FF4FA3",
+   "third": "#45C4FF",
+   "rest": "#4A505C",
+   "accent": "#C8FF2E",
+   "fonts": {
+    "title": [
+     "Space Grotesk",
+     700
+    ],
+    "body": [
+     "Space Grotesk",
+     500
+    ],
+    "num": [
+     "Space Grotesk",
+     700
+    ]
+   },
+   "title_size": 62,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "glow",
+   "bar_h": 26,
+   "radius": 13,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "flow",
+    "line",
+    "big-number",
+    "comparison"
+   ]
+  },
+  {
+   "id": "blueprint",
+   "n": 13,
+   "name": "Blueprint",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "Engineering drawings and Reuters-style explainers: blueprint blue, fine grid, white line work, yellow for the key part",
-   "mood": "how it works, technical", "bg": "#123E8C", "ink": "#FFFFFF", "muted": "#B7CCF0", "grid": "#2A57A8",
-   "main": "#FFD23F", "second": "#FFFFFF", "third": "#8FD0FF", "rest": "#5E82C2", "accent": "#FFD23F",
-   "fonts": {"title": ["Barlow Condensed", 700], "body": ["IBM Plex Mono", 500], "num": ["IBM Plex Mono", 700]},
-   "title_size": 84, "header": "plain", "highlight": "color", "bar": "drafted", "bar_h": 24, "radius": 0, "hierarchy": "three", "backdrop": "grid",
-   "suits": ["explainer", "flow", "ranking", "map"]},
-
-  {"id": "terracotta-sage", "n": 14, "name": "Terracotta and pine", "status": "proposed", "dark": false,
+   "mood": "how it works, technical",
+   "bg": "#123E8C",
+   "ink": "#FFFFFF",
+   "muted": "#B7CCF0",
+   "grid": "#2A57A8",
+   "main": "#FFD23F",
+   "second": "#FFFFFF",
+   "third": "#8FD0FF",
+   "rest": "#5E82C2",
+   "accent": "#FFD23F",
+   "fonts": {
+    "title": [
+     "Barlow Condensed",
+     700
+    ],
+    "body": [
+     "IBM Plex Mono",
+     500
+    ],
+    "num": [
+     "IBM Plex Mono",
+     700
+    ]
+   },
+   "title_size": 84,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "drafted",
+   "bar_h": 24,
+   "radius": 0,
+   "hierarchy": "three",
+   "backdrop": "grid",
+   "suits": [
+    "explainer",
+    "flow",
+    "ranking",
+    "map"
+   ]
+  },
+  {
+   "id": "terracotta-sage",
+   "n": 14,
+   "name": "Terracotta and pine",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "Warm editorial palettes (2026 'earth tone' trend, Kontinentalist, lifestyle magazines): sand page, terracotta, deep pine, ochre, elegant thin serif",
-   "mood": "warm, calm, premium", "bg": "#F3EADB", "ink": "#2F2A25", "muted": "#6F665B", "grid": "#E0D4C0",
-   "main": "#C4533A", "second": "#1F4E5A", "third": "#D49A2A", "rest": "#CDBFA9", "accent": "#C4533A",
-   "fonts": {"title": ["Instrument Serif", 400], "body": ["DM Sans", 500], "num": ["DM Sans", 700]},
-   "title_size": 78, "header": "plain", "highlight": "italic", "bar": "solid", "bar_h": 28, "radius": 14, "hierarchy": "three",
-   "suits": ["shares", "ranking", "people", "homes", "map"]},
-
-  {"id": "swiss-grid", "n": 15, "name": "Swiss grid", "status": "proposed", "dark": false,
+   "mood": "warm, calm, premium",
+   "bg": "#F3EADB",
+   "ink": "#2F2A25",
+   "muted": "#6F665B",
+   "grid": "#E0D4C0",
+   "main": "#C4533A",
+   "second": "#1F4E5A",
+   "third": "#D49A2A",
+   "rest": "#CDBFA9",
+   "accent": "#C4533A",
+   "fonts": {
+    "title": [
+     "Instrument Serif",
+     400
+    ],
+    "body": [
+     "DM Sans",
+     500
+    ],
+    "num": [
+     "DM Sans",
+     700
+    ]
+   },
+   "title_size": 78,
+   "header": "plain",
+   "highlight": "italic",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 14,
+   "hierarchy": "three",
+   "suits": [
+    "shares",
+    "ranking",
+    "people",
+    "homes",
+    "map"
+   ]
+  },
+  {
+   "id": "swiss-grid",
+   "n": 15,
+   "name": "Swiss grid",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Swiss / International Style posters: white, black and one red, very heavy tight sans, thick black rules, big numbers",
-   "mood": "stark, graphic, design-led", "bg": "#F7F6F2", "ink": "#000000", "muted": "#4D4D4D", "grid": "#000000",
-   "main": "#FF2B06", "second": "#000000", "third": "#9A9A9A", "rest": "#D0D0D0", "accent": "#FF2B06",
-   "fonts": {"title": ["Inter", 900], "body": ["Inter", 500], "num": ["Inter", 800]},
-   "title_size": 68, "header": "thickrule", "highlight": "color", "bar": "solid", "bar_h": 36, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "big-number", "comparison", "shares"]},
-
-  {"id": "wire-orange", "n": 16, "name": "Wire orange", "status": "proposed", "dark": false,
+   "mood": "stark, graphic, design-led",
+   "bg": "#F7F6F2",
+   "ink": "#000000",
+   "muted": "#4D4D4D",
+   "grid": "#000000",
+   "main": "#FF2B06",
+   "second": "#000000",
+   "third": "#9A9A9A",
+   "rest": "#D0D0D0",
+   "accent": "#FF2B06",
+   "fonts": {
+    "title": [
+     "Inter",
+     900
+    ],
+    "body": [
+     "Inter",
+     500
+    ],
+    "num": [
+     "Inter",
+     800
+    ]
+   },
+   "title_size": 68,
+   "header": "thickrule",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 36,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "big-number",
+    "comparison",
+    "shares"
+   ]
+  },
+  {
+   "id": "wire-orange",
+   "n": 16,
+   "name": "Wire orange",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Reuters Graphics: light grey page, signal orange for the story, charcoal and soft teal for context, plain sans",
-   "mood": "newswire, fast and factual", "bg": "#F2F2F0", "ink": "#2B2B2B", "muted": "#666666", "grid": "#DCDCD8",
-   "main": "#FA6400", "second": "#3F4A54", "third": "#5FA8A1", "rest": "#C3C5C4", "accent": "#FA6400",
-   "fonts": {"title": ["Work Sans", 700], "body": ["Work Sans", 400], "num": ["Work Sans", 700]},
-   "title_size": 60, "header": "kicker", "highlight": "none", "bar": "lollipop", "bar_h": 6, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "line", "map", "comparison"]},
-
-  {"id": "banknote", "n": 17, "name": "Banknote", "status": "proposed", "dark": false,
+   "mood": "newswire, fast and factual",
+   "bg": "#F2F2F0",
+   "ink": "#2B2B2B",
+   "muted": "#666666",
+   "grid": "#DCDCD8",
+   "main": "#FA6400",
+   "second": "#3F4A54",
+   "third": "#5FA8A1",
+   "rest": "#C3C5C4",
+   "accent": "#FA6400",
+   "fonts": {
+    "title": [
+     "Work Sans",
+     700
+    ],
+    "body": [
+     "Work Sans",
+     400
+    ],
+    "num": [
+     "Work Sans",
+     700
+    ]
+   },
+   "title_size": 60,
+   "header": "kicker",
+   "highlight": "none",
+   "bar": "lollipop",
+   "bar_h": 6,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "map",
+    "comparison"
+   ]
+  },
+  {
+   "id": "banknote",
+   "n": 17,
+   "name": "Banknote",
+   "status": "rejected",
+   "dark": false,
    "inspired_by": "Engraved banknotes and share certificates: pale green paper, deep green ink, fine hatching, framed border, centred title",
-   "mood": "money, heritage, collectable", "bg": "#EBEEDF", "ink": "#11271C", "muted": "#3F5A49", "grid": "#C3CDB6",
-   "main": "#1E5B3C", "second": "#1E5B3C", "third": "#1E5B3C", "rest": "#C3CDB6", "accent": "#1E5B3C",
-   "fonts": {"title": ["Playfair Display", 800], "body": ["Old Standard TT", 400], "num": ["Playfair Display", 700]},
-   "title_size": 60, "header": "certificate", "highlight": "none", "bar": "engraved", "bar_h": 26, "radius": 0, "hierarchy": "three",
-   "suits": ["ranking", "wealth", "price-of", "long-view"]},
-
-  {"id": "quiet-broadsheet", "n": 18, "name": "Quiet broadsheet", "status": "proposed", "dark": false,
+   "mood": "money, heritage, collectable",
+   "bg": "#EBEEDF",
+   "ink": "#11271C",
+   "muted": "#3F5A49",
+   "grid": "#C3CDB6",
+   "main": "#1E5B3C",
+   "second": "#1E5B3C",
+   "third": "#1E5B3C",
+   "rest": "#C3CDB6",
+   "accent": "#1E5B3C",
+   "fonts": {
+    "title": [
+     "Playfair Display",
+     800
+    ],
+    "body": [
+     "Old Standard TT",
+     400
+    ],
+    "num": [
+     "Playfair Display",
+     700
+    ]
+   },
+   "title_size": 60,
+   "header": "certificate",
+   "highlight": "none",
+   "bar": "engraved",
+   "bar_h": 26,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "wealth",
+    "price-of",
+    "long-view"
+   ]
+  },
+  {
+   "id": "quiet-broadsheet",
+   "n": 18,
+   "name": "Quiet broadsheet",
+   "status": "approved",
+   "dark": false,
    "inspired_by": "New York Times charts: lots of white space, hairlines, small grey labels, steel blues with one burnt-orange highlight",
-   "mood": "understated, lets the number speak", "bg": "#FFFFFF", "ink": "#121212", "muted": "#727272", "grid": "#E2E2E2",
-   "main": "#C4501B", "second": "#5C83A8", "third": "#A9BDD0", "rest": "#D5DBE1", "accent": "#C4501B",
-   "fonts": {"title": ["Domine", 700], "body": ["Libre Franklin", 400], "num": ["Libre Franklin", 600]},
-   "title_size": 58, "header": "plain", "highlight": "none", "bar": "solid", "bar_h": 18, "radius": 0, "hierarchy": "three", "guides": "hair",
-   "suits": ["line", "ranking", "long-view", "comparison"]},
-
-  {"id": "sunset-pop", "n": 19, "name": "Sunset pop", "status": "proposed", "dark": true,
+   "mood": "understated, lets the number speak",
+   "bg": "#FFFFFF",
+   "ink": "#121212",
+   "muted": "#727272",
+   "grid": "#E2E2E2",
+   "main": "#C4501B",
+   "second": "#5C83A8",
+   "third": "#A9BDD0",
+   "rest": "#D5DBE1",
+   "accent": "#C4501B",
+   "fonts": {
+    "title": [
+     "Domine",
+     700
+    ],
+    "body": [
+     "Libre Franklin",
+     400
+    ],
+    "num": [
+     "Libre Franklin",
+     600
+    ]
+   },
+   "title_size": 58,
+   "header": "plain",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 18,
+   "radius": 0,
+   "hierarchy": "three",
+   "guides": "hair",
+   "suits": [
+    "line",
+    "ranking",
+    "long-view",
+    "comparison"
+   ]
+  },
+  {
+   "id": "sunset-pop",
+   "n": 19,
+   "name": "Sunset pop",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "Year-in-review social cards (Spotify Wrapped style): purple-to-coral gradient, white type, yellow for the story, big rounded shapes",
-   "mood": "celebratory, loud, shareable", "bg": "#4B1BA0", "bg2": "#F2506E", "bg3": "#FF9B45", "ink": "#FFFFFF", "muted": "#F3DDF0", "grid": "#FFFFFF",
-   "main": "#FFE94A", "second": "#FFFFFF", "third": "#2A0A55", "rest": "#B98AD0", "accent": "#FFE94A",
-   "fonts": {"title": ["Sora", 800], "body": ["Sora", 500], "num": ["Sora", 700]},
-   "title_size": 58, "header": "plain", "highlight": "color", "bar": "solid", "bar_h": 32, "radius": 16, "hierarchy": "three",
-   "suits": ["ranking", "big-number", "shares", "records"]},
-
-  {"id": "private-bank", "n": 20, "name": "Private bank", "status": "proposed", "dark": true,
+   "mood": "celebratory, loud, shareable",
+   "bg": "#4B1BA0",
+   "bg2": "#F2506E",
+   "bg3": "#FF9B45",
+   "ink": "#FFFFFF",
+   "muted": "#F3DDF0",
+   "grid": "#FFFFFF",
+   "main": "#FFE94A",
+   "second": "#FFFFFF",
+   "third": "#2A0A55",
+   "rest": "#B98AD0",
+   "accent": "#FFE94A",
+   "fonts": {
+    "title": [
+     "Sora",
+     800
+    ],
+    "body": [
+     "Sora",
+     500
+    ],
+    "num": [
+     "Sora",
+     700
+    ]
+   },
+   "title_size": 58,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 32,
+   "radius": 16,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "big-number",
+    "shares",
+    "records"
+   ]
+  },
+  {
+   "id": "private-bank",
+   "n": 20,
+   "name": "Private bank",
+   "status": "rejected",
+   "dark": true,
    "inspired_by": "Luxury finance and annual reports (Monocle, private-bank brochures): deep forest green, cream type, muted gold",
-   "mood": "wealth, quiet luxury", "bg": "#0F2E27", "ink": "#F3EBDD", "muted": "#A9BDB2", "grid": "#23463D",
-   "main": "#D8B45F", "second": "#F3EBDD", "third": "#6FA596", "rest": "#3F6257", "accent": "#D8B45F",
-   "fonts": {"title": ["DM Serif Display", 400], "body": ["Lato", 400], "num": ["Lato", 700]},
-   "title_size": 68, "header": "goldrule", "highlight": "color", "bar": "solid", "bar_h": 24, "radius": 0, "hierarchy": "three",
-   "suits": ["wealth", "ranking", "shares", "long-view", "markets"]}
- ]
+   "mood": "wealth, quiet luxury",
+   "bg": "#0F2E27",
+   "ink": "#F3EBDD",
+   "muted": "#A9BDB2",
+   "grid": "#23463D",
+   "main": "#D8B45F",
+   "second": "#F3EBDD",
+   "third": "#6FA596",
+   "rest": "#3F6257",
+   "accent": "#D8B45F",
+   "fonts": {
+    "title": [
+     "DM Serif Display",
+     400
+    ],
+    "body": [
+     "Lato",
+     400
+    ],
+    "num": [
+     "Lato",
+     700
+    ]
+   },
+   "title_size": 68,
+   "header": "goldrule",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 24,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "wealth",
+    "ranking",
+    "shares",
+    "long-view",
+    "markets"
+   ]
+  },
+  {
+   "id": "teal-mustard",
+   "n": 21,
+   "name": "Teal and mustard",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "The Times (UK) graphics: warm white page, traditional serif, dark teal, mustard and orange",
+   "mood": "classic British broadsheet",
+   "bg": "#F8F5EE",
+   "ink": "#1D2A30",
+   "muted": "#5E686C",
+   "grid": "#DDD8CC",
+   "main": "#E8702A",
+   "second": "#254251",
+   "third": "#E0AB26",
+   "rest": "#C9C5BA",
+   "accent": "#E8702A",
+   "fonts": {
+    "title": [
+     "Libre Baskerville",
+     700
+    ],
+    "body": [
+     "Libre Franklin",
+     500
+    ],
+    "num": [
+     "Libre Franklin",
+     700
+    ]
+   },
+   "title_size": 56,
+   "header": "shortbar",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "research-report",
+   "n": 22,
+   "name": "Research report",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Pew Research Center charts: white page, book serif title, slate blue, old gold and maroon",
+   "mood": "think-tank, careful and credible",
+   "bg": "#FFFFFF",
+   "ink": "#22262B",
+   "muted": "#646B73",
+   "grid": "#DADDE0",
+   "main": "#7A2E3B",
+   "second": "#436983",
+   "third": "#C9A227",
+   "rest": "#C4C8CC",
+   "accent": "#7A2E3B",
+   "fonts": {
+    "title": [
+     "Merriweather",
+     700
+    ],
+    "body": [
+     "Inter",
+     400
+    ],
+    "num": [
+     "Inter",
+     700
+    ]
+   },
+   "title_size": 52,
+   "header": "plain",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 26,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ],
+   "guides": "dotted"
+  },
+  {
+   "id": "civic-bright",
+   "n": 23,
+   "name": "Civic bright",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Urban Institute style guide: white page, bright cyan and yellow with black, Lato throughout",
+   "mood": "public data, clear and upbeat",
+   "bg": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#5C5859",
+   "grid": "#D2D2D2",
+   "main": "#1696D2",
+   "second": "#000000",
+   "third": "#FDBF11",
+   "rest": "#D2D2D2",
+   "accent": "#1696D2",
+   "fonts": {
+    "title": [
+     "Lato",
+     700
+    ],
+    "body": [
+     "Lato",
+     400
+    ],
+    "num": [
+     "Lato",
+     700
+    ]
+   },
+   "title_size": 62,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "stat-sheet",
+   "n": 24,
+   "name": "Stat sheet",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "FiveThirtyEight: light grey page, heavy sans headline, strong orange-red, blue and green",
+   "mood": "numbers people, punchy",
+   "bg": "#F0F0F0",
+   "ink": "#222222",
+   "muted": "#6B6B6B",
+   "grid": "#D0D0D0",
+   "main": "#FF2700",
+   "second": "#008FD5",
+   "third": "#5E9732",
+   "rest": "#BDBDBD",
+   "accent": "#FF2700",
+   "fonts": {
+    "title": [
+     "Manrope",
+     800
+    ],
+    "body": [
+     "Manrope",
+     500
+    ],
+    "num": [
+     "Manrope",
+     700
+    ]
+   },
+   "title_size": 60,
+   "header": "plain",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ],
+   "guides": "axis"
+  },
+  {
+   "id": "consultant-blue",
+   "n": 25,
+   "name": "Consultant blue",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "McKinsey charts: white page, elegant serif headline, a family of blues from deep navy to electric and cyan",
+   "mood": "boardroom, calm authority",
+   "bg": "#FFFFFF",
+   "ink": "#051C2C",
+   "muted": "#5A6A76",
+   "grid": "#D8DEE3",
+   "main": "#2251FF",
+   "second": "#051C2C",
+   "third": "#00A9F4",
+   "rest": "#C5CED6",
+   "accent": "#2251FF",
+   "fonts": {
+    "title": [
+     "DM Serif Display",
+     400
+    ],
+    "body": [
+     "Inter",
+     400
+    ],
+    "num": [
+     "Inter",
+     700
+    ]
+   },
+   "title_size": 66,
+   "header": "goldrule",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 24,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "slab-cream",
+   "n": 26,
+   "name": "Slab and cream",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Vox explainers: cream page, sturdy slab headline, warm red with deep blue and teal",
+   "mood": "explainer, friendly but smart",
+   "bg": "#FBF6EA",
+   "ink": "#1B1B1B",
+   "muted": "#66625A",
+   "grid": "#E5DECD",
+   "main": "#E0492F",
+   "second": "#23395B",
+   "third": "#2A9D8F",
+   "rest": "#CFC8B8",
+   "accent": "#E0492F",
+   "fonts": {
+    "title": [
+     "Bitter",
+     700
+    ],
+    "body": [
+     "DM Sans",
+     500
+    ],
+    "num": [
+     "DM Sans",
+     700
+    ]
+   },
+   "title_size": 60,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 3,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "apricot-page",
+   "n": 27,
+   "name": "Apricot page",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Semafor: warm apricot page, characterful serif, strong blue with black and burnt orange",
+   "mood": "new-media newsletter, distinctive",
+   "bg": "#FDEBD2",
+   "ink": "#141414",
+   "muted": "#665C50",
+   "grid": "#EBD6B8",
+   "main": "#1B4DCE",
+   "second": "#141414",
+   "third": "#DB5A2B",
+   "rest": "#D8C6AC",
+   "accent": "#1B4DCE",
+   "fonts": {
+    "title": [
+     "Young Serif",
+     400
+    ],
+    "body": [
+     "Work Sans",
+     500
+    ],
+    "num": [
+     "Work Sans",
+     700
+    ]
+   },
+   "title_size": 60,
+   "header": "redrule",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "puce-teal",
+   "n": 28,
+   "name": "Puce and teal",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "The Telegraph graphics: off-white page, refined serif, teal with a puce pink and amber",
+   "mood": "smart Sunday supplement",
+   "bg": "#F8F8F5",
+   "ink": "#1C1C1C",
+   "muted": "#666666",
+   "grid": "#DEDEDA",
+   "main": "#A62B62",
+   "second": "#3AA6B5",
+   "third": "#E3A63B",
+   "rest": "#C8C8C4",
+   "accent": "#A62B62",
+   "fonts": {
+    "title": [
+     "Spectral",
+     700
+    ],
+    "body": [
+     "Libre Franklin",
+     500
+    ],
+    "num": [
+     "Libre Franklin",
+     700
+    ]
+   },
+   "title_size": 64,
+   "header": "kicker",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "vivid-brief",
+   "n": 29,
+   "name": "Vivid brief",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Axios visuals: white page, bold friendly sans, saturated blue, orange and purple",
+   "mood": "smart brevity, modern",
+   "bg": "#FFFFFF",
+   "ink": "#17181C",
+   "muted": "#646873",
+   "grid": "#E1E3E8",
+   "main": "#FF6A1A",
+   "second": "#2E5BE6",
+   "third": "#B48CF2",
+   "rest": "#C9CCD4",
+   "accent": "#FF6A1A",
+   "fonts": {
+    "title": [
+     "DM Sans",
+     800
+    ],
+    "body": [
+     "DM Sans",
+     500
+    ],
+    "num": [
+     "DM Sans",
+     700
+    ]
+   },
+   "title_size": 62,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 32,
+   "radius": 4,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "mint-ledger",
+   "n": 30,
+   "name": "Mint ledger",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Tinted financial papers (Nikkei Asia, Handelsblatt): pale mint page, bookish serif, vermilion, deep green and ink blue",
+   "mood": "fresh take on the finance page",
+   "bg": "#E9F2EA",
+   "ink": "#1C2923",
+   "muted": "#56665D",
+   "grid": "#CFDDD1",
+   "main": "#D9512C",
+   "second": "#58B08A",
+   "third": "#24427A",
+   "rest": "#B9C9BC",
+   "accent": "#D9512C",
+   "fonts": {
+    "title": [
+     "Frank Ruhl Libre",
+     700
+    ],
+    "body": [
+     "DM Sans",
+     500
+    ],
+    "num": [
+     "DM Sans",
+     700
+    ]
+   },
+   "title_size": 64,
+   "header": "shortbar",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "sky-paper",
+   "n": 31,
+   "name": "Sky paper",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Classic Economist print charts: pale blue-grey panel, sturdy serif, brick red, deep blue and amber",
+   "mood": "vintage weekly, collected",
+   "bg": "#E3EDF2",
+   "ink": "#0F1E2B",
+   "muted": "#51616D",
+   "grid": "#C6D5DD",
+   "main": "#C8372D",
+   "second": "#0E4C7A",
+   "third": "#F0A21A",
+   "rest": "#B4C4CD",
+   "accent": "#C8372D",
+   "fonts": {
+    "title": [
+     "IBM Plex Serif",
+     700
+    ],
+    "body": [
+     "Inter",
+     400
+    ],
+    "num": [
+     "Inter",
+     700
+    ]
+   },
+   "title_size": 56,
+   "header": "redrule",
+   "highlight": "none",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ],
+   "guides": "dotted"
+  },
+  {
+   "id": "lavender-note",
+   "n": 32,
+   "name": "Lavender note",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "Modern fintech and product reports (Stripe, Klarna year reviews): pale lilac page, geometric sans, purple with coral and teal",
+   "mood": "fresh, young, app-like",
+   "bg": "#F2EFF9",
+   "ink": "#1E1633",
+   "muted": "#655C7A",
+   "grid": "#DDD6EE",
+   "main": "#5B2EBD",
+   "second": "#F2664A",
+   "third": "#149A8F",
+   "rest": "#CBC3DE",
+   "accent": "#5B2EBD",
+   "fonts": {
+    "title": [
+     "Sora",
+     700
+    ],
+    "body": [
+     "Sora",
+     400
+    ],
+    "num": [
+     "Sora",
+     700
+    ]
+   },
+   "title_size": 52,
+   "header": "plain",
+   "highlight": "color",
+   "bar": "solid",
+   "bar_h": 30,
+   "radius": 6,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  },
+  {
+   "id": "butter-ink",
+   "n": 33,
+   "name": "Butter and ink",
+   "status": "proposed",
+   "dark": false,
+   "inspired_by": "South China Morning Post and Le Monde graphics: pale butter page, navy ink, red story colour and a yellow marker",
+   "mood": "bold headline, newsy",
+   "bg": "#FFF8DF",
+   "ink": "#0B1736",
+   "muted": "#566080",
+   "grid": "#EADFB8",
+   "main": "#E0432B",
+   "second": "#0B1736",
+   "third": "#5C82D9",
+   "rest": "#D9CFA8",
+   "accent": "#FFCA05",
+   "fonts": {
+    "title": [
+     "Newsreader",
+     700
+    ],
+    "body": [
+     "Libre Franklin",
+     500
+    ],
+    "num": [
+     "Libre Franklin",
+     700
+    ]
+   },
+   "title_size": 66,
+   "header": "plain",
+   "highlight": "marker",
+   "bar": "solid",
+   "bar_h": 28,
+   "radius": 0,
+   "hierarchy": "three",
+   "suits": [
+    "ranking",
+    "line",
+    "shares",
+    "comparison"
+   ]
+  }
+ ],
+ "taste": "User 6 Dec 2026 23:00, round 1: KEPT 1,2,6,7,11,14,18 - all light backgrounds, classic editorial, plain solid bars, several distinct colours, serif or clean sans headline. REJECTED every dark kit (3,9,12,13,19,20), every gimmick mark (outlines+shadows 4, pills 8, glow 12, lollipop 16, hatching 17), monospace/condensed type, gradients, and the near-mono kits (5 one colour + grey, 10 greys + red, 15 black/white/red). New kits must follow the kept pattern."
 }

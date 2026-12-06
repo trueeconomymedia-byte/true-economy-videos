@@ -1116,3 +1116,8 @@ The build-in (tt_build.py) is kept but used only when the user asks for it (`--a
 - playbook/league/kits.json holds 20 complete looks (background, colour roles, font pair, mark style, headline treatment), each built from a researched tradition (FT, Economist, Bloomberg, Chartr, Our World in Data, Guardian, Pudding, Visual Capitalist, Reuters, NYT, Swiss posters, banknotes, 2026 social trends...). Fonts: scripts/assets/fonts/kits (install to ~/.fonts/kits, fc-cache -f). Sample builder: scripts/kit_sample.py.
 - STATUS: every kit is "proposed". Scheduled runs change NOTHING until the user approves kits (status "approved") and approves how runs use them. Do not use proposed kits in a run.
 - Planned use once approved (told to the user, awaiting the go-ahead): each R-Z / J-M draft picks ONE approved kit that suits the series' chart type ("suits"), layout still comes from the research; build ~14, score, send the best; log the kit per draft; one new kit idea researched per week, added only on approval.
+
+## 6 Dec 2026 (23:25) - STYLE KITS ROUND 1: 7 KEPT, 13 REJECTED, 13 REPLACEMENTS PROPOSED
+- User kept kits 1, 2, 6, 7, 11, 14, 18 (status "approved" in kits.json = liked; still NOT wired into runs until the user says to switch kits on). Rejected 3, 4, 5, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20.
+- Taste learned (kits.json "taste"): light backgrounds only, classic editorial, plain solid bars, several distinct colours, serif or clean sans headlines. No dark kits, no outlined/glowing/pill/lollipop/hatched marks, no monospace or condensed type, no gradients, no near-mono kits.
+- Kits 21-33 are replacements in that direction, status "proposed", awaiting the user's picks.

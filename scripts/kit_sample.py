@@ -181,5 +181,6 @@ if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); want = sys.argv[2:]
     for k in KITS:
         if want and k["id"] not in want: continue
+        if not want and k["status"] == "rejected": continue
         p = os.path.join(out, k["id"]); open(p + ".svg", "w").write(build(k))
         subprocess.run(["rsvg-convert", "-w", str(W), p + ".svg", "-o", p + ".png"], check=True); print("ok", k["n"], k["id"])
