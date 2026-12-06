@@ -217,6 +217,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
             BGS[str(list(bgname))] = tuple(int(v) for v in bgname); bgname = str(list(bgname))
         elif bgname not in BGS: return "unknown background"
+        if (logo if isinstance(logo, str) else "") not in ("bottom right", "top right"): return "logo spot must be bottom right or top right (user 6 Dec 2026)"
         if isinstance(logo, dict):                                                    # the run's own logo spot, in 1080x1920 frame px, OUTSIDE the card
             fx_, fy_ = logo.get("frame", (None, None))
             if fx_ is None or not L: return "logo needs {'frame': [x, y]}"
@@ -398,9 +399,9 @@ def fblogo(svg_path, out_path, seed):
     rng = random.Random(seed); lw, lh = L[2] - L[0], L[3] - L[1]; cands = []
     for s_ in (0.8, 1.0, 1.25, 1.5):
         w, h = lw * s_, lh * s_
-        for nm, (x, y) in (("top right", (W - w, 0)), ("bottom right", (W - w, H - h)), ("bottom left", (0, H - h)), ("where it was", (L[2] - w, L[3] - h))):
+        for nm, (x, y) in (("top right", (W - w, 0)), ("bottom right", (W - w, H - h))) + ((("where it was", (L[2] - w, L[3] - h)),) if L[0] > W / 2 else ()):   # user 6 Dec 2026: logo only bottom right or top right
             m, inside = placed(lm, L, s_, x, y)
-            if inside and not (m & rest).any() and not (nm == "where it was" and s_ == 1.0): cands.append((nm, s_, x, y))
+            if inside and not (m & rest).any(): cands.append(("bottom right" if nm == "where it was" and L[1] > H / 2 else "top right" if nm == "where it was" else nm, s_, x, y))
     if not cands or rng.random() < 0.25:
         new = ""; what = "left out"
     else:

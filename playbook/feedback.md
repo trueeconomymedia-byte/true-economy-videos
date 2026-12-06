@@ -975,3 +975,8 @@ Newest wins over 6 Dec 00:05 (A-C sheet, six experiments).
    - `free_sheet.py OUT.png R.png "idea" S.png "idea" T.png "idea" U.png ... Z.png "idea" --log .../style_log.jsonl --series <id>` (up to 9).
    - Message: "Nine style experiments: reply R-Z before <slot> to post one instead." Replies work as before (Facebook keeps the shape,
      ig_fit.py makes Instagram 4:5; TikTok is not changed by a still draft).
+
+## 6 Dec 2026 (02:48) - LOGO ONLY BOTTOM RIGHT OR TOP RIGHT (user: "the logo can be bottom right or top right")
+- Every post, every platform (posted look P, Facebook / Instagram picture via fblogo, TikTok video, style experiments R-Z): the True Economy logo
+  sits bottom right or top right only. No bottom left, top left, top centre or outside-the-card spots. look_options.py refuses other spots;
+  fblogo picks only those two corners (size 80-150%, or left out about one post in four, as before).
