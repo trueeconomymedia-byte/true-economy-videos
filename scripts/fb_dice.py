@@ -8,7 +8,7 @@ and decides whether to make it as a still image post or an animated reel post").
       Logged so the weekly Brain can compare picture posts with reels.
   python3 fb_dice.py still <finished Facebook video.mp4> <out.png> [--at SECONDS]
       the Facebook PICTURE for an animated series with no card SVG: the finished frame (0.4 s before the end, or --at), then the normal
-      Facebook picture rules (feed_image.py, FEED_EQ=20-100 equal border, FEED_H=1080-1350 square to 4:5).
+      Facebook picture rules (feed_image.py, FEED_EQ=20-100 equal border, FEED_H=1350, always 4:5 - user 6 Dec).
       Card series use `fb_build.py CARD.svg OUT --style still` instead (drawn straight from the SVG, sharper).
 Exit 0 ok, 8 picture failed (then post the reel and say so)."""
 import os, sys, json, random, datetime, subprocess
@@ -35,7 +35,7 @@ if a[0] == "still":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", png], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", png, "-vf", "format=yuv420p,loop=-1:1,trim=duration=2", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", tmpv], check=True)
     r = subprocess.run([sys.executable, os.path.join(HERE, "feed_image.py"), tmpv, out], capture_output=True, text=True,
-                       env=dict(os.environ, FEED_EQ=os.environ.get("FEED_EQ", "20-100"), FEED_H=os.environ.get("FEED_H", "1080-1350")))
+                       env=dict(os.environ, FEED_EQ=os.environ.get("FEED_EQ", "20-100"), FEED_H=os.environ.get("FEED_H", "1350")))
     os.remove(tmpv)
     if r.returncode != 0: print("still picture failed: " + (r.stdout + r.stderr).strip()[-200:]); sys.exit(8)
     print("ok picture", out, "|", r.stdout.strip().splitlines()[-1]); sys.exit(0)

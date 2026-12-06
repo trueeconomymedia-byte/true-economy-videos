@@ -74,7 +74,7 @@ if STYLE == "still":
     canvas = Image.new("RGB", (FW, FH), bgc); canvas.paste(card, (CX, CY), card)
     png = OUT[:-4] + ".png"; tmpv = OUT[:-4] + "-still.mp4"; canvas.save("/tmp/_fbstill.png")
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", "/tmp/_fbstill.png", "-vf", "format=yuv420p,loop=-1:1,trim=duration=2", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", tmpv])
-    r_ = subprocess.run([sys.executable, os.path.join(here, "feed_image.py"), tmpv, png], env=dict(os.environ, FEED_EQ=os.environ.get("FEED_EQ", "20-100"), FEED_H=os.environ.get("FEED_H", "1080-1350")), capture_output=True, text=True)
+    r_ = subprocess.run([sys.executable, os.path.join(here, "feed_image.py"), tmpv, png], env=dict(os.environ, FEED_EQ=os.environ.get("FEED_EQ", "20-100"), FEED_H=os.environ.get("FEED_H", "1350")), capture_output=True, text=True)
     os.remove(tmpv)
     if not opt("--src"): os.remove(src)
     if r_.returncode != 0: print("still picture failed: " + (r_.stdout + r_.stderr).strip()[-200:]); sys.exit(8)

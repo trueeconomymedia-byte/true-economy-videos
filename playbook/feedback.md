@@ -926,3 +926,10 @@ Newest wins over every older Facebook reel rule (fb_build sweep, fb_split, the d
 - Do not render Facebook reel versions any more (saves time). The six style experiments may use any shape from 1.91:1 to 4:5 for Facebook.
 - Facebook caption rules unchanged (post title, long news-style write-up). TikTok, Instagram and YouTube keep their videos.
 - Final message: "Facebook: picture".
+
+## 6 Dec 2026 (00:16) - MAIN FACEBOOK PICTURE: FIXED 4:5 SIZE, RANDOM BORDER ONLY (user: "the border is random but the actual image size should change only in the suggested six style ideas, based on what it thinks could work better based on the research")
+- The posted Facebook picture is ALWAYS 1080x1350 (4:5). Do NOT put FEED_H=1080-1350 in front of feed_image.py any more (5 Dec rule retired);
+  fb_build.py and fb_dice.py now default to 1350. The equal border stays random, 20-100 px (FEED_EQ=20-100), and the logo varies (fblogo).
+- Picture SIZE varies ONLY in the six style experiments (U-Z): each draft's shape (landscape 1.91:1 through square to 4:5, or 9:16) is CHOSEN
+  from the research, never at random: use the shape the inspiring examples use or that suits this chart best (wide flows and timelines can go
+  landscape, rankings and tall lists portrait). Put the reason in the sheet note, e.g. "landscape: award-winning Sankeys run wide".
