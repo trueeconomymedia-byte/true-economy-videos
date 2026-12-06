@@ -201,11 +201,26 @@
   "how_company": {
    "name": "How (company) makes money?",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "DM Serif Display",
+    "Gloock",
+    "Old Standard",
+    "DM Sans",
+    "Newsreader",
+    "Zilla Slab"
+   ],
+   "last_offer": {
+    "A": "DM Serif Display",
+    "B": "Gloock",
+    "C": "Old Standard",
+    "D": "DM Sans",
+    "E": "Newsreader",
+    "F": "Zilla Slab"
+   },
    "current": "Lora",
    "chart_type": "income-statement Sankey",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
