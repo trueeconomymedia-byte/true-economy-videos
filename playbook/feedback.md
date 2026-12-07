@@ -1236,3 +1236,8 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 2. In the A-F looks, include a full-width-headline look in most runs, FIRST CHOICE on square, 5:4 and 4:3 posts; it may also be used at
    9:10 and 4:5. It can be combined with the 20:30 shapes rule (rebuild the card with TE_CARD_H for square / landscape so borders stay equal).
 3. Write headlines so they work on one line where possible (about 30 characters or fewer reads best). R-Z / J-M drafts may use it too.
+
+## 7 Dec 2026 (20:55) - CHART FIRST USES THE ONE-LINE HEADLINE (user, on the first chart-first samples: "don't look that good ... could be one line headline and sub title, try that")
+- Chart-first looks now use title mode "full width": headline on ONE line across the full width, the subheading on one line under it,
+  then the takeaway and the source, all in the bottom block; chart on top; logo top right. Spec: {"layout": "chart first", "title": "full width",
+  "logo": "top right", ...} with --title and --sub. The two-line chart-first version from 20:30 is retired.
