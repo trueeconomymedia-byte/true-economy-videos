@@ -335,11 +335,26 @@
   "trend": {
    "name": "Trending now (economic)",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "PT Serif",
+    "Vollkorn",
+    "Gloock",
+    "caveat",
+    "Zilla Slab",
+    "Abril Fatface"
+   ],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Vollkorn",
+    "C": "Gloock",
+    "D": "caveat",
+    "E": "Zilla Slab",
+    "F": "Abril Fatface"
+   },
    "current": "Times-style",
    "chart_type": "line or bar chart (topic decides)",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "mapfill": {
    "name": "Country in colour",
