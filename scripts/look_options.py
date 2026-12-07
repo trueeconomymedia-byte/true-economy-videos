@@ -286,14 +286,14 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if chart_first:                                                        # subheading and source together in one block at the bottom
             if logo != "top right": return "chart first needs the logo top right"
             foot = "under title"; vert = "high"
-            th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = (F[3] - F[1]) + 34 if F else 0
+            th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = 0                     # user 7 Dec 20:37: chart first = headline + subheading + source only, no bold takeaway
             ybot = (S[1] - 40) if S else H - 56
             tpos = (tpos[0], tpos[1], ybot - fh_ - th_)
         masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
         if not inside: return "title does not fit"
         masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
         fx_ = (W - (F[2] - F[0])) / 2 if (F and text_centre) else (F[0] if F else 0)
-        if F: pos["footer"] = (1.0, fx_, tbot + (34 if tmode == "full width" else 20)) if foot == "under title" else (1.0, fx_, F[1])
+        if F and not chart_first: pos["footer"] = (1.0, fx_, tbot + (34 if tmode == "full width" else 20)) if foot == "under title" else (1.0, fx_, F[1])
         if S: pos["source"] = (1.0, S[0], S[1])
         logo_out = None
         if L:
@@ -322,7 +322,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}" + (" · chart first" if chart_first else ""),
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode in ("stacked", "full width") else None, "_tbb": tbb, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode in ("stacked", "full width") else None, "_tbb": tbb, "_drop": ["footer"] if chart_first else [], "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
         return "the chart does not fit at that size and place"
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
     lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
@@ -372,6 +372,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         for g in groups:
             if g == "title" and o["_title"]: new = wrap(o["_title"], *o["_pos"]["title"], o["_tbb"])     # placed where the look put it (chart first moves it down)
             elif g == "logo" and o["_logo_out"]: new = ""
+            elif g in o.get("_drop", []): new = ""
             elif g in FIX:
                 if g not in o["_pos"]: continue
                 s_, x, y = o["_pos"][g]; new = wrap(groups[g], s_, x, y, B[g])

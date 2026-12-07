@@ -1252,3 +1252,7 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   headline on ONE line across the full width in smaller type, a smaller one-line footer (22) and a taller chart so the chart is the main focus.
   Reference videos/running-line-reference-square-2026-12-07.png; builder scripts/make_post_trend_line.py (square build steps in its docstring).
   Instagram gets it refitted to 4:5 (ig_fit.py). The 4:5 two-line version above is retired as the variant.
+
+## 7 Dec 2026 (21:10) - CHART FIRST: ONLY HEADLINE, SUBHEADING AND SOURCE AT THE BOTTOM (user: "too much going on at the bottom, maybe just the question, sub heading and the source, not the other bold sub heading")
+- Chart-first looks drop the bold takeaway line entirely (look_options.py does this automatically). Bottom block = one-line headline,
+  italic subheading, source. Nothing else. The takeaway can go in the caption instead.
