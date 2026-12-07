@@ -1229,3 +1229,10 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 3. This is the ONE exception to "title never at the bottom"; that rule stays for every other look.
 4. If the user saves a chart-first look as a series' main style, the TikTok photo copy needs the text block raised clear of TikTok's caption
    area (bottom ~15%): ask before the first such post.
+
+## 7 Dec 2026 (20:45) - NEW LOOK: FULL-WIDTH HEADLINE (user, on the US jobs post: "having title span the whole width like this could be an option and works best for square or landscape but still may work on others ... I actually think this looks a lot better")
+1. look_options.py title mode "full width" (needs --title and --sub words): the headline is set on ONE line sized to run the full card
+   width (up to 96 px; two full-width lines if it would be under 44 px on one), the subheading on one line under it, logo bottom right.
+2. In the A-F looks, include a full-width-headline look in most runs, FIRST CHOICE on square, 5:4 and 4:3 posts; it may also be used at
+   9:10 and 4:5. It can be combined with the 20:30 shapes rule (rebuild the card with TE_CARD_H for square / landscape so borders stay equal).
+3. Write headlines so they work on one line where possible (about 30 characters or fewer reads best). R-Z / J-M drafts may use it too.

@@ -192,6 +192,24 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                     if sl and max(text_w(x_, itf) for x_ in sl) * 25 <= max(bw, 420): break
                 body += typeset(sl, 25, itf, "#5A554B", T[0], yb + 44, 31)
             mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8; stacked = (body, mk, bbox(mk), n); break
+    # ---- full-width title (user 7 Dec 2026 20:25: "title span the whole width ... works best for square or landscape"; needs --title words)
+    wide = None
+    if title:
+        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "LiberationSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
+        words = title.replace("|", " "); span = W - 2 * T[0]
+        for n in (1, 2):
+            lines = [words] if n == 1 else wrap_words(words, 2, tf)
+            if not lines: continue
+            size = min(96.0 if n == 1 else 78.0, span / max(text_w(l_, tf) for l_ in lines))
+            if size < (44 if n == 1 else 52): continue
+            pitch = size * 1.06; y0 = T[1] + size * 0.74; body = typeset(lines, size, tf, "#111111", T[0], y0, pitch); yb = y0 + (n - 1) * pitch
+            if sub:
+                sl = None
+                for k in (1, 2):
+                    sl = wrap_words(sub, k, itf)
+                    if sl and max(text_w(x_, itf) for x_ in sl) * 25 <= span: break
+                body += typeset(sl, 25, itf, "#5A554B", T[0], yb + 42, 31)
+            mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8; wide = (body, mk, bbox(mk), n); break
     # ---- colours the schemes may touch
     chart_txt = "".join(groups[g] for g in CH); seen = []
     for m in re.finditer(r"#[0-9A-Fa-f]{6}\b", chart_txt):
@@ -226,12 +244,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     def build(rec):
         d_ = as_look(rec); name, tmode, foot, logo = d_.get("name", "Look"), d_.get("title", "two lines"), d_.get("takeaway", "under chart"), d_.get("logo", "bottom right")
         sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; extra_ = {k: d_[k] for k in ("size", "font", "angle") if k in d_}; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
-        if tmode not in ("two lines", "smaller", "stacked") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
+        if tmode not in ("two lines", "smaller", "stacked", "full width") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
         if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
         if d_.get("size"):                                                      # user 7 Dec 2026 20:20: no very wide posts; widest is 4:3 (1080x810),
             pw_, ph_ = (int(v) for v in str(d_["size"]).lower().split("x"))    # tallest 4:5 (1080x1350)
             if not (0.75 <= ph_ / pw_ <= 1.25): return "post size must be between 4:3 landscape (1080x810) and 4:5 portrait (1080x1350)"
-        sizes = [float(z) for z in sizes] + [z for z in (0.9, 0.86, 0.82, 0.8) if z < min(float(q) for q in sizes) and tmode != "stacked"]   # if it does not fit as asked, try a little smaller before giving up
+        sizes = [float(z) for z in sizes] + [z for z in (0.9, 0.86, 0.82, 0.8) if z < min(float(q) for q in sizes) and tmode not in ("stacked", "full width")]   # if it does not fit as asked, try a little smaller before giving up
         if isinstance(bgname, (list, tuple)):
             if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
             BGS[str(list(bgname))] = tuple(int(v) for v in bgname); bgname = str(list(bgname))
@@ -249,6 +267,10 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if tmode == "stacked":
             if not stacked: return "no room or no --title words for a stacked title"
             tcontent, tmask, tb_, _n = stacked; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
+        elif tmode == "full width":
+            if not wide: return "no --title words, or the headline is too long to run across the full width"
+            if logo == "top right": return "full-width title needs the logo bottom right"
+            tcontent, tmask, tb_, _n = wide; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
         else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (min(1.0, max(0.8, float(d_.get("title scale", 1.0 if tmode == "two lines" else 0.88)))), T[0], T[1])
         chart_first = str(d_.get("layout", "")).lower() == "chart first"     # user 7 Dec 2026 20:10: chart as the hero at the top; headline,
         if chart_first:                                                        # subheading and source together in one block at the bottom
@@ -289,7 +311,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
             return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}" + (" · chart first" if chart_first else ""),
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
+                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode in ("stacked", "full width") else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
         return "the chart does not fit at that size and place"
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
     lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
