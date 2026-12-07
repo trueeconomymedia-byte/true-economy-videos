@@ -1,0 +1,1 @@
+{"why": "setup test", "urls": ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE", "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=full&useColumnShortNames=true", "https://api.worldbank.org/v2/country/GBR/indicator/NY.GDP.MKTP.CD?format=json"]}

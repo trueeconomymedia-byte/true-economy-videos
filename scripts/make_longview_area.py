@@ -24,7 +24,7 @@ for i in range(n):
     tot = sum(b["values"][i] for b in B)
     if not D.get("raw") and abs(tot - 100) > 1.5: print(f"point {X[i]} adds to {tot:.2f}, not 100"); sys.exit(4)
 # plot box
-L, R, T, BOT = 92, W - 40, 128, H - 70
+L, R, T, BOT = 92, W - 40, 128, (H - 70 if D.get("labels", "key") == "on chart" else H - 96)
 if D.get("right_labels", False): R = W - 150                      # only when a band is too thin to carry its name (user wants names on the chart)
 x0, x1 = min(X), max(X)
 px = lambda x: L + (x - x0) / (x1 - x0) * (R - L)
@@ -44,52 +44,67 @@ for p in (0, 20, 40, 60, 80, 100):
     o.append(f'<text x="{L - 10}" y="{py(p / 100) + 6:.1f}" font-family="{F}" font-size="17" fill="{MUT}" text-anchor="end">{p}%</text>')
 for t in D.get("ticks", []):
     o.append(f'<text x="{px(t):.1f}" y="{BOT + 26}" font-family="{F}" font-size="18" fill="{INK}" text-anchor="middle">{e(str(t).split(".")[0])}</text>')
-# band labels
-from PIL import ImageFont
-ffile = None
-for cand in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Variable.ttf")):
-    if os.path.exists(cand): ffile = cand; break
-tw = (lambda s, sz: ImageFont.truetype(ffile, sz).getlength(s)) if ffile else (lambda s, sz: len(s) * sz * 0.5)
-outside = []
-def place(k, sz):                                 # best spot inside band k for a label of size sz: (clearance, x, y) or None
-    lo, hi = cum[k], cum[k + 1]; wl = tw(B[k]["name"], sz) + 10; best = None
-    for i in range(n):
-        for xa in (px(X[i]), (px(X[i]) + px(X[min(i + 1, n - 1)])) / 2):
-            if xa - wl / 2 < L + 2 or xa + wl / 2 > R - 2: continue
-            xs = [L + (R - L) * q / 400 for q in range(401)]; xs = [xx for xx in xs if abs(xx - xa) <= wl / 2]
-            def at(f, xx):                       # interpolate a cumulative line at plot x
-                t = x0 + (xx - L) / (R - L) * (x1 - x0); j = max(0, min(n - 2, max(jj for jj in range(n) if X[jj] <= t) if t >= X[0] else 0))
-                u = (t - X[j]) / (X[j + 1] - X[j]); return f[j] + u * (f[j + 1] - f[j])
-            top = max(py(at(hi, xx)) for xx in xs); bot = min(py(at(lo, xx)) for xx in xs); th = bot - top
-            if best is None or th > best[0]: best = (th, xa, (top + bot) / 2)
-    return best
-boxes = []
-for k, b in enumerate(B):                         # user 7 Dec 21:02: names ON the chart, smaller if needed, never at the side
-    lc = D.get("label_col", {}).get(b["name"], "#FFFFFF"); done = False
-    for sz in (21, 19, 17, 15, 13, 12, 11, 10):
-        best = place(k, sz)
-        if best and best[0] >= sz * 0.95 + 2:
-            o.append(f'<text x="{best[1]:.1f}" y="{best[2] + sz * 0.34:.1f}" font-family="{F}" font-size="{sz}" fill="{lc}" text-anchor="middle">{e(b["name"])}</text>'); done = True
-            wl_ = tw(b["name"], sz); boxes.append((best[1] - wl_ / 2, best[2] - sz * 0.7, best[1] + wl_ / 2, best[2] + sz * 0.5)); break
-    if not done: outside.append((k, b))
-for k, b in outside:                              # too thin to hold its name: name it ON the chart beside the band, with a short leader,
-    lo, hi = cum[k], cum[k + 1]; lc = D.get("leader_col", "#FFFFFF"); wl_ = tw(b["name"], 15); put = None
-    order = sorted(range(n), key=lambda j: -(hi[j] - lo[j]))[:8]      # in a clear spot that touches no other name
-    for i in order:
-        xa = min(max(px(X[i]), L + 6), R - 6); ya = py((lo[i] + hi[i]) / 2)
-        for dy, side in ((-24, -1), (30, 1), (-40, -1), (46, 1)):
-            for anchor in ("end", "start"):
-                tx = xa - 8 if anchor == "end" else xa + 8; ty = ya + dy
-                bx = (tx - wl_, ty - 12, tx, ty + 4) if anchor == "end" else (tx, ty - 12, tx + wl_, ty + 4)
-                if bx[0] < L + 4 or bx[2] > R - 4 or bx[1] < T + 2 or bx[3] > BOT - 2: continue
-                if any(not (bx[2] < c[0] - 6 or bx[0] > c[2] + 6 or bx[3] < c[1] - 4 or bx[1] > c[3] + 4) for c in boxes): continue
-                put = (xa, ya, tx, ty, anchor, bx); break
+if D.get("labels", "key") == "on chart":            # names inside the bands (older look)
+    from PIL import ImageFont
+    ffile = None
+    for cand in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Variable.ttf")):
+        if os.path.exists(cand): ffile = cand; break
+    tw = (lambda s, sz: ImageFont.truetype(ffile, sz).getlength(s)) if ffile else (lambda s, sz: len(s) * sz * 0.5)
+    outside = []
+    def place(k, sz):                                 # best spot inside band k for a label of size sz: (clearance, x, y) or None
+        lo, hi = cum[k], cum[k + 1]; wl = tw(B[k]["name"], sz) + 10; best = None
+        for i in range(n):
+            for xa in (px(X[i]), (px(X[i]) + px(X[min(i + 1, n - 1)])) / 2):
+                if xa - wl / 2 < L + 2 or xa + wl / 2 > R - 2: continue
+                xs = [L + (R - L) * q / 400 for q in range(401)]; xs = [xx for xx in xs if abs(xx - xa) <= wl / 2]
+                def at(f, xx):                       # interpolate a cumulative line at plot x
+                    t = x0 + (xx - L) / (R - L) * (x1 - x0); j = max(0, min(n - 2, max(jj for jj in range(n) if X[jj] <= t) if t >= X[0] else 0))
+                    u = (t - X[j]) / (X[j + 1] - X[j]); return f[j] + u * (f[j + 1] - f[j])
+                top = max(py(at(hi, xx)) for xx in xs); bot = min(py(at(lo, xx)) for xx in xs); th = bot - top
+                if best is None or th > best[0]: best = (th, xa, (top + bot) / 2)
+        return best
+    boxes = []
+    for k, b in enumerate(B):                         # user 7 Dec 21:02: names ON the chart, smaller if needed, never at the side
+        lc = D.get("label_col", {}).get(b["name"], "#FFFFFF"); done = False
+        for sz in (21, 19, 17, 15, 13, 12, 11, 10):
+            best = place(k, sz)
+            if best and best[0] >= sz * 0.95 + 2:
+                o.append(f'<text x="{best[1]:.1f}" y="{best[2] + sz * 0.34:.1f}" font-family="{F}" font-size="{sz}" fill="{lc}" text-anchor="middle">{e(b["name"])}</text>'); done = True
+                wl_ = tw(b["name"], sz); boxes.append((best[1] - wl_ / 2, best[2] - sz * 0.7, best[1] + wl_ / 2, best[2] + sz * 0.5)); break
+        if not done: outside.append((k, b))
+    for k, b in outside:                              # too thin to hold its name: name it ON the chart beside the band, with a short leader,
+        lo, hi = cum[k], cum[k + 1]; lc = D.get("leader_col", "#FFFFFF"); wl_ = tw(b["name"], 15); put = None
+        order = sorted(range(n), key=lambda j: -(hi[j] - lo[j]))[:8]      # in a clear spot that touches no other name
+        for i in order:
+            xa = min(max(px(X[i]), L + 6), R - 6); ya = py((lo[i] + hi[i]) / 2)
+            for dy, side in ((-24, -1), (30, 1), (-40, -1), (46, 1)):
+                for anchor in ("end", "start"):
+                    tx = xa - 8 if anchor == "end" else xa + 8; ty = ya + dy
+                    bx = (tx - wl_, ty - 12, tx, ty + 4) if anchor == "end" else (tx, ty - 12, tx + wl_, ty + 4)
+                    if bx[0] < L + 4 or bx[2] > R - 4 or bx[1] < T + 2 or bx[3] > BOT - 2: continue
+                    if any(not (bx[2] < c[0] - 6 or bx[0] > c[2] + 6 or bx[3] < c[1] - 4 or bx[1] > c[3] + 4) for c in boxes): continue
+                    put = (xa, ya, tx, ty, anchor, bx); break
+                if put: break
             if put: break
-        if put: break
-    if not put: print(f"WARNING: no clear spot for '{b['name']}': merge it into a neighbour or Other"); continue
-    xa, ya, tx, ty, anchor, bx = put; boxes.append(bx)
-    o.append(f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{(bx[2] if anchor == "end" else bx[0]) + (2 if anchor == "end" else -2):.1f}" y2="{ty - 4:.1f}" stroke="{lc}" stroke-width="1.3"/>')
-    o.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-family="{F}" font-size="15" fill="{lc}" text-anchor="{anchor}">{e(b["name"])}</text>')
+        if not put: print(f"WARNING: no clear spot for '{b['name']}': merge it into a neighbour or Other"); continue
+        xa, ya, tx, ty, anchor, bx = put; boxes.append(bx)
+        o.append(f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{(bx[2] if anchor == "end" else bx[0]) + (2 if anchor == "end" else -2):.1f}" y2="{ty - 4:.1f}" stroke="{lc}" stroke-width="1.3"/>')
+        o.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-family="{F}" font-size="15" fill="{lc}" text-anchor="{anchor}">{e(b["name"])}</text>')
+else:                                              # user 7 Dec 22:16: a small, readable key at the bottom right instead of names on the chart
+    from PIL import ImageFont
+    ffile = next((c for c in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Variable.ttf")) if os.path.exists(c)), None)
+    ks = 17; tw = (lambda s_, sz: ImageFont.truetype(ffile, sz).getlength(s_)) if ffile else (lambda s_, sz: len(s_) * sz * 0.5)
+    items = list(reversed(B)); gap = 18
+    half = (len(items) + 1) // 2
+    rows = [items] if len(items) <= 4 else [items[:half], items[half:]]
+    colw = [max(ks + 7 + tw(r[c]["name"], ks) for r in rows if c < len(r)) for c in range(max(len(r) for r in rows))]
+    total = sum(colw) + gap * (len(colw) - 1)
+    for ri, row in enumerate(rows):                   # columns line up across the two rows, right edge = chart edge
+        x = R - total; y = H - 16 - (len(rows) - 1 - ri) * 25
+        for c, bb in enumerate(row):
+            o.append(f'<rect x="{x:.1f}" y="{y - ks + 3:.1f}" width="{ks - 3}" height="{ks - 3}" rx="2" fill="{bb["col"]}"/>')
+            o.append(f'<text x="{x + ks + 3:.1f}" y="{y:.1f}" font-family="{F}" font-size="{ks}" fill="{INK}">{e(bb["name"])}</text>')
+            x += colw[c] + gap
 nt = D.get("note")
 if nt:
     for j, line in enumerate(nt["text"]):

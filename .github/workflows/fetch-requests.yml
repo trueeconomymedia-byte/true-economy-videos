@@ -1,0 +1,29 @@
+name: Fetch data requested by scheduled runs
+on:
+  push:
+    paths: ["data/requests/**", "scripts/fetch/fetch_requests.py", ".github/workflows/fetch-requests.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: fetch-requests, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/fetch/fetch_requests.py
+      - name: Commit results
+        run: |
+          git config user.name "data-fetch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fetched || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Fetched requested data"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
