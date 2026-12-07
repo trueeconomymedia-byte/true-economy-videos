@@ -72,3 +72,6 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 - (1 Dec 2026) SOLID LOOK IS THE DEFAULT for every card and Short on every platform: flat cream (user sample #FAF7F0; ink.py SOLID_RGB 251,249,240) background, flat ink, no paper texture (see feedback.md 1 Dec 2026). Stock Market Today unchanged.
 
 - (2 Dec 2026) NEW DEFAULT CARD LOOK "news" for Daily Post and Markets Daily non-stock cards (NOT Stock Market Today, NOT the 5pm schedule): Times-style serif everywhere, plain two-line statement headline with a full-height gold highlight on one key word and no bar, italic subtitle, no gridlines/value axis on value-labelled bars, black True Economy logo bottom right (pulled in for the video, on the edge for the feed pictures). Built into te_lib; full rules in feedback.md 2 Dec 2026.
+
+- (7 Dec 2026) BOTTOM LINE RULE: the footer/takeaway line gives the context needed to read the chart (usual pace, average, previous high) or the
+  chart's takeaway in plain words; it never introduces a fact the chart does not show (that goes in the caption). See feedback.md 7 Dec night.

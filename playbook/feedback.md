@@ -1308,3 +1308,12 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   period's change over the last 12 periods: the latest period highlighted, negative bars red, a dotted line for the 12-month average, values on the
   key bars. This shows the normal pace, so the latest figure has context. Every month's figure must be verified like any other number.
 - Recorded in looks.json shared_style_variants.running_line ("fits_when" and "not_for") and formats.md.
+
+## 7 Dec 2026 (night) - THE BOTTOM LINE MUST HELP READ THE CHART, EVERY SERIES (user, on the US jobs post: the footer "September and October were also revised down by 78,000" "doesn't really clear anything up"; agreed: "Yes")
+- The footer / takeaway line under the chart (Card.footer, the bottom line on stills, pictures and drafts) must do ONE of two jobs:
+  1. give the context the chart needs to be read (the usual pace, an average, the previous high, what "normal" is), e.g. "The year before, the US
+     added about 67,000 jobs a month"; or
+  2. state the chart's takeaway in plain words, using only what the chart shows.
+- It must NEVER introduce a new fact or idea the chart does not show (e.g. "revisions" on a chart of revised figures with no first estimates).
+  Extra facts go in the caption, where there is room to explain them.
+- QA question for every post: "Does the bottom line make the chart easier to read, using only what is on the chart?" If not, rewrite it.
