@@ -111,3 +111,6 @@ main style only when the user saves it.
   as a small figure under its period name, no floating labels. looks.json shared_style_variants.running_line; builder
   scripts/make_post_trend_line.py; SQUARE 1080x1080, one-line full-width headline, small footer; reference
   videos/running-line-reference-square-2026-12-07.png (user, 7 Dec 2026; replaced the first 4:5 version).
+  RUNNING-LINE CONDITION (user, 7 Dec 2026 night): only when the start point means something (start of the year, a peak or low, a policy change,
+  a named event) and the subtitle says why; never an arbitrary recent month. Monthly data releases (jobs, CPI, monthly GDP, retail sales) use
+  columns of each period's change over the last 12 periods instead (latest highlighted, negatives red, dotted 12-month average). feedback.md 7 Dec night.

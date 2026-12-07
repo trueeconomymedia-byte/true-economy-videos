@@ -476,7 +476,7 @@
    "reference": "videos/running-line-reference-square-2026-12-07.png",
    "builder": "scripts/make_post_trend_line.py",
    "description": "SQUARE 1080x1080. Headline on ONE line across the full width in smaller serif type, italic subtitle saying what the line measures. Change-over-time line: green where it rises and red where it falls, one even line weight, small matching dots; faint green fill under rises, faint red wedge below a dotted line at the previous peak; no floating labels and no end-total label; each period's change written in full (+144,000, -6,000) as a small Inter figure under its period name, green up / red down; axis numbers in full in light grey Inter, dotted gridlines; a SMALL one-line footer (22) for the extra fact so the chart is the main focus; source; logo bottom right; equal 40 px border.",
-   "fits_when": "The story is a change over time with clear rises and falls (monthly jobs, prices, rates, a running total, a balance going up then down), 3-12 real data points, one series. Not for shares of a whole, rankings or comparisons of many items.",
+   "fits_when": "The story is a change over time with clear rises and falls, 3-12 real data points, one series, AND the start point means something (start of the year, a peak or low, a policy change, a named event) and the chart says why it starts there (subtitle, e.g. 'since Liberation Day'). Never start a running total at an arbitrary recent month just to fit the story. Not for shares of a whole, rankings or many-item comparisons.",
    "suits": [
     "trend",
     "longview",
@@ -489,7 +489,8 @@
    ],
    "use": "Any card or still series may post it when it is the clearest form for that day's data, or offer it as one of the A-F options / a rebuilt option. It never becomes a series' main style unless the user saves it for that series.",
    "size": "1080x1080 (square); Instagram refit to 4:5 with ig_fit.py",
-   "replaced": "the first 4:5 version (two-line headline, larger footer), user 7 Dec 2026: 'Replace the one we used earlier'"
+   "replaced": "the first 4:5 version (two-line headline, larger footer), user 7 Dec 2026: 'Replace the one we used earlier'",
+   "not_for": "'What happened this month' data releases (jobs reports, monthly inflation, monthly GDP, retail sales): use columns of each period's change over the last 12 periods (latest bar highlighted, negative bars red, a dotted line for the 12-month average) so the viewer sees the normal pace. User 7 Dec 2026 after a TikTok comment on the jobs post: 'Why pick August as the baseline?'"
   }
  }
 }

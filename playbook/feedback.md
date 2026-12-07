@@ -1299,3 +1299,12 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   available: monthly first, then quarterly, yearly only when nothing finer exists. Monthly sources: Ember monthly electricity data (files.ember-energy.org,
   88 countries, by fuel), Our World in Data grapher CSVs (ourworldindata.org/grapher/<chart>.csv). These sites are NOT reachable from the run's
   shell until the user allows them in the environment's network settings; until then fall back to yearly GitHub data (owid repos) and say so.
+
+## 7 Dec 2026 (night) - RUNNING TOTALS NEED A MEANINGFUL START; MONTHLY RELEASES USE 12 MONTHS OF COLUMNS (user: "I think we could add the rule", after a TikTok comment on the US jobs post: "What a strange graph. Why pick August as the baseline?")
+- A running total (the up-down running line variant, or any cumulative chart) may only start at a point that means something: the start of the
+  year, a peak or low, a policy change or named event. The subtitle says why it starts there. Never start at an arbitrary recent month just to
+  frame the latest few figures: the start point changes the shape, and viewers notice.
+- For "what happened this month" releases (jobs reports, monthly CPI, monthly GDP, retail sales and similar) the default chart is columns of each
+  period's change over the last 12 periods: the latest period highlighted, negative bars red, a dotted line for the 12-month average, values on the
+  key bars. This shows the normal pace, so the latest figure has context. Every month's figure must be verified like any other number.
+- Recorded in looks.json shared_style_variants.running_line ("fits_when" and "not_for") and formats.md.

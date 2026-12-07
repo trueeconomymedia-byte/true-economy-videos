@@ -5,6 +5,8 @@ SQUARE 1080x1080 picture: card built at TE_CARD_H=948, headline on ONE line acro
 line green where it rises and red where it falls (even weight, small dots), faint green fill under rises, faint red wedge under a dotted
 line at the previous peak; axis numbers in full in light grey Inter; each period's change in full as a small figure under its period
 name; no floating labels, no end total; small bottom line (22) so the chart is the main focus; source; logo bottom right.
+ONLY when the start point means something (start of year, peak/low, policy change, named event) and the subtitle says why; monthly
+releases (jobs, CPI, monthly GDP) use 12 months of change columns instead (feedback.md 7 Dec 2026 night).
 Edit months / tot / the headline / footer / source for a new topic, then:
   TE_CARD_H=948 TE_BG_RGB=253,252,247 python3 -I make_post_trend_line.py   (copy to /tmp next to te_lib first)
   TE_CARD_H=948 python3 look_options.py fblogo OUT.svg OUT-fbl.svg --seed N; rsvg-convert -w 1000 -b "#FDFCF7" OUT-fbl.svg -o inner.png;
