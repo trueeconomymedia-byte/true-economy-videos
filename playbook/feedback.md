@@ -1192,8 +1192,11 @@ the final message with the reason.
   text this way; te_lib.Card._logo (every card) and still_chart.py (TE_LOGO_FIT e) already did. Never size the words from the circle (the old 0.40 x
   circle rule is retired). QA: zoom on the logo - text top = E top, text bottom = E bottom.
 
-## 7 Dec 2026 (chat) - TRENDING NOW (trend): RUNNING-LINE MAIN STYLE (user, on the US jobs November post after many edits: "this is a good default for this series in the future")
-- Reference: videos/trend-us-jobs-november-2026-12-07-v12-fb.png; builder scripts/make_post_trend_line.py; looks.json series.trend.main_style.
+## 7 Dec 2026 (chat) - "UP-DOWN RUNNING LINE" IS A SHARED STYLE VARIANT, NOT A SERIES DEFAULT (user, on the US jobs November post after many edits; first saved as trend's default, then corrected: "trending now shouldn't have a default ... add it to my schedules knowledge so it can come up on the stills if it's relevant ... as a variant")
+- Trending now has NO main style (its form follows the topic). This chart is a SHARED style variant: looks.json shared_style_variants.running_line
+  (fits-when rule, series it suits). Any card or still post whose data is a change over time with rises and falls may use it: as the posted
+  chart when it is the clearest form, or as one of the A-F options / a rebuilt option. Formats.md "Style variants" lists it too.
+- Reference: videos/trend-us-jobs-november-2026-12-07-v12-fb.png; builder scripts/make_post_trend_line.py.
 - Line is GREEN where it rises and RED where it falls, one even line weight, small dots in the same colours; faint green fill under rises,
   faint red wedge under a dotted line at the previous peak for falls. No floating labels on the chart and no end-total label.
 - Each period's change written IN FULL (+144,000, not 144k) as a SMALL figure in one row under its period name, green up / red down; no

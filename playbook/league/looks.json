@@ -354,16 +354,7 @@
    "current": "Times-style",
    "chart_type": "line or bar chart (topic decides)",
    "still_ok": true,
-   "asked": 1,
-   "main_style": {
-    "chosen": "2026-12-07",
-    "chosen_by": "user",
-    "from": "US jobs November 2026 post, iterated in chat (v12)",
-    "reference": "videos/trend-us-jobs-november-2026-12-07-v12-fb.png",
-    "builder": "scripts/make_post_trend_line.py",
-    "description": "Change-over-time line in the house news look: the line itself is green where it rises and red where it falls, one even line weight with small matching dots; faint green fill under each rise and a faint red wedge (below a dotted line at the previous peak) for each fall; no labels floating on the chart and no end-total label; each period's change written in full (e.g. +144,000, -6,000) as a small figure in one row under its period name, green up / red down; axis numbers written in full in light grey Inter (0, 40,000 ...), dotted gridlines; serif two-line statement headline naming who and what, italic subtitle saying what the line measures, one-line footer for the extra fact, source, logo bottom right.",
-    "rule": "Default for every Trending now post whose data is a change over time. Start from the builder; vary only what the data needs. Other kinds of trend data keep choosing the best form, in the same label and colour style."
-   }
+   "asked": 1
   },
   "mapfill": {
    "name": "Country in colour",
@@ -475,5 +466,27 @@
    "main_style": null
   }
  },
- "facebook_pictures_only": true
+ "facebook_pictures_only": true,
+ "shared_style_variants": {
+  "running_line": {
+   "name": "Up-down running line",
+   "added": "2026-12-07",
+   "added_by": "user (chat, US jobs November post)",
+   "reference": "videos/trend-us-jobs-november-2026-12-07-v12-fb.png",
+   "builder": "scripts/make_post_trend_line.py",
+   "description": "Change-over-time line in the house news look: the line itself is green where it rises and red where it falls, one even line weight with small matching dots; faint green fill under each rise and a faint red wedge (below a dotted line at the previous peak) for each fall; no labels floating on the chart and no end-total label; each period's change written in full (e.g. +144,000, -6,000) as a small figure in one row under its period name, green up / red down; axis numbers written in full in light grey Inter (0, 40,000 ...), dotted gridlines; serif two-line statement headline naming who and what, italic subtitle saying what the line measures, one-line footer for the extra fact, source, logo bottom right.",
+   "fits_when": "The story is a change over time with clear rises and falls (monthly jobs, prices, rates, a running total, a balance going up then down), 3-12 real data points, one series. Not for shares of a whole, rankings or comparisons of many items.",
+   "suits": [
+    "trend",
+    "longview",
+    "us_vs_uk",
+    "wealth_gap",
+    "inflation_pocket",
+    "price_of",
+    "how_finance",
+    "crossing"
+   ],
+   "use": "Any card or still series may post it when it is the clearest form for that day's data, or offer it as one of the A-F options / a rebuilt option. It never becomes a series' main style unless the user saves it for that series."
+  }
+ }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TRENDING NOW (trend) MAIN STYLE, approved by the user 7 Dec 2026 on the US jobs November post (reference picture:
+"""UP-DOWN RUNNING LINE: shared style variant for any series (looks.json shared_style_variants.running_line), approved by the user 7 Dec 2026 on the US jobs November post (reference picture:
 videos/trend-us-jobs-november-2026-12-07-v12-fb.png). Running-total line: green line + faint green fill under rises, red line + faint red
 wedge (under a dotted line at the previous peak) for falls, even line weight, small dots; Inter labels; axis numbers written in full in light
 grey; each month's change as a small figure under its month name (green up, red down); no end-total label; serif statement headline,
