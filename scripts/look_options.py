@@ -419,10 +419,11 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         tile.save(f"{pre}-opt-{letter}.png")
         if FBSHEET:                                                      # the Facebook picture this look would post: flat background, 4:5, equal border
             al = np.asarray(card)[..., 3] > 8; ys_, xs_ = np.where(al)
-            Bd = random.Random(f"{pre}{letter}").randint(20, 100)
+            roomy = "chart first" in str(o.get("chart place", "")) or o.get("title") == "full width"
+            Bd = random.Random(f"{pre}{letter}").randint(64, 100) if roomy else random.Random(f"{pre}{letter}").randint(20, 100)   # user 7 Dec 20:47: more white space around these looks
             PW, PH = (int(v) for v in str(o.get("size", "1080x1350")).lower().split("x"))      # user 6 Dec 14:58: options may use other post sizes
             from equal_border import fit as _eqfit                              # user 6 Dec 15:09: borders ALWAYS equal; gaps squeezed/opened to fit
-            for Bt in [Bd] + [b_ for b_ in (100, 80, 60, 40, 20) if b_ != Bd]:
+            for Bt in [Bd] + [b_ for b_ in ((100, 80, 64) if roomy else (100, 80, 60, 40, 20)) if b_ != Bd]:
                 tile, inf_ = _eqfit(card, rgb, PW, PH, Bt)
                 if inf_["ok"]: break
             if o.get("texture") or o.get("paper"):                                 # paper background option for stills (user 6 Dec 2026 17:24)

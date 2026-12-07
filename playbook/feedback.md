@@ -1264,3 +1264,7 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
    biggest and highest, i.e. the corner with more white space. TOP LEFT IS NOW ALLOWED for chart-first looks only (exception to the
    6 Dec 02:48 "bottom right or top right only" rule, which stays for every other look). Hand-built chart-first looks: same choice by eye.
 3. Spec: {"layout": "chart first", "title": "full width", "logo": "auto top", "vertical": "high", ...} (+ "text align": "centre" for the centred version).
+
+## 7 Dec 2026 (21:30) - MORE WHITE SPACE AROUND THE BORDER FOR CHART-FIRST AND FULL-WIDTH LOOKS (user: "more white space around the border")
+- Chart-first and full-width-headline looks get an equal border of 64-100 px (random in that range), never the 20-63 px end of the usual
+  20-100 range. look_options.py does this; hand-built versions follow the same range. Other looks keep 20-100.
