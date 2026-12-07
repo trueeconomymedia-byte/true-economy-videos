@@ -1268,3 +1268,6 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 ## 7 Dec 2026 (21:30) - MORE WHITE SPACE AROUND THE BORDER FOR CHART-FIRST AND FULL-WIDTH LOOKS (user: "more white space around the border")
 - Chart-first and full-width-headline looks get an equal border of 64-100 px (random in that range), never the 20-63 px end of the usual
   20-100 range. look_options.py does this; hand-built versions follow the same range. Other looks keep 20-100.
+- (21:40, user: "but not the logo") The wider 64-100 px border applies to the chart and text only. The LOGO stays pinned 40 px from its
+  corner of the picture (top left / top right / bottom right), slightly larger (105%). look_options.py pins it automatically when that corner
+  is clear; if anything would touch it, the logo stays inside the border as before.

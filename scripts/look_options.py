@@ -423,9 +423,22 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             Bd = random.Random(f"{pre}{letter}").randint(64, 100) if roomy else random.Random(f"{pre}{letter}").randint(20, 100)   # user 7 Dec 20:47: more white space around these looks
             PW, PH = (int(v) for v in str(o.get("size", "1080x1350")).lower().split("x"))      # user 6 Dec 14:58: options may use other post sizes
             from equal_border import fit as _eqfit                              # user 6 Dec 15:09: borders ALWAYS equal; gaps squeezed/opened to fit
-            for Bt in [Bd] + [b_ for b_ in ((100, 80, 64) if roomy else (100, 80, 60, 40, 20)) if b_ != Bd]:
-                tile, inf_ = _eqfit(card, rgb, PW, PH, Bt)
-                if inf_["ok"]: break
+            corner = {"top left": "tl", "top right": "tr", "where it is now": "br", "bottom right": "br"}.get(str(o.get("logo")))
+            pinned = False
+            if roomy and corner and logo_img is not None:                  # user 7 Dec 20:51: wider border "but not the logo": the logo stays near the corner
+                card_nl = raster("".join(f'<g>{c}</g>' for g_, c in GROUP.findall(out) if g_ != "logo"), 1)
+                for Bt in [Bd] + [b_ for b_ in (100, 80, 64) if b_ != Bd]:
+                    t_, inf_ = _eqfit(card_nl, rgb, PW, PH, Bt)
+                    if inf_["ok"]: break
+                lg = logo_img.copy(); lg = lg.resize((round(lg.width * 1.05), round(lg.height * 1.05)), Image.LANCZOS); MG = 40
+                lx = MG if corner == "tl" else PW - lg.width - MG; ly = MG if corner in ("tl", "tr") else PH - lg.height - MG
+                ink = np.abs(np.asarray(t_.convert("RGB"), np.int16) - np.array(rgb, np.int16)).sum(2) > 24
+                if inf_["ok"] and not ink[max(0, ly - 12):ly + lg.height + 12, max(0, lx - 12):lx + lg.width + 12].any():
+                    t_.paste(lg, (lx, ly), lg); tile = t_; pinned = True
+            if not pinned:
+                for Bt in [Bd] + [b_ for b_ in ((100, 80, 64) if roomy else (100, 80, 60, 40, 20)) if b_ != Bd]:
+                    tile, inf_ = _eqfit(card, rgb, PW, PH, Bt)
+                    if inf_["ok"]: break
             if o.get("texture") or o.get("paper"):                                 # paper background option for stills (user 6 Dec 2026 17:24)
                 from paperize import paperize as _pap; tile = _pap(tile, rgb, f"{pre}{letter}"); meta[letter]["paper"] = True
             tile.save(f"{pre}-opt-{letter}-fb.png"); meta[letter]["fb_border"] = inf_["border"]; meta[letter]["post size"] = f"{PW}x{PH}"
