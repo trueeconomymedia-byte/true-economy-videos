@@ -359,7 +359,24 @@
    "name": "Layered wedges",
    "chart_type": "equal-angle wedges, inner and outer area-true",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "IBM Plex Serif",
+    "B": "Neuton",
+    "C": "Archivo",
+    "D": "Domine",
+    "E": "Newsreader",
+    "F": "Libre Baskerville"
+   },
+   "shown": [
+    "IBM Plex Serif",
+    "Neuton",
+    "Archivo",
+    "Domine",
+    "Newsreader",
+    "Libre Baskerville"
+   ],
+   "asked": 1
   },
   "sizedpie": {
    "name": "Sized pie",

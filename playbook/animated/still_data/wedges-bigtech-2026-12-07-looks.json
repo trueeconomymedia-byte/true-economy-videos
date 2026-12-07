@@ -1,0 +1,62 @@
+{
+ "A": {
+  "name": "Quiet header",
+  "tsize": 50,
+  "takeaway_under_title": true,
+  "logo": "top right",
+  "bg": "#FEFDF8",
+  "rmax": 450
+ },
+ "B": {
+  "name": "Blue ledger",
+  "mono": "blue",
+  "accent": "orange",
+  "bg": "#FBF9F0"
+ },
+ "C": {
+  "name": "Soft editorial",
+  "font": "Fraunces",
+  "ttf": "/root/.fonts/fam/Fraunces/Bold.ttf",
+  "tsize": 58,
+  "bg": "#FDFBF5",
+  "logo": "top right"
+ },
+ "D": {
+  "name": "Green room",
+  "font": "Fraunces",
+  "ttf": "/root/.fonts/fam/Fraunces/Bold.ttf",
+  "mono": "green",
+  "accent": "orange",
+  "H": 1200,
+  "rmax": 360,
+  "tsize": 50,
+  "takeaway_under_title": true,
+  "bg": "#FFFFFF",
+  "logo": "top right"
+ },
+ "E": {
+  "name": "Plain subject",
+  "font": "DM Sans",
+  "ttf": "/root/.fonts/fam/DMSans/Bold.ttf",
+  "title": [
+   "Big Tech:",
+   "sales vs profit"
+  ],
+  "show_sub": false,
+  "tsize": 60,
+  "bg": "#FFFFFF",
+  "rmax": 450
+ },
+ "F": {
+  "name": "Navy study",
+  "font": "DM Sans",
+  "ttf": "/root/.fonts/fam/DMSans/Bold.ttf",
+  "mono": "navy",
+  "accent": "orange",
+  "tsize": 54,
+  "bg": "#FCFAF3",
+  "logo": "top right",
+  "takeaway_under_title": true,
+  "rmax": 450
+ }
+}
