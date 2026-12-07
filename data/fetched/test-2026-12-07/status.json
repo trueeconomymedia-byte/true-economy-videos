@@ -1,0 +1,27 @@
+{
+ "request": "test-2026-12-07",
+ "files": [
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+   "ok": true,
+   "file": "01-fredgraph.csv",
+   "bytes": 14241,
+   "content_type": "application/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/share-elec-by-source.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "02-share-elec-by-source.csv",
+   "bytes": 565801,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/GBR/indicator/NY.GDP.MKTP.CD?format=json",
+   "ok": true,
+   "file": "03-NY.GDP.MKTP.CD",
+   "bytes": 10787,
+   "content_type": "application/json;charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-07 22:18 UTC"
+}
