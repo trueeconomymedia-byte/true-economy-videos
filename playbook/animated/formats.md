@@ -109,4 +109,5 @@ main style only when the user saves it.
 - SHARED (any card or still series whose data is a change over time with rises and falls): UP-DOWN RUNNING LINE - line green where it rises
   and red where it falls, faint green fill under rises, faint red wedge below a dotted line at the previous peak, each period's change in full
   as a small figure under its period name, no floating labels. looks.json shared_style_variants.running_line; builder
-  scripts/make_post_trend_line.py; reference videos/trend-us-jobs-november-2026-12-07-v12-fb.png (user, 7 Dec 2026).
+  scripts/make_post_trend_line.py; SQUARE 1080x1080, one-line full-width headline, small footer; reference
+  videos/running-line-reference-square-2026-12-07.png (user, 7 Dec 2026; replaced the first 4:5 version).

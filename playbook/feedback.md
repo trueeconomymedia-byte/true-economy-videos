@@ -1248,3 +1248,7 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 2. New look option {"text align": "centre"} (with title "full width"): headline, subheading and takeaway centred on the card; the SOURCE STAYS
    LEFT-ALIGNED. The takeaway goes under the subheading (never centred under the chart, where it would hit the logo). Works with chart first too.
 3. Mix them in the A-F looks: chart first (left or centred) at least once a run, full-width headline (left or centred) in most runs.
+- (7 Dec 2026, later, user: "update this as a variation. Replace the one we used earlier") The variant is now the SQUARE version: 1080x1080,
+  headline on ONE line across the full width in smaller type, a smaller one-line footer (22) and a taller chart so the chart is the main focus.
+  Reference videos/running-line-reference-square-2026-12-07.png; builder scripts/make_post_trend_line.py (square build steps in its docstring).
+  Instagram gets it refitted to 4:5 (ig_fit.py). The 4:5 two-line version above is retired as the variant.
