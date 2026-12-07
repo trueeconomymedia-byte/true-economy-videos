@@ -24,7 +24,8 @@ for i in range(n):
     tot = sum(b["values"][i] for b in B)
     if not D.get("raw") and abs(tot - 100) > 1.5: print(f"point {X[i]} adds to {tot:.2f}, not 100"); sys.exit(4)
 # plot box
-L, R, T, BOT = 92, W - 40, 128, (H - 70 if D.get("labels", "key") == "on chart" else H - 96)
+MODE = D.get("labels", "mixed")   # user 7 Dec 22:19: big clear names in the bands that can hold one; a small key bottom right for the rest ("key" = all in key, "on chart" = old leaders)
+L, R, T, BOT = 92, W - 40, 128, (H - 96 if MODE == "key" else H - 70)
 if D.get("right_labels", False): R = W - 150                      # only when a band is too thin to carry its name (user wants names on the chart)
 x0, x1 = min(X), max(X)
 px = lambda x: L + (x - x0) / (x1 - x0) * (R - L)
@@ -44,7 +45,12 @@ for p in (0, 20, 40, 60, 80, 100):
     o.append(f'<text x="{L - 10}" y="{py(p / 100) + 6:.1f}" font-family="{F}" font-size="17" fill="{MUT}" text-anchor="end">{p}%</text>')
 for t in D.get("ticks", []):
     o.append(f'<text x="{px(t):.1f}" y="{BOT + 26}" font-family="{F}" font-size="18" fill="{INK}" text-anchor="middle">{e(str(t).split(".")[0])}</text>')
-if D.get("labels", "key") == "on chart":            # names inside the bands (older look)
+def label_ink(hexcol):                               # user 7 Dec 22:30: black names look best on every band except very dark ones (coal) -> white there
+    h = hexcol.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return "#FFFFFF" if 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.08 else "#1A1A1A"
+keyed = []
+if MODE in ("on chart", "mixed"):                   # names inside the bands
     from PIL import ImageFont
     ffile = None
     for cand in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Variable.ttf")):
@@ -65,13 +71,14 @@ if D.get("labels", "key") == "on chart":            # names inside the bands (ol
         return best
     boxes = []
     for k, b in enumerate(B):                         # user 7 Dec 21:02: names ON the chart, smaller if needed, never at the side
-        lc = D.get("label_col", {}).get(b["name"], "#FFFFFF"); done = False
-        for sz in (21, 19, 17, 15, 13, 12, 11, 10):
+        lc = D.get("label_col", {}).get(b["name"], label_ink(b["col"])); done = False
+        for sz in ((24, 22, 20, 18) if MODE == "mixed" else (21, 19, 17, 15, 13, 12, 11, 10)):
             best = place(k, sz)
             if best and best[0] >= sz * 0.95 + 2:
                 o.append(f'<text x="{best[1]:.1f}" y="{best[2] + sz * 0.34:.1f}" font-family="{F}" font-size="{sz}" fill="{lc}" text-anchor="middle">{e(b["name"])}</text>'); done = True
                 wl_ = tw(b["name"], sz); boxes.append((best[1] - wl_ / 2, best[2] - sz * 0.7, best[1] + wl_ / 2, best[2] + sz * 0.5)); break
         if not done: outside.append((k, b))
+    if MODE == "mixed": keyed = [b for k, b in outside]; outside = []
     for k, b in outside:                              # too thin to hold its name: name it ON the chart beside the band, with a short leader,
         lo, hi = cum[k], cum[k + 1]; lc = D.get("leader_col", "#FFFFFF"); wl_ = tw(b["name"], 15); put = None
         order = sorted(range(n), key=lambda j: -(hi[j] - lo[j]))[:8]      # in a clear spot that touches no other name
@@ -90,16 +97,20 @@ if D.get("labels", "key") == "on chart":            # names inside the bands (ol
         xa, ya, tx, ty, anchor, bx = put; boxes.append(bx)
         o.append(f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{(bx[2] if anchor == "end" else bx[0]) + (2 if anchor == "end" else -2):.1f}" y2="{ty - 4:.1f}" stroke="{lc}" stroke-width="1.3"/>')
         o.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-family="{F}" font-size="15" fill="{lc}" text-anchor="{anchor}">{e(b["name"])}</text>')
-else:                                              # user 7 Dec 22:16: a small, readable key at the bottom right instead of names on the chart
+else:
+    keyed = list(B)
+if keyed:                                             # user 7 Dec 22:16: small but readable key at the bottom right
     from PIL import ImageFont
     ffile = next((c for c in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Variable.ttf")) if os.path.exists(c)), None)
-    ks = 17; tw = (lambda s_, sz: ImageFont.truetype(ffile, sz).getlength(s_)) if ffile else (lambda s_, sz: len(s_) * sz * 0.5)
-    items = list(reversed(B)); gap = 18
-    half = (len(items) + 1) // 2
-    rows = [items] if len(items) <= 4 else [items[:half], items[half:]]
-    colw = [max(ks + 7 + tw(r[c]["name"], ks) for r in rows if c < len(r)) for c in range(max(len(r) for r in rows))]
-    total = sum(colw) + gap * (len(colw) - 1)
-    for ri, row in enumerate(rows):                   # columns line up across the two rows, right edge = chart edge
+    tw = (lambda s_, sz: ImageFont.truetype(ffile, sz).getlength(s_)) if ffile else (lambda s_, sz: len(s_) * sz * 0.5)
+    items = list(reversed(keyed)); gap = 18; src_end = (L - 50) + tw(D["source"], 14) + 30
+    for ks in (17, 16, 15, 14):
+        rows = [items] if (MODE != "key" or len(items) <= 4) else [items[:(len(items) + 1) // 2], items[(len(items) + 1) // 2:]]
+        colw = [max(ks + 7 + tw(r[c]["name"], ks) for r in rows if c < len(r)) for c in range(max(len(r) for r in rows))]
+        total = sum(colw) + gap * (len(colw) - 1)
+        if R - total >= src_end: break
+    if R - total < src_end: print("WARNING: key overlaps the source line - shorten names or use labels: key")
+    for ri, row in enumerate(rows):                   # columns line up across rows, right edge = chart edge
         x = R - total; y = H - 16 - (len(rows) - 1 - ri) * 25
         for c, bb in enumerate(row):
             o.append(f'<rect x="{x:.1f}" y="{y - ks + 3:.1f}" width="{ks - 3}" height="{ks - 3}" rx="2" fill="{bb["col"]}"/>')
