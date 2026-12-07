@@ -97,6 +97,6 @@ if nt:
 o.append(f'<text x="{L}" y="66" font-family="{F}" font-size="44" font-weight="500" fill="{INK}">{e(D["title"])}</text>')     # user 7 Dec 21:04: in line with the chart's left edge
 o.append(f'<text x="{L}" y="100" font-family="{F}" font-size="21" fill="{MUT}">{e(D["sub"])}</text>')
 o.append(f'<text x="{L - 50}" y="{H - 18}" font-family="{F}" font-size="14" fill="{MUT}">{e(D["source"])}</text>')
-o.append(f'<g opacity="0.5">{logo(W - 40, 36, 36)}</g>')                # user 7 Dec 21:04: smaller and more transparent                                        # top right, clear of the plot
+o.append(f'<g opacity="0.75">{logo(W - 40, 36, 36)}</g>')                # user 7 Dec 21:04: smaller and more transparent                                        # top right, clear of the plot
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg); subprocess.run(["rsvg-convert", OUT + ".svg", "-o", OUT + ".png"], check=True); print("ok", OUT + ".png")
