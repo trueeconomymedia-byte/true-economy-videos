@@ -51,6 +51,10 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 - ORDER: schedule the post in Buffer FIRST (the post must never wait for drafts), then build and send the drafts. Budget: keep each
   draft simple and correct rather than elaborate; a smaller sheet (at least 5 R-Z and 2 J-M) is allowed only if time runs short, and the
   final message must then say how many were made and why.
+- LAYOUT VARIATIONS SAVED (user 7 Dec 2026 20:55): "chart first" (one-line headline + subheading + source at the bottom, logo in the emptier
+  top corner, wide border) and "full-width headline" (one line across the top), each left or centred. A-F: at least one chart-first look and
+  usually one full-width look every run. R-Z / J-M: use them ONLY when they work for that chart (clean, nothing cramped); never forced.
+  Rules: feedback.md 7 Dec 20:30 to 21:40.
 - SEND all three sheets with SendUserFile before the final message.
 
 ## 3. Log
