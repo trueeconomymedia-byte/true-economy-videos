@@ -193,7 +193,10 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 body += typeset(sl, 25, itf, "#5A554B", T[0], yb + 44, 31)
             mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8; stacked = (body, mk, bbox(mk), n); break
     # ---- full-width title (user 7 Dec 2026 20:25: "title span the whole width ... works best for square or landscape"; needs --title words)
-    wide = None
+    wide = None; wide_c = None
+    def _tsc(lines, size, font, fill, y0, pitch, span, centre):   # typeset, each line centred in the span when centre
+        if not centre: return typeset(lines, size, font, fill, T[0], y0, pitch)
+        return "".join(typeset([l_], size, font, fill, T[0] + (span - text_w(l_, font) * size) / 2, y0 + i_ * pitch, pitch) for i_, l_ in enumerate(lines))
     if title:
         A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "LiberationSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
         words = title.replace("|", " "); span = W - 2 * T[0]
@@ -202,14 +205,18 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if not lines: continue
             size = min(96.0 if n == 1 else 78.0, span / max(text_w(l_, tf) for l_ in lines))
             if size < (44 if n == 1 else 52): continue
-            pitch = size * 1.06; y0 = T[1] + size * 0.74; body = typeset(lines, size, tf, "#111111", T[0], y0, pitch); yb = y0 + (n - 1) * pitch
+            pitch = size * 1.06; y0 = T[1] + size * 0.74; yb = y0 + (n - 1) * pitch; sl = None
             if sub:
-                sl = None
                 for k in (1, 2):
                     sl = wrap_words(sub, k, itf)
                     if sl and max(text_w(x_, itf) for x_ in sl) * 25 <= span: break
-                body += typeset(sl, 25, itf, "#5A554B", T[0], yb + 42, 31)
-            mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8; wide = (body, mk, bbox(mk), n); break
+            for ctr in (False, True):                                    # user 7 Dec 20:32: more padding; option to centre the text
+                body = _tsc(lines, size, tf, "#111111", y0, pitch, span, ctr)
+                if sl: body += _tsc(sl, 25, itf, "#5A554B", yb + 52, 31, span, ctr)
+                mk = np.asarray(raster(f"<g>{body}</g>"))[..., 3] > 8
+                if ctr: wide_c = (body, mk, bbox(mk), n)
+                else: wide = (body, mk, bbox(mk), n)
+            break
     # ---- colours the schemes may touch
     chart_txt = "".join(groups[g] for g in CH); seen = []
     for m in re.finditer(r"#[0-9A-Fa-f]{6}\b", chart_txt):
@@ -244,6 +251,9 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     def build(rec):
         d_ = as_look(rec); name, tmode, foot, logo = d_.get("name", "Look"), d_.get("title", "two lines"), d_.get("takeaway", "under chart"), d_.get("logo", "bottom right")
         sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; extra_ = {k: d_[k] for k in ("size", "font", "angle") if k in d_}; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
+        text_centre = str(d_.get("text align", "left")).lower() in ("centre", "center")
+        if text_centre and tmode != "full width": return "centred text needs the full-width title"
+        if text_centre: foot = "under title"                                      # a centred takeaway under the chart would hit the bottom-right logo
         if tmode not in ("two lines", "smaller", "stacked", "full width") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
         if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
         if d_.get("size"):                                                      # user 7 Dec 2026 20:20: no very wide posts; widest is 4:3 (1080x810),
@@ -270,19 +280,20 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         elif tmode == "full width":
             if not wide: return "no --title words, or the headline is too long to run across the full width"
             if logo == "top right" and str(d_.get("layout", "")).lower() != "chart first": return "full-width title needs the logo bottom right (or chart first)"
-            tcontent, tmask, tb_, _n = wide; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
+            tcontent, tmask, tb_, _n = wide_c if text_centre else wide; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
         else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (min(1.0, max(0.8, float(d_.get("title scale", 1.0 if tmode == "two lines" else 0.88)))), T[0], T[1])
         chart_first = str(d_.get("layout", "")).lower() == "chart first"     # user 7 Dec 2026 20:10: chart as the hero at the top; headline,
         if chart_first:                                                        # subheading and source together in one block at the bottom
             if logo != "top right": return "chart first needs the logo top right"
             foot = "under title"; vert = "high"
-            th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = (F[3] - F[1]) + 20 if F else 0
-            ybot = (S[1] - 22) if S else H - 40
+            th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = (F[3] - F[1]) + 34 if F else 0
+            ybot = (S[1] - 40) if S else H - 56
             tpos = (tpos[0], tpos[1], ybot - fh_ - th_)
         masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
         if not inside: return "title does not fit"
         masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
-        if F: pos["footer"] = (1.0, F[0], tbot + 20) if foot == "under title" else (1.0, F[0], F[1])
+        fx_ = (W - (F[2] - F[0])) / 2 if (F and text_centre) else (F[0] if F else 0)
+        if F: pos["footer"] = (1.0, fx_, tbot + (34 if tmode == "full width" else 20)) if foot == "under title" else (1.0, fx_, F[1])
         if S: pos["source"] = (1.0, S[0], S[1])
         logo_out = None
         if L:
@@ -299,7 +310,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 if not inside: return f"{k} does not fit"
         for a_, b_ in itertools.combinations(list(masks), 2):
             if (grow(masks[a_], 8) & masks[b_]).any(): return f"{a_} and {b_} would overlap"
-        block = grow(np.logical_or.reduce(list(masks.values())), 44 if chart_first else 18); cw, ch = C[2] - C[0], C[3] - C[1]
+        block = grow(np.logical_or.reduce(list(masks.values())), 70 if chart_first else 56 if tmode == "full width" else 18); cw, ch = C[2] - C[0], C[3] - C[1]
         for cs in sizes:
             w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
             x = max(0, min(W - w, x)); good = []

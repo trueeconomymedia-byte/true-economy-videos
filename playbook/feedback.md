@@ -1241,3 +1241,10 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 - Chart-first looks now use title mode "full width": headline on ONE line across the full width, the subheading on one line under it,
   then the takeaway and the source, all in the bottom block; chart on top; logo top right. Spec: {"layout": "chart first", "title": "full width",
   "logo": "top right", ...} with --title and --sub. The two-line chart-first version from 20:30 is retired.
+
+## 7 Dec 2026 (21:05) - MORE PADDING AROUND THE TEXT + CENTRED-TEXT OPTION (user: "all the examples needed more empty padding for the text; another option could be centring all the text other than the source")
+1. More space in the full-width and chart-first looks (built into look_options.py): headline to subheading +10 px, subheading to takeaway
+   34 px, text block to source 40 px, and at least 56-70 px of clear space between the chart and the text block. Hand-built looks: same spacing.
+2. New look option {"text align": "centre"} (with title "full width"): headline, subheading and takeaway centred on the card; the SOURCE STAYS
+   LEFT-ALIGNED. The takeaway goes under the subheading (never centred under the chart, where it would hit the logo). Works with chart first too.
+3. Mix them in the A-F looks: chart first (left or centred) at least once a run, full-width headline (left or centred) in most runs.
