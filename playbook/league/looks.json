@@ -185,12 +185,13 @@
    "shown": [],
    "last_offer": {},
    "current": "Times-style",
-   "chart_type": "stacked area (shares over time) with event markers",
+   "chart_type": "landscape 100% stacked area, labels inside the bands",
    "still_ok": true,
    "style_variants": [
     "highlighted stack with a half-of-total line",
     "highlighted lines (one colour among grey)"
-   ]
+   ],
+   "post_size": "1080x720 (3:2 exception)"
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",

@@ -1271,3 +1271,20 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 - (21:40, user: "but not the logo") The wider 64-100 px border applies to the chart and text only. The LOGO stays pinned 40 px from its
   corner of the picture (top left / top right / bottom right), slightly larger (105%). look_options.py pins it automatically when that corner
   is clear; if anything would touch it, the logo stays inside the border as before.
+
+## 7 Dec 2026 (21:50) - THE LONG VIEW IS UPGRADED TO THE LANDSCAPE SHARE-AREA LOOK (user: "Let's do an upgrade to the long view to become more like the example" - Norway's electric car revolution, Jan Rosenow)
+1. BUILD: `python3 /tmp/tev/scripts/make_longview_area.py DATA.json OUT` (format in its docstring; sample data playbook/animated/still_data/longview-sample-uk-electricity.json).
+   1080x720 (3:2): the ONE exception to the 4:3 widest-shape rule (20:30 entry), for this series only. Facebook and Instagram get it as is
+   (Instagram refit to 4:5 with ig_fit.py), TikTok gets the same picture as a photo post.
+2. LOOK: 100% stacked area, bottom band first; real points only (yearly, quarterly or monthly), never smoothed; palette colours by meaning
+   (fossil dark/orange, low-carbon purple/green/blue, the story band strongest); every band named inside itself or at the right edge;
+   one short italic note on the key change; one-line headline + one-line subtitle above; source bottom left; logo top right. Warm grey-cream
+   background #EEEAE2. A-F looks may vary title placement (chart first works well) and colours; R-Z / J-M as usual.
+3. DATA: the chart needs many numbers, so use DOWNLOADABLE datasets the run can reach from the shell (GitHub only): e.g. Our World in Data
+   (github.com/owid/energy-data, co2-data, and other owid repos), Ember / IEA / national statistics only if a CSV is on GitHub. Never type
+   hundreds of numbers from a web page by hand.
+4. VERIFY (two sources, scaled to big data): check the FIRST point, the LAST point and one MIDDLE point of the story band(s) against a second
+   independent source (national statistics, the original publisher); all must agree within 1 percentage point. Shares must add to 100 at every
+   point (the builder refuses otherwise). Log the checks.
+5. Topics: anything that is shares of one total over 15+ points: electricity mix (any country), energy mix, car sales by fuel, smartphone/
+   browser market share, reserve currencies, music revenue by format, tax take by type, jobs by sector, world population or GDP by region.
