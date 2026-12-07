@@ -3,7 +3,15 @@ release and saves a small file the scheduled runs can read from GitHub.
 Output: data/ember/monthly_generation.csv  (Area, ISO3, Date, Fuel, TWh, Share_pct)"""
 import csv, io, sys, urllib.request, collections
 URL = "https://files.ember-energy.org/public-downloads/monthly_full_release_long_format.csv"
-raw = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "true-economy-data"}), timeout=300).read().decode("utf-8")
+def get(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "true-economy-data"}), timeout=300).read().decode("utf-8-sig")
+raw = get(URL)
+for _ in range(3):  # Ember sometimes replaces the file with a notice pointing at a new URL
+    first = next(csv.DictReader(io.StringIO(raw)), {})
+    if "new_url" not in first:
+        break
+    print("notice:", first.get("notice"), "->", first["new_url"])
+    raw = get(first["new_url"])
 rows = csv.DictReader(io.StringIO(raw))
 print("columns:", rows.fieldnames)
 out = collections.defaultdict(dict)
