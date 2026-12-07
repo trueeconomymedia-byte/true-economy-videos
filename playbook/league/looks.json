@@ -362,7 +362,24 @@
    "still_ok": true,
    "style_variants": [
     "dot map (formats.md, style variants)"
-   ]
+   ],
+   "last_offer": {
+    "A": "Libre Baskerville",
+    "B": "Young Serif",
+    "C": "PT Serif",
+    "D": "Neuton",
+    "E": "Newsreader",
+    "F": "DM Serif Display"
+   },
+   "shown": [
+    "Libre Baskerville",
+    "Young Serif",
+    "PT Serif",
+    "Neuton",
+    "Newsreader",
+    "DM Serif Display"
+   ],
+   "asked": 1
   },
   "halffan": {
    "name": "Half fan",
