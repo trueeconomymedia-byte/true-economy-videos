@@ -14,7 +14,7 @@ So these series are defined by their CHART, not by a topic. Any economic or mone
 3. Send it with the usual A-F look options and the R-Z / J-M drafts (in style kits). FIRST RUNS ARE THE SAMPLES: the user approves on
    the day. When the user says to save a look as the main style, write it to playbook/league/looks.json series.<id>.main_style
    (what was approved, in words, plus the file name) and follow it from then on.
-4. Still series: Facebook and Instagram pictures only. No TikTok, no video.
+4. Still series: Facebook, Instagram AND TikTok get the SAME picture (the Facebook PNG, posted to TikTok as a photo post, automatic; user 7 Dec 2026 00:48). No video.
 5. Log series id, topic, chart numbers and sources as for every still; add the topic to playbook/animated/<id>_bank.jsonl as used.
 
 ## Accuracy rules for these shapes (never relaxed)

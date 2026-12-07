@@ -164,4 +164,4 @@ straight horizontal bands, one per share, top to bottom, largest first. Each ban
 - Data: national statistics office or the government department as the primary source + a second source; percentages must add to 100.
 - `python3 /tmp/tev/scripts/make_mapfill.py data.json <slug>` -> <slug>.png (1080x1350 Facebook/Instagram picture; "paper": true for the
   paper background option). Countries use Natural Earth names ("United Kingdom", "United States of America", "Germany"...).
-- Still series: Facebook and Instagram pictures only, no TikTok, no video. Look options / style experiments as for every still.
+- Still series: the same picture goes to Facebook, Instagram and TikTok (TikTok photo post, automatic; user 7 Dec 2026), no video. Look options / style experiments as for every still.

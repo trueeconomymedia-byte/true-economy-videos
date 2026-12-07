@@ -1160,3 +1160,16 @@ Replaces point 3 of the 23:40 entry.
 - League One (12:30), 10: Wealth, How (company) makes money, Price of, £100 then vs now, Country vs country (map vs map) + Layered wedges, Sized pie, Score wheel, Rows of figures, Highlighted spread.
 - Promotion/relegation rules unchanged. New series stay protected until 3 posts. No faster first week (not asked for).
 - TIGHTEN LATER: when every new series has 3+ rated posts (roughly early-mid January 2027), the weekly Brain report proposes tightened leagues from the data (smaller Championship, weakest series rested) and ASKS the user before changing anything.
+
+## 7 Dec 2026 (00:50) - STILL POSTS GO TO TIKTOK TOO: THE EXACT FACEBOOK PICTURE AS A PHOTO POST (user: "use the exact same post used on Facebook for TikTok still image if it's not got motion")
+Replaces the "STILL -> NO TikTok post" part of the 6 Dec 00:32 entry and every "no TikTok" line for still series (stills.md, formats.md, registry).
+1. Any post with NO motion (still cards, every still series, chart-format series, and posts whose fb_dice / motion check says STILL): TikTok gets
+   the EXACT same picture file as Facebook (the -fb.png, same URL), as a TikTok PHOTO post via create_post on the TikTok channel with an image
+   asset, schedulingType "automatic", customScheduled at the same slot time as Facebook. No video is made for it.
+2. Caption: metadata.tiktok.title = the headline (max 90 characters); text = 2-4 short lines with the key numbers + "Source: ..." + at most 5 hashtags.
+3. Music: Buffer cannot pick TikTok sounds. Tested 7 Dec 2026 (banks picture, post 7716355990345485601): the photo post went out automatically and
+   TikTok lets the user choose a sound after it is live. So: no reminder posts. The run's final message lists every TikTok photo post of the run
+   with its time and says "add a sound in the TikTok app once it's live".
+4. Posts WITH motion are unchanged: TikTok gets the motion video (6-10 s, or the long animated series' own length). Country vs country (map vs map)
+   has motion: TikTok gets its fill animation, not the picture.
+5. Picture posts count towards Buffer's 10 scheduled-post limit like any other post; schedule them on the day as now.

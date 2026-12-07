@@ -340,7 +340,8 @@
     "buffer": "{slug}-4k-loop.mp4",
     "youtube": "{slug}-4k-loop.mp4 (same file)",
     "thumb": "{slug}-thumb.png (first frame)",
-    "thumbnail_offset_ms": 0
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "unsupported_exit": 4,
    "episodes": {
@@ -396,7 +397,8 @@
     "buffer": "{slug}-4k-loop.mp4",
     "youtube": "{slug}-4k-loop.mp4 (same file)",
     "thumb": "{slug}-thumb.png (first frame)",
-    "thumbnail_offset_ms": 0
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "unsupported_exit": 4,
    "episodes": {
@@ -451,7 +453,8 @@
     "buffer": "{slug}-4k-loop.mp4",
     "youtube": "{slug}-4k-loop.mp4 (same file)",
     "thumb": "{slug}-thumb.png (first frame)",
-    "thumbnail_offset_ms": 0
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "unsupported_exit": 4,
    "episodes": {
@@ -521,7 +524,8 @@
     "buffer": "{slug}-4k-loop.mp4",
     "youtube": "{slug}-4k-loop.mp4 (same file)",
     "thumb": "{slug}-thumb.png (first frame)",
-    "thumbnail_offset_ms": 0
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "unsupported_exit": 4,
    "episodes": {
@@ -585,9 +589,10 @@
    "rules": "playbook/animated/stills.md section 5 (Country in colour)",
    "chart_type": "map_fill",
    "title_zone": "big two-line title, sized to fit the width; simple one-line subheading; series font on the checklist (sample used DM Sans)",
-   "render": "STILL PICTURE: python3 make_mapfill.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "STILL PICTURE: python3 make_mapfill.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "episodes": {
     "energy": {
@@ -628,9 +633,10 @@
    "rules": "playbook/animated/formats.md section 1 (halffan)",
    "chart_type": "half ring, angle = share",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 1); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 1); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/halffan_bank.jsonl",
    "episodes": {
@@ -672,9 +678,10 @@
    "rules": "playbook/animated/formats.md section 2 (wedges)",
    "chart_type": "equal-angle wedges, inner and outer area-true",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 2); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 2); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/wedges_bank.jsonl",
    "episodes": {
@@ -716,9 +723,10 @@
    "rules": "playbook/animated/formats.md section 3 (sizedpie)",
    "chart_type": "equal-angle wedges, length area-true",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 3); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 3); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/sizedpie_bank.jsonl",
    "episodes": {
@@ -760,9 +768,10 @@
    "rules": "playbook/animated/formats.md section 4 (scorewheel)",
    "chart_type": "polar wedges on a 0-100 scale",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 4); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 4); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/scorewheel_bank.jsonl",
    "episodes": {
@@ -804,9 +813,10 @@
    "rules": "playbook/animated/formats.md section 5 (crossing)",
    "chart_type": "two overlapping filled lines with the crossover marked",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 5); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 5); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/crossing_bank.jsonl",
    "episodes": {
@@ -848,9 +858,10 @@
    "rules": "playbook/animated/formats.md section 6 (donut)",
    "chart_type": "ring with 5-10 parts, total in the centre",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 6); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 6); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/donut_bank.jsonl",
    "episodes": {
@@ -892,9 +903,10 @@
    "rules": "playbook/animated/formats.md section 7 (figures)",
    "chart_type": "Isotype pictogram rows",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 7); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 7); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/figures_bank.jsonl",
    "episodes": {
@@ -936,9 +948,10 @@
    "rules": "playbook/animated/formats.md section 8 (bubbles)",
    "chart_type": "packed area-true circles",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 8); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 8); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/bubbles_bank.jsonl",
    "episodes": {
@@ -980,9 +993,10 @@
    "rules": "playbook/animated/formats.md section 9 (spread)",
    "chart_type": "histogram with a highlighted part",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 9); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 9); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/spread_bank.jsonl",
    "episodes": {
@@ -1024,9 +1038,10 @@
    "rules": "playbook/animated/formats.md section 10 (stackcols)",
    "chart_type": "stacked column chart",
    "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 10); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook and Instagram pictures only; no TikTok (still).",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 10); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)"
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
    },
    "idea_bank": "playbook/animated/stackcols_bank.jsonl",
    "episodes": {

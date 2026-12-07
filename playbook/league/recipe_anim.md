@@ -80,3 +80,4 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
 4i. (user 6 Dec 2026 02:31, feedback.md "TIKTOK FLOW VIDEOS PICK ANIMATION + BACKGROUND AT RANDOM"): flow cards' TikTok video from tt_flow.py
    (random flow/build animation, white-to-cream or paper background); NO A-C options sheet; NINE style experiments R-Z. Wins over 4d/4g.
 4j. (user 6 Dec 2026 23:35): R-Z and J-M drafts use the approved style kits (kits.json, kit_pick.py) - see recipe_card.md 4j and feedback.md.
+4k. (user 7 Dec 2026 00:48, feedback.md "STILL POSTS GO TO TIKTOK TOO"): a post with no motion also goes to TikTok as a photo post using the exact Facebook picture (automatic); the final message lists those TikTok posts so the user can add a sound. Wins over 4h's "still: no TikTok".
