@@ -264,7 +264,8 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
             BGS[str(list(bgname))] = tuple(int(v) for v in bgname); bgname = str(list(bgname))
         elif bgname not in BGS: return "unknown background"
-        if (logo if isinstance(logo, str) else "") not in ("bottom right", "top right"): return "logo spot must be bottom right or top right (user 6 Dec 2026)"
+        if (logo if isinstance(logo, str) else "") not in ("bottom right", "top right", "top left", "auto top"): return "logo spot must be bottom right, top right or (chart first) top left / auto top"
+        if logo in ("top left", "auto top") and str(d_.get("layout", "")).lower() != "chart first": return "top left / auto top logo is for chart-first looks (user 7 Dec 2026 20:41)"
         if isinstance(logo, dict):                                                    # the run's own logo spot, in 1080x1920 frame px, OUTSIDE the card
             fx_, fy_ = logo.get("frame", (None, None))
             if fx_ is None or not L: return "logo needs {'frame': [x, y]}"
@@ -272,7 +273,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if not (30 <= fx_ <= 1080 - lw_ - 30 and 120 <= fy_ <= 1920 - lh_ - 120): return "logo is off the frame"
             if not (fy_ + lh_ <= 300 or fy_ >= 1620): return "a custom logo spot must sit above or below the card (use a named corner inside it)"
             OUT_LOGO[f"out at {int(fx_)},{int(fy_)}"] = (lambda a_, b_: (lambda lw, lh: (a_, b_)))(fx_, fy_); logo = f"out at {int(fx_)},{int(fy_)}"
-        elif logo not in ("bottom right", "top right", "bottom left") and logo not in OUT_LOGO: return "unknown logo spot"
+        elif logo not in ("bottom right", "top right", "top left", "auto top", "bottom left") and logo not in OUT_LOGO: return "unknown logo spot"
         if logo.startswith("out") and not moving: return "logo outside the card is for moving posts only (still cards become 4:5 pictures)"
         if tmode == "stacked":
             if not stacked: return "no room or no --title words for a stacked title"
@@ -284,46 +285,56 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (min(1.0, max(0.8, float(d_.get("title scale", 1.0 if tmode == "two lines" else 0.88)))), T[0], T[1])
         chart_first = str(d_.get("layout", "")).lower() == "chart first"     # user 7 Dec 2026 20:10: chart as the hero at the top; headline,
         if chart_first:                                                        # subheading and source together in one block at the bottom
-            if logo != "top right": return "chart first needs the logo top right"
+            if logo not in ("top right", "top left", "auto top"): return "chart first needs the logo at the top (right, left or auto)"
             foot = "under title"; vert = "high"
             th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = 0                     # user 7 Dec 20:37: chart first = headline + subheading + source only, no bold takeaway
-            ybot = (S[1] - 40) if S else H - 56
+            ybot = (S[1] - 28 - 64) if S else H - 90                   # user 7 Dec 20:41: more white space under the subtitle and under the source
             tpos = (tpos[0], tpos[1], ybot - fh_ - th_)
         masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
         if not inside: return "title does not fit"
         masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
         fx_ = (W - (F[2] - F[0])) / 2 if (F and text_centre) else (F[0] if F else 0)
         if F and not chart_first: pos["footer"] = (1.0, fx_, tbot + (34 if tmode == "full width" else 20)) if foot == "under title" else (1.0, fx_, F[1])
-        if S: pos["source"] = (1.0, S[0], S[1])
+        if S: pos["source"] = (1.0, S[0], S[1] - (28 if chart_first else 0))
         logo_out = None
-        if L:
-            lw, lh = L[2] - L[0], L[3] - L[1]
-            if logo == "bottom right": pos["logo"] = (1.0, L[0], L[1])
-            elif logo == "top right": pos["logo"] = (1.0, L[0], 14 if chart_first else T[1] + 2)
-            elif logo == "bottom left":
-                if foot != "under title" or not S: return "logo bottom left needs the takeaway under the title"
-                pos["logo"] = (1.0, 0, L[1]); pos["source"] = (1.0, W - (S[2] - S[0]), S[1])
-            else: logo_out = OUT_LOGO[logo](lw, lh)
-        for k in ("footer", "source", "logo"):
-            if k in pos:
-                masks[k], inside = placed(M[k], B[k], *pos[k])
-                if not inside: return f"{k} does not fit"
-        for a_, b_ in itertools.combinations(list(masks), 2):
-            if (grow(masks[a_], 8) & masks[b_]).any(): return f"{a_} and {b_} would overlap"
-        block = grow(np.logical_or.reduce(list(masks.values())), 70 if chart_first else 56 if tmode == "full width" else 18); cw, ch = C[2] - C[0], C[3] - C[1]
-        for cs in sizes:
-            w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
-            x = max(0, min(W - w, x)); good = []
-            for y in range(0, H - int(h), 8):
-                m, inside = placed(M["chart"], C, cs, x, y)
-                if inside and not (m & block).any(): good.append(y)
-            if not good: continue
-            runs = [[good[0]]]
-            for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
-            run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
-            return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}" + (" · chart first" if chart_first else ""),
-                    "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode in ("stacked", "full width") else None, "_tbb": tbb, "_drop": ["footer"] if chart_first else [], "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
-        return "the chart does not fit at that size and place"
+        def attempt(corner):
+            pos_ = dict(pos); masks_ = dict(masks); lo_ = None
+            if L:
+                lw, lh = L[2] - L[0], L[3] - L[1]
+                if corner == "bottom right": pos_["logo"] = (1.0, L[0], L[1])
+                elif corner == "top right": pos_["logo"] = (1.0, L[0], 14 if chart_first else T[1] + 2)
+                elif corner == "top left": pos_["logo"] = (1.0, T[0], 14)
+                elif corner == "bottom left":
+                    if foot != "under title" or not S: return "logo bottom left needs the takeaway under the title"
+                    pos_["logo"] = (1.0, 0, L[1]); pos_["source"] = (1.0, W - (S[2] - S[0]), S[1])
+                else: lo_ = OUT_LOGO[corner](lw, lh)
+            for k in ("footer", "source", "logo"):
+                if k in pos_:
+                    masks_[k], inside = placed(M[k], B[k], *pos_[k])
+                    if not inside: return f"{k} does not fit"
+            for a_, b_ in itertools.combinations(list(masks_), 2):
+                if (grow(masks_[a_], 8) & masks_[b_]).any(): return f"{a_} and {b_} would overlap"
+            txt = [v for k, v in masks_.items() if k != "logo"]
+            block = grow(np.logical_or.reduce(txt), 70 if chart_first else 56 if tmode == "full width" else 18)
+            if "logo" in masks_: block = block | grow(masks_["logo"], 24 if chart_first else 18)
+            cw, ch = C[2] - C[0], C[3] - C[1]
+            for cs in sizes:
+                w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
+                x = max(0, min(W - w, x)); good = []
+                for y in range(0, H - int(h), 8):
+                    m, inside = placed(M["chart"], C, cs, x, y)
+                    if inside and not (m & block).any(): good.append(y)
+                if not good: continue
+                runs = [[good[0]]]
+                for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
+                run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
+                return {"name": name, "title": tmode, "takeaway": foot, "logo": corner.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}" + (" · chart first" if chart_first else ""),
+                        "_pos": pos_, "_chart": (cs, x, y), "_title": tcontent if tmode in ("stacked", "full width") else None, "_tbb": tbb, "_drop": ["footer"] if chart_first else [], "_logo_out": lo_, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
+            return "the chart does not fit at that size and place"
+        corners = ["top left", "top right"] if logo == "auto top" else [logo]   # auto top: the top corner with more white space (bigger, higher chart)
+        res = [r_ for r_ in (attempt(c_) for c_ in corners) if isinstance(r_, dict)]
+        if not res: return attempt(corners[0])
+        return min(res, key=lambda r_: (-float(r_["chart size"].rstrip("%")), r_["_chart"][2]))
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:
     lay = lambda sg: "|".join([str(sg).split("|")[i] for i in (0, 1, 2, 4)]) if str(sg).count("|") >= 4 else None   # "make sure it doesn't show as a choice again for other series")
     if log and os.path.exists(log):

@@ -1256,3 +1256,11 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 ## 7 Dec 2026 (21:10) - CHART FIRST: ONLY HEADLINE, SUBHEADING AND SOURCE AT THE BOTTOM (user: "too much going on at the bottom, maybe just the question, sub heading and the source, not the other bold sub heading")
 - Chart-first looks drop the bold takeaway line entirely (look_options.py does this automatically). Bottom block = one-line headline,
   italic subheading, source. Nothing else. The takeaway can go in the caption instead.
+
+## 7 Dec 2026 (21:20) - CHART FIRST: MORE SPACE BELOW THE TEXT, CHART HIGHER, LOGO IN THE EMPTIEST TOP CORNER (user: "more white space under the subtitle and source and less white space at the top of the chart, and put the logo where there's more white space, which in this case would be top left")
+1. Chart-first spacing (look_options.py): subtitle to source about 64 px, source raised 28 px off the bottom, chart pushed up to the top
+   (only a small clear zone around the logo, the big text clearance applies to the text block only).
+2. Chart-first looks use logo "auto top": look_options tries the logo top left and top right and keeps the corner that lets the chart be
+   biggest and highest, i.e. the corner with more white space. TOP LEFT IS NOW ALLOWED for chart-first looks only (exception to the
+   6 Dec 02:48 "bottom right or top right only" rule, which stays for every other look). Hand-built chart-first looks: same choice by eye.
+3. Spec: {"layout": "chart first", "title": "full width", "logo": "auto top", "vertical": "high", ...} (+ "text align": "centre" for the centred version).
