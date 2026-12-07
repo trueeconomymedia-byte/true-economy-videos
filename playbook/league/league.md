@@ -14,7 +14,7 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
 ## 1. Choose (every slot task)
 1. `python3 /tmp/tev/scripts/league.py plan <slot>` -> `candidates`, best first. If league.json's "updated" is not today, first run
    `python3 /tmp/tev/scripts/league.py table` (uses the data already in the repo) and commit it.
-2. Work down the candidates with "allowed": true. For each: pick its best topic/episode today, research and verify it, and make
+2. Work down the candidates with "allowed": true. (Need a whole data FILE, e.g. a monthly series? Request it through GitHub: feedback.md 2026-12-07 22:20.) For each: pick its best topic/episode today, research and verify it, and make
    it with the recipe for its kind: kind "card" -> playbook/league/recipe_card.md; kind "animated" or "still" ->
    playbook/league/recipe_anim.md. First one whose numbers fully verify is today's post. Same verification standard for every
    fallback (named primary source + a second source); never loosen it; never publish an unverified number.
