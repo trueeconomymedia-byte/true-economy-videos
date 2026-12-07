@@ -2,7 +2,7 @@
 """Sheet for the SIX no-rules STYLE EXPERIMENTS (user 5 Dec 2026, raised from three to six on 6 Dec 2026). Labelled U, V, W, X, Y, Z so they
 never clash with the look options A-C.
   python3 free_sheet.py OUT.png U.png "idea it tests (where from)" V.png "idea" ... (up to six) [--log playbook/league/style_log.jsonl --series <id>]
-Drafts may be any shape: portrait 9:16 / 4:5, square, or landscape (1.91:1) when the Facebook post is a picture (feedback.md 6 Dec).
+Drafts: 4:5 portrait (1080x1350) to 4:3 landscape (1080x810) only (feedback.md 7 Dec 2026 20:25); never 9:16, never 1.91:1.
 Each is fitted into its tile without cropping, and its size is written under it. With --log, each idea is appended (date, series, letter, idea)
 so the next runs can avoid repeating it (read the series' recent lines before choosing ideas)."""
 import sys, json, datetime
@@ -21,8 +21,8 @@ d.text((30, 18), (HEAD or "NO-RULES STYLE EXPERIMENTS") + f"  -  reply {LET[0]}-
 for i, ((path, note), L) in enumerate(zip(items, LET)):
     x = 30 + (i % 3) * (TW + 30); y = 64 + (i // 3) * (TH + 140)
     im = Image.open(path).convert("RGB"); size = f"{im.width}x{im.height}"
-    if im.height / im.width > 1.26 or im.width / im.height > 1.92:            # user 6 Dec 2026 12:25: Facebook post shapes only, never a 9:16 Short
-        print(f"REFUSED {path}: {size} is not a Facebook post shape (1.91:1 landscape to 4:5 portrait)"); sys.exit(4)
+    if im.height / im.width > 1.26 or im.width / im.height > 1.34:            # user 6 Dec 12:25 + 7 Dec 2026 20:20: 4:5 portrait to 4:3 landscape only
+        print(f"REFUSED {path}: {size} is outside the allowed shapes (4:3 landscape 1080x810 to 4:5 portrait 1080x1350)"); sys.exit(4)
     im.thumbnail((TW, TH), Image.LANCZOS)
     d.rectangle((x, y, x + TW, y + TH), fill=(48, 48, 48)); sheet.paste(im, (x + (TW - im.width) // 2, y + (TH - im.height) // 2))
     d.ellipse((x, y + TH + 12, x + 50, y + TH + 62), fill=(240, 195, 58)); d.text((x + 25, y + TH + 37), L, font=ui(28), fill=(17, 17, 17), anchor="mm")

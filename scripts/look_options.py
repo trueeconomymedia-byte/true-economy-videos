@@ -228,6 +228,9 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         sizes = d_.get("sizes") or [d_.get("chart scale", 1.0)]; extra_ = {k: d_[k] for k in ("size", "font", "angle") if k in d_}; align, vert, bgname, tex = d_.get("align", "left"), d_.get("vertical", "balanced"), d_.get("background", "cream"), bool(d_.get("texture"))
         if tmode not in ("two lines", "smaller", "stacked") or foot not in ("under chart", "under title") or align not in ("left", "centre", "right") or vert not in ("high", "balanced", "low"): return "unknown title / takeaway / align / vertical value"
         if any(not (0.8 <= float(z) <= 1.0) for z in sizes): return "chart scale must be between 0.8 and 1.0"
+        if d_.get("size"):                                                      # user 7 Dec 2026 20:20: no very wide posts; widest is 4:3 (1080x810),
+            pw_, ph_ = (int(v) for v in str(d_["size"]).lower().split("x"))    # tallest 4:5 (1080x1350)
+            if not (0.75 <= ph_ / pw_ <= 1.25): return "post size must be between 4:3 landscape (1080x810) and 4:5 portrait (1080x1350)"
         sizes = [float(z) for z in sizes] + [z for z in (0.9, 0.86, 0.82, 0.8) if z < min(float(q) for q in sizes) and tmode != "stacked"]   # if it does not fit as asked, try a little smaller before giving up
         if isinstance(bgname, (list, tuple)):
             if len(bgname) != 3 or any(not (lo_ <= float(v) <= 255) for v, lo_ in zip(bgname, (250, 247, 238))): return "background must be between the current cream and white, never darker"
@@ -247,6 +250,13 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             if not stacked: return "no room or no --title words for a stacked title"
             tcontent, tmask, tb_, _n = stacked; tpos = (1.0, tb_[0], tb_[1]); tbb = tb_
         else: tcontent, tmask, tbb = groups["title"], M["title"], T; tpos = (min(1.0, max(0.8, float(d_.get("title scale", 1.0 if tmode == "two lines" else 0.88)))), T[0], T[1])
+        chart_first = str(d_.get("layout", "")).lower() == "chart first"     # user 7 Dec 2026 20:10: chart as the hero at the top; headline,
+        if chart_first:                                                        # subheading and source together in one block at the bottom
+            if logo != "top right": return "chart first needs the logo top right"
+            foot = "under title"; vert = "high"
+            th_ = (tbb[3] - tbb[1]) * tpos[0]; fh_ = (F[3] - F[1]) + 20 if F else 0
+            ybot = (S[1] - 22) if S else H - 40
+            tpos = (tpos[0], tpos[1], ybot - fh_ - th_)
         masks = {}; pos = {"title": tpos}; m, inside = placed(tmask, tbb, *tpos)
         if not inside: return "title does not fit"
         masks["title"] = m; tbot = tpos[2] + (tbb[3] - tbb[1]) * tpos[0]
@@ -256,7 +266,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if L:
             lw, lh = L[2] - L[0], L[3] - L[1]
             if logo == "bottom right": pos["logo"] = (1.0, L[0], L[1])
-            elif logo == "top right": pos["logo"] = (1.0, L[0], T[1] + 2)
+            elif logo == "top right": pos["logo"] = (1.0, L[0], 14 if chart_first else T[1] + 2)
             elif logo == "bottom left":
                 if foot != "under title" or not S: return "logo bottom left needs the takeaway under the title"
                 pos["logo"] = (1.0, 0, L[1]); pos["source"] = (1.0, W - (S[2] - S[0]), S[1])
@@ -267,7 +277,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 if not inside: return f"{k} does not fit"
         for a_, b_ in itertools.combinations(list(masks), 2):
             if (grow(masks[a_], 8) & masks[b_]).any(): return f"{a_} and {b_} would overlap"
-        block = grow(np.logical_or.reduce(list(masks.values())), 18); cw, ch = C[2] - C[0], C[3] - C[1]
+        block = grow(np.logical_or.reduce(list(masks.values())), 44 if chart_first else 18); cw, ch = C[2] - C[0], C[3] - C[1]
         for cs in sizes:
             w, h = cw * cs, ch * cs; x = C[0] if align == "left" else (W - w) / 2 if align == "centre" else W - w - (W - C[2])
             x = max(0, min(W - w, x)); good = []
@@ -278,7 +288,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             runs = [[good[0]]]
             for y in good[1:]: (runs[-1].append(y) if y - runs[-1][-1] == 8 else runs.append([y]))
             run = max(runs, key=len); y = run[-1] if vert == "low" else run[0] if vert == "high" else run[len(run) // 2]
-            return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}",
+            return {"name": name, "title": tmode, "takeaway": foot, "logo": logo.replace("out ", "outside the safe zone, ").replace("bottom right", "where it is now"), "chart size": f"{round(cs * 100)}%", "chart place": f"{vert} {align}" + (" · chart first" if chart_first else ""),
                     "_pos": pos, "_chart": (cs, x, y), "_title": tcontent if tmode == "stacked" else None, "_logo_out": logo_out, "_bg": (bgname, tex and moving), "paper": bool(tex or d_.get("paper")), "_colours": d_.get("colours"), **extra_}
         return "the chart does not fit at that size and place"
     recent = []; mine = []; owned = {}                              # owned: the layout of a look the USER chose for one series belongs to that series (user 5 Dec:

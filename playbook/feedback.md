@@ -1205,3 +1205,27 @@ the final message with the reason.
   who did what ("US employers cut 6,000 jobs in November"), not a vague verb ("hiring stalled").
 - Things the user rejected on the way: first-reported vs revised figures on the same chart (confusing; mention revisions in the footer instead),
   a shaded band behind the latest period, labels placed inside the green fill, mixed fonts/sizes for labels, a heavier navy line.
+
+## 7 Dec 2026 (20:30) - POST SHAPES: NO VERY WIDE POSTS, MORE SQUARE AND SLIGHTLY LANDSCAPE, MATCHED TO THE CHART (user: "some of the landscape examples are coming way too landscape. There should be more square shaped ones and slightly more landscape than square ... make sure they are allocated to the right variations")
+Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other mention of 1080x566 / 1.91:1.
+1. ALLOWED SHAPES (A-F looks and R-Z drafts): 4:5 1080x1350 · 9:10 1080x1200 · square 1080x1080 · 5:4 1080x864 · 4:3 1080x810 (the widest).
+   Never 1.91:1 (1080x566), never 9:16. look_options.py and free_sheet.py now refuse anything wider than 4:3. J-M stay 1080x1350 (12:37 rule).
+2. MATCH THE SHAPE TO THE CHART (decide from the chart, not at random):
+   - tall charts (rankings with 8+ rows, Sankeys/flows with many rows, long stacked lists) -> 4:5 or 9:10.
+   - compact charts (pie, donut, half fan, wedges, sized pie, score wheel, bubbles, maps, map vs map, big-number cards) -> square, or 9:10.
+   - wide charts (lines over time, columns, stacked columns, crossing waves, spread/histograms, flows with 5 rows or fewer, short bar lists
+     of 3-6) -> 5:4, or 4:3 only when the chart has many columns / a long time axis.
+   - If the chart cannot keep equal borders and readable labels at that shape (equal_border says NOT equal, or labels touch), rebuild the
+     card at the shape (TE_CARD_H) once; if it still fails, use the next TALLER shape. Never squash a tall chart into a landscape post.
+3. MIX PER RUN (across the 6 looks + 9 drafts, when the chart allows): about a third square, about a third slightly landscape (5:4 / 4:3),
+   the rest portrait. At least 2 square and 2 slightly-landscape pictures in R-Z unless the chart is genuinely tall (then say so).
+   Put the post size under every tile (look_options already does; free_sheet captions: add it).
+
+## 7 Dec 2026 (20:30) - NEW LOOK: "CHART FIRST" (user: "headline underneath with subheading and source so all at the bottom, and then make the chart the hero above it")
+1. In the A-F looks, AT LEAST ONE look every run is chart first: look spec {"layout": "chart first", "logo": "top right", ...}. look_options.py
+   puts the title, the subheading/takeaway and the source together in one block at the bottom and the chart large at the top. Logo top right
+   only. Works at any allowed shape (square is especially good). Hand-built series (formats.md) build their chart-first look by hand to the same rule.
+2. R-Z and J-M drafts may use it whenever the research or the kit suits it (not forced).
+3. This is the ONE exception to "title never at the bottom"; that rule stays for every other look.
+4. If the user saves a chart-first look as a series' main style, the TikTok photo copy needs the text block raised clear of TikTok's caption
+   area (bottom ~15%): ask before the first such post.
