@@ -29,6 +29,7 @@ for r in rows:
     elif r["Unit"] == "%": out[k]["pct"] = r["Value"]
 if not out:
     sys.exit("no rows matched - Ember changed the file layout")
+import os; os.makedirs("data/ember", exist_ok=True)
 with open("data/ember/monthly_generation.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["Area", "ISO3", "Date", "Fuel", "TWh", "Share_pct"])
     for (a, iso, d, v), x in sorted(out.items()):
