@@ -6,3 +6,4 @@
 {"date": "2026-12-06", "series": "biggest_companies", "name": "Vault ledger", "sig": "two lines|under chart|where it is now|100%|balanced left|as now|custom [254, 253, 248]", "chosen_by": "run"}
 {"date": "2026-12-06", "series": "how_finance", "name": "Padlock ledger", "sig": "smaller|under chart|where it is now|96%|balanced centre|as now|custom [253, 252, 246]", "chosen_by": "run"}
 {"date": "2026-12-07", "series": "wedges", "name": "Rose ledger", "sig": "two lines|under chart|bottom right|100%|balanced centre|company colours|cream [251, 249, 240]", "chosen_by": "run", "note": "hand-built 1080x1350 format picture (look_options.py does not read it); house look, first post of the series"}
+{"date": "2026-12-07", "series": "trend", "name": "Revision ledger", "sig": "two lines|under chart|where it is now|100%|balanced centre|as now|custom [253, 252, 247]", "chosen_by": "run"}
