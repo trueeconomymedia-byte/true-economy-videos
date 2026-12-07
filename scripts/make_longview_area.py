@@ -94,9 +94,9 @@ nt = D.get("note")
 if nt:
     for j, line in enumerate(nt["text"]):
         o.append(f'<text x="{px(nt["x"]):.1f}" y="{py(nt["y"]) + j * 24:.1f}" font-family="{F}" font-size="20" font-style="italic" fill="{nt.get("col", "#FFFFFF")}" text-anchor="middle">{e(line)}</text>')
-o.append(f'<text x="{L - 50}" y="66" font-family="{F}" font-size="44" font-weight="500" fill="{INK}">{e(D["title"])}</text>')
-o.append(f'<text x="{L - 50}" y="100" font-family="{F}" font-size="21" fill="{MUT}">{e(D["sub"])}</text>')
+o.append(f'<text x="{L}" y="66" font-family="{F}" font-size="44" font-weight="500" fill="{INK}">{e(D["title"])}</text>')     # user 7 Dec 21:04: in line with the chart's left edge
+o.append(f'<text x="{L}" y="100" font-family="{F}" font-size="21" fill="{MUT}">{e(D["sub"])}</text>')
 o.append(f'<text x="{L - 50}" y="{H - 18}" font-family="{F}" font-size="14" fill="{MUT}">{e(D["source"])}</text>')
-o.append(logo(W - 40, 30, 50))                                        # top right, clear of the plot
+o.append(f'<g opacity="0.5">{logo(W - 40, 36, 36)}</g>')                # user 7 Dec 21:04: smaller and more transparent                                        # top right, clear of the plot
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg); subprocess.run(["rsvg-convert", OUT + ".svg", "-o", OUT + ".png"], check=True); print("ok", OUT + ".png")

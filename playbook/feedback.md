@@ -1292,3 +1292,6 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   Every band name goes ON the chart: inside its band, shrinking from 21 px down to 10 px to fit; a band too thin even for that is named
   beside it on the chart with a short leader, in a clear spot touching no other name. Never at the side. NO italic note inside the chart
   by default (the headline and subtitle carry the story).
+- (22:10, user: "make my logo smaller and more transparent and nudge the title and subtitle so it starts in line with the vertical line on the left of the chart")
+  Long view: logo top right at about 70% of its old size and 50% opacity; headline and subtitle start exactly at the chart's left edge (the
+  plot's vertical edge), not the page margin. Built into make_longview_area.py.
