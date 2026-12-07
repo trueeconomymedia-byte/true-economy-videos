@@ -38,3 +38,16 @@
 {"date": "2026-12-07", "series": "trend", "letter": "K", "idea": "overlaid columns, pale first reported behind latest \u00b7 kit: Quiet broadsheet", "size": "1080x1350"}
 {"date": "2026-12-07", "series": "trend", "letter": "L", "idea": "arrow chart, first reported -> latest per month \u00b7 kit: Teal and mustard", "size": "1080x1350"}
 {"date": "2026-12-07", "series": "trend", "letter": "M", "idea": "stacked columns: still there + revised away \u00b7 kit: Research report", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "R", "idea": "waffle of 1,000 squares, 0.1% each (data.europa.eu: waffle = best pie alternative) \u00b7 kit: Civic bright", "size": "1080x1150"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "S", "idea": "one-level treemap, area = share (UNHCR dataviz part-to-whole gallery) \u00b7 kit: Stat sheet", "size": "1080x1080"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "T", "idea": "single split bar, landscape (Datawrapper 2024: split bars rising; UNHCR stacked bar) \u00b7 kit: Consultant blue", "size": "1080x566"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "U", "idea": "donut with \u00a32.54tn total in the hole, 12 o'clock, direct labels (UNHCR donut guidance) \u00b7 kit: Slab and cream", "size": "1080x1080"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "V", "idea": "area-true circles in pounds (Visual Capitalist-style money bubbles) \u00b7 kit: Apricot page", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "W", "idea": "hero number + thin split bar, 57.7% in 2022 for context (our results: big-number hooks) \u00b7 kit: Puce and teal", "size": "1080x1200"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "X", "idea": "500-seat hemicycle, one seat = 0.2% (unit chart, data.europa.eu) \u00b7 kit: Vivid brief", "size": "1080x920"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "Y", "idea": "pie from 12 o'clock, direct labels, no legend (UNHCR pie rules) \u00b7 kit: Salmon ledger", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "Z", "idea": "overseas vs UK split, UK part broken down below on one scale (FT Visual Vocabulary part-to-whole) \u00b7 kit: Open data", "size": "1080x1080"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "J", "idea": "remix: map bands west to east instead of top to bottom \u00b7 kit: Terracotta and pine", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "K", "idea": "remix: dot map, 643 dots split by share (looks.json mapfill style variant) \u00b7 kit: Mint ledger", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "L", "idea": "remix: smaller map + big-number ledger with \u00a3 values \u00b7 kit: Sky paper", "size": "1080x1350"}
+{"date": "2026-12-07", "series": "mapfill", "letter": "M", "idea": "remix: map bands joined to a matching 100% column by dotted lines \u00b7 kit: Lavender note", "size": "1080x1350"}
