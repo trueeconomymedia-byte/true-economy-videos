@@ -580,7 +580,7 @@
     }
    },
    "idea_bank": "playbook/animated/longview_bank.jsonl",
-   "look_2026_12_07": "UPGRADED LOOK (user 7 Dec 2026 20:57, from the Norway electric-car reference): scripts/make_longview_area.py - landscape 3:2 (1080x720), 100% stacked area of REAL data points (yearly, quarterly or monthly; never smoothed), bold flat palette colours by meaning, every band named inside the band (thin bands named at the right edge), one short italic note, one-line title and subtitle above, source below, logo top right. Sample: playbook/animated/still_data/longview-sample-uk-electricity.json. See feedback.md 7 Dec 2026 21:50."
+   "look_2026_12_07": "SAVED DEFAULT (user approved 7 Dec 22:25): make_longview_area.py, 1080x720 landscape 100% stacked area; MONTHLY data where it exists (Ember weekly file data/ember/monthly_generation.csv for electricity; any other topic: request the file through GitHub, feedback.md 2026-12-07 22:20), yearly only when no monthly/quarterly series exists; big clear names (18-24 px) inside bands that fit, small one-row key bottom right for thin bands; no italic note; title/subtitle aligned with the chart's left edge; logo top right 75% opacity; thin neutral 'Other' bands use clear mid grey #A3A3A3. Reference sample: still_data/longview-sample-uk-electricity-monthly.json"
   },
   "mapfill": {
    "name": "Country in colour (a country's map filled with straight bands, one per percentage)",
