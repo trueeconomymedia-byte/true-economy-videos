@@ -4,7 +4,7 @@ Three slots, one pyramid. Every series (cards, still charts, animated Shorts) li
 | League | slot id | Posts at (UK) | Series |
 |---|---|---|---|
 | Premier League | premier | 19:30 | 7 best (opened up from 5 on 6 Dec 2026) |
-| Championship | championship | 17:00 | next 8 (from 6) + NEW series start here |
+| Championship | championship | 17:00 | 10, proven and new series mixed (6 Dec 2026 23:50) |
 | League One | league_one | 12:30 | everything else |
 The table (playbook/league/league.json, table.md) is refreshed every morning by the "League Table" task (scripts/league.py table):
 promotion/relegation is automatic (rules in the script docstring). Never edit league.json by hand. Markets Daily and Stock Market
@@ -37,6 +37,22 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
   posts have none), at most 2 hashtags; TikTok title hook under 90 characters. British spelling, no financial advice.
 - Confirm every post with get_post (status scheduled, right time). Retry a failed create_post once, then continue.
 
+## 2b. Drafts sent with EVERY post (REQUIRED; user 7 Dec 2026: "isn't there meant to also be no rules options too?")
+Every post that has a card or chart gets THREE sheets, not one. A run that sends only the A-F looks is NOT finished.
+1. A-F FACEBOOK LOOKS (look_options.py, as feedback.md 14:41 / 14:58 / 15:09 say).
+2. R-Z NINE NO-RULES STYLE EXPERIMENTS (feedback.md 02:31, 12:25, 12:45, 12:49): new ways to draw THIS chart's data, researched from
+   inspiration_sources.json first (WebFetch the 2-3 best pages), Facebook shapes 1.91:1 to 4:5, real logo bottom/top right, no all-caps.
+3. J-M FOUR REMIXES OF TODAY'S POST (feedback.md 12:40): same information as the default post, 1080x1350, Instagram-focused sources first.
+- LOOK: every R-Z and J-M draft is built in ONE approved style kit: `python3 /tmp/tev/scripts/kit_pick.py <chart type> 13 --log <series>`,
+  first 9 kits -> R-Z, next 4 -> J-M (feedback.md 23:35). Kit fonts: `mkdir -p ~/.fonts/kits && cp /tmp/tev/scripts/assets/fonts/kits/*.ttf ~/.fonts/kits/ && fc-cache -f`.
+- Sheets: `free_sheet.py` (R-Z) and `free_sheet.py ... --letters JKLM --heading "REMIXES OF TODAY'S POST, NO HOUSE RULES"`, both with
+  --log playbook/league/style_log.jsonl --series <id>; caption each draft with its idea + "kit: <kit name>". Exact verified numbers,
+  honest scales, source line, caps_check.py on every SVG, LOOK at every draft before the sheet goes out.
+- ORDER: schedule the post in Buffer FIRST (the post must never wait for drafts), then build and send the drafts. Budget: keep each
+  draft simple and correct rather than elaborate; a smaller sheet (at least 5 R-Z and 2 J-M) is allowed only if time runs short, and the
+  final message must then say how many were made and why.
+- SEND all three sheets with SendUserFile before the final message.
+
 ## 3. Log
 - The recipe's own log line (playbook/log.jsonl for cards, playbook/animated/log.jsonl for animated/still) exactly as before,
   plus "slot" and "league".
@@ -46,4 +62,6 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
 
 ## 4. Final message (SendUserMessage, short, phone-friendly)
 League and slot time, series and topic with the headline number, the series' place in its league table, "QA passed", channels
-scheduled and the time (and failures), which series was first choice if it was replaced and why, then "Sources:".
+scheduled and the time (and failures), which series was first choice if it was replaced and why, then the three sheet lines:
+"Six Facebook looks: reply A-F", "Nine style experiments: reply R-Z", "Four remixes: reply J-M" (each before <slot time>), any TikTok
+photo posts that need a sound, then "Sources:". If a sheet is missing or short, say so and why: never leave it out silently.

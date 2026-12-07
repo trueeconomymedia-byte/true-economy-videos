@@ -1173,3 +1173,9 @@ Replaces the "STILL -> NO TikTok post" part of the 6 Dec 00:32 entry and every "
 4. Posts WITH motion are unchanged: TikTok gets the motion video (6-10 s, or the long animated series' own length). Country vs country (map vs map)
    has motion: TikTok gets its fill animation, not the picture.
 5. Picture posts count towards Buffer's 10 scheduled-post limit like any other post; schedule them on the day as now.
+
+## 7 Dec 2026 (12:40) - THE R-Z AND J-M DRAFTS ARE REQUIRED EVERY RUN (user: "Why was I only sent 6 Facebook looks, isn't there meant to also be no rules options too?")
+On 7 Dec all three slot runs sent only the A-F looks: League One picked its 13 kits (kit_log) but built no R-Z or J-M drafts; no style_log
+lines that day. The drafts were only described across several feedback entries. They are now a REQUIRED step in league.md section 2b and
+in the final message (section 4). Schedule the post first, then build and send all three sheets. A missing or short sheet must be named in
+the final message with the reason.
