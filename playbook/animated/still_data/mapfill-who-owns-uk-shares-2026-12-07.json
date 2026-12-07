@@ -3,7 +3,7 @@
  "sub": "Share of UK quoted shares by owner, end of 2024",
  "source": "Source: ONS, Ownership of UK quoted shares: 2024 (29 Jan 2026); AJ Bell",
  "parts": [
-  {"name": "Overseas investors", "pct": 58.8, "col": "#3670D0"},
+  {"name": "Overseas\ninvestors", "pct": 58.8, "col": "#3670D0"},
   {"name": "UK institutions", "pct": 29.6, "col": "#22387F"},
   {"name": "UK individuals", "pct": 11.6, "col": "#F0C33A"}
  ]}

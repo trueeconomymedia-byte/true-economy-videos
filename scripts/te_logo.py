@@ -19,13 +19,25 @@ def _png(dark):
         if dark: r, g, b, a = im.split(); im = Image.merge("RGBA", (*ImageOps.invert(Image.merge("RGB", (r, g, b))).split(), a))
         buf = io.BytesIO(); im.save(buf, "PNG"); _cache[dark] = base64.b64encode(buf.getvalue()).decode()
     return _cache[dark]
+def _e_span():
+    """top and bottom of the white E as fractions of the circle height (measured from the logo artwork)."""
+    if "e" not in _cache:
+        import numpy as np
+        A = np.asarray(Image.open(os.path.join(HERE, "assets", "te_logo_circle.png")).convert("RGBA")).astype(float); h, w = A.shape[:2]
+        yy, xx = np.mgrid[:h, :w]; inside = (yy - h / 2) ** 2 + (xx - w / 2) ** 2 < (0.45 * w) ** 2
+        ys = np.where(((A[..., 3] > 200) & (A[..., :3].mean(2) > 200) & inside).any(1))[0]
+        _cache["e"] = (ys[0] / h, (ys[-1] + 1) / h)
+    return _cache["e"]
 def logo(right_x, top_y, height, text=True, dark=False):
     D = float(height); ink = "#FFFFFF" if dark else "#141414"; parts = []
     if text:
         from te_lib import width
-        ts = D * 0.40; lh = ts * 0.98; gap = D * 0.13
+        # user 7 Dec 2026 (rule for ALL series): the "True / Economy" text block is exactly as tall as the white E inside the circle
+        # (cap top of "True" level with the E's top, "Economy" baseline on the E's base line), not 0.40 x the circle as before.
+        e0, e1 = _e_span(); lh_f = 0.98; cap = 0.655
+        ts = D * (e1 - e0) / (cap + lh_f); lh = ts * lh_f; gap = D * 0.13
         tw = max(width("cb", w, ts) for w in ("True", "Economy")); x0 = right_x - (D + gap + tw)
-        cy = top_y + D / 2; y1 = cy - (0.655 * ts + lh) / 2 + 0.655 * ts
+        y1 = top_y + e0 * D + cap * ts
         tx = x0 + D + gap
         parts.append(f'<text x="{tx:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">True</text>'
                      f'<text x="{tx:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">Economy</text>')

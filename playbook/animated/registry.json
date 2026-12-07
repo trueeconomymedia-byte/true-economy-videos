@@ -589,7 +589,7 @@
    "rules": "playbook/animated/stills.md section 5 (Country in colour)",
    "chart_type": "map_fill",
    "title_zone": "big two-line title, sized to fit the width; simple one-line subheading; series font on the checklist (sample used DM Sans)",
-   "render": "STILL PICTURE: python3 make_mapfill.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook, Instagram and TikTok (same picture).",
+   "render": "STILL PICTURE (main style 'map + 100% bar', user 7 Dec 2026): python3 make_mapfill_bar.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook, Instagram and TikTok (same picture). make_mapfill.py (bands only) is the old look.",
    "outputs": {
     "buffer": "{slug}.png (Facebook and Instagram picture)",
     "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"

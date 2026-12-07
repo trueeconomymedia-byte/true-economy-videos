@@ -165,3 +165,11 @@ straight horizontal bands, one per share, top to bottom, largest first. Each ban
 - `python3 /tmp/tev/scripts/make_mapfill.py data.json <slug>` -> <slug>.png (1080x1350 Facebook/Instagram picture; "paper": true for the
   paper background option). Countries use Natural Earth names ("United Kingdom", "United States of America", "Germany"...).
 - Still series: the same picture goes to Facebook, Instagram and TikTok (TikTok photo post, automatic; user 7 Dec 2026), no video. Look options / style experiments as for every still.
+
+### 5a. Country in colour MAIN STYLE: map + 100% bar (user, 7 Dec 2026: "Perfect", "Nice all done")
+Build every Country in colour post with `python3 /tmp/tev/scripts/make_mapfill_bar.py data.json <slug>` (same data as make_mapfill.py):
+the banded map plus a 100% bar to its right split by the same shares; a dotted arrow from each band (its area-middle) to the middle of its
+OWN bar section; labels beside the bar sections, vertically centred, long names stacked with "\n" (e.g. "Overseas\ninvestors"); the
+map + bar + labels block at 90% size, centred, then nudged 22 px right and 32 px up so it sits on the visual centre (not the measured
+centre). QA: the bar check and the area check must both print the same cumulative shares; every arrow starts on its own band and ends on
+its own bar section; nothing touches the title, source or logo. Reference: videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png.

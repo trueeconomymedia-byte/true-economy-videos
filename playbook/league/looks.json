@@ -379,7 +379,14 @@
     "Newsreader",
     "DM Serif Display"
    ],
-   "asked": 1
+   "asked": 1,
+   "main_style": {
+    "approved": "2026-12-07",
+    "by": "user (\"Perfect\", \"Nice all done\")",
+    "description": "map + 100% bar: the country's map filled with area-true horizontal bands, a 100% bar to its right split by the same shares, a dotted arrow from each band's area-middle to the middle of its own bar section, labels (big % + name; long names stacked on two lines) beside each bar section; map+bar+labels block at 90%, horizontally centred then nudged 22 px right and 32 px up (visual centre); title, subtitle, source bottom left, logo bottom right as make_mapfill.py; DM Sans until a font is approved",
+    "builder": "scripts/make_mapfill_bar.py (same data JSON as make_mapfill.py)",
+    "file": "videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png"
+   }
   },
   "halffan": {
    "name": "Half fan",

@@ -1179,3 +1179,15 @@ On 7 Dec all three slot runs sent only the A-F looks: League One picked its 13 k
 lines that day. The drafts were only described across several feedback entries. They are now a REQUIRED step in league.md section 2b and
 in the final message (section 4). Schedule the post first, then build and send all three sheets. A missing or short sheet must be named in
 the final message with the reason.
+
+## 7 Dec 2026 - COUNTRY IN COLOUR MAIN STYLE = MAP + 100% BAR (user iterated on "Who owns the UK's stock market?", Championship 17:00: "Perfect", "Nice all done")
+- mapfill posts are built with scripts/make_mapfill_bar.py: banded map + a 100% bar split by the same shares, a dotted arrow from each map band to
+  ITS OWN bar section, labels centred beside the bar sections (long names stacked), the map/bar/labels block at 90% and placed on the visual centre
+  (centred, then 22 px right and 32 px up). Rules: playbook/animated/stills.md 5a; looks.json series.mapfill.main_style.
+
+## 7 Dec 2026 - LOGO TEXT AS TALL AS THE WHITE E, EVERY SERIES (user: "the true economy text looks big compared to the logo ... add as a rule for all series")
+- Wherever the circle logo carries the stacked "True / Economy" words, the text block is exactly as tall as the white E inside the circle: the cap top of
+  "True" level with the top of the E, the baseline of "Economy" on the E's base line. The circle size is unchanged; the words get smaller.
+- Built in: scripts/te_logo.py logo() (hand-built pictures, chart-format series, map series, drafts R-Z / J-M, kit samples, look options) now sizes the
+  text this way; te_lib.Card._logo (every card) and still_chart.py (TE_LOGO_FIT e) already did. Never size the words from the circle (the old 0.40 x
+  circle rule is retired). QA: zoom on the logo - text top = E top, text bottom = E bottom.
