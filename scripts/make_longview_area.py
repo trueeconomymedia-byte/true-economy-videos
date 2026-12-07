@@ -25,7 +25,7 @@ for i in range(n):
     if not D.get("raw") and abs(tot - 100) > 1.5: print(f"point {X[i]} adds to {tot:.2f}, not 100"); sys.exit(4)
 # plot box
 L, R, T, BOT = 92, W - 40, 128, H - 70
-if D.get("right_labels", True): R = W - 150                       # room for the names of thin bands at the right edge
+if D.get("right_labels", False): R = W - 150                      # only when a band is too thin to carry its name (user wants names on the chart)
 x0, x1 = min(X), max(X)
 px = lambda x: L + (x - x0) / (x1 - x0) * (R - L)
 py = lambda f: BOT - f * (BOT - T)
@@ -51,28 +51,45 @@ for cand in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path
     if os.path.exists(cand): ffile = cand; break
 tw = (lambda s, sz: ImageFont.truetype(ffile, sz).getlength(s)) if ffile else (lambda s, sz: len(s) * sz * 0.5)
 outside = []
-for k, b in enumerate(B):
-    lo, hi = cum[k], cum[k + 1]; sz = 21; wl = tw(b["name"], sz) + 16
-    best = None
+def place(k, sz):                                 # best spot inside band k for a label of size sz: (clearance, x, y) or None
+    lo, hi = cum[k], cum[k + 1]; wl = tw(B[k]["name"], sz) + 10; best = None
     for i in range(n):
-        xa = px(X[i]); xs = [j for j in range(n) if abs(px(X[j]) - xa) <= wl / 2]
-        if not xs or xa - wl / 2 < L or xa + wl / 2 > R: continue
-        top = max(py(hi[j]) for j in xs); bot = min(py(lo[j]) for j in xs); th = bot - top
-        if best is None or th > best[0]: best = (th, xa, (top + bot) / 2)
-    lc = D.get("label_col", {}).get(b["name"], "#FFFFFF")
-    if best and best[0] >= 30:
-        o.append(f'<text x="{best[1]:.1f}" y="{best[2] + 7:.1f}" font-family="{F}" font-size="{sz}" fill="{lc}" text-anchor="middle">{e(b["name"])}</text>')
-    else: outside.append((k, b))
-if outside:                                  # small bands: name at the right edge, stacked so they never collide
-    ys = []
-    for k, b in outside:
-        mid = py((cum[k][-1] + cum[k + 1][-1]) / 2); ys.append([mid, k, b])
-    ys.sort()
-    for i in range(1, len(ys)): ys[i][0] = max(ys[i][0], ys[i - 1][0] + 20)
-    for y, k, b in ys:
-        mid = py((cum[k][-1] + cum[k + 1][-1]) / 2)
-        o.append(f'<line x1="{R + 2}" y1="{mid:.1f}" x2="{R + 8}" y2="{y:.1f}" stroke="{INK}" stroke-width="1"/>')
-        o.append(f'<text x="{R + 11}" y="{y + 5:.1f}" font-family="{F}" font-size="15" fill="{INK}">{e(b["name"])}</text>')
+        for xa in (px(X[i]), (px(X[i]) + px(X[min(i + 1, n - 1)])) / 2):
+            if xa - wl / 2 < L + 2 or xa + wl / 2 > R - 2: continue
+            xs = [L + (R - L) * q / 400 for q in range(401)]; xs = [xx for xx in xs if abs(xx - xa) <= wl / 2]
+            def at(f, xx):                       # interpolate a cumulative line at plot x
+                t = x0 + (xx - L) / (R - L) * (x1 - x0); j = max(0, min(n - 2, max(jj for jj in range(n) if X[jj] <= t) if t >= X[0] else 0))
+                u = (t - X[j]) / (X[j + 1] - X[j]); return f[j] + u * (f[j + 1] - f[j])
+            top = max(py(at(hi, xx)) for xx in xs); bot = min(py(at(lo, xx)) for xx in xs); th = bot - top
+            if best is None or th > best[0]: best = (th, xa, (top + bot) / 2)
+    return best
+boxes = []
+for k, b in enumerate(B):                         # user 7 Dec 21:02: names ON the chart, smaller if needed, never at the side
+    lc = D.get("label_col", {}).get(b["name"], "#FFFFFF"); done = False
+    for sz in (21, 19, 17, 15, 13, 12, 11, 10):
+        best = place(k, sz)
+        if best and best[0] >= sz * 0.95 + 2:
+            o.append(f'<text x="{best[1]:.1f}" y="{best[2] + sz * 0.34:.1f}" font-family="{F}" font-size="{sz}" fill="{lc}" text-anchor="middle">{e(b["name"])}</text>'); done = True
+            wl_ = tw(b["name"], sz); boxes.append((best[1] - wl_ / 2, best[2] - sz * 0.7, best[1] + wl_ / 2, best[2] + sz * 0.5)); break
+    if not done: outside.append((k, b))
+for k, b in outside:                              # too thin to hold its name: name it ON the chart beside the band, with a short leader,
+    lo, hi = cum[k], cum[k + 1]; lc = D.get("leader_col", "#FFFFFF"); wl_ = tw(b["name"], 15); put = None
+    order = sorted(range(n), key=lambda j: -(hi[j] - lo[j]))[:8]      # in a clear spot that touches no other name
+    for i in order:
+        xa = min(max(px(X[i]), L + 6), R - 6); ya = py((lo[i] + hi[i]) / 2)
+        for dy, side in ((-24, -1), (30, 1), (-40, -1), (46, 1)):
+            for anchor in ("end", "start"):
+                tx = xa - 8 if anchor == "end" else xa + 8; ty = ya + dy
+                bx = (tx - wl_, ty - 12, tx, ty + 4) if anchor == "end" else (tx, ty - 12, tx + wl_, ty + 4)
+                if bx[0] < L + 4 or bx[2] > R - 4 or bx[1] < T + 2 or bx[3] > BOT - 2: continue
+                if any(not (bx[2] < c[0] - 6 or bx[0] > c[2] + 6 or bx[3] < c[1] - 4 or bx[1] > c[3] + 4) for c in boxes): continue
+                put = (xa, ya, tx, ty, anchor, bx); break
+            if put: break
+        if put: break
+    if not put: print(f"WARNING: no clear spot for '{b['name']}': merge it into a neighbour or Other"); continue
+    xa, ya, tx, ty, anchor, bx = put; boxes.append(bx)
+    o.append(f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{(bx[2] if anchor == "end" else bx[0]) + (2 if anchor == "end" else -2):.1f}" y2="{ty - 4:.1f}" stroke="{lc}" stroke-width="1.3"/>')
+    o.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-family="{F}" font-size="15" fill="{lc}" text-anchor="{anchor}">{e(b["name"])}</text>')
 nt = D.get("note")
 if nt:
     for j, line in enumerate(nt["text"]):

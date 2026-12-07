@@ -1288,3 +1288,7 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
    point (the builder refuses otherwise). Log the checks.
 5. Topics: anything that is shares of one total over 15+ points: electricity mix (any country), energy mix, car sales by fuel, smartphone/
    browser market share, reserve currencies, music revenue by format, tax take by type, jobs by sector, world population or GDP by region.
+- (22:05, user: "put the titles on the chart and not at the side even if it's smaller. Also that subheading can be removed in the coal section")
+  Every band name goes ON the chart: inside its band, shrinking from 21 px down to 10 px to fit; a band too thin even for that is named
+  beside it on the chart with a short leader, in a clear spot touching no other name. Never at the side. NO italic note inside the chart
+  by default (the headline and subtitle carry the story).
