@@ -1191,3 +1191,14 @@ the final message with the reason.
 - Built in: scripts/te_logo.py logo() (hand-built pictures, chart-format series, map series, drafts R-Z / J-M, kit samples, look options) now sizes the
   text this way; te_lib.Card._logo (every card) and still_chart.py (TE_LOGO_FIT e) already did. Never size the words from the circle (the old 0.40 x
   circle rule is retired). QA: zoom on the logo - text top = E top, text bottom = E bottom.
+
+## 7 Dec 2026 (chat) - TRENDING NOW (trend): RUNNING-LINE MAIN STYLE (user, on the US jobs November post after many edits: "this is a good default for this series in the future")
+- Reference: videos/trend-us-jobs-november-2026-12-07-v12-fb.png; builder scripts/make_post_trend_line.py; looks.json series.trend.main_style.
+- Line is GREEN where it rises and RED where it falls, one even line weight, small dots in the same colours; faint green fill under rises,
+  faint red wedge under a dotted line at the previous peak for falls. No floating labels on the chart and no end-total label.
+- Each period's change written IN FULL (+144,000, not 144k) as a SMALL figure in one row under its period name, green up / red down; no
+  row label ("Each month" removed). Axis numbers in full in light grey Inter; no "thousands" in the subtitle.
+- Chart labels in one sans (Inter), one size per role; headline, subtitle and footer stay in the house serif. Headline = plain statement of
+  who did what ("US employers cut 6,000 jobs in November"), not a vague verb ("hiring stalled").
+- Things the user rejected on the way: first-reported vs revised figures on the same chart (confusing; mention revisions in the footer instead),
+  a shaded band behind the latest period, labels placed inside the green fill, mixed fonts/sizes for labels, a heavier navy line.
