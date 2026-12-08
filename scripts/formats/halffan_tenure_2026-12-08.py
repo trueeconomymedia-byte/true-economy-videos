@@ -74,8 +74,14 @@ def te_logo(right_x, top_y, h):
         import base64
         from PIL import Image as _I
         mp = "/tmp/tev/scripts/assets/te_mark_black.png"; mw, mh = _I.open(mp).size
-        bh = 0.655 * ts + lh; bw = bh * mw / mh; mx = x - S.get("logo_te_gap", 0.22) * bh - bw; my = y1 - 0.655 * ts
+        bh = 0.655 * ts + lh; bw = bh * mw / mh; my = y1 - 0.655 * ts
+        if S.get("logo_fit_desc"):   # user 8 Dec 2026: words a little smaller, so cap top of True to the bottom of the y in Economy spans the TE height
+            ts = bh / (0.70 + 0.98 + 0.27); lh = ts * 0.98; y1 = my + 0.70 * ts; x = right_x - tw("Economy", ts, "Lora", 700)
+        mx = x - S.get("logo_te_gap", 0.22) * bh - bw
         mark = f'<image x="{mx:.1f}" y="{my:.1f}" width="{bw:.1f}" height="{bh:.1f}" href="data:image/png;base64,{base64.b64encode(open(mp, "rb").read()).decode()}"/>'
+        if S.get("logo_rule"):       # user 8 Dec 2026: try an underline under the whole logo
+            ry = my + bh + S.get("logo_rule_gap", 0.20) * bh
+            mark += f'<rect x="{mx:.1f}" y="{ry:.1f}" width="{right_x - mx:.1f}" height="{S.get("logo_rule_w", 2.4):.1f}" fill="#141414"/>'
     return (f'<g>{mark}<text x="{x:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">True</text>'
             f'<text x="{x:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">Economy</text></g>')
 
@@ -122,7 +128,7 @@ if S["header"] != "chartfirst":
         s2 = fit(S["take"], 29, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 700)
         tx = B if S["logo"] == "br" or ANC == "start" else AX
         T(tx, bot - 14, S["take"], s2, 700, INK, "start" if tx == B else ANC); bot -= 14 + s2 + 18
-    if S["logo"] == "br": out.append(te_logo(W - B, H - B - lh, lh))
+    if S["logo"] == "br": out.append(te_logo(W - B, H - B - lh + S.get("logo_dy", 0), lh))
     elif S["logo"] == "tr": out.append(te_logo(W - B, B, lh))
 else:   # chart first: chart on top, one-line headline + italic subheading + source at the bottom, logo pinned 40 px from a top corner
     sy = H - B - 28
