@@ -95,6 +95,7 @@ the strongest colour, zero baseline. Fits when: both the total AND the mix matte
 (use longview), or only the total matters.
 Starters: UK tax take by type since 2000; a company's revenue by segment per year; UK energy by source per year; government debt
 by holder; jobs by sector per decade; car sales by fuel type per year; streaming subscribers by service.
+MAIN STYLE (8 Dec 2026): scripts/make_stackcols.py - one story layer + grey rest, key top left, end labels, 3:2 landscape, 24-40 columns (feedback.md 2026-12-08 21:15).
 
 ## Style variants added to existing series (the four references that matched a series we already have)
 Recorded in looks.json series.<id>.style_variants. A variant may be used as one of the A-F options or drafts; it becomes the series'

@@ -250,7 +250,7 @@
    "still_ok": true
   },
   "inflation_pocket": {
-   "name": "What \u00a3100 / $100 bought then vs now",
+   "name": "What £100 / $100 bought then vs now",
    "font": null,
    "shown": [],
    "last_offer": {},
@@ -521,7 +521,8 @@
    "name": "Stacked columns",
    "chart_type": "stacked column chart",
    "still_ok": true,
-   "main_style": null
+   "main_style": "saved 2026-12-08: make_stackcols.py default (story layer + grey, key top left, end labels, 3:2)",
+   "post_size": "1080x720 (3:2 exception)"
   },
   "mirror": {
    "name": "Mirror totals",
