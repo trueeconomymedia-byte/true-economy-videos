@@ -1,0 +1,20 @@
+{
+ "request": "mirror-sample-c-2026-12-08",
+ "files": [
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXPCH",
+   "ok": true,
+   "file": "01-fredgraph.csv",
+   "bytes": 11486,
+   "content_type": "application/csv"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IMPCH",
+   "ok": true,
+   "file": "02-fredgraph.csv",
+   "bytes": 11784,
+   "content_type": "application/csv"
+  }
+ ],
+ "fetched_at": "2026-12-08 10:02 UTC"
+}
