@@ -38,7 +38,7 @@ The series is GIVEN by the league plan (do not use the rotation, fallbacks or da
    `ffmpeg -y -i /tmp/<slug>-raw.mp4 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart /mnt/user-data/outputs/<slug>-4k-loop.mp4`
    and `python3 /tmp/tev/scripts/color_tag.py` on it. Never set OUT_H or TE_SOLID for the main video.
 7. FACEBOOK + PICTURES (feedback.md entries of 30 Nov - 4 Dec): `python3 /tmp/tev/scripts/fb_solid.py <slug>.svg <name>-fb.mp4`
-   (same LOOP_LEN/AUDIO/SEED env); then `python3 /tmp/tev/scripts/feed_image.py` as feedback.md describes [Facebook picture: `FEED_EQ=20-100` in front, random equal border, feedback.md 5 Dec; Instagram without it]: STILL card -> Instagram and
+   (same LOOP_LEN/AUDIO/SEED env); then `python3 /tmp/tev/scripts/feed_image.py` as feedback.md describes [Facebook picture: `FEED_EQ=20-100 FEED_LONG=2048` in front (random equal border, 2048 px long side: feedback.md 5 Dec + 8 Dec 09:45); Instagram without them, 1080 wide; TikTok photo = the Instagram file]: STILL card -> Instagram and
    Facebook get PNG pictures (<name>-ig.png, <name>-fb.png; from the -feed.svg when the card look writes one), MOVING card -> reels
    (Facebook gets the -fb.mp4).
 7b. TIKTOK COPY (user rule 4 Dec 2026, feedback.md "TIKTOK COPY FOR EVERY SERIES"): run the video step once more with

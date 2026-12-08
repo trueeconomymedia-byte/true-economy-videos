@@ -1331,3 +1331,11 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   C "pale air wind": Wind #DCE6EE, Hydro #3670D0, rest as A.
   Pick per post whichever makes most sense and looks best for THAT chart: C when wind is a big band (keeps the other sources standing out and the chart light), A when wind is smaller or hydro matters (water reads as deep blue). Always render and look before choosing; same source = same colour across one post. Never use one blue for both wind and hydro. Other topics: give each band a colour that matches what it is (water blue, sun gold, coal near-black, money green...), check at a glance nothing reads as something else.
 - 2026-12-07 22:33 (Long view) Band names are black on every band; white only on very dark bands like coal (make_longview_area.py picks this automatically by brightness).
+- 2026-12-08 09:45 (ALL STILL POSTS) PICTURE QUALITY (user: "up the quality for all my still posts"):
+  FACEBOOK picture = 2048 px on the long side (4:5 -> 1638x2048, square -> 2048x2048, 1080x1200 shapes scale the same): add FEED_LONG=2048 in front of the
+  Facebook feed_image.py command (same FEED_EQ etc.; the layout and border are worked out exactly as before, only drawn bigger from the full 2160-wide frame).
+  A Facebook still made straight from an SVG (make_*.py stills, Long view, map vs map...): rasterise with rsvg-convert so the LONG side is 2048
+  (e.g. 1080x720 landscape -> `rsvg-convert -w 2048 X.svg -o X-fb.png`). Never enlarge a finished 1080 PNG - always draw from the frame/SVG.
+  INSTAGRAM picture stays 1080 wide (Instagram shrinks anything wider). TIKTOK photo posts get the INSTAGRAM file (same picture, 1080 wide - TikTok's maximum is
+  1080x1920; the 2048 file would be rejected or squashed). This replaces "TikTok gets the exact Facebook file": same picture, right size per platform.
+  QA: check the -fb.png is 2048 on its long side and the -ig.png 1080 wide before hosting.

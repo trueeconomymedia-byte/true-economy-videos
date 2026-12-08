@@ -114,17 +114,23 @@ def main():
         if EQ and abs(m_eq - M) > 1 and float(lo_) <= m_eq <= float(hi_): M = m_eq     # the drawn border did not fit this card: use the equal border that does, if it is inside the range
     k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
     pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
-    part = part.resize((pw, ph), Image.LANCZOS)
-    canvas = Image.new("RGB", (OW, OH), tuple(int(round(v)) for v in bg))
-    canvas.paste(part, ((OW - pw) // 2, (OH - ph) // 2))
+    # HIGHER QUALITY FACEBOOK PICTURE (user 8 Dec 2026): FEED_LONG=2048 draws the SAME layout at 2048 px on the long side (Facebook keeps
+    # up to 2048 and compresses bigger uploads more gently). Layout is worked out at 1080 and only the output is scaled, from the full-size
+    # source frame, so borders/gaps stay identical. Instagram and TikTok stay 1080 wide (their maximum).
+    S = float(os.environ.get("FEED_LONG", 0) or 0) / max(OW, OH) if os.environ.get("FEED_LONG") else 1.0
+    S = max(1.0, S); OWs, OHs = round(OW * S), round(OH * S); pws, phs = round(pw * S), round(ph * S)
+    if pws > part.size[0] * 1.02: print(f"note: source is {part.size[0]} px wide, picture part {pws} px - slightly enlarged")
+    part = part.resize((pws, phs), Image.LANCZOS)
+    canvas = Image.new("RGB", (OWs, OHs), tuple(int(round(v)) for v in bg))
+    canvas.paste(part, ((OWs - pws) // 2, (OHs - phs) // 2))
     canvas.save(out, **_fmt(out))
     if EQ:
-        mx, my = (OW - pw) // 2, (OH - ph) // 2
+        mx, my = round(((OWs - pws) // 2) / S), round(((OHs - phs) // 2) / S)
         print(f"border {round(M)} px " + ("equal on all four sides" if abs(mx - my) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
     if os.environ.get("FB_PAPER") == "1":                     # paper background option for Facebook/Instagram stills (user 6 Dec 2026)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from paperize import paperize
         paperize(Image.open(out), bg).save(out, **_fmt(out)); print("paper background")
-    print(f"STILL ok {OW}x{OH} {out}")
+    print(f"STILL ok {OWs}x{OHs} {out}")
 if __name__ == "__main__":
     _fh = os.environ.get("FEED_H", "")
     if "-" in _fh and len(sys.argv) > 2:          # size range: try the size drawn for this file first, then the next taller sizes, until the border can be equal
