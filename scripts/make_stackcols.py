@@ -74,7 +74,11 @@ for l in LY:
     kx += 40 + len(l["name"]) * 10.5 + 34
 ts = 38
 while ts > 28 and len(D["title"]) * ts * 0.56 > (W - 90) - (L - 10): ts -= 1   # title never runs under the logo
-o.append(f'<text x="{L - 10}" y="62" font-family="{F}" font-size="{ts}" font-weight="700" fill="{INK}">{e(D["title"])}</text>')
+_lp = D.get("logo_pos", "footer"); TX = L - 10
+if _lp == "topleft":                                # TE before the headline, same height as its capitals, chart grey-dark
+    _h = ts * 0.70; _b64w = te_only(0, 0, _h); import re as _re
+    _w = float(_re.search(r'width="([\d.]+)"', _b64w).group(1)); o.append(te_only(TX + _w, 62 - _h, _h, colour="#89847C")); TX += _w + ts * 0.45
+o.append(f'<text x="{TX}" y="62" font-family="{F}" font-size="{ts}" font-weight="700" fill="{INK}">{e(D["title"])}</text>')
 o.append(f'<text x="{L - 10}" y="98" font-family="{F}" font-size="21" font-style="italic" fill="{MUT}">{e(D["sub"])}</text>')
 foot = ((D.get("note", "") + " ") if D.get("note") else "") + D["source"]
 for j, ln in enumerate(textwrap.wrap(foot, 118)[:2]):
@@ -84,6 +88,10 @@ if LP == "title":                                   # same height as the headlin
     o.append(te_only(W - 40, 62 - ts * 0.70, ts * 0.70))
 elif LP == "key":                                   # on the key's line at the chart's right edge, with a short red rule under it (signature style)
     o.append(te_only(R + 6, T - 12, 24)); o.append(f'<rect x="{R + 6 - 34}" y="{T + 18}" width="34" height="4" fill="#D94437"/>')
+elif LP == "topleft":
+    pass                                            # drawn with the headline
+elif LP == "topleft_above":                         # small TE above the headline, top left
+    o.append(te_only(L - 10 + 17, 12, 22, colour="#89847C"))
 elif LP == "footer":                                # bottom right, level with the source line
     o.append(te_only(W - 40, H - 22 - 22, 24, colour="#89847C"))   # user 8 Dec 21:11: between the bar grey and dark grey
 else:
