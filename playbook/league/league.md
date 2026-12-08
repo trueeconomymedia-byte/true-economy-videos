@@ -45,6 +45,8 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 2. R-Z NINE NO-RULES STYLE EXPERIMENTS (feedback.md 02:31, 12:25, 12:45, 12:49): new ways to draw THIS chart's data, researched from
    inspiration_sources.json first (WebFetch the 2-3 best pages), Facebook shapes 1.91:1 to 4:5, real logo bottom/top right, no all-caps.
 3. J-M FOUR REMIXES OF TODAY'S POST (feedback.md 12:40): same information as the default post, 1080x1350, Instagram-focused sources first.
+- FONTS SETUP (8 Dec 2026): mkdir -p ~/.fonts/headline && cp /tmp/tev/scripts/assets/fonts/headline/*.ttf ~/.fonts/headline/ && fc-cache -f
+  (headline font rotation, te_headline.py; feedback.md 8 Dec 15:10).
 - LOOK: every R-Z and J-M draft is built in ONE approved style kit: `python3 /tmp/tev/scripts/kit_pick.py <chart type> 13 --log <series>`,
   first 9 kits -> R-Z, next 4 -> J-M (feedback.md 23:35). Kit fonts: `mkdir -p ~/.fonts/kits && cp /tmp/tev/scripts/assets/fonts/kits/*.ttf ~/.fonts/kits/ && fc-cache -f`.
 - Sheets: `free_sheet.py` (R-Z) and `free_sheet.py ... --letters JKLM --heading "REMIXES OF TODAY'S POST, NO HOUSE RULES"`, both with

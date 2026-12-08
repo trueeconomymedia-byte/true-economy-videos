@@ -613,7 +613,13 @@
   "file": "scripts/assets/LiberationSerif-Bold.ttf",
   "saved": "2026-12-08",
   "by": "user",
-  "scope": "headline only; series with an approved series font keep it; other text unchanged"
+  "scope": "headline only; series with an approved series font keep it; other text unchanged",
+  "variations": [
+   "STIX Two Text Bold",
+   "Newsreader Bold",
+   "Libre Caslon Text Bold"
+  ],
+  "rotation": "te_headline.pick(series): default + 3 variations, per series per day; headline only"
  },
  "footer_rule": "every post and every no-rules draft uses one of the four fixed footers (te_footer.py; pick rotates per series per day)"
 }

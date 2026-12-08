@@ -1430,3 +1430,11 @@ ONE of these four (reference builds scripts/formats/halffan_2026-12-08/F2b.json,
   7 Dec), the animated HTML series (funnel, hundred, h2h, thennow, howbig) and make_flow.py / make_flow_detail.py (how_company money flows).
 - The earlier "source on the line" footer (variation 1, saved 14:30) is not one of the four fixed footers.
 - QA: one of the four is present, the source is one line and left-aligned, nothing touches the logo or the line, the line never crosses text.
+
+## 8 Dec 2026 (15:10) - HEADLINE FONT VARIATIONS: THE TIMES-STYLE DEFAULT + THREE IN THE SAME VIBE, PICKED AT RANDOM (user: "pick 3 more that are in that vibe")
+- Headline (main title) font for every series WITHOUT its own approved series font is one of four, rotating per series per day:
+  Liberation Serif Bold (the Times-style default), STIX Two Text Bold, Newsreader Bold, Libre Caslon Text Bold. Other text unchanged.
+- Code: scripts/te_headline.py pick(series); files in scripts/assets/fonts/headline/. `look_check.py env <series>` prints
+  TE_TITLE_FONT=<file> and TE_TITLE_FAMILY=<family name> (te_lib cards, still_chart, make_flow use the file; hand-built SVG builders put the
+  family name in the headline). Install the files first: mkdir -p ~/.fonts/headline && cp /tmp/tev/scripts/assets/fonts/headline/*.ttf ~/.fonts/headline/ && fc-cache -f
+- The animated HTML series keep the default (Liberation Serif Bold) for now. Comparison sheet: the four on "Who owns England's homes".
