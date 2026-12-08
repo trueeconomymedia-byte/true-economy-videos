@@ -66,9 +66,15 @@ def lockup(right_x, top_y, h, dark=False):
             f'<text x="{xw:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">True</text>'
             f'<text x="{xw:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">Economy</text></g>')
 
-def te_only(right_x, top_y, h, dark=False):
-    """Just the black TE lettering (no circle, no words), h tall, right edge at right_x (user 8 Dec 2026, Stacked columns)."""
+def te_only(right_x, top_y, h, dark=False, colour=None):
+    """Just the TE lettering (no circle, no words), h tall, right edge at right_x (user 8 Dec 2026, Stacked columns).
+    colour="#B8B3AA" recolours it (Stacked columns: the chart's grey)."""
     b64, (mw, mh) = _mark(dark); bw = h * mw / mh
+    if colour:
+        im = Image.open(os.path.join(HERE, "assets", "te_mark_black.png")).convert("RGBA"); a = im.split()[3]
+        c = tuple(int(colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        im = Image.merge("RGBA", tuple(Image.new("L", im.size, v) for v in c) + (a,)); buf = io.BytesIO(); im.save(buf, "PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode()
     return f'<image x="{right_x - bw:.1f}" y="{top_y:.1f}" width="{bw:.1f}" height="{h:.1f}" href="data:image/png;base64,{b64}"/>'
 
 def logo(right_x, top_y, height, text=True, dark=False, mark=True):
