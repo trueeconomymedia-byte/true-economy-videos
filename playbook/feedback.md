@@ -1438,3 +1438,5 @@ ONE of these four (reference builds scripts/formats/halffan_2026-12-08/F2b.json,
   TE_TITLE_FONT=<file> and TE_TITLE_FAMILY=<family name> (te_lib cards, still_chart, make_flow use the file; hand-built SVG builders put the
   family name in the headline). Install the files first: mkdir -p ~/.fonts/headline && cp /tmp/tev/scripts/assets/fonts/headline/*.ttf ~/.fonts/headline/ && fc-cache -f
 - The animated HTML series keep the default (Liberation Serif Bold) for now. Comparison sheet: the four on "Who owns England's homes".
+- (15:15, user: "2 4 and 7 look good as variants") The three headline variations are STIX Two Text Bold, Libre Caslon Text Bold and PT Serif Bold
+  (PT Serif replaces Newsreader). te_headline.py and looks.json updated.

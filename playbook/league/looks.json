@@ -616,8 +616,8 @@
   "scope": "headline only; series with an approved series font keep it; other text unchanged",
   "variations": [
    "STIX Two Text Bold",
-   "Newsreader Bold",
-   "Libre Caslon Text Bold"
+   "Libre Caslon Text Bold",
+   "PT Serif Bold"
   ],
   "rotation": "te_headline.pick(series): default + 3 variations, per series per day; headline only"
  },
