@@ -81,3 +81,5 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
    (random flow/build animation, white-to-cream or paper background); NO A-C options sheet; NINE style experiments R-Z. Wins over 4d/4g.
 4j. (user 6 Dec 2026 23:35): R-Z and J-M drafts use the approved style kits (kits.json, kit_pick.py) - see recipe_card.md 4j and feedback.md.
 4k. (user 7 Dec 2026 00:48, feedback.md "STILL POSTS GO TO TIKTOK TOO"): a post with no motion also goes to TikTok as a photo post using the exact Facebook picture (automatic); the final message lists those TikTok posts so the user can add a sound. Wins over 4h's "still: no TikTok".
+
+4z. FINISH DICE (user 8 Dec 2026, feedback.md "FINISH DICE"): for a STILL post, after the flat Facebook picture is finished run `finish_pick.py <series> --log playbook/league/finish_log.jsonl`; on "paper" run the printed soft_paper.py command on the Facebook picture (and on the Instagram picture) before hosting. Not for moving videos. Log and report the finish.

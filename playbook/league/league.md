@@ -35,6 +35,8 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
   playbook/feedback.md (newest entries win) and playbook/brand.md say, and as the recipe says. Instagram at most 5 hashtags, no
   firstComment; Facebook news-article caption 900-1,300 characters with a title (reel title in the video metadata; picture
   posts have none), at most 2 hashtags; TikTok title hook under 90 characters. British spelling, no financial advice.
+- FINISH DICE (user 8 Dec 2026): every STILL picture is rolled with scripts/finish_pick.py before hosting: about half stay flat, half get the card
+  texture + printed ink at a drawn softness (scripts/soft_paper.py, keeps the picture's own background colour). feedback.md 8 Dec 13:00.
 - Confirm every post with get_post (status scheduled, right time). Retry a failed create_post once, then continue.
 
 ## 2b. Drafts sent with EVERY post (REQUIRED; user 7 Dec 2026: "isn't there meant to also be no rules options too?")

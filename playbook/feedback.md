@@ -1347,3 +1347,19 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
 - Finish: SOFT card paper + printed ink = `python3 /tmp/tev/scripts/soft_paper.py FLAT.png OUT.png --strength 0.6` on the finished flat picture (the full paperize look was too strong; 35% was too faint). The user rejected nothing else: an "aged textbook page" sample (darker, speckled) was shown and not chosen.
 - Not decided by the user: whether the soft paper is on every sizedpie post or only some. Use it on every post until they say.
 - Read short replies in context: "finer" / "For" in this chat meant an EFFECT on the background and elements, not a font. When a one-word reply could mean two things, build the likeliest and say which reading was taken.
+
+## 8 Dec 2026 (13:00) - FINISH DICE: HALF THE STILL POSTS GET THE CARD TEXTURE + PRINTED INK, SOFTNESS VARIED (user: "add this printed ink and card texture style to like 50% of future posts ... it can apply to already different coloured backgrounds and cards ... vary the softness of the texture of the card and the ink"; ranges: "the paper effect was as pronounced as I'd like it on the one we did so it can go softer than that but only a little more textured. The ink could go more pronounced"; Sized pie "should also join the 50% dice roll")
+Applies to EVERY series' STILL picture (the Facebook / Instagram picture and the TikTok photo post), every league slot. Replaces the "paper roughly one in three" choice of the 6 Dec 17:24 entry and the "soft paper on every post" line of the Sized pie main style. Moving videos are not changed (they keep their own paper look).
+1. AFTER the flat picture is finished and checked (look, background shade, borders, logo: all as now), roll:
+   `python3 /tmp/tev/scripts/finish_pick.py <series> --log /tmp/tev/playbook/league/finish_log.jsonl`
+   - {"finish": "flat"}: post the flat picture as it is.
+   - {"finish": "paper", "paper": P, "ink": I, "cmd": ...}: run the printed command on the flat picture
+     (`soft_paper.py FLAT.png OUT.png --paper P --ink I --seed N`) and post OUT.png. Never pick the values by hand.
+2. What it does: the picture keeps its OWN background colour (white, light cream, cream, any tinted card): only the card's tooth is laid
+   over it. Paper softness 0.30-0.70 (0.60 = the approved reserve-currencies post; mostly at or below it, only a little above). Ink
+   softness 0.45-1.20, never below the paper value (the ink may be clearly more printed than the paper). About half the posts are
+   flat; a series never gets the same result three times in a row.
+3. Instagram: refit the FLAT picture first when the shape is not 4:5 (ig_fit.py), then run the same soft_paper command on it. TikTok photo = the Facebook picture.
+4. Do NOT use FB_PAPER=1 / paperize.py for posted pictures any more (it replaces the background colour and is the full-strength look the user found too strong). A-F look options may still show a "paper" tile: build it with soft_paper.py at values inside the ranges.
+5. LOOK at the finished picture at full size: small text must stay crisp and readable; if it does not, lower --ink once (not below the paper value) and say so.
+6. Log "finish" ("flat" or "paper P / ink I") in the post's log line and say it in the final message ("Finish: flat (dice)" or "Finish: card texture 0.52, ink 0.80 (dice)"). Commit finish_log.jsonl.
