@@ -122,6 +122,17 @@ def solid(hexc, op, bg=(250, 250, 250)):
 def money(v, cur="$"):
     return f"{cur}{v:,.1f}B" if v >= 1 else f"{cur}{v*1000:,.0f}M"
 
+def _src_family():
+    """the family the card's own source line uses, so the fixed footer does not change any text font (user 8 Dec 2026)"""
+    d = os.environ.get("TE_TEXT_FONT_DIR")
+    if d and os.path.isdir(d):
+        try:
+            from PIL import ImageFont
+            for n in ("Medium.ttf", "Regular.ttf", "Bold.ttf"):
+                if os.path.exists(os.path.join(d, n)): return ImageFont.truetype(os.path.join(d, n), 10).getname()[0]
+        except Exception: pass
+    return "Liberation Serif" if LOOK == "news" else "Lora"
+
 class Card:
     def __init__(s):
         s.groups = {}; s.cur = None; s.top = 0; s.bottom = H - 80; s.anim = {}
@@ -419,7 +430,7 @@ class Card:
             s.groups["source"] = []; keep = s.cur; s.cur = "logo"
             for right, out_path in ((948, path.replace(".svg", "-feed.svg")), (LOGO_TIKTOK_R, path)):
                 s.groups["logo"] = []
-                svg_, _t = te_footer.footer(fv, X0, right, H - 2, s._src, h=44, size=16, ink=INK, muted=GREY, font="Liberation Serif",
+                svg_, _t = te_footer.footer(fv, X0, right, H - 2, s._src, h=44, size=15, ink=INK, muted=GREY, font=_src_family(),
                                             italic=True, bleed_right=948)
                 s._o(svg_); open(out_path, "w").write(s.svg())
             s.cur = keep
