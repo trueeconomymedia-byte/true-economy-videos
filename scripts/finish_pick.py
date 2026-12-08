@@ -18,7 +18,7 @@ if log and os.path.exists(log):
             if d.get("series") == series: last.append(d["finish"])
         except Exception: pass
 r = random.Random(f"{series}{date}{len(last)}")
-f = "paper" if r.random() < 0.5 else "flat"
+f = "flat"   # user 8 Dec 2026 22:29: "I don't want any more" paper background - every still is flat now (was a 50/50 roll)
 if len(last) >= 2 and last[-1] == last[-2] == f: f = "flat" if f == "paper" else "paper"
 out = {"finish": f}
 if f == "paper":
