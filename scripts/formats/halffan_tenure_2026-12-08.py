@@ -64,6 +64,13 @@ def pv(v): return f"{v:.1f}%"
 COL = S["col"]
 CW = W - 2 * B; AX = {"left": B, "centre": W / 2}[S["align"]]; ANC = {"left": "start", "centre": "middle"}[S["align"]]
 
+def te_logo(right_x, top_y, h):
+    """logo: circle + words, or (logo_mark False) just the words 'True / Economy' stacked and LEFT-aligned, block ending at right_x (user 8 Dec 2026)."""
+    if S.get("logo_mark", True): return logo(right_x, top_y, h)
+    ts = h * 0.86 / (0.655 + 0.98); lh = ts * 0.98; y1 = top_y + h * 0.07 + 0.655 * ts; x = right_x - tw("Economy", ts, "Lora", 700)
+    return (f'<g><text x="{x:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">True</text>'
+            f'<text x="{x:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">Economy</text></g>')
+
 # ---------- header / footer ----------
 def title_lines(lines, ts, y, maxw):
     ts = min(fit(l, ts, maxw, S["tfont"], S["tweight"]) for l in lines)
@@ -107,8 +114,8 @@ if S["header"] != "chartfirst":
         s2 = fit(S["take"], 29, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 700)
         tx = B if S["logo"] == "br" or ANC == "start" else AX
         T(tx, bot - 14, S["take"], s2, 700, INK, "start" if tx == B else ANC); bot -= 14 + s2 + 18
-    if S["logo"] == "br": out.append(logo(W - B, H - B - lh, lh, mark=S.get("logo_mark", True)))
-    elif S["logo"] == "tr": out.append(logo(W - B, B, lh, mark=S.get("logo_mark", True)))
+    if S["logo"] == "br": out.append(te_logo(W - B, H - B - lh, lh))
+    elif S["logo"] == "tr": out.append(te_logo(W - B, B, lh))
 else:   # chart first: chart on top, one-line headline + italic subheading + source at the bottom, logo pinned 40 px from a top corner
     sy = H - B - 28
     s3 = fit(S["src"][0] + " · " + S["src"][1] if len(S["src"]) > 1 and tw(S["src"][0] + " · " + S["src"][1], 13, S["bfont"], 500) < CW else S["src"][0], 15, CW, S["bfont"], 500)
@@ -120,7 +127,7 @@ else:   # chart first: chart on top, one-line headline + italic subheading + sou
     l = " ".join(S["title"]); ts = fit(l, 96, CW, S["tfont"], S["tweight"]); y -= ss + 22
     x0 = AX if ANC == "start" else AX - tw(l, ts, S["tfont"], S["tweight"]) / 2
     T(x0, y, l, ts, S["tweight"], INK, "start", fam=S["tfont"]); bot = y - ts * 0.76 - 64; top = B
-    if S["logo"] == "tr": out.append(logo(W - 40, 40, lh * 1.05, mark=S.get("logo_mark", True)))
+    if S["logo"] == "tr": out.append(te_logo(W - 40, 40, lh * 1.05))
 
 X0, X1, Y0, Y1 = B, W - B, top, bot
 if "box" in S: X0, X1, Y0, Y1 = [a + b for a, b in zip((X0, X1, Y0, Y1), S["box"])]
