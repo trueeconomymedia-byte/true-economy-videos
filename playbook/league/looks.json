@@ -521,7 +521,7 @@
    "name": "Stacked columns",
    "chart_type": "stacked column chart",
    "still_ok": true,
-   "main_style": "saved 2026-12-08: make_stackcols.py default (story layer + grey, key top left, end labels, 3:2)",
+   "main_style": "saved 2026-12-08 21:15 (user approved): make_stackcols.py default - story layer + grey, key top left, end labels, 3:2, grey TE logo in the bottom-right corner; reference picture videos/stackcols-default-2026-12-08.png",
    "post_size": "1080x720 (3:2 exception)"
   },
   "mirror": {
