@@ -75,3 +75,7 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 
 - (7 Dec 2026) BOTTOM LINE RULE: the footer/takeaway line gives the context needed to read the chart (usual pace, average, previous high) or the
   chart's takeaway in plain words; it never introduces a fact the chart does not show (that goes in the caption). See feedback.md 7 Dec night.
+
+- (8 Dec 2026) LOGO = the "TE lockup" on every series: black TE lettering (assets/te_mark_black.png) + stacked left-aligned "True / Economy"
+  in Lora Bold, TE as tall as the word block and raised to centre on the gap between the words. Built into te_logo.py, te_lib.py and
+  still_chart.py. Footer variation 1 "source on the line" saved in looks.json footer_variants. See feedback.md 8 Dec 2026.

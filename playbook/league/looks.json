@@ -250,7 +250,7 @@
    "still_ok": true
   },
   "inflation_pocket": {
-   "name": "What £100 / $100 bought then vs now",
+   "name": "What \u00a3100 / $100 bought then vs now",
    "font": null,
    "shown": [],
    "last_offer": {},
@@ -553,6 +553,26 @@
    "size": "1080x1080 (square); Instagram refit to 4:5 with ig_fit.py",
    "replaced": "the first 4:5 version (two-line headline, larger footer), user 7 Dec 2026: 'Replace the one we used earlier'",
    "not_for": "'What happened this month' data releases (jobs reports, monthly inflation, monthly GDP, retail sales): use columns of each period's change over the last 12 periods (latest bar highlighted, negative bars red, a dotted line for the 12-month average) so the viewer sees the normal pace. User 7 Dec 2026 after a TikTok comment on the jobs post: 'Why pick August as the baseline?'"
+  }
+ },
+ "logo": {
+  "default": "te_lockup",
+  "saved": "2026-12-08",
+  "by": "user",
+  "description": "black TE lettering from the user's logo + stacked left-aligned 'True / Economy' (Lora Bold); TE as tall as the word block (cap top of True to the tail of the y) and raised 6.75% to centre on the gap between the words; black on light, white on dark",
+  "asset": "scripts/assets/te_mark_black.png",
+  "code": "scripts/te_logo.py lockup()",
+  "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png"
+ },
+ "footer_variants": {
+  "source_on_line": {
+   "n": 1,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "one short source line (about 15 px, warm grey) on the left and the TE lockup on the right, both just above one thin full-width ink line (about 2.4 px) from the left border to the logo's right edge; about 15 px clear space between source baseline and line; no takeaway line",
+   "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png",
+   "builder": "scripts/formats/halffan_tenure_2026-12-08.py + scripts/formats/halffan_2026-12-08/U-v17.json",
+   "status": "variation (not default)"
   }
  }
 }

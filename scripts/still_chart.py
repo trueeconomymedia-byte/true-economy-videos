@@ -103,6 +103,11 @@ def chart_title(c, l1, l2, mark, sub):
     lh = ts * LHF                                                             # line pitch (TE_LOGO_LH x text size)
     tw = max(_lwidth(w_, ts, fk, track) for w_ in words) if text_on else 0
     gw = lw + ((gap * 2 + 2 if div else gap) + tw if tw else 0)
+    try:
+        import te_logo as _tl                                                    # new default logo, TE lockup (user 8 Dec 2026)
+        _LOCK = _tl.LOCKUP and LOGO_STYLE == "circle_text"
+    except Exception: _LOCK = False
+    if _LOCK: gw = _tl.lockup_width(0.86 * D)
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
     room = 948 - (right - gw) + 28
     _tfe = os.environ.get("TE_TITLE_FONT")                                   # series title font (user 5 Dec 2026, scripts/look_check.py); logo text keeps "zb"
@@ -118,6 +123,9 @@ def chart_title(c, l1, l2, mark, sub):
         lp = _asset("te_logo_circle.png")
         if lp:
             with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(lp)[0]}"/>')
+        return
+    if _LOCK:
+        with c.group("logo"): c._o(_tl.lockup(right, cy - 0.43 * D, 0.86 * D))
         return
     with c.group("logo"):
         if eb64: c._o(f'<image x="{x0:.1f}" y="{cy - mh / 2:.1f}" width="{lw:.1f}" height="{mh:.1f}" href="data:image/png;base64,{eb64}"/>')

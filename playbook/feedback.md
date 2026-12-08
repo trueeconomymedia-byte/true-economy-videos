@@ -1378,3 +1378,25 @@ Adds to the 6 Dec 02:48 / 12:45 logo rules (which stay for position: bottom righ
 - Every series, hand-built pictures included: when a part is a CURRENCY or money itself, colour it by the thing, not by the country: US dollar = green #249972 (dollar bills), not US blue. Euro gold, yen plum, pound navy, renminbi red (China), "all others" taupe. US blue stays for the United States as a country or economy.
 - still_chart.py MEANING already maps "dollar" to green; hand-built builders (formats.md series, maps, card scripts) must make the same choice. Check before rendering: "is this part a country, or a thing with its own colour?" (the 1 Dec CLOSEST COLOUR rule).
 - Reference: videos/sizedpie-main-style-reference-2026-12-08-usd-green.png. The 8 Dec post itself had already been published with the dollar in blue.
+
+## 8 Dec 2026 (14:30) - NEW DEFAULT LOGO FOR EVERY SERIES: THE "TE LOCKUP" (user, after iterating on the Championship half fan post: "Nice save my new logo as the default for all series")
+- The logo is now the black TE lettering from the user's own logo (cut from the white-on-black TE artwork the user sent; saved as
+  scripts/assets/te_mark_black.png) beside the words "True" / "Economy" stacked and LEFT-ALIGNED (Lora Bold; user: "it should line up at the left").
+- Proportions (user-approved, option 1 of two): the TE is exactly as tall as the word block, from the cap top of "True" to the tail of
+  the "y" in "Economy"; the words are sized so that block fits (a little smaller than the old circle text); the TE then sits 6.75% of its
+  height HIGHER so it is centred on the gap between the two words. Gap TE -> words 0.22 x the height. Black on light, white on dark.
+- Built in, nothing to set: scripts/te_logo.py lockup() / logo() (hand-built pictures, chart-format series, map series, drafts R-Z / J-M,
+  kit samples), scripts/te_lib.py Card._logo (every card), scripts/still_chart.py (still series). The old circle logo is retired;
+  env TE_LOGO_LOCKUP=0 brings it back only if the user asks. logo(..., text=False) (mark only) is unchanged for now.
+- Reference: videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png; standalone lockup scripts/formats/halffan_2026-12-08/te-logo-lockup.svg.
+- QA: TE and words present, words left-aligned on one edge, TE centred on the gap between "True" and "Economy", nothing touching the logo.
+
+## 8 Dec 2026 (14:30) - FOOTER VARIATION 1 SAVED: "SOURCE ON THE LINE" (user: "I'm going to give you some footer variations to save, you can save this first one")
+- Bottom of the picture: ONE short line of source text on the left (e.g. "Source: MHCLG English Housing Survey 2025-26 · percentages
+  rounded", about 15 px, warm grey, no italic needed) and the TE lockup on the right, both sitting just above ONE thin ink line
+  (about 2.4 px) that runs the full content width, from the left border to the logo's right edge. The source baseline sits a few px
+  above the line (about 15 px of clear space at 1080 wide), level with the bottom of the logo's words; no takeaway line in this footer.
+- Keep the source short enough for one line (full source in the caption). Never let the line cross text.
+- It is a saved VARIATION (looks.json footer_variants.source_on_line), not yet the default: use it on posts where it suits, and
+  among the A-F looks; more footer variations will follow from the user. Builder reference: scripts/formats/halffan_tenure_2026-12-08.py
+  with spec scripts/formats/halffan_2026-12-08/U-v17.json (logo_rule_full, src_size 15, src_y).

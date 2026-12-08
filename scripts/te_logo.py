@@ -28,8 +28,47 @@ def _e_span():
         ys = np.where(((A[..., 3] > 200) & (A[..., :3].mean(2) > 200) & inside).any(1))[0]
         _cache["e"] = (ys[0] / h, (ys[-1] + 1) / h)
     return _cache["e"]
+
+# ---- NEW DEFAULT LOGO (user, 8 Dec 2026: "save my new logo as the default for all series") ----
+# The "TE lockup": the black TE lettering from the user's logo (assets/te_mark_black.png, cut from IMG_2154) beside the words
+# "True" / "Economy" stacked and LEFT-aligned (Lora Bold). The TE is exactly as tall as the word block (cap top of "True" to the tail
+# of the "y" in "Economy") and sits 6.75% of that height higher, so it is centred on the gap between the two words (user picked
+# option 1). Reference: scripts/formats/halffan_2026-12-08/te-logo-lockup.svg, videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png.
+# Env TE_LOGO_LOCKUP=0 restores the old circle logo only if the user asks.
+LOCKUP = os.environ.get("TE_LOGO_LOCKUP", "1") != "0"
+_LF = {}
+def _lora_w(s, size):
+    from PIL import ImageFont
+    if "f" not in _LF:
+        p = None
+        for c in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Bold.ttf")):
+            if os.path.exists(c): p = c; break
+        f = ImageFont.truetype(p, 1000)
+        try: f.set_variation_by_axes([700])
+        except Exception: pass
+        _LF["f"] = f
+    return _LF["f"].getlength(s) * size / 1000
+def _mark(dark):
+    k = ("mark", dark)
+    if k not in _cache:
+        im = Image.open(os.path.join(HERE, "assets", "te_mark_black.png")).convert("RGBA")
+        if dark: r, g, b, a = im.split(); im = Image.merge("RGBA", (Image.new("L", im.size, 255),) * 3 + (a,))
+        buf = io.BytesIO(); im.save(buf, "PNG"); _cache[k] = (base64.b64encode(buf.getvalue()).decode(), im.size)
+    return _cache[k]
+def lockup_width(h):
+    b64, (mw, mh) = _mark(False); ts = h / 1.95
+    return h * mw / mh + 0.22 * h + _lora_w("Economy", ts)
+def lockup(right_x, top_y, h, dark=False):
+    """TE lockup whose word block (and TE) is h tall, top at top_y, right edge at right_x."""
+    b64, (mw, mh) = _mark(dark); ink = "#FFFFFF" if dark else "#141414"
+    ts = h / 1.95; lh = ts * 0.98; xw = right_x - _lora_w("Economy", ts); bw = h * mw / mh; mx = xw - 0.22 * h - bw; y1 = top_y + 0.70 * ts
+    return ("<g>" + f'<image x="{mx:.1f}" y="{top_y - 0.0675 * h:.1f}" width="{bw:.1f}" height="{h:.1f}" href="data:image/png;base64,{b64}"/>'
+            f'<text x="{xw:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">True</text>'
+            f'<text x="{xw:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">Economy</text></g>')
+
 def logo(right_x, top_y, height, text=True, dark=False, mark=True):
     D = float(height); ink = "#FFFFFF" if dark else "#141414"; parts = []
+    if LOCKUP and text and mark: return lockup(right_x, top_y + 0.07 * D, 0.86 * D, dark)   # new default logo (8 Dec 2026)
     if not mark:   # user 8 Dec 2026: logo variant "just the text" - the stacked words True / Economy alone, filling the logo's height, right-aligned
         from te_lib import width
         lh_f = 0.98; cap = 0.655; ts = D * 0.86 / (cap + lh_f); lh = ts * lh_f; y1 = top_y + D * 0.07 + cap * ts

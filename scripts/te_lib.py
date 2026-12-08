@@ -395,6 +395,10 @@ class Card:
         tw = max(width("cb", w_, ts) for w_ in ("True", "Economy")); x0 = right - (D + gap + tw); cy = H - 4 - D / 2
         y1 = cy + eyo * D - (0.655 * ts + lh) / 2 + 0.655 * ts
         keep = s.cur; s.groups["logo"] = []; s.cur = "logo"
+        try:
+            import te_logo as _tl                                                # new default logo, TE lockup (user 8 Dec 2026)
+            if _tl.LOCKUP: s._o(_tl.lockup(right, cy - D / 2 + 0.07 * D, 0.86 * D)); s.cur = keep; return
+        except Exception: pass
         s._o(f'<image x="{x0:.1f}" y="{cy - D / 2:.1f}" width="{D:.1f}" height="{D:.1f}" href="data:image/png;base64,{base64.b64encode(open(lp, "rb").read()).decode()}"/>')
         s.text(x0 + D + gap, y1, "True", ts, INK, "cb"); s.text(x0 + D + gap, y1 + lh, "Economy", ts, INK, "cb"); s.cur = keep
     def save(s, path, anim=None, logo=True):
