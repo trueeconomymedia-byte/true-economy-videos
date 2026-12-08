@@ -13,7 +13,7 @@ D = [("Own outright", 8.9, 35, "own"), ("Own with a mortgage", 7.4, 29, "mort"),
 TOT = sum(d[1] for d in D)
 SHORT = {"own": "Own outright", "mort": "Mortgage", "priv": "Private rent", "soc": "Social rent"}
 S = {"W": 1080, "H": 1350, "B": 64, "bg": "#FBF9F0", "ink": "#141414", "muted": "#5A554B",
-     "tfont": "Lora", "tweight": 700, "bfont": "Lora", "bweight": 600, "nweight": 700, "italic_sub": True,
+     "tfont": "Liberation Serif", "tweight": 700, "bfont": "Lora", "bweight": 600, "nweight": 700, "italic_sub": True,
      "col": {"own": "#249972", "mort": "#3670D0", "priv": "#F0C33A", "soc": "#22387F"},
      "form": "fan", "header": "two", "align": "left", "tsize": 64,
      "title": ["More English homes are owned", "outright than with a mortgage"],

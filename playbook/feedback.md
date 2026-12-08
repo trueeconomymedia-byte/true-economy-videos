@@ -1400,3 +1400,15 @@ Adds to the 6 Dec 02:48 / 12:45 logo rules (which stay for position: bottom righ
 - It is a saved VARIATION (looks.json footer_variants.source_on_line), not yet the default: use it on posts where it suits, and
   among the A-F looks; more footer variations will follow from the user. Builder reference: scripts/formats/halffan_tenure_2026-12-08.py
   with spec scripts/formats/halffan_2026-12-08/U-v17.json (logo_rule_full, src_size 15, src_y).
+
+## 8 Dec 2026 (14:40) - DEFAULT HEADLINE FONT = THE TIMES-STYLE SERIF, LIBERATION SERIF BOLD (user: "let's make the title font we used for this the new True Economy default but only for the headline; the other fonts will be chosen the same way they are now")
+- Every series' HEADLINE (main title) is set in Liberation Serif Bold (the free twin of Times New Roman Bold; scripts/assets/LiberationSerif-Bold.ttf)
+  unless the user has approved a series font for that series (looks.json series.<id>.font: today Fraunces for bycountry, DM Sans for how_finance,
+  Bitter for country_vs_country - those stay). Labels, numbers, subtitles, sources and the logo words keep the fonts chosen exactly as now.
+- Built in: `look_check.py env <series>` now prints TE_TITLE_FONT=<assets/LiberationSerif-Bold.ttf> for any series without an approved font
+  (so te_lib cards, still_chart.py, make_flow.py / make_flow_detail.py pick it up when the env is put in front of the build, as the recipes say);
+  the five animated HTML templates (funnel, hundred, h2h, thennow, howbig) draw their two title lines in it ('TE Headline' @font-face);
+  hand-built chart-format pictures (formats.md house look) use it for the headline.
+- The series font sheet still runs for series without an approved font (it now shows this font as the NOW / KEEP option).
+- Reference: videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png ("Who owns England's homes", one line, full width).
+- Also 8 Dec: that post's look (donut, kit Slab and cream colours) is NOT Half fan's main style (user: "it's not a half fan"); halffan main_style stays unset.

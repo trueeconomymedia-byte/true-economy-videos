@@ -8,8 +8,8 @@ So these series are defined by their CHART, not by a topic. Any economic or mone
 1. Find 3 candidate stories (trending first, then evergreen, then the starter list) whose data fits the "fits when" rule. Pick the one
    a first-time viewer would find most surprising. Same two-source rule as every post; a candidate that fails is replaced, never forced.
 2. Build ONE picture, 1080x1350, by hand as an SVG (rsvg-convert to PNG), to the layout below. Until the user has saved a main style
-   for the series, use the house look: cream background, palette colours by meaning, Lora headline (two lines, no all-caps, no
-   highlighted words), simple one-line subheading, every part labelled directly with name + value, source bottom left, real logo
+   for the series, use the house look: cream background, palette colours by meaning, headline in the True Economy default headline font, Liberation Serif Bold (Times-style; user 8 Dec 2026), two lines or one, no all-caps, no
+   highlighted words, simple one-line subheading, every part labelled directly with name + value, source bottom left, real logo
    (te_logo) bottom right, equal borders. Run caps_check.py. Look at the PNG at full size before sending.
 3. Send it with the usual A-F look options and the R-Z / J-M drafts (in style kits). FIRST RUNS ARE THE SAMPLES: the user approves on
    the day. When the user says to save a look as the main style, write it to playbook/league/looks.json series.<id>.main_style

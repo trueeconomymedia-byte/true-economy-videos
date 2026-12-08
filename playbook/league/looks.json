@@ -425,7 +425,8 @@
     "Young Serif",
     "Spectral"
    ],
-   "asked": 1
+   "asked": 1,
+   "note_2026_12_08": "the 8 Dec post went out as draft U (a donut) at the user's request; NOT saved as the half fan main style (user)"
   },
   "wedges": {
    "name": "Layered wedges",
@@ -574,5 +575,12 @@
    "builder": "scripts/formats/halffan_tenure_2026-12-08.py + scripts/formats/halffan_2026-12-08/U-v17.json",
    "status": "variation (not default)"
   }
+ },
+ "default_headline_font": {
+  "font": "Liberation Serif Bold",
+  "file": "scripts/assets/LiberationSerif-Bold.ttf",
+  "saved": "2026-12-08",
+  "by": "user",
+  "scope": "headline only; series with an approved series font keep it; other text unchanged"
  }
 }

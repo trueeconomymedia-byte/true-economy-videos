@@ -3,7 +3,7 @@
      Solid chunks stack on the left one at a time and each flows RIGHT as a ribbon with flowing dashes into its share
      on the right; opens on the finished chart (last share "?%"), rewinds, plays; rotating gold reveal.
      Transparent page: the card paper + printed-ink finish is added by scripts/anim_shared/ink_pipe.py. -->
-<style>
+<style>@font-face{font-family:'TE Headline';font-weight:700;src:url('../assets/LiberationSerif-Bold.ttf')}
 @font-face{font-family:'Lora';font-weight:400 700;src:url('../assets/Lora-Variable.ttf')}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;src:url('../assets/Lora-Italic-Variable.ttf')}
 html,body{margin:0;background:transparent;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative}
@@ -24,8 +24,8 @@ function T(p,x,y,s,size,fill,anchor,w){return el(p,'text',{x,y,'font-family':'Lo
 const T1=395,T2=490;
 function headline(g,l1,l2,mark,fl){fl=fl||[1,1];   // fl = vertical flip scale of each line (1 = flat, 0 = edge-on) for the rotating reveal
  const hs=86,g1=el(g,'g',{}),g2=el(g,'g',{}),in1=l1.includes(mark),mk=el(in1?g1:g2,'rect',{fill:TITLE_MARK?C.gold:'none'});
- const t1=el(g1,'text',{x:540,y:T1,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l1);
- const t2=el(g2,'text',{x:540,y:T2,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l2);
+ const t1=el(g1,'text',{x:540,y:T1,'text-anchor':'middle','font-family':'TE Headline','font-weight':700,'font-size':hs,fill:C.ink},l1);
+ const t2=el(g2,'text',{x:540,y:T2,'text-anchor':'middle','font-family':'TE Headline','font-weight':700,'font-size':hs,fill:C.ink},l2);
  const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength());
  if(w>900){const f=Math.floor(hs*900/w);t1.setAttribute('font-size',f);t2.setAttribute('font-size',f)}
  const tx=in1?t1:t2,line=in1?l1:l2,i0=line.indexOf(mark),fs=+tx.getAttribute('font-size');

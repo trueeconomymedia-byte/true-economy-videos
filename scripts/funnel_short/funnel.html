@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <!-- True Economy FUNNEL animation style (approved 10 Nov 2026). Driven by funnel_render.js; do not open by hand.
      Data = the generic funnel format written by funnel_short.py (see its docstring). -->
-<style>
+<style>@font-face{font-family:'TE Headline';font-weight:700;src:url('../assets/LiberationSerif-Bold.ttf')}
 @font-face{font-family:'Lora';font-weight:700;src:url('../assets/Lora-Bold.ttf')}
 html,body{margin:0;background:#F2EFE8;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F2EFE8}
@@ -158,8 +158,8 @@ const HS0=86;
 function headline(g,l1,l2,mark){
  let hs=HS0;
  const mk=el(g,'rect',{y:0,height:40,fill:TITLE_MARK?C.gold:'none'});
- const t1=el(g,'text',{x:540,y:T1+HO,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l1);
- const t2=el(g,'text',{x:540,y:T2+HO,'text-anchor':'middle','font-family':'Lora','font-weight':700,'font-size':hs,fill:C.ink},l2);
+ const t1=el(g,'text',{x:540,y:T1+HO,'text-anchor':'middle','font-family':'TE Headline','font-weight':700,'font-size':hs,fill:C.ink},l1);
+ const t2=el(g,'text',{x:540,y:T2+HO,'text-anchor':'middle','font-family':'TE Headline','font-weight':700,'font-size':hs,fill:C.ink},l2);
  const wmax=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength());
  const TW=SAFE?900:1000;if(wmax>TW){hs=Math.floor(hs*TW/wmax);t1.setAttribute('font-size',hs);t2.setAttribute('font-size',hs)}
  const inL1=l1.includes(mark),tx=inL1?t1:t2,line=inL1?l1:l2,i0=line.indexOf(mark);

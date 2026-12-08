@@ -47,6 +47,8 @@ def main():
             print(f"TE_TITLE_FONT={os.path.abspath(P[e['font']])}")
             fam = os.path.join(FD, "family", os.path.basename(P[e["font"]]).split("-")[0])     # whole-card text in the series font (user 6 Dec 2026)
             if os.path.exists(os.path.join(fam, "Bold.ttf")): print(f"TE_TEXT_FONT_DIR={os.path.abspath(fam)}")
+        else:   # user 8 Dec 2026: the True Economy DEFAULT HEADLINE font is the Times-style serif (Liberation Serif Bold), headline only
+            print(f"TE_TITLE_FONT={os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'LiberationSerif-Bold.ttf'))}")
         return 0
     if cmd == "clear": e["font"] = None; save(d); print("cleared"); return 0
     if cmd == "approve":
