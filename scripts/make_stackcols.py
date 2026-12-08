@@ -93,7 +93,7 @@ elif LP == "topleft":
 elif LP == "topleft_above":                         # small TE above the headline, top left
     o.append(te_only(L - 10 + 17, 12, 22, colour="#89847C"))
 elif LP == "footer":                                # bottom right, level with the source line
-    o.append(te_only(W - 40, H - 22 - 22, 24, colour="#89847C"))   # user 8 Dec 21:11: between the bar grey and dark grey
+    o.append(te_only(W - 16, H - 16 - 24, 24, colour="#89847C"))   # user 8 Dec 21:11/21:13: mid grey, tucked into the bottom-right corner (16 px in; safe zones ignored for the logo)
 else:
     o.append(te_only(W - 40, 36, 30))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
