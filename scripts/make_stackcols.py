@@ -79,7 +79,15 @@ o.append(f'<text x="{L - 10}" y="98" font-family="{F}" font-size="21" font-style
 foot = ((D.get("note", "") + " ") if D.get("note") else "") + D["source"]
 for j, ln in enumerate(textwrap.wrap(foot, 118)[:2]):
     o.append(f'<text x="{L - 10}" y="{H - 22 + j * 18 - (18 if len(textwrap.wrap(foot, 118)) > 1 else 0)}" font-family="{F}" font-size="14" font-style="italic" fill="{MUT}">{e(ln)}</text>')
-o.append(te_only(W - 40, 36, 30))                   # user 8 Dec 2026: small black TE only (no circle, no words), top right
+LP = D.get("logo_pos", "title")                     # user 8 Dec 2026: small black TE only (no circle, no words); placement options below
+if LP == "title":                                   # same height as the headline's capitals, sitting on the headline's baseline
+    o.append(te_only(W - 40, 62 - ts * 0.70, ts * 0.70))
+elif LP == "key":                                   # on the key's line at the chart's right edge, with a short red rule under it (signature style)
+    o.append(te_only(R + 6, T - 12, 24)); o.append(f'<rect x="{R + 6 - 34}" y="{T + 18}" width="34" height="4" fill="#D94437"/>')
+elif LP == "footer":                                # bottom right, level with the source line
+    o.append(te_only(W - 40, H - 22 - 22, 24))
+else:
+    o.append(te_only(W - 40, 36, 30))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-w", str(round(LONG * W / max(W, H)))] if LONG else []) + [OUT + ".svg", "-o", OUT + ".png"], check=True)
