@@ -42,14 +42,29 @@
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "Spectral",
+    "Old Standard",
+    "PT Serif",
+    "Source Serif",
+    "Young Serif",
+    "Gloock"
+   ],
+   "last_offer": {
+    "A": "Spectral",
+    "B": "Old Standard",
+    "C": "PT Serif",
+    "D": "Source Serif",
+    "E": "Young Serif",
+    "F": "Gloock"
+   },
    "current": "Lora",
    "chart_type": "Sankey / flow share-out",
    "still_ok": true,
    "style_variants": [
     "tinted flow: source and target columns, blended ribbons (formats.md)"
-   ]
+   ],
+   "asked": 1
   },
   "funnel": {
    "name": "Funnel: where the money goes",
