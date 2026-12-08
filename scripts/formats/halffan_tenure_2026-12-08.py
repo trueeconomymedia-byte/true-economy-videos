@@ -81,7 +81,8 @@ def te_logo(right_x, top_y, h):
         mark = f'<image x="{mx:.1f}" y="{my + S.get("logo_te_dy", 0) * bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" href="data:image/png;base64,{base64.b64encode(open(mp, "rb").read()).decode()}"/>'
         if S.get("logo_rule"):       # user 8 Dec 2026: try an underline under the whole logo
             ry = my + bh + S.get("logo_rule_gap", 0.20) * bh
-            mark += f'<rect x="{mx:.1f}" y="{ry:.1f}" width="{right_x - mx:.1f}" height="{S.get("logo_rule_w", 2.4):.1f}" fill="#141414"/>'
+            rx0 = S["B"] if S.get("logo_rule_full") else mx
+            mark += f'<rect x="{rx0:.1f}" y="{ry:.1f}" width="{right_x - rx0:.1f}" height="{S.get("logo_rule_w", 2.4):.1f}" fill="#141414"/>'
     return (f'<g>{mark}<text x="{x:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">True</text>'
             f'<text x="{x:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">Economy</text></g>')
 
@@ -120,10 +121,10 @@ if S["header"] != "chartfirst":
         ks = fit(S["key"], 21, CW, S["bfont"], 600); y += ks + 22; T(AX, y, S["key"], ks, 600, INK, ANC)
     top = y + S["gap_chart"]
     # footer
-    sy = H - B - 4
+    sy = S.get("src_y", H - B - 4); sp = S.get("src_pitch", 23)
     for i, l in enumerate(reversed(S["src"])):
-        s3 = fit(l, 16.5, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 500); T(B, sy - i * 23, l, s3, 500, MUT, italic=S["italic_sub"])
-    bot = sy - (len(S["src"]) - 1) * 23 - 30
+        s3 = fit(l, S.get("src_size", 16.5), CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 500); T(B, sy - i * sp, l, s3, 500, MUT, italic=S["italic_sub"])
+    bot = sy - (len(S["src"]) - 1) * sp - 30
     if S["take"] and S["take_pos"] == "bottom":
         s2 = fit(S["take"], 29, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 700)
         tx = B if S["logo"] == "br" or ANC == "start" else AX
