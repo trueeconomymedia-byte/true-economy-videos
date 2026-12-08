@@ -121,16 +121,44 @@ if S["header"] != "chartfirst":
         ks = fit(S["key"], 21, CW, S["bfont"], 600); y += ks + 22; T(AX, y, S["key"], ks, 600, INK, ANC)
     top = y + S["gap_chart"]
     # footer
-    sy = S.get("src_y", H - B - 4); sp = S.get("src_pitch", 23)
-    for i, l in enumerate(reversed(S["src"])):
+    FV = S.get("footer")
+    if FV:   # footer variations (user 8 Dec 2026): one short source line + the TE lockup, arranged differently
+        import te_logo as _tl
+        h = 0.86 * lh; LW = _tl.lockup_width(h); src = S["src"][0]; ss = S.get("src_size", 15); ink = INK; R = W - B
+        if FV == "rule_above":        # thin full-width line ABOVE the footer row; source left and logo right under it
+            ytop = H - B - h; out.append(f'<rect x="{B}" y="{ytop - 22:.1f}" width="{CW}" height="2.4" fill="{ink}"/>')
+            out.append(_tl.lockup(R, ytop + 6, h)); T(B, ytop + 6 + h * 0.70 / 1.95 + h * 0.98 / 1.95, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT)
+            bot = ytop - 22 - 30
+        elif FV == "centred":         # logo centred at the bottom, the source centred above it
+            ytop = H - B - h; out.append(_tl.lockup(W / 2 + LW / 2, ytop, h))
+            T(W / 2, ytop - 22, src, fit(src, ss, CW, S["bfont"], 500), 500, MUT, "middle"); bot = ytop - 22 - ss - 30
+        elif FV == "corners":         # no line: source bottom left on the same baseline as "Economy", logo bottom right
+            ytop = H - B - h; out.append(_tl.lockup(R, ytop, h)); by = ytop + (0.70 + 0.98) * h / 1.95
+            T(B, by, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT); bot = ytop - 30
+        elif FV == "band":            # full-bleed tinted band across the bottom; source left, logo right, centred in the band
+            bh_ = h + 2 * 30; y0_ = H - bh_; out.append(f'<rect x="0" y="{y0_:.1f}" width="{W}" height="{bh_:.1f}" fill="{S.get("band", "#EFE9DA")}"/>')
+            out.append(_tl.lockup(R, y0_ + 30, h)); T(B, y0_ + bh_ / 2 + ss * 0.35, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT); bot = y0_ - 28
+        elif FV == "divider":         # source right-aligned against a thin vertical divider, logo right of it
+            ytop = H - B - h; out.append(_tl.lockup(R, ytop, h)); dx = R - LW - 22
+            out.append(f'<rect x="{dx:.1f}" y="{ytop - 0.08 * h:.1f}" width="2" height="{h * 1.05:.1f}" fill="{ink}"/>')
+            T(dx - 18, ytop + h * 0.55, src, fit(src, ss, dx - 18 - B, S["bfont"], 500), 500, MUT, "end"); bot = ytop - 30
+        elif FV == "bookends":        # thin full-width lines above AND below the footer row
+            ytop = H - B - h - 16; out.append(f'<rect x="{B}" y="{ytop - 18:.1f}" width="{CW}" height="1.6" fill="{ink}"/>')
+            out.append(f'<rect x="{B}" y="{ytop + h + 16:.1f}" width="{CW}" height="1.6" fill="{ink}"/>')
+            out.append(_tl.lockup(R, ytop, h)); T(B, ytop + h * 0.62, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT); bot = ytop - 18 - 30
+        sy = None
+    if FV: pass
+    else:
+     sy = S.get("src_y", H - B - 4); sp = S.get("src_pitch", 23)
+     for i, l in enumerate(reversed(S["src"])):
         s3 = fit(l, S.get("src_size", 16.5), CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 500); T(B, sy - i * sp, l, s3, 500, MUT, italic=S["italic_sub"])
-    bot = sy - (len(S["src"]) - 1) * sp - 30
-    if S["take"] and S["take_pos"] == "bottom":
+     bot = sy - (len(S["src"]) - 1) * sp - 30
+     if S["take"] and S["take_pos"] == "bottom":
         s2 = fit(S["take"], 29, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 700)
         tx = B if S["logo"] == "br" or ANC == "start" else AX
         T(tx, bot - 14, S["take"], s2, 700, INK, "start" if tx == B else ANC); bot -= 14 + s2 + 18
-    if S["logo"] == "br": out.append(te_logo(W - B, H - B - lh + S.get("logo_dy", 0), lh))
-    elif S["logo"] == "tr": out.append(te_logo(W - B, B, lh))
+     if S["logo"] == "br": out.append(te_logo(W - B, H - B - lh + S.get("logo_dy", 0), lh))
+     elif S["logo"] == "tr": out.append(te_logo(W - B, B, lh))
 else:   # chart first: chart on top, one-line headline + italic subheading + source at the bottom, logo pinned 40 px from a top corner
     sy = H - B - 28
     s3 = fit(S["src"][0] + " · " + S["src"][1] if len(S["src"]) > 1 and tw(S["src"][0] + " · " + S["src"][1], 13, S["bfont"], 500) < CW else S["src"][0], 15, CW, S["bfont"], 500)
