@@ -1373,3 +1373,8 @@ Adds to the 6 Dec 02:48 / 12:45 logo rules (which stay for position: bottom righ
 4. The POSTED picture is not changed by this entry: it keeps the full logo (and the existing fblogo variation on the Facebook picture) unless the user picks an option or saves a style that says otherwise.
 5. A picture with no logo still carries the source line; never remove both.
 - 2026-12-08 13:35 (Facebook pictures) TOP/BOTTOM BORDER VARIES: user felt the top and bottom margin looked a bit much on some posts. The side border stays random 20-100 px (FEED_EQ); the top/bottom border is now a random 50%-100% of the side border per post (feed_image.py, FEED_TBR default 0.5-1, never under 16 px; card gaps are reshaped as before). Nothing to add to the command. Log the "border sides X, top/bottom Y" line.
+
+## 8 Dec 2026 (13:45) - THE US DOLLAR IS GREEN (user, on the reserve currencies post where the dollar was drawn blue: "usd should have been coloured as green, it makes the most sense")
+- Every series, hand-built pictures included: when a part is a CURRENCY or money itself, colour it by the thing, not by the country: US dollar = green #249972 (dollar bills), not US blue. Euro gold, yen plum, pound navy, renminbi red (China), "all others" taupe. US blue stays for the United States as a country or economy.
+- still_chart.py MEANING already maps "dollar" to green; hand-built builders (formats.md series, maps, card scripts) must make the same choice. Check before rendering: "is this part a country, or a thing with its own colour?" (the 1 Dec CLOSEST COLOUR rule).
+- Reference: videos/sizedpie-main-style-reference-2026-12-08-usd-green.png. The 8 Dec post itself had already been published with the dollar in blue.

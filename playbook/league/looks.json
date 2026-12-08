@@ -459,7 +459,8 @@
     "by": "user (chose look E, asked for a currency sign in each segment, picked sign font 2 = Inter, then 'a softer version of the card and printed ink', strength 2 = 60%)",
     "description": "1080x864 (5:4). One-line full-width headline, italic one-line subheading. Sized pie on the left with NO labels on the wedges: a currency sign (or the thing's own symbol) inside each segment in Inter Bold, white on dark fills and ink on light ones, none on 'All others'. Ranked list on the right: colour square, name, value, thin rules between rows. Bold takeaway line under the chart, two-line source bottom left, logo bottom right. Fraunces for all text (font approval still pending on the font sheet). Colours by meaning from the palette. Finish: decided per post by the finish dice (scripts/finish_pick.py: about half flat, half card texture + printed ink at a drawn softness; user 8 Dec 13:00). Instagram = 4:5 refit (ig_fit.py on the flat picture, then soft_paper.py); TikTok photo = the Facebook picture.",
     "builder": "scripts/formats/sizedpie_reserves_2026-12-08.py with spec scripts/formats/sizedpie_2026-12-08/E-signs-inter.json (form rose_table, signs, sign_font Inter), then scripts/soft_paper.py",
-    "file": "videos/sizedpie-main-style-reference-2026-12-08.png"
+    "file": "videos/sizedpie-main-style-reference-2026-12-08-usd-green.png",
+    "colours": "by what each part IS: US dollar green (user 8 Dec: 'usd should have been coloured as green'), euro gold, yen plum, pound navy, renminbi red, rest taupe"
    },
    "last_offer": {
     "A": "Newsreader",
