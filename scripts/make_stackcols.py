@@ -73,13 +73,13 @@ for l in LY:
     o.append(f'<text x="{kx + 40}" y="{ky + 1}" font-family="{F}" font-size="20" fill="{INK}">{e(l["name"])}</text>')
     kx += 40 + len(l["name"]) * 10.5 + 34
 ts = 38
-while ts > 28 and len(D["title"]) * ts * 0.56 > (W - 120) - (L - 10): ts -= 1   # title never runs under the logo
+while ts > 28 and len(D["title"]) * ts * 0.56 > (W - 90) - (L - 10): ts -= 1   # title never runs under the logo
 o.append(f'<text x="{L - 10}" y="62" font-family="{F}" font-size="{ts}" font-weight="700" fill="{INK}">{e(D["title"])}</text>')
 o.append(f'<text x="{L - 10}" y="98" font-family="{F}" font-size="21" font-style="italic" fill="{MUT}">{e(D["sub"])}</text>')
 foot = ((D.get("note", "") + " ") if D.get("note") else "") + D["source"]
 for j, ln in enumerate(textwrap.wrap(foot, 118)[:2]):
     o.append(f'<text x="{L - 10}" y="{H - 22 + j * 18 - (18 if len(textwrap.wrap(foot, 118)) > 1 else 0)}" font-family="{F}" font-size="14" font-style="italic" fill="{MUT}">{e(ln)}</text>')
-o.append(logo(W - 40, 36, 40))
+o.append(logo(W - 40, 34, 30, text=False))        # user 8 Dec 2026: smaller logo, mark only (no words), top right
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-w", str(round(LONG * W / max(W, H)))] if LONG else []) + [OUT + ".svg", "-o", OUT + ".png"], check=True)
