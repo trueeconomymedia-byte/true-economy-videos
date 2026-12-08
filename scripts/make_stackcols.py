@@ -85,7 +85,7 @@ if LP == "title":                                   # same height as the headlin
 elif LP == "key":                                   # on the key's line at the chart's right edge, with a short red rule under it (signature style)
     o.append(te_only(R + 6, T - 12, 24)); o.append(f'<rect x="{R + 6 - 34}" y="{T + 18}" width="34" height="4" fill="#D94437"/>')
 elif LP == "footer":                                # bottom right, level with the source line
-    o.append(te_only(W - 40, H - 22 - 22, 24, colour=LY[1]["col"] if len(LY) > 1 else "#B8B3AA"))
+    o.append(te_only(W - 40, H - 22 - 22, 24, colour="#89847C"))   # user 8 Dec 21:11: between the bar grey and dark grey
 else:
     o.append(te_only(W - 40, 36, 30))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
