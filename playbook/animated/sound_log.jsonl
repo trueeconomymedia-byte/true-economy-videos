@@ -15,3 +15,4 @@
 {"date": "2026-11-29", "series": "funnel", "slug": "us-median-pay-2026", "template": "steady", "label": "Steady (answering two-note piano)"}
 {"date": "2026-11-29", "series": "funnel", "slug": "us-median-pay-2026-v2", "template": "deep", "label": "Deep (slow, low pads)"}
 {"date": "2026-12-04", "series": "hundred", "slug": "hd", "template": "deep", "label": "Deep (slow, low pads)"}
+{"date": "2026-12-08", "series": "hundred", "slug": "world-wealth", "template": "classic", "label": "Classic (calm, sparse piano)"}
