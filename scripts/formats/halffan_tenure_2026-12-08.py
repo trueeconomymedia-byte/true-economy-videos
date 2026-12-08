@@ -35,8 +35,9 @@ out = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 _FF = {}
 def _file(fam):
     if fam in _FF: return _FF[fam]
+    if fam == "Liberation Serif": _FF[fam] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; return _FF[fam]
     key = re.sub(r"[^a-z0-9]", "", fam.lower()); hit = None
-    for p in glob.glob(os.path.expanduser("~/.fonts/kits/*.ttf")) + glob.glob(os.path.expanduser("~/.fonts/fam/*Bold.ttf")) + glob.glob("/usr/share/fonts/truetype/google-fonts/*.ttf") + glob.glob("/tmp/tev/scripts/assets/fonts/*.ttf"):
+    for p in glob.glob(os.path.expanduser("~/.fonts/kits/*.ttf")) + glob.glob(os.path.expanduser("~/.fonts/fam/*Bold.ttf")) + glob.glob("/usr/share/fonts/truetype/google-fonts/*.ttf") + glob.glob("/tmp/tev/scripts/assets/fonts/*.ttf") + glob.glob("/usr/share/fonts/truetype/liberation/*.ttf"):
         b = re.sub(r"[^a-z0-9]", "", os.path.basename(p).lower())
         if b.startswith(key) and "italic" not in b: hit = p; break
     _FF[fam] = hit; return hit
