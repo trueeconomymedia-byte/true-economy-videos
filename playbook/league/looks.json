@@ -514,6 +514,12 @@
    "chart_type": "stacked column chart",
    "still_ok": true,
    "main_style": null
+  },
+  "mirror": {
+   "name": "Mirror totals",
+   "chart_type": "mirrored cumulative columns (up and down from a middle axis)",
+   "still_ok": true,
+   "main_style": null
   }
  },
  "facebook_pictures_only": true,

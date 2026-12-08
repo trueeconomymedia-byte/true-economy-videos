@@ -1339,3 +1339,4 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   INSTAGRAM picture stays 1080 wide (Instagram shrinks anything wider). TIKTOK photo posts get the INSTAGRAM file (same picture, 1080 wide - TikTok's maximum is
   1080x1920; the 2048 file would be rejected or squashed). This replaces "TikTok gets the exact Facebook file": same picture, right size per platform.
   QA: check the -fb.png is 2048 on its long side and the -ig.png 1080 wide before hosting.
+- 2026-12-08 10:15 NEW SERIES "mirror" (Mirror totals) added at the user's request (from a reference chart they sent): rules formats.md section 11, script make_mirror_totals.py, starts in the Championship like every new series; first post = the user's sample, they save the main style on the day.

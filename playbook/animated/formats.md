@@ -114,3 +114,16 @@ main style only when the user saves it.
   RUNNING-LINE CONDITION (user, 7 Dec 2026 night): only when the start point means something (start of the year, a peak or low, a policy change,
   a named event) and the subtitle says why; never an arbitrary recent month. Monthly data releases (jobs, CPI, monthly GDP, retail sales) use
   columns of each period's change over the last 12 periods instead (latest highlighted, negatives red, dotted 12-month average). feedback.md 7 Dec night.
+
+### 11. mirror - Mirror totals (ref: The European Correspondent "Kyiv aid, Moscow cash"; user 8 Dec 2026)
+Two RUNNING TOTALS in the same unit over the same months/quarters: one grows UP from a middle axis, the other DOWN, on ONE scale (equal
+units per pixel above and below), one thin column per period, end totals written at the right of each pile, side labels above/below,
+years between the two axes. The top pile may be stacked (e.g. petroleum inside all fossil fuels). Script: scripts/make_mirror_totals.py.
+Fits when: two flows that answer each other ("paid in vs paid out", "bought vs sold", "given vs taken back"), monthly or quarterly data
+from one official source for both, and the story is the size of the gap building up over time. Not when: the two are different units,
+yearly data with fewer than ~16 periods (use crossing or bars), or one flow is a share of the other.
+Starters: US imports from vs exports to China (sample); UK government interest paid vs defence spending; EU payments for Russian energy
+vs aid to Ukraine; tariffs collected vs farm bailouts paid (US); Bitcoin ETF inflows vs outflows; UK student loans lent vs repaid;
+mortgage lending vs repayments; Premier League transfer fees paid vs received; net migration in vs out; oil revenue vs spending (Saudi).
+Data: monthly series by file (FRED, ONS, Eurostat, Treasury) through the GitHub request (feedback.md 8 Dec... 2026-12-07 22:20); check year
+totals against the second source (e.g. Census annual tables) within 1%. Headline says who and what with the ratio or gap in plain words.

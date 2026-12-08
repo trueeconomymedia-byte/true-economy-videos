@@ -118,6 +118,11 @@
    "league": "championship",
    "since": "2026-12-06",
    "new": true
+  },
+  "mirror": {
+   "league": "championship",
+   "since": "2026-12-08",
+   "new": true
   }
  },
  "moves": [
@@ -213,7 +218,7 @@
    "last": "2026-12-04"
   },
   "inflation_pocket": {
-   "name": "What \u00a3100 / $100 bought then vs now",
+   "name": "What £100 / $100 bought then vs now",
    "kind": "card",
    "posts": 2,
    "typical": 0.61,
@@ -394,6 +399,15 @@
   },
   "stackcols": {
    "name": "Stacked columns (a total and its mix, column by column)",
+   "kind": "still",
+   "posts": 0,
+   "typical": null,
+   "best": null,
+   "rating": 1.0,
+   "last": null
+  },
+  "mirror": {
+   "name": "Mirror totals (two running totals, up and down)",
    "kind": "still",
    "posts": 0,
    "typical": null,

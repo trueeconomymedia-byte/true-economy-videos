@@ -1075,6 +1075,51 @@
      "priority": 50
     }
    }
+  },
+  "mirror": {
+   "name": "Mirror totals (two running totals, one up and one down, on one scale)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-08",
+   "rules": "playbook/animated/formats.md section 11 (mirror)",
+   "chart_type": "mirrored cumulative columns: one running total up from a middle axis, the other down, same scale, top pile may be stacked",
+   "title_zone": "Lora headline (max 2 lines, no orphan word), one/two-line subheading, side labels above the top pile and under the bottom pile; main style not saved yet - first run is the user's sample",
+   "render": "scripts/make_mirror_totals.py DATA.json OUT [--long 2048] (sample: still_data/mirror-sample-us-china.json). Facebook at 2048 long side, Instagram/TikTok 1080 wide (feedback.md 8 Dec 09:45).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/crossing_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
   }
  }
 }
