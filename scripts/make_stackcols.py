@@ -15,7 +15,7 @@ DATA.json: "title", "sub", "source", optional "note"
 """
 import sys, os, json, math, html, subprocess, textwrap
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from te_logo import logo
+from te_logo import logo, te_only
 D = json.load(open(sys.argv[1])); OUT = sys.argv[2]
 LONG = int(sys.argv[sys.argv.index("--long") + 1]) if "--long" in sys.argv else 0
 W, H = D.get("size", [1080, 720]); F = D.get("font", "Lora"); BG = D.get("bg", "#FAF7F0")
@@ -79,7 +79,7 @@ o.append(f'<text x="{L - 10}" y="98" font-family="{F}" font-size="21" font-style
 foot = ((D.get("note", "") + " ") if D.get("note") else "") + D["source"]
 for j, ln in enumerate(textwrap.wrap(foot, 118)[:2]):
     o.append(f'<text x="{L - 10}" y="{H - 22 + j * 18 - (18 if len(textwrap.wrap(foot, 118)) > 1 else 0)}" font-family="{F}" font-size="14" font-style="italic" fill="{MUT}">{e(ln)}</text>')
-o.append(logo(W - 40, 34, 30, text=False))        # user 8 Dec 2026: smaller logo, mark only (no words), top right
+o.append(te_only(W - 40, 36, 30))                   # user 8 Dec 2026: small black TE only (no circle, no words), top right
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-w", str(round(LONG * W / max(W, H)))] if LONG else []) + [OUT + ".svg", "-o", OUT + ".png"], check=True)

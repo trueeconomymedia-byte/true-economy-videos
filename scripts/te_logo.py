@@ -66,6 +66,11 @@ def lockup(right_x, top_y, h, dark=False):
             f'<text x="{xw:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">True</text>'
             f'<text x="{xw:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">Economy</text></g>')
 
+def te_only(right_x, top_y, h, dark=False):
+    """Just the black TE lettering (no circle, no words), h tall, right edge at right_x (user 8 Dec 2026, Stacked columns)."""
+    b64, (mw, mh) = _mark(dark); bw = h * mw / mh
+    return f'<image x="{right_x - bw:.1f}" y="{top_y:.1f}" width="{bw:.1f}" height="{h:.1f}" href="data:image/png;base64,{b64}"/>'
+
 def logo(right_x, top_y, height, text=True, dark=False, mark=True):
     D = float(height); ink = "#FFFFFF" if dark else "#141414"; parts = []
     if LOCKUP and text and mark: return lockup(right_x, top_y + 0.07 * D, 0.86 * D, dark)   # new default logo (8 Dec 2026)
