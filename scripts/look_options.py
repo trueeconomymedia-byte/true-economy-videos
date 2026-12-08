@@ -376,7 +376,14 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     meta = {}; tiles = []; logo_img = raster(f"<g>{groups['logo']}</g>").crop(L) if L else None
     INSET = {str(sp.get("name")): min(1.0, max(0.9, float(sp.get("inset", 1.0)))) for sp in (spec or []) if isinstance(sp, dict)}   # "inset": 0.9-1.0 = the whole design a little smaller inside the safe zone, so it has more border (user 5 Dec)
     LET = "PABCDEF" if pick else "ABCDEF"                              # --pick-first: P = the look the run posts (its first valid look), A-F = the other six on the sheet
+    # user 8 Dec 2026: logo variants for the look options - spec "logo style": "full" (circle + words, default) | "text" (the words True / Economy only) | "none"
+    LSTYLE = {str(sp.get("name")): str(sp.get("logo style", "full")).lower() for sp in (spec or []) if isinstance(sp, dict)}
+    LOGO_FULL = logo_img; LOGO_TEXT = None
+    if L:
+        _lt = raster("<g>" + re.sub(r"<image[^>]*/>", "", groups["logo"]) + "</g>"); _bb = _lt.getbbox(); LOGO_TEXT = _lt.crop(_bb) if _bb else None
     for letter, o in zip(LET, picked):
+        lstyle = LSTYLE.get(o["name"], "full"); logo_img = None if lstyle == "none" else LOGO_TEXT if lstyle == "text" else LOGO_FULL
+        if lstyle in ("text", "none") and "logo" in o and not str(o["logo"]).endswith(")"): o["logo"] = str(o["logo"]) + (" (words only)" if lstyle == "text" else " (no logo)")
         mp = with_tints(scheme_map(cols, *o["_scheme"]), seen, cols); out = svg
         cs, cx, cy = o["_chart"]; kin = INSET.get(o["name"], 1.0)
         if kin < 1 and "inset" not in o["chart size"]: o["chart size"] += f", whole card inset to {round(kin * 100)}%"
@@ -388,6 +395,12 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
                 if g not in o["_pos"]: continue
                 s_, x, y = o["_pos"][g]; new = wrap(groups[g], s_, x, y, B[g])
             else: new = wrap(recolour(groups[g], mp), cs, cx, cy, C)
+            if g == "logo" and new and lstyle == "none": new = ""
+            if g == "logo" and new and lstyle == "text":
+                new = re.sub(r"<image[^>]*/>", "", new)
+                if "logo" in o["_pos"] and L:                              # words alone are small: 1.5x, anchored on their right edge and middle
+                    _s, _x, _y = o["_pos"]["logo"]; _rx = _x + _s * (L[2] - L[0]); _cy = _y + _s * (L[3] - L[1]) / 2
+                    new = f'<g transform="translate({_rx:.2f},{_cy:.2f}) scale(1.5) translate({-_rx:.2f},{-_cy:.2f})">{new}</g>'
             if kin < 1 and new: new = f'<g transform="translate({W * (1 - kin) / 2:.2f},{H * (1 - kin) / 2:.2f}) scale({kin:.4f})">{new}</g>'
             out = out.replace(f'<g id="{g}">{groups[g]}\n</g>', f'<g id="{g}">{new}\n</g>', 1)
         op = f"{pre}-opt-{letter}.svg"; open(op, "w").write(out)
@@ -423,7 +436,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
             Bd = random.Random(f"{pre}{letter}").randint(64, 100) if roomy else random.Random(f"{pre}{letter}").randint(20, 100)   # user 7 Dec 20:47: more white space around these looks
             PW, PH = (int(v) for v in str(o.get("size", "1080x1350")).lower().split("x"))      # user 6 Dec 14:58: options may use other post sizes
             from equal_border import fit as _eqfit                              # user 6 Dec 15:09: borders ALWAYS equal; gaps squeezed/opened to fit
-            corner = {"top left": "tl", "top right": "tr", "where it is now": "br", "bottom right": "br"}.get(str(o.get("logo")))
+            corner = {"top left": "tl", "top right": "tr", "where it is now": "br", "bottom right": "br"}.get(str(o.get("logo")).split(" (")[0])
             pinned = False
             if roomy and corner and logo_img is not None:                  # user 7 Dec 20:51: wider border "but not the logo": the logo stays near the corner
                 card_nl = raster("".join(f'<g>{c}</g>' for g_, c in GROUP.findall(out) if g_ != "logo"), 1)

@@ -1363,3 +1363,12 @@ Applies to EVERY series' STILL picture (the Facebook / Instagram picture and the
 4. Do NOT use FB_PAPER=1 / paperize.py for posted pictures any more (it replaces the background colour and is the full-strength look the user found too strong). A-F look options may still show a "paper" tile: build it with soft_paper.py at values inside the ranges.
 5. LOOK at the finished picture at full size: small text must stay crisp and readable; if it does not, lower --ink once (not below the paper value) and say so.
 6. Log "finish" ("flat" or "paper P / ink I") in the post's log line and say it in the final message ("Finish: flat (dice)" or "Finish: card texture 0.52, ink 0.80 (dice)"). Commit finish_log.jsonl.
+
+## 8 Dec 2026 (13:30) - LOGO VARIANTS: WORDS ONLY, OR NO LOGO, IN THE LOOK OPTIONS AND THE NO-RULES DRAFTS (user: "a logo variant of either not having the logo or just having the text could also be added to all schedules variants and no rules stills")
+Adds to the 6 Dec 02:48 / 12:45 logo rules (which stay for position: bottom right or top right; top left only on chart-first looks).
+1. Three logo styles now exist: FULL (circle + stacked "True / Economy", the default), WORDS ONLY (the stacked words alone, in the logo's own lettering, a little larger), NO LOGO.
+2. A-F look options, every run, every series: at least ONE option uses words only and at least ONE uses no logo; the rest keep the full logo. Card series: look spec key
+   `"logo style": "text"` or `"none"` (look_options.py; the sheet line says "(words only)" / "(no logo)"). Hand-built series (formats.md, maps): `logo(..., mark=False)` from te_logo.py for words only, or leave it out.
+3. R-Z style experiments and J-M remixes: across the 13 drafts use all three styles - roughly a third full logo, a third words only (`logo(right_x, top_y, height, mark=False)`), a third none. Never plain "TRUE ECONOMY" capitals typed by hand: the words-only style is the logo's own stacked lettering.
+4. The POSTED picture is not changed by this entry: it keeps the full logo (and the existing fblogo variation on the Facebook picture) unless the user picks an option or saves a style that says otherwise.
+5. A picture with no logo still carries the source line; never remove both.

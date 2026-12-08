@@ -28,8 +28,13 @@ def _e_span():
         ys = np.where(((A[..., 3] > 200) & (A[..., :3].mean(2) > 200) & inside).any(1))[0]
         _cache["e"] = (ys[0] / h, (ys[-1] + 1) / h)
     return _cache["e"]
-def logo(right_x, top_y, height, text=True, dark=False):
+def logo(right_x, top_y, height, text=True, dark=False, mark=True):
     D = float(height); ink = "#FFFFFF" if dark else "#141414"; parts = []
+    if not mark:   # user 8 Dec 2026: logo variant "just the text" - the stacked words True / Economy alone, filling the logo's height, right-aligned
+        from te_lib import width
+        lh_f = 0.98; cap = 0.655; ts = D * 0.86 / (cap + lh_f); lh = ts * lh_f; y1 = top_y + D * 0.07 + cap * ts
+        return ("<g>" + f'<text x="{right_x:.1f}" y="{y1:.1f}" text-anchor="end" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">True</text>'
+                f'<text x="{right_x:.1f}" y="{y1 + lh:.1f}" text-anchor="end" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="{ink}">Economy</text>' + "</g>")
     if text:
         from te_lib import width
         # user 7 Dec 2026 (rule for ALL series): the "True / Economy" text block is exactly as tall as the white E inside the circle
