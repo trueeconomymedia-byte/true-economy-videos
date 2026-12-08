@@ -126,9 +126,9 @@ if S["header"] != "chartfirst":
         import te_logo as _tl
         h = 0.86 * lh; LW = _tl.lockup_width(h); src = S["src"][0]; ss = S.get("src_size", 15); ink = INK; R = W - B
         if FV == "rule_above":        # thin full-width line ABOVE the footer row; source left and logo right under it
-            ytop = H - B - h; out.append(f'<rect x="{B}" y="{ytop - 22:.1f}" width="{CW}" height="2.4" fill="{ink}"/>')
+            g_ = S.get("rule_gap", 22); ytop = H - B - h; out.append(f'<rect x="{B}" y="{ytop - g_:.1f}" width="{CW}" height="2.4" fill="{ink}"/>')
             out.append(_tl.lockup(R, ytop + 6, h)); T(B, ytop + 6 + h * 0.70 / 1.95 + h * 0.98 / 1.95, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT)
-            bot = ytop - 22 - 30
+            bot = ytop - g_ - 30
         elif FV == "centred":         # logo centred at the bottom, the source centred above it
             ytop = H - B - h; out.append(_tl.lockup(W / 2 + LW / 2, ytop, h))
             T(W / 2, ytop - 22, src, fit(src, ss, CW, S["bfont"], 500), 500, MUT, "middle"); bot = ytop - 22 - ss - 30
@@ -141,11 +141,18 @@ if S["header"] != "chartfirst":
         elif FV == "divider":         # source right-aligned against a thin vertical divider, logo right of it
             ytop = H - B - h; out.append(_tl.lockup(R, ytop, h)); dx = R - LW - 22
             out.append(f'<rect x="{dx:.1f}" y="{ytop - 0.08 * h:.1f}" width="2" height="{h * 1.05:.1f}" fill="{ink}"/>')
-            T(dx - 18, ytop + h * 0.55, src, fit(src, ss, dx - 18 - B, S["bfont"], 500), 500, MUT, "end"); bot = ytop - 30
+            if S.get("src_left"): T(B, ytop + h * 0.55, src, fit(src, ss, dx - 30 - B, S["bfont"], 500), 500, MUT)
+            else: T(dx - 18, ytop + h * 0.55, src, fit(src, ss, dx - 18 - B, S["bfont"], 500), 500, MUT, "end")
+            bot = ytop - 30
         elif FV == "bookends":        # thin full-width lines above AND below the footer row
             ytop = H - B - h - 16; out.append(f'<rect x="{B}" y="{ytop - 18:.1f}" width="{CW}" height="1.6" fill="{ink}"/>')
             out.append(f'<rect x="{B}" y="{ytop + h + 16:.1f}" width="{CW}" height="1.6" fill="{ink}"/>')
             out.append(_tl.lockup(R, ytop, h)); T(B, ytop + h * 0.62, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT); bot = ytop - 18 - 30
+        elif FV in ("logo_underline", "logo_underline_bleed"):   # a line under the logo only, or under it and running off the right edge
+            ytop = H - B - h - 12; out.append(_tl.lockup(R, ytop, h)); ly = ytop + h + 9
+            x0_ = R - LW - 0.0; x1_ = W if FV == "logo_underline_bleed" else R
+            out.append(f'<rect x="{x0_:.1f}" y="{ly:.1f}" width="{x1_ - x0_:.1f}" height="2.4" fill="{ink}"/>')
+            T(B, ytop + (0.70 + 0.98) * h / 1.95, src, fit(src, ss, CW - LW - 30, S["bfont"], 500), 500, MUT); bot = ytop - 30
         sy = None
     if FV: pass
     else:
