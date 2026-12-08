@@ -78,7 +78,7 @@ def te_logo(right_x, top_y, h):
         if S.get("logo_fit_desc"):   # user 8 Dec 2026: words a little smaller, so cap top of True to the bottom of the y in Economy spans the TE height
             ts = bh / (0.70 + 0.98 + 0.27); lh = ts * 0.98; y1 = my + 0.70 * ts; x = right_x - tw("Economy", ts, "Lora", 700)
         mx = x - S.get("logo_te_gap", 0.22) * bh - bw
-        mark = f'<image x="{mx:.1f}" y="{my:.1f}" width="{bw:.1f}" height="{bh:.1f}" href="data:image/png;base64,{base64.b64encode(open(mp, "rb").read()).decode()}"/>'
+        mark = f'<image x="{mx:.1f}" y="{my + S.get("logo_te_dy", 0) * bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" href="data:image/png;base64,{base64.b64encode(open(mp, "rb").read()).decode()}"/>'
         if S.get("logo_rule"):       # user 8 Dec 2026: try an underline under the whole logo
             ry = my + bh + S.get("logo_rule_gap", 0.20) * bh
             mark += f'<rect x="{mx:.1f}" y="{ry:.1f}" width="{right_x - mx:.1f}" height="{S.get("logo_rule_w", 2.4):.1f}" fill="#141414"/>'
