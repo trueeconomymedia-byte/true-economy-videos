@@ -1340,3 +1340,10 @@ Replaces the "1.91:1 to 4:5" range in the 6 Dec 12:25 entry and every other ment
   1080x1920; the 2048 file would be rejected or squashed). This replaces "TikTok gets the exact Facebook file": same picture, right size per platform.
   QA: check the -fb.png is 2048 on its long side and the -ig.png 1080 wide before hosting.
 - 2026-12-08 10:15 NEW SERIES "mirror" (Mirror totals) added at the user's request (from a reference chart they sent): rules formats.md section 11, script make_mirror_totals.py, starts in the Championship like every new series; first post = the user's sample, they save the main style on the day.
+
+## 8 Dec 2026 - SIZED PIE MAIN STYLE = PIE + RANKED LIST, SIGN IN EACH SEGMENT, SOFT PAPER (user, League One reserve currencies post: "I quite like E but could we add the currency sign in each segment"; sign font "2 looks good"; "like a softer version of the card and printed ink"; strength "B looks good" = option 2)
+- sizedpie ONLY. Saved in looks.json series.sizedpie.main_style; reference videos/sizedpie-main-style-reference-2026-12-08.png. Every sizedpie post starts from it.
+- Layout: 1080x864, one-line full-width headline + italic subheading; the sized pie on the left with no labels on the wedges, a currency sign (or the thing's own short symbol) inside each segment in Inter Bold, nothing on "All others"; ranked list on the right (colour square, name, value); takeaway line, source, logo bottom right; all other text in Fraunces.
+- Finish: SOFT card paper + printed ink = `python3 /tmp/tev/scripts/soft_paper.py FLAT.png OUT.png --strength 0.6` on the finished flat picture (the full paperize look was too strong; 35% was too faint). The user rejected nothing else: an "aged textbook page" sample (darker, speckled) was shown and not chosen.
+- Not decided by the user: whether the soft paper is on every sizedpie post or only some. Use it on every post until they say.
+- Read short replies in context: "finer" / "For" in this chat meant an EFFECT on the background and elements, not a font. When a one-word reply could mean two things, build the likeliest and say which reading was taken.

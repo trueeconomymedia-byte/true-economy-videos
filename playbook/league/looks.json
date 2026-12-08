@@ -454,7 +454,14 @@
    "name": "Sized pie",
    "chart_type": "equal-angle wedges, length area-true",
    "still_ok": true,
-   "main_style": null,
+   "main_style": {
+    "approved": "2026-12-08",
+    "by": "user (chose look E, asked for a currency sign in each segment, picked sign font 2 = Inter, then 'a softer version of the card and printed ink', strength 2 = 60%)",
+    "description": "1080x864 (5:4). One-line full-width headline, italic one-line subheading. Sized pie on the left with NO labels on the wedges: a currency sign (or the thing's own symbol) inside each segment in Inter Bold, white on dark fills and ink on light ones, none on 'All others'. Ranked list on the right: colour square, name, value, thin rules between rows. Bold takeaway line under the chart, two-line source bottom left, logo bottom right. Fraunces for all text (font approval still pending on the font sheet). Colours by meaning from the palette. Finish: soft card paper + printed ink at 60% (scripts/soft_paper.py --strength 0.6) on the finished flat picture. Instagram = 4:5 refit (ig_fit.py on the flat picture, then soft_paper.py); TikTok photo = the Facebook picture.",
+    "builder": "scripts/formats/sizedpie_reserves_2026-12-08.py with spec scripts/formats/sizedpie_2026-12-08/E-signs-inter.json (form rose_table, signs, sign_font Inter), then scripts/soft_paper.py",
+    "file": "videos/sizedpie-main-style-reference-2026-12-08.png",
+    "open": "user has not said whether the soft paper finish is on every post or only some; every post until they say otherwise"
+   },
    "last_offer": {
     "A": "Newsreader",
     "B": "Cardo",
