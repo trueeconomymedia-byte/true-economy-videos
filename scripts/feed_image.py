@@ -66,13 +66,20 @@ def main():
         import random, zlib                       # card's empty gaps are squeezed or opened so the SAME border fits on all four sides. Instagram does not set it.
         lo_, hi_ = (EQ.split("-") + [EQ])[:2] if "-" in EQ else (EQ, EQ)
         M = float(random.Random(zlib.crc32(os.path.basename(out).encode())).randint(round(float(lo_)), round(float(hi_)))); TB = 0
+        # TOP/BOTTOM BORDER VARIES (user 8 Dec 2026: "sometimes the top and bottom margin looks a little too much ... vary it from its max to being
+        # half as wide as the left and right margin"): top/bottom = F x the side border, F drawn per file from FEED_TBR (default 0.5-1), never under 16 px.
+        _tbr = os.environ.get("FEED_TBR", "0.5-1"); _a, _b = (_tbr.split("-") + [_tbr])[:2]
+        FR = random.Random(zlib.crc32(("tb" + os.path.basename(out)).encode())).uniform(float(_a), float(_b))
+    else:
+        FR = 1.0
+    MT = lambda m: max(16.0, m * FR) if EQ else m
     bw_, bh_ = bx1 - bx0, by1 - by0
     # TIGHTEN THE EMPTY GAPS FIRST (user 1 Dec 2026: the equal border alone looked "super zoomed out"): the tall card is
     # made 4:5-shaped by taking some height out of the EMPTY horizontal gaps inside it (subtitle -> chart, axis -> footer,
     # footer -> source), never out of text or chart. Each gap keeps at least half its height (and 8 px). Then the border can be
     # the same thin margin on all four sides without shrinking the card.
     part = im.crop((bx0, by0, bx1, by1)); rowc = mask[by0:by1].mean(1) > 0.0004
-    need = bh_ - bw_ * (OH - 2 * M) / (OW - 2 * M)
+    need = bh_ - bw_ * (OH - 2 * MT(M)) / (OW - 2 * M)
     if need > 0 and os.environ.get("FEED_TIGHTEN", "1") == "1":
         bands, st = [], None
         for y in range(len(rowc)):
@@ -92,7 +99,7 @@ def main():
             keep = [y for y in range(bh_) if y not in drop]
             arr = np.asarray(part)[keep]; part = Image.fromarray(arr); bh_ = arr.shape[0]
     if EQ:                                        # card too short for the chosen border: open the empty gaps (background rows only) until it fits
-        need2 = bw_ * (OH - 2 * M) / (OW - 2 * M) - bh_
+        need2 = bw_ * (OH - 2 * MT(M)) / (OW - 2 * M) - bh_
         if need2 > 1:
             arr = np.asarray(part); rc = (np.abs(arr.astype(np.float32) - bg).max(2) > 24).mean(1) > 0.0004; bands, st = [], None
             for y in range(len(rc)):
@@ -111,8 +118,10 @@ def main():
     if bh_ != bw_:
         m_eq = (OW * bh_ - OH * bw_) / (2 * (bh_ - bw_))
         if not EQ and TB <= 0 and M <= m_eq <= 0.18 * OW and os.environ.get("FEED_EQUAL", "1") == "1": M = m_eq
-        if EQ and abs(m_eq - M) > 1 and float(lo_) <= m_eq <= float(hi_): M = m_eq     # the drawn border did not fit this card: use the equal border that does, if it is inside the range
-    k = min((OW - 2 * M) / bw_, (OH - 2 * M) / bh_)
+        if EQ:                                    # sides = m, top/bottom = F*m: solve (OW - 2m) / (OH - 2Fm) = content shape
+            m_f = (OW * bh_ - OH * bw_) / (2 * (bh_ - FR * bw_)) if bh_ != FR * bw_ else M
+            if abs(m_f - M) > 1 and float(lo_) <= m_f <= float(hi_): M = m_f     # the drawn border did not fit this card: use the equal border that does, if it is inside the range
+    k = min((OW - 2 * M) / bw_, (OH - 2 * MT(M)) / bh_)
     pw, ph = round((bx1 - bx0) * k), round((by1 - by0) * k)
     # HIGHER QUALITY FACEBOOK PICTURE (user 8 Dec 2026): FEED_LONG=2048 draws the SAME layout at 2048 px on the long side (Facebook keeps
     # up to 2048 and compresses bigger uploads more gently). Layout is worked out at 1080 and only the output is scaled, from the full-size
@@ -126,7 +135,7 @@ def main():
     canvas.save(out, **_fmt(out))
     if EQ:
         mx, my = round(((OWs - pws) // 2) / S), round(((OHs - phs) // 2) / S)
-        print(f"border {round(M)} px " + ("equal on all four sides" if abs(mx - my) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
+        print(f"border sides {round(M)} px, top/bottom {round(MT(M))} px ({FR:.2f} x) " + ("as planned" if abs(my - MT(M)) <= 2 and abs(mx - M) <= 2 else f"NOT equal: sides {mx} px, top/bottom {my} px (card could not be reshaped enough)"))
     if os.environ.get("FB_PAPER") == "1":                     # paper background option for Facebook/Instagram stills (user 6 Dec 2026)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from paperize import paperize
         paperize(Image.open(out), bg).save(out, **_fmt(out)); print("paper background")
