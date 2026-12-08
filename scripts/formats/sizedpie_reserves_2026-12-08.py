@@ -168,6 +168,14 @@ def rose(x0, y0, x1, y1, parts=D, labels=True):
     if S["rings"]:
         for ref in S["rings"]:
             rr = k * math.sqrt(ref / vmax); a = S.get("ring_label_a", S["start"] - TH / 2 - 3); p = pt(rr, a); T(p[0] - 6, p[1] + 5, f"{ref:g}%", 15, 600, MUT, "end")
+    if S.get("signs"):   # user 8 Dec 2026: the currency sign inside each segment
+        for (name, v, key), u, a in zip(parts, U, A):
+            sg = S["signs"].get(key)
+            if not sg: continue
+            R = u * k; rl = R * 0.64; px, py = pt(rl, a); ch = 2 * rl * math.sin(math.radians(TH / 2))
+            sz = min(S.get("sign_max", 120), ch * (0.62 if len(sg) == 1 else 0.40), R * 0.42)
+            fam = "Noto Serif CJK SC, Noto Serif CJK TC" if sg == "\u5143" else S["bfont"]
+            T(px, py + sz * 0.35, sg, sz, 700, on(COL[key]), "middle", fam=fam)
     for name, v, key, a, R, inside, ex in lab:
         if inside:
             rl = R * (0.64 if R > 380 else 0.62); px, py = pt(rl, a); ch = 2 * rl * math.sin(math.radians(TH / 2)) * 0.78; fc = on(COL[key])
