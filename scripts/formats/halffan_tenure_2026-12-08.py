@@ -69,7 +69,14 @@ def te_logo(right_x, top_y, h):
     """logo: circle + words, or (logo_mark False) just the words 'True / Economy' stacked and LEFT-aligned, block ending at right_x (user 8 Dec 2026)."""
     if S.get("logo_mark", True): return logo(right_x, top_y, h)
     ts = h * 0.86 / (0.655 + 0.98); lh = ts * 0.98; y1 = top_y + h * 0.07 + 0.655 * ts; x = right_x - tw("Economy", ts, "Lora", 700)
-    return (f'<g><text x="{x:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">True</text>'
+    mark = ""
+    if S.get("logo_te"):   # user 8 Dec 2026: the black TE lettering from the logo beside the words, as tall as the word block
+        import base64
+        from PIL import Image as _I
+        mp = "/tmp/tev/scripts/assets/te_mark_black.png"; mw, mh = _I.open(mp).size
+        bh = 0.655 * ts + lh; bw = bh * mw / mh; mx = x - S.get("logo_te_gap", 0.22) * bh - bw; my = y1 - 0.655 * ts
+        mark = f'<image x="{mx:.1f}" y="{my:.1f}" width="{bw:.1f}" height="{bh:.1f}" href="data:image/png;base64,{base64.b64encode(open(mp, "rb").read()).decode()}"/>'
+    return (f'<g>{mark}<text x="{x:.1f}" y="{y1:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">True</text>'
             f'<text x="{x:.1f}" y="{y1 + lh:.1f}" font-family="Lora" font-weight="700" font-size="{ts:.1f}" fill="#141414">Economy</text></g>')
 
 # ---------- header / footer ----------
