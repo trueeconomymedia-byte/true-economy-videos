@@ -111,16 +111,16 @@ if S["header"] != "chartfirst":
     elif S["logo"] == "tr": out.append(logo(W - B, B, lh, mark=S.get("logo_mark", True)))
 else:   # chart first: chart on top, one-line headline + italic subheading + source at the bottom, logo pinned 40 px from a top corner
     sy = H - B - 28
-    s3 = fit(S["src"][0] + " " + S["src"][1] if len(S["src"]) > 1 and tw(S["src"][0] + " " + S["src"][1], 13, S["bfont"], 500) < CW else S["src"][0], 15, CW, S["bfont"], 500)
-    if len(S["src"]) > 1 and tw(S["src"][0] + " " + S["src"][1], 13, S["bfont"], 500) < CW:
-        l = S["src"][0] + " " + S["src"][1]; T(B, sy, l, fit(l, 15, CW, S["bfont"], 500), 500, MUT, italic=S["italic_sub"])
+    s3 = fit(S["src"][0] + " · " + S["src"][1] if len(S["src"]) > 1 and tw(S["src"][0] + " · " + S["src"][1], 13, S["bfont"], 500) < CW else S["src"][0], 15, CW, S["bfont"], 500)
+    if len(S["src"]) > 1 and tw(S["src"][0] + " · " + S["src"][1], 13, S["bfont"], 500) < CW:
+        l = S["src"][0] + " · " + S["src"][1]; T(B, sy, l, fit(l, 15, CW, S["bfont"], 500), 500, MUT, italic=S["italic_sub"])
     else:
         T(B, sy, S["src"][1], 15, 500, MUT, italic=S["italic_sub"]); sy -= 21; T(B, sy, S["src"][0], 15, 500, MUT, italic=S["italic_sub"])
     ss = fit(S["sub"], 25, CW, S["bfont"], 500); y = sy - 64; T(AX, y, S["sub"], ss, 500, MUT, ANC, italic=S["italic_sub"])
     l = " ".join(S["title"]); ts = fit(l, 96, CW, S["tfont"], S["tweight"]); y -= ss + 22
     x0 = AX if ANC == "start" else AX - tw(l, ts, S["tfont"], S["tweight"]) / 2
     T(x0, y, l, ts, S["tweight"], INK, "start", fam=S["tfont"]); bot = y - ts * 0.76 - 64; top = B
-    if S["logo"] == "tr": out.append(logo(W - 40, 40, lh * 1.05))
+    if S["logo"] == "tr": out.append(logo(W - 40, 40, lh * 1.05, mark=S.get("logo_mark", True)))
 
 X0, X1, Y0, Y1 = B, W - B, top, bot
 if "box" in S: X0, X1, Y0, Y1 = [a + b for a, b in zip((X0, X1, Y0, Y1), S["box"])]
@@ -213,8 +213,25 @@ def fan(x0, y0, x1, y1):
 
 def donut(x0, y0, x1, y1):
     parts = ang_parts(); vs, ns = S.get("vs", 54), S.get("ns", 23)
-    lh = max(lsize(n_, m_, p_, vs, ns)[1] for n_, m_, p_, k_ in D)
-    R = min((x1 - x0) * S.get("dw", 0.30), ((y1 - y0) - 2 * (lh + 46)) / 2); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
+    lh = max(lsize(n_, m_, p_, vs, ns)[1] for n_, m_, p_, k_ in D); lw = max(lsize(n_, m_, p_, vs, ns)[0] for n_, m_, p_, k_ in D)
+    if S.get("side_labels"):   # every label beside the ring (left or right), so the ring can use the full height
+        R = min(((x1 - x0) - 2 * (lw + 64)) / 2, ((y1 - y0) - lh - 40) / 2)
+    else: R = min((x1 - x0) * S.get("dw", 0.30), ((y1 - y0) - 2 * (lh + 46)) / 2)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
+    if S.get("side_labels"):
+        for name, m, p, key, f0, f1 in parts: ring_seg(cx, cy, R, r, f0, f1, 360, 90, COL[key]); chk.append((f1 - f0) / m)
+        for name, m, p, key, f0, f1 in parts:
+            fm = (f0 + f1) / 2; a = math.radians(90 - fm * 360); ca, sa = math.cos(a), math.sin(a); w, hh = lsize(name, m, p, vs, ns)
+            right = ca > 0.3 or (abs(ca) <= 0.3 and sa < 0)
+            e0 = (cx + (R + 6) * ca, cy - (R + 6) * sa); e1 = (cx + (R + 26) * ca, cy - (R + 26) * sa)
+            xs = cx + (R + 48) * (1 if right else -1)
+            out.append(f'<path d="M{e0[0]:.1f},{e0[1]:.1f} L{e1[0]:.1f},{e1[1]:.1f} L{xs:.1f},{e1[1]:.1f}" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+            ly = min(max(e1[1] - hh / 2, y0), y1 - hh)
+            lblock(xs + (8 if right else -8), ly, "start" if right else "end", name, m, p, vs, ns)
+        for name, m, p, key, f0, f1 in parts:
+            a, b = P(cx, cy, r - 2, f0, 360, 90), P(cx, cy, R + 2, f0, 360, 90); out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{BG}" stroke-width="{S["sep"]}"/>')
+        cs = r * 0.5; T(cx, cy + cs * 0.1, "16.3m", cs, S["nweight"], INK, "middle"); T(cx, cy + cs * 0.1 + cs * 0.45, "own their home", fit("own their home", cs * 0.32, r * 1.6, None, S["bweight"]), S["bweight"], INK, "middle")
+        print("donut (side labels) R", round(R), "spread %", round(100 * (max(chk) - min(chk)) / min(chk), 6)); return
     for name, m, p, key, f0, f1 in parts:
         ring_seg(cx, cy, R, r, f0, f1, 360, 90, COL[key]); chk.append((f1 - f0) / m)
         fm = (f0 + f1) / 2; a = math.radians(90 - fm * 360); ca, sa = math.cos(a), math.sin(a); w, hh = lsize(name, m, p, vs, ns)
