@@ -57,6 +57,8 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
   top corner, wide border) and "full-width headline" (one line across the top), each left or centred. A-F: at least one chart-first look and
   usually one full-width look every run. R-Z / J-M: use them ONLY when they work for that chart (clean, nothing cramped); never forced.
   Rules: feedback.md 7 Dec 20:30 to 21:40.
+- FOOTER (user 8 Dec 2026): every A-F look and every R-Z / J-M draft ends with ONE of the four fixed footers (scripts/te_footer.py:
+  rule_above, divider, logo_underline, logo_underline_bleed) with a one-line source and the TE lockup logo. feedback.md 8 Dec 15:00.
 - SEND all three sheets with SendUserFile before the final message.
 
 ## 3. Log

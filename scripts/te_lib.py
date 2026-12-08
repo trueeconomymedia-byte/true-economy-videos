@@ -125,6 +125,8 @@ def money(v, cur="$"):
 class Card:
     def __init__(s):
         s.groups = {}; s.cur = None; s.top = 0; s.bottom = H - 80; s.anim = {}
+        s._fv = os.environ.get("TE_FOOTER")                       # fixed footer (user 8 Dec 2026): reserve its row under the takeaway
+        if s._fv: s.bottom = H - 128
     # --- groups
     class _G:
         def __init__(g, c, n): g.c, g.n = c, n
@@ -363,9 +365,15 @@ class Card:
         with s.group("title"): s.text(X0, s._ty + 52, t, 24, GREY, "m")
         s.top = s._ty + 52 + 70           # first y below the subtitle for KPI row / chart
     def footer(s, t):
+        if getattr(s, "_fv", None):                                      # fixed footer: takeaway full width, above the footer row
+            s._fs = fit("b", t, 30, CW)
+            with s.group("footer"): s.text(X0, H - 88, t, s._fs, INK, "b")
+            return
         s._fs = fit("b", t, 30, CW - (170 if LOOK == "news" else 0))      # news look: leave room for the logo at the bottom right
         with s.group("footer"): s.text(X0, H - 40, t, s._fs, INK, "b")
     def source(s, t):
+        s._src = t
+        if getattr(s, "_fv", None): return                                 # drawn by the fixed footer in save()
         with s.group("source"): s.text(X0, H - 4, t, fit("m", t, 15, CW), GREY, "m")
     def kpi_row(s, items, y=None, hi=3):
         """4 KPI boxes: items = [(label, value_text, sub_text)...]; box index `hi` is yellow. Returns bottom y."""
@@ -405,6 +413,19 @@ class Card:
         """LOOK news: writes <slug>.svg with the logo pulled in to clear TikTok's buttons (used for the VIDEO) and <slug>-feed.svg
         with the logo on the card's right edge (used ONLY for the Instagram/Facebook still pictures)."""
         a = dict(s.anim); a.update(anim or {})
+        fv = os.environ.get("TE_FOOTER")
+        if fv and logo and getattr(s, "_src", None):   # one of the four fixed footers (user 8 Dec 2026, te_footer.py): source + TE lockup
+            import te_footer
+            s.groups["source"] = []; keep = s.cur; s.cur = "logo"
+            for right, out_path in ((948, path.replace(".svg", "-feed.svg")), (LOGO_TIKTOK_R, path)):
+                s.groups["logo"] = []
+                svg_, _t = te_footer.footer(fv, X0, right, H - 2, s._src, h=44, size=16, ink=INK, muted=GREY, font="Liberation Serif",
+                                            italic=True, bleed_right=948)
+                s._o(svg_); open(out_path, "w").write(s.svg())
+            s.cur = keep
+            json.dump(a, open(path.replace(".svg", ".anim.json"), "w"))
+            if "flow" in a: json.dump(a["flow"], open(path.replace(".svg", ".ribbons.json"), "w"))
+            print("wrote", path, "anim:", list(a), "footer:", fv); return
         if LOOK == "news" and logo:
             s._logo(948); open(path.replace(".svg", "-feed.svg"), "w").write(s.svg())
             s._logo(LOGO_TIKTOK_R)

@@ -72,8 +72,12 @@ if os.path.exists(_fd):
 o.append(f'<text x="66" y="128" font-family="{F}" font-weight="700" font-size="{TS}" fill="{INK}">{E_(D["title"][0])}</text>')
 o.append(f'<text x="66" y="{128 + TS * 1.1:.0f}" font-family="{F}" font-weight="700" font-size="{TS}" fill="{INK}">{E_(D["title"][1])}</text>')
 o.append(f'<text x="66" y="262" font-family="{F}" font-weight="400" font-size="28" fill="#444">{E_(D["sub"])}</text>')
-o.append(f'<text x="66" y="1290" font-family="{F}" font-weight="400" font-size="19" fill="#555">{E_(D["source"])}</text>')
-o.append(logo(1014, 1250, 58))
+if os.environ.get("TE_FOOTER"):   # one of the four fixed footers (user 8 Dec 2026, te_footer.py)
+    from te_footer import footer as _tef
+    o.append(_tef(os.environ["TE_FOOTER"], 66, 1014, 1298, D['source'], h=50, size=19, muted='#555', font=F, bleed_right=1080)[0])
+else:
+    o.append(f'<text x="66" y="1290" font-family="{F}" font-weight="400" font-size="19" fill="#555">{E_(D["source"])}</text>')
+    o.append(logo(1014, 1250, 58))
 open(f"{OUT}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}">' + "".join(o) + "</svg>")
 subprocess.run(["rsvg-convert", f"{OUT}.svg", "-o", f"{OUT}.png"], check=True)
 if D.get("paper"):

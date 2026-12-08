@@ -93,8 +93,12 @@ def frame(level=1.0):
     vy = BY + BH + (222 if MODE == "fill" else 92 + 34 * len(D.get("parts", [])) + 30)
     if D.get("verdict"): o.append(f'<text x="{W/2}" y="{min(vy, 1215)}" font-family="{F}" font-weight="700" font-size="28" fill="{INK}" text-anchor="middle">{E_(D["verdict"])}</text>')
     o.append(f'<text x="66" y="1262" font-family="{F}" font-weight="400" font-size="17" fill="{GREY}">Maps drawn the same size, not to scale</text>')
-    o.append(f'<text x="66" y="1292" font-family="{F}" font-weight="400" font-size="18" fill="#555">{E_(D["source"])}</text>')
-    o.append(logo(1014, 1238, 58))
+    if os.environ.get("TE_FOOTER"):   # one of the four fixed footers (user 8 Dec 2026, te_footer.py)
+        from te_footer import footer as _tef
+        o.append(_tef(os.environ["TE_FOOTER"], 66, 1014, 1298, D["source"], h=50, size=18, muted="#555", font=F, bleed_right=1080)[0])
+    else:
+        o.append(f'<text x="66" y="1292" font-family="{F}" font-weight="400" font-size="18" fill="#555">{E_(D["source"])}</text>')
+        o.append(logo(1014, 1238, 58))
     return f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}">' + "".join(o) + "</svg>", chk
 svg, chk = frame(1.0); open(f"{OUT}.svg", "w").write(svg)
 subprocess.run(["rsvg-convert", f"{OUT}.svg", "-o", f"{OUT}.png"], check=True)

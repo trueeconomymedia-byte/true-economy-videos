@@ -1412,3 +1412,21 @@ Adds to the 6 Dec 02:48 / 12:45 logo rules (which stay for position: bottom righ
 - The series font sheet still runs for series without an approved font (it now shows this font as the NOW / KEEP option).
 - Reference: videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png ("Who owns England's homes", one line, full width).
 - Also 8 Dec: that post's look (donut, kit Slab and cream colours) is NOT Half fan's main style (user: "it's not a half fan"); halffan main_style stays unset.
+
+## 8 Dec 2026 (15:00) - THE FOUR FIXED FOOTERS, ON EVERY POST AND EVERY NO-RULES DRAFT (user, after footer rounds 1-2: "these are the 4 variations that should be fixed from now on to all posts and even no rules generations")
+Every picture/card/still/draft ends with ONE short source line (one line; full source in the caption) + the TE lockup logo, laid out as
+ONE of these four (reference builds scripts/formats/halffan_2026-12-08/F2b.json, F6b.json, F8.json, F9.json):
+  rule_above            thin ink line across the full content width just above the row (about 10 px above the logo), source left, logo right
+  divider               source LEFT; logo right with a thin upright divider just left of it
+  logo_underline        source left; a line under the logo only (left of the TE to the end of "Economy")
+  logo_underline_bleed  as logo_underline, but the line carries on past the right border and off the edge of the picture
+- Code: scripts/te_footer.py footer(variant, left, right, bottom, source, ...) and pick(series) (rotates day by day per series, so all files
+  of one post share it). `look_check.py env <series>` now also prints TE_FOOTER=<pick>; with that env in front of the build (the recipes
+  already put look_check's env in front of every build) te_lib cards (takeaway moves up, chart bottom H-128), still_chart.py (no title logo),
+  make_mapfill.py, make_mapfill_bar.py, make_mapvs.py and make_mirror_totals.py draw the fixed footer. Hand-built pictures, chart-format
+  series and EVERY R-Z / J-M draft must draw it with te_footer.footer() (any of the four; a draft may pick by its kit's look, still one of
+  the four, logo dark=True on a dark kit). On te_lib cards the "bleed" line stops at the card's right edge (the picture fit adds the border).
+- NOT wired yet (keep their approved layouts until the user says): make_longview_area.py (long view: user's top-right logo + bottom-right key,
+  7 Dec), the animated HTML series (funnel, hundred, h2h, thennow, howbig) and make_flow.py / make_flow_detail.py (how_company money flows).
+- The earlier "source on the line" footer (variation 1, saved 14:30) is not one of the four fixed footers.
+- QA: one of the four is present, the source is one line and left-aligned, nothing touches the logo or the line, the line never crosses text.

@@ -96,8 +96,12 @@ for j, ln in enumerate(tl):
     o.append(f'<text x="{L - 12}" y="{88 + j * 56}" font-family="{F}" font-size="50" font-weight="600" fill="{INK}">{e(ln)}</text>')
 for j, ln in enumerate(sl):
     o.append(f'<text x="{L - 12}" y="{sy + j * 28}" font-family="{F}" font-size="22" fill="{MUT}">{e(ln)}</text>')
-o.append(f'<text x="{L - 12}" y="{H - 40}" font-family="{F}" font-size="15" fill="{MUT}">{e(D["source"])}</text>')
-o.append(logo(W - 40, H - 86, 46))
+if os.environ.get("TE_FOOTER"):   # one of the four fixed footers (user 8 Dec 2026, te_footer.py)
+    from te_footer import footer as _tef
+    o.append(_tef(os.environ["TE_FOOTER"], L - 12, W - 40, H - 30, D["source"], h=42, size=15, muted=MUT, font=F, bleed_right=W)[0])
+else:
+    o.append(f'<text x="{L - 12}" y="{H - 40}" font-family="{F}" font-size="15" fill="{MUT}">{e(D["source"])}</text>')
+    o.append(logo(W - 40, H - 86, 46))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(OUT + ".svg", "w").write(svg)
 cmd = ["rsvg-convert"] + ((["-w", str(round(LONG * W / max(W, H)))]) if LONG else []) + [OUT + ".svg", "-o", OUT + ".png"]

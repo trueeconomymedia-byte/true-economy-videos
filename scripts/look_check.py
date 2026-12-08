@@ -43,6 +43,9 @@ def main():
             print(f"CHECKLIST for {s}: [ ] Title font not chosen yet - send the font sheet and ask the user to reply with a letter (or 'more').")
         return 0
     if cmd == "env":
+        try:   # user 8 Dec 2026: every post uses one of the four fixed footers (te_footer.py), rotating per series by day
+            import te_footer; print(f"TE_FOOTER={te_footer.pick(s)}")
+        except Exception: pass
         if e.get("font") and e["font"] in P:
             print(f"TE_TITLE_FONT={os.path.abspath(P[e['font']])}")
             fam = os.path.join(FD, "family", os.path.basename(P[e["font"]]).split("-")[0])     # whole-card text in the series font (user 6 Dec 2026)

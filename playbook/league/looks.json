@@ -573,7 +573,39 @@
    "description": "one short source line (about 15 px, warm grey) on the left and the TE lockup on the right, both just above one thin full-width ink line (about 2.4 px) from the left border to the logo's right edge; about 15 px clear space between source baseline and line; no takeaway line",
    "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png",
    "builder": "scripts/formats/halffan_tenure_2026-12-08.py + scripts/formats/halffan_2026-12-08/U-v17.json",
-   "status": "variation (not default)"
+   "status": "saved 8 Dec 14:30, NOT one of the four fixed footers (user 15:00)"
+  },
+  "rule_above": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "thin full-width line just above the footer row; source left, logo right",
+   "reference": "scripts/formats/halffan_2026-12-08/F2b.json",
+   "code": "scripts/te_footer.py"
+  },
+  "divider": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; logo right with a thin upright divider left of it",
+   "reference": "scripts/formats/halffan_2026-12-08/F6b.json",
+   "code": "scripts/te_footer.py"
+  },
+  "logo_underline": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; line under the logo only",
+   "reference": "scripts/formats/halffan_2026-12-08/F8.json",
+   "code": "scripts/te_footer.py"
+  },
+  "logo_underline_bleed": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; line under the logo running off the right edge of the picture",
+   "reference": "scripts/formats/halffan_2026-12-08/F9.json",
+   "code": "scripts/te_footer.py"
   }
  },
  "default_headline_font": {
@@ -582,5 +614,6 @@
   "saved": "2026-12-08",
   "by": "user",
   "scope": "headline only; series with an approved series font keep it; other text unchanged"
- }
+ },
+ "footer_rule": "every post and every no-rules draft uses one of the four fixed footers (te_footer.py; pick rotates per series per day)"
 }

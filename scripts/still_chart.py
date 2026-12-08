@@ -108,6 +108,8 @@ def chart_title(c, l1, l2, mark, sub):
         _LOCK = _tl.LOCKUP and LOGO_STYLE == "circle_text"
     except Exception: _LOCK = False
     if _LOCK: gw = _tl.lockup_width(0.86 * D)
+    _NOLOGO = bool(os.environ.get("TE_FOOTER"))                                 # the logo moves to the fixed footer (user 8 Dec 2026)
+    if _NOLOGO: gw = -28
     right = 948 - (LOGO_IN if LOGO_STYLE == "circle" else 0)
     room = 948 - (right - gw) + 28
     _tfe = os.environ.get("TE_TITLE_FONT")                                   # series title font (user 5 Dec 2026, scripts/look_check.py); logo text keeps "zb"
@@ -124,6 +126,7 @@ def chart_title(c, l1, l2, mark, sub):
         if lp:
             with c.group("logo"): c._o(f'<image x="{948 - LOGO - LOGO_IN}" y="2" width="{LOGO}" height="{LOGO}" href="data:image/png;base64,{_png_b64(lp)[0]}"/>')
         return
+    if _NOLOGO: return
     if _LOCK:
         with c.group("logo"): c._o(_tl.lockup(right, cy - 0.43 * D, 0.86 * D))
         return
