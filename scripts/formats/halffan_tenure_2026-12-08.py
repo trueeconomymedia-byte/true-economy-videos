@@ -213,13 +213,15 @@ def fan(x0, y0, x1, y1):
 
 def donut(x0, y0, x1, y1):
     parts = ang_parts(); vs, ns = S.get("vs", 54), S.get("ns", 23)
-    R = min((x1 - x0) * 0.30, (y1 - y0) * 0.36); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
+    lh = max(lsize(n_, m_, p_, vs, ns)[1] for n_, m_, p_, k_ in D)
+    R = min((x1 - x0) * 0.30, ((y1 - y0) - 2 * (lh + 46)) / 2); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
     for name, m, p, key, f0, f1 in parts:
         ring_seg(cx, cy, R, r, f0, f1, 360, 90, COL[key]); chk.append((f1 - f0) / m)
         fm = (f0 + f1) / 2; a = math.radians(90 - fm * 360); ca, sa = math.cos(a), math.sin(a); w, hh = lsize(name, m, p, vs, ns)
         e0 = (cx + (R + 8) * ca, cy - (R + 8) * sa); e1 = (cx + (R + 40) * ca, cy - (R + 40) * sa)
         out.append(f'<line x1="{e0[0]:.1f}" y1="{e0[1]:.1f}" x2="{e1[0]:.1f}" y2="{e1[1]:.1f}" stroke="{INK}" stroke-width="1.6"/>')
-        if ca >= 0: lblock(e1[0] + 8, e1[1] - hh / 2, "start", name, m, p, vs, ns)
+        if abs(ca) < 0.5: lblock(e1[0], e1[1] - hh - 2 if sa > 0 else e1[1] + 4, "middle", name, m, p, vs, ns)
+        elif ca > 0: lblock(e1[0] + 8, e1[1] - hh / 2, "start", name, m, p, vs, ns)
         else: lblock(e1[0] - 8, e1[1] - hh / 2, "end", name, m, p, vs, ns)
     for name, m, p, key, f0, f1 in parts:
         a, b = P(cx, cy, r - 2, f0, 360, 90), P(cx, cy, R + 2, f0, 360, 90); out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{BG}" stroke-width="{S["sep"]}"/>')
@@ -232,7 +234,7 @@ def bars(x0, y0, x1, y1):
     out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y1:.1f}" stroke="{INK}" stroke-width="2.5"/>')
     for i, (name, m, p, key) in enumerate(D):
         yc = y0 + rh * (i + 0.5); w = p * sc
-        T(x0 + 2, yc - bh / 2 - 12, f"{name}  ·  {mm(m)} households", fit(f"{name}  ·  {mm(m)} households", ns, x1 - x0, None, S["bweight"]), S["bweight"], INK)
+        T(x0 + 12, yc - bh / 2 - 12, f"{name}  ·  {mm(m)} households", fit(f"{name}  ·  {mm(m)} households", ns, x1 - x0, None, S["bweight"]), S["bweight"], INK)
         out.append(f'<rect x="{x0:.1f}" y="{yc - bh / 2:.1f}" width="{w:.1f}" height="{bh:.1f}" rx="{S["radius"]}" fill="{COL[key]}"/>')
         T(x0 + w + 12, yc + vs * 0.36, pv(p), vs, S["nweight"], INK)
     print("bars px per point", round(sc, 3))
@@ -271,6 +273,7 @@ def waffle(x0, y0, x1, y1):   # 252 squares, one per 100,000 households (exact: 
         yc = ly0 + rh * (i + 0.5); sq = ns
         out.append(f'<rect x="{lx0:.1f}" y="{yc - sq / 2:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="{S["radius"]}" fill="{COL[key]}"/>')
         nm = S.get("names", {}).get(name, name); nm = nm if isinstance(nm, str) else " ".join(nm)
+        if fit(nm, ns, x1 - lx0 - sq - 150, None, S["bweight"]) < ns * 0.85: nm = SHORT[key]
         T(lx0 + sq + 12, yc + ns * 0.35, nm, fit(nm, ns, x1 - lx0 - sq - 150, None, S["bweight"]), S["bweight"], INK); T(x1, yc + ns * 0.38, f"{pv(p)}  {mm(m)}", ns * 1.05, S["nweight"], INK, "end")
     print("waffle cells", cnt, "sum", sum(cnt), "cols", cols)
 

@@ -408,7 +408,24 @@
    "name": "Half fan",
    "chart_type": "half ring, angle = share",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Zilla Slab",
+    "B": "PT Serif",
+    "C": "IBM Plex Serif",
+    "D": "Gloock",
+    "E": "Young Serif",
+    "F": "Spectral"
+   },
+   "shown": [
+    "Zilla Slab",
+    "PT Serif",
+    "IBM Plex Serif",
+    "Gloock",
+    "Young Serif",
+    "Spectral"
+   ],
+   "asked": 1
   },
   "wedges": {
    "name": "Layered wedges",
