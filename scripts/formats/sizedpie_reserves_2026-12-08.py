@@ -174,7 +174,7 @@ def rose(x0, y0, x1, y1, parts=D, labels=True):
             if not sg: continue
             R = u * k; rl = R * 0.64; px, py = pt(rl, a); ch = 2 * rl * math.sin(math.radians(TH / 2))
             sz = min(S.get("sign_max", 120), ch * (0.62 if len(sg) == 1 else 0.40), R * 0.42)
-            fam = "Noto Serif CJK SC, Noto Serif CJK TC" if sg == "\u5143" else S["bfont"]
+            fam = (S.get("sign_cjk", "Noto Serif CJK SC, Noto Serif CJK TC") if sg == "\u5143" else S.get("sign_font", S["bfont"]))
             T(px, py + sz * 0.35, sg, sz, 700, on(COL[key]), "middle", fam=fam)
     for name, v, key, a, R, inside, ex in lab:
         if inside:
