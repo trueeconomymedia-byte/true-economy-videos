@@ -239,7 +239,7 @@ def treemap(x0, y0, x1, y1):
     print("treemap area/value spread %:", round(100 * (max(chk) - min(chk)) / min(chk), 5))
 
 def circles(x0, y0, x1, y1):
-    sq = {d[2]: math.sqrt(d[1]) for d in D}; g = 16; w, h = x1 - x0, y1 - y0; lab = 62
+    sq = {d[2]: math.sqrt(d[1]) for d in D}; g = 16; w, h = x1 - x0, y1 - y0; lab = S.get("clab", 62)
     if w >= h * 1.15:   # landscape: dollar left, two rows on the right
         row1 = ["eur", "oth"]; row2 = ["jpy", "gbp", "cad", "cny"]
         k = min((h - lab) / (2 * sq["usd"]), (w - g * 2 - 30) / (2 * (sq["usd"] + sq["eur"] + sq["oth"])))
@@ -262,7 +262,7 @@ def circles(x0, y0, x1, y1):
             T(cx, cy - vs * 0.22, name, ns, S["bweight"], fc, "middle"); T(cx, cy + vs * 0.70, pv(v), vs, S["nweight"], fc, "middle")
         else:
             nm = name.split(); T(cx, cy + r + 32, pv(v), 28, S["nweight"], INK, "middle")
-            if tw(name, 19, None, S["bweight"]) > 150 and len(nm) == 2: T(cx, cy + r + 54, nm[0], 19, S["bweight"], INK, "middle"); T(cx, cy + r + 75, nm[1], 19, S["bweight"], INK, "middle")
+            if tw(name, 19, None, S["bweight"]) > S.get("stack_w", 150) and len(nm) == 2: T(cx, cy + r + 54, nm[0], 19, S["bweight"], INK, "middle"); T(cx, cy + r + 75, nm[1], 19, S["bweight"], INK, "middle")
             else: T(cx, cy + r + 55, name, 19, S["bweight"], INK, "middle")
     print("circles k", round(k, 2), "area/value spread %:", round(100 * (max(chk) - min(chk)) / min(chk), 5))
 

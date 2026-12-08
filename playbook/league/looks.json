@@ -422,7 +422,24 @@
    "name": "Sized pie",
    "chart_type": "equal-angle wedges, length area-true",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Newsreader",
+    "B": "Cardo",
+    "C": "caveat",
+    "D": "Source Serif",
+    "E": "Neuton",
+    "F": "Gloock"
+   },
+   "shown": [
+    "Newsreader",
+    "Cardo",
+    "caveat",
+    "Source Serif",
+    "Neuton",
+    "Gloock"
+   ],
+   "asked": 1
   },
   "scorewheel": {
    "name": "Score wheel",

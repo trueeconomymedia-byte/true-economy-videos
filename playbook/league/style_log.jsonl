@@ -51,3 +51,16 @@
 {"date": "2026-12-07", "series": "mapfill", "letter": "K", "idea": "remix: dot map, 643 dots split by share (looks.json mapfill style variant) \u00b7 kit: Mint ledger", "size": "1080x1350"}
 {"date": "2026-12-07", "series": "mapfill", "letter": "L", "idea": "remix: smaller map + big-number ledger with \u00a3 values \u00b7 kit: Sky paper", "size": "1080x1350"}
 {"date": "2026-12-07", "series": "mapfill", "letter": "M", "idea": "remix: map bands joined to a matching 100% column by dotted lines \u00b7 kit: Lavender note", "size": "1080x1350"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "R", "idea": "waffle of 200 squares, 1 square = 0.5% (EU Data Visualisation Guide: best pie alternative) \u00b7 square \u00b7 kit: Butter and ink", "size": "1080x1080"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "S", "idea": "proportional circles, area = share (Statista style, via DesignRush roundup) \u00b7 5:4 \u00b7 kit: Red rule", "size": "1080x864"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "T", "idea": "treemap blocks, area = share (EU Data Visualisation Guide) \u00b7 5:4 \u00b7 kit: Marker and navy", "size": "1080x864"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "U", "idea": "sized pie with reference rings at 10/25/50% (Nightingale rose practice, Domo guide) \u00b7 square \u00b7 kit: Lab clean", "size": "1080x1080"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "V", "idea": "half fan with a ranked list beside it \u00b7 4:3 wide \u00b7 kit: Teal and mustard", "size": "1080x810"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "W", "idea": "sized pie with rings, two-line headline and takeaway \u00b7 9:10 \u00b7 kit: Research report", "size": "1080x1200"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "X", "idea": "one big number as the hero, pie turned to the right \u00b7 4:5 \u00b7 kit: Civic bright", "size": "1080x1350"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "Y", "idea": "pie turned so the dollar points right, reads left to right \u00b7 4:3 \u00b7 kit: Stat sheet", "size": "1080x810"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "Z", "idea": "dollar in one colour, every other currency grey \u00b7 square \u00b7 kit: Consultant blue", "size": "1080x1080"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "J", "idea": "remix: sorted bars from zero (Visual Capitalist ranked style) \u00b7 kit: Slab and cream", "size": "1080x1350"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "K", "idea": "remix: one 100% column with leader labels \u00b7 kit: Apricot page", "size": "1080x1350"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "L", "idea": "remix: sized pie over a ranked table (Instagram, via DesignRush: Lemonly statistical layout) \u00b7 kit: Puce and teal", "size": "1080x1350"}
+{"date": "2026-12-08", "series": "sizedpie", "letter": "M", "idea": "remix: 200-square waffle over a ranked table \u00b7 kit: Vivid brief", "size": "1080x1350"}
