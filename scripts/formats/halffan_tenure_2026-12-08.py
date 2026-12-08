@@ -107,8 +107,8 @@ if S["header"] != "chartfirst":
         s2 = fit(S["take"], 29, CW - (logo_w + 20 if S["logo"] == "br" else 0), S["bfont"], 700)
         tx = B if S["logo"] == "br" or ANC == "start" else AX
         T(tx, bot - 14, S["take"], s2, 700, INK, "start" if tx == B else ANC); bot -= 14 + s2 + 18
-    if S["logo"] == "br": out.append(logo(W - B, H - B - lh, lh))
-    elif S["logo"] == "tr": out.append(logo(W - B, B, lh))
+    if S["logo"] == "br": out.append(logo(W - B, H - B - lh, lh, mark=S.get("logo_mark", True)))
+    elif S["logo"] == "tr": out.append(logo(W - B, B, lh, mark=S.get("logo_mark", True)))
 else:   # chart first: chart on top, one-line headline + italic subheading + source at the bottom, logo pinned 40 px from a top corner
     sy = H - B - 28
     s3 = fit(S["src"][0] + " " + S["src"][1] if len(S["src"]) > 1 and tw(S["src"][0] + " " + S["src"][1], 13, S["bfont"], 500) < CW else S["src"][0], 15, CW, S["bfont"], 500)
@@ -214,7 +214,7 @@ def fan(x0, y0, x1, y1):
 def donut(x0, y0, x1, y1):
     parts = ang_parts(); vs, ns = S.get("vs", 54), S.get("ns", 23)
     lh = max(lsize(n_, m_, p_, vs, ns)[1] for n_, m_, p_, k_ in D)
-    R = min((x1 - x0) * 0.30, ((y1 - y0) - 2 * (lh + 46)) / 2); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
+    R = min((x1 - x0) * S.get("dw", 0.30), ((y1 - y0) - 2 * (lh + 46)) / 2); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = R * 0.56; chk = []
     for name, m, p, key, f0, f1 in parts:
         ring_seg(cx, cy, R, r, f0, f1, 360, 90, COL[key]); chk.append((f1 - f0) / m)
         fm = (f0 + f1) / 2; a = math.radians(90 - fm * 360); ca, sa = math.cos(a), math.sin(a); w, hh = lsize(name, m, p, vs, ns)
