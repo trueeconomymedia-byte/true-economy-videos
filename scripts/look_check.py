@@ -5,8 +5,8 @@ Register: playbook/league/looks.json.   Fonts: scripts/assets/fonts/ (all open l
 
   look_check.py status  <series>                         -> "font: approved <name>" or "font: PENDING" (+ checklist lines)
   look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> (+ TE_TEXT_FONT_DIR=<dir>: ALL card text in the series font, user 6 Dec 2026) when approved; export BOTH for every build command
-  look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> sheet of 6 options A-F the user has not been shown yet for
-                                                            this series and no other series owns; records the offer in looks.json
+  look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> reference sheet of the APPROVED headline fonts only (A-D,
+                                                            user 9 Dec 2026); records the offer in looks.json
   look_check.py approve <series> <letter | font name | keep>  -> sets the font (refused if another series owns it); "keep" = today's font
   look_check.py clear   <series>                         -> back to pending
   look_check.py list                                     -> every series and its font
@@ -22,7 +22,11 @@ def pool():
     p = {"Lora": os.path.join(A, "Lora-Bold.ttf"), "Times-style": os.path.join(A, "LiberationSerif-Bold.ttf")}
     for f in sorted(os.listdir(FD)) if os.path.isdir(FD) else []:
         if f.endswith(".ttf"): k = f.split("-")[0]; p[NICE.get(k, k)] = os.path.join(FD, f)
+    for n, f in APPROVED: p[n] = os.path.join(FD, "headline", f)
     return p
+# user 9 Dec 2026 12:37: the font sheet shows ONLY the approved headline fonts (same list as te_headline.py), so it works as a reference card
+APPROVED = [("Times-style", "LiberationSerif-Bold.ttf"), ("STIX Two Text", "STIXTwoText-Bold.ttf"), ("PT Serif", "PTSerif-Bold.ttf"), ("Libre Caslon Text", "LibreCaslonText-Bold.ttf")]
+APPROVED_N = [n for n, _ in APPROVED]
 def load(): return json.load(open(REG))
 def save(d): json.dump(d, open(REG, "w"), indent=1, ensure_ascii=False); open(REG, "a").write("\n")
 def entry(d, s):
@@ -65,7 +69,7 @@ def main():
         name = e.get("last_offer", {}).get(pick.upper()) if len(pick) == 1 else next((n for n in P if n.lower() == pick.lower()), None)
         if not name or name not in P: print(f"unknown choice {pick!r}; last offer: {e.get('last_offer')}"); return 2
         o = owner(d, name)
-        if o and o != s: print(f"{name} already belongs to series {o}; offer another"); return 3
+        if o and o != s and name not in APPROVED_N: print(f"{name} already belongs to series {o}; offer another"); return 3   # approved headline fonts may be shared
         e["font"] = name; e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {name}")
         import subprocess                                                     # build the whole text family for the series (user 6 Dec 2026)
         subprocess.run([sys.executable, os.path.join(HERE, "font_family.py"), "build", os.path.basename(P[name]).split("-")[0]])
@@ -73,19 +77,16 @@ def main():
     if cmd == "fontsheet":
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]
-        cur = e.get("current", "Times-style"); free = [n for n in P if not owner(d, n) and n != cur]
-        fresh = [n for n in free if n not in e.get("shown", [])]
-        if len(fresh) < 6: e["shown"] = []; fresh = free                       # everything shown once: start the round again
-        import random; random.Random(f"{s}{len(e.get('shown', []))}").shuffle(fresh); opts = fresh[:6]
-        offer = dict(zip("ABCDEF", opts)); e["last_offer"] = offer; e["shown"] = e.get("shown", []) + opts; e["asked"] = e.get("asked", 0) + 1; save(d)
-        rows = [("NOW", cur)] + list(offer.items())
+        cur = e.get("current", "Times-style")
+        offer = dict(zip("ABCD", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
+        rows = ([("NOW", cur)] if cur not in APPROVED_N else []) + list(offer.items())
         W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(rows) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
         ui = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34); us = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
-        dr.text((50, 44), f"Title font options: {d['series'][s].get('name', s)}", font=ui, fill=(17, 17, 17)); dr.line((50, 110, W - 50, 110), fill=(17, 17, 17), width=3)
+        dr.text((50, 44), f"Approved headline fonts: {d['series'][s].get('name', s)}", font=ui, fill=(17, 17, 17)); dr.line((50, 110, W - 50, 110), fill=(17, 17, 17), width=3)
         for i, (L, n) in enumerate(rows):
             y = 150 + i * RH
             if L == "NOW": dr.rounded_rectangle((50, y + 6, 122, y + 58), 10, fill=(240, 195, 58)); dr.text((86, y + 32), "NOW", font=us, fill=(17, 17, 17), anchor="mm"); dr.text((142, y + 18), f"{n}  -  used today. Reply KEEP to make it this series' font", font=us, fill=(85, 85, 85))
-            else: dr.ellipse((50, y + 4, 106, y + 60), fill=(17, 17, 17)); dr.text((78, y + 32), L, font=ui, fill=(250, 246, 240), anchor="mm"); dr.text((126, y + 18), n, font=us, fill=(85, 85, 85))
+            else: dr.ellipse((50, y + 4, 106, y + 60), fill=(17, 17, 17)); dr.text((78, y + 32), L, font=ui, fill=(250, 246, 240), anchor="mm"); dr.text((126, y + 18), n + ("  -  used today" if n == cur else ""), font=us, fill=(85, 85, 85))
             size = 60
             while size > 30:
                 f = ImageFont.truetype(P[n], size)

@@ -55,10 +55,26 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 - ORDER: schedule the post in Buffer FIRST (the post must never wait for drafts), then build and send the drafts. Budget: keep each
   draft simple and correct rather than elaborate; a smaller sheet (at least 5 R-Z and 2 J-M) is allowed only if time runs short, and the
   final message must then say how many were made and why.
-- LAYOUT VARIATIONS SAVED (user 7 Dec 2026 20:55): "chart first" (one-line headline + subheading + source at the bottom, logo in the emptier HEADLINE BAND (user 9 Dec 2026): a third layout variation in the same rotation as chart first / full-width headline - the chart (at its series' own designed size - never forced square, user 9 Dec 02:19; rendered WITHOUT its own headline/subheading) sits under, or over, a band in a colour taken from the chart that holds the big headline only (subheading AND LOGO stay on the chart - user 9 Dec 02:10; band variants: --theme dark = black band + white text, --theme light = white band + black text, rotate between them): `scripts/header_band.py CHART_BODY.png OUT.png --title ... --sub ... [--pos top|bottom]` (band colour, text colour and logo colour are picked automatically; each section fits its content with an even border, so the card's size follows the title and chart: landscape charts give a near-square card, taller charts a taller one, never past 4:5). Offer it in the A-F looks when the chart is square or landscape, and use it in the R-Z / J-M drafts only when it works. Instagram gets the 4:5 refit when it comes out shorter.
-  top corner, wide border) and "full-width headline" (one line across the top), each left or centred. A-F: at least one chart-first look and
-  usually one full-width look every run. R-Z / J-M: use them ONLY when they work for that chart (clean, nothing cramped); never forced.
-  Rules: feedback.md 7 Dec 20:30 to 21:40.
+- LAYOUT VARIATIONS (user 7 + 9 Dec 2026). The built variations are:
+  1 "chart first" (one-line headline + subheading + source at the bottom, logo in the emptier top corner, wide border);
+  2 "full-width headline" (one line across the top), left or centred;
+  3 HEADLINE BAND: `scripts/header_band.py CHART.png OUT.png --title ... --theme dark|light --pos top|bottom --corners round|square`
+    (dark = black band + white headline, light = white band + black headline; headline only in the band, the subheading AND logo stay on
+    the chart; headline font Libre Franklin);
+  4 ARTICLE CARD (dark): `scripts/article_card.py CHART.png OUT.png --kicker ... --title ... --stand ... --theme dark` (chart on black,
+    red kicker, serif headline, italic standfirst; font sets A Newsreader / B Instrument Serif / C Playfair Display);
+  5 LIGHT ARTICLE CARD: same script `--theme light --pos top|bottom` (text section white if the chart is cream, cream if it is white;
+    fonts A or C only).
+  In 3-5 the chart is drawn at its series' own designed size (never forced square) and, for 4-5, with logo_pos "none": the logo lives in
+  the text section (TE + 5 px separator in the corner, article_card.py default). Instagram gets the 4:5 refit when a card comes out shorter.
+  A-F (user 9 Dec 12:37 "show more variations"): AT LEAST THREE of the six options are built variations 1-5, and rotate so a run never
+  repeats yesterday's set (vary dark/light, top/bottom, corners); use the band/article looks whenever the chart is square, landscape or
+  needs explaining. R-Z / J-M: use them ONLY when they work for that chart (clean, nothing cramped); never forced.
+  HEADLINE FONTS (user 9 Dec 12:37): every headline in A-F and in the variations uses an APPROVED font only: the series' approved font if
+  it has one (looks.json), else one of the four approved headline fonts (Times-style, STIX Two Text, PT Serif, Libre Caslon Text -
+  te_headline.py); the band and article cards use their own approved sets above. No other headline fonts (this replaces the 6 Dec 14:58
+  "contrasting families" idea for headlines). The font reference sheet (`look_check.py fontsheet`) now shows only these approved fonts.
+  Rules: feedback.md 7 Dec 20:30 to 21:40, 9 Dec 00:00 to 12:37.
 - FOOTER (user 8 Dec 2026): every A-F look and every R-Z / J-M draft ends with ONE of the four fixed footers (scripts/te_footer.py:
   rule_above, divider, logo_underline, logo_underline_bleed) with a one-line source and the TE lockup logo. feedback.md 8 Dec 15:00.
 - SEND all three sheets with SendUserFile before the final message.
