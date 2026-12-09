@@ -69,7 +69,8 @@ if a.ink == "auto":                                   # white text on darker ban
     if a.sub_ink in (None, "auto"): a.sub_ink = "#F2F2F2" if dark else "#3A3632"
     if a.logo == "auto": a.logo = "white" if dark else "black"
 LOGO_W = 46 if a.logo != "none" else 0
-maxw = W - 2 * M - (LOGO_W + 20 if LOGO_W else 0)
+OM_ = 26 if a.frame else 0; SC_ = (W - 2 * OM_) / W; MO = M - OM_ / SC_   # user 9 Dec 00:23: outer-edge and side black space = gap to the chart panel
+maxw = W - 2 * MO - (LOGO_W + 20 if LOGO_W else 0)
 # user 9 Dec 00:15: the headline is sized so it FILLS the band - widest line exactly as wide as the band minus the side margins,
 # and the space above (to the capitals) and below (to the last baseline) equals the side margin M.
 import itertools
@@ -91,7 +92,7 @@ ss = max(22, round(ts * 0.40)); sl = wrap(a.sub, ss, W - 2 * M, 400) if a.sub el
 CAP, DESC = 0.70, 0.24                               # Lora cap height / descender as share of the size
 block = CAP * ts + (len(tl) - 1) * ts * 1.12            # capitals of line 1 down to the last baseline
 if sl: block += ts * 0.48 + len(sl) * ss * 1.32 - (ss * 1.32 - ss * (CAP + DESC)) + 0
-bh = round(M + block + M); chh = ch.size[1] + 2 * M; H = bh + chh
+bh = round(MO + block + M); chh = ch.size[1] + 2 * M; H = bh + chh
 if H > 1.25 * W:                                      # taller charts make a taller card, but never past 4:5 - draw the chart smaller (centred)
     k = (1.25 * W - bh - 2 * M) / ch.size[1]; ch = ch.resize((round(ch.size[0] * k), round(ch.size[1] * k)), Image.LANCZOS)
     buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).decode(); chh = ch.size[1] + 2 * M; H = bh + chh
@@ -109,7 +110,7 @@ if a.frame:                                          # the band colour wraps the
 else:
     o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y="{cy + M}" width="{ch.size[0]}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
          f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
-y0 = by + M + CAP * ts
+y0 = by + (MO if a.pos == "top" else M) + CAP * ts
 for i, ln in enumerate(tl):
     _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
     o.append(f'<text x="{_x}" y="{y0 + i * ts * 1.12:.1f}" text-anchor="{_an}" font-family="{a.font}" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
