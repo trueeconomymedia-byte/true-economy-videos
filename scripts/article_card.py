@@ -60,7 +60,7 @@ buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).
 rounded = a.corners == "round" or (a.corners == "auto" and random.Random(zlib.crc32(os.path.basename(a.out).encode())).random() < 0.5)
 RAD = 22 if rounded else 0
 # article section, left-aligned with generous margins
-L = 96; LOGO = 78; tw_max = W - 2 * L - LOGO - 70; sw_max = tw_max   # logo sits right of the whole text block with breathing room (9 Dec 02:06)
+L = 96; LOGO = 62; tw_max = W - 2 * L - LOGO - 50; sw_max = W - 2 * L   # logo sits right of the whole text block with breathing room (9 Dec 02:06)
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
@@ -79,14 +79,16 @@ if a.kicker:
     y += ks * 0.72 + 34
 for i, ln in enumerate(hl):
     y += hs * (0.72 if i == 0 else 1.14)
+    if i == 0: FIRST_BASE = y
     o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.hfont}" font-weight="{a.hwt}" font-size="{hs}" fill="{INKH}">{e(ln)}</text>')
 sy0 = y + 40
 for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
     o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
-# logo ALWAYS in the section (the chart is rendered without its own), right-aligned on the margin and centred on the whole text block
-top_block = TOPPAD; mid = (top_block + y) / 2
-o.append(te_only(W - L, mid - LOGO / 2, LOGO, colour=LOGOC))
+# logo ALWAYS in the section (the chart has none): user 9 Dec 02:09 - in line with the main heading, touching the margin:
+# same height as the heading's capitals, sitting on the first heading line's baseline, right edge on the right margin
+LH_ = hs * 0.70
+o.append(te_only(W - L, FIRST_BASE - LH_, LH_, colour=LOGOC))
 TH = round(y + (88 if LIGHT else 96))                # text section height
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM

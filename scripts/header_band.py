@@ -122,8 +122,8 @@ for i, ln in enumerate(sl):
     _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
     o.append(f'<text x="{_x}" y="{yy + i * ss * 1.32:.1f}" text-anchor="{_an}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
 if a.logo != "none":                                 # logo top right of the band, its top level with the headline's capitals
-    lh = 58; col = "#FFFFFF" if a.logo == "white" else "#141414"   # 9 Dec 02:06: logo lives in the band (not the chart), right margin, centred top-to-bottom
-    o.append(te_only(W - MO, by + bh / 2 - lh / 2, lh, colour=col))
+    lh = CAP * ts; col = "#FFFFFF" if a.logo == "white" else "#141414"   # 9 Dec 02:09: in line with the heading - capital height, on the first line's baseline, touching the margin
+    o.append(te_only(W - MO, y0 - lh, lh, colour=col))
 if a.frame:                                          # the framed card sits on the chart background with a small outer margin
     OM = 26; sc = (W - 2 * OM) / W; H2 = round(H * sc + 2 * OM)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H2}" viewBox="0 0 {W} {H2}">'
