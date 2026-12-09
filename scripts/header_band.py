@@ -14,7 +14,7 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
 ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
-ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1)   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
+ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--corners", default="auto")   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -102,7 +102,9 @@ if not (0.75 <= r <= 1.25): print(f"note: picture is {W}x{H} (h/w {r:.2f}) - out
 by = 0 if a.pos == "top" else chh; cy = bh if a.pos == "top" else 0
 e = lambda t: html.escape(t, quote=False)
 if a.frame:                                          # the band colour wraps the chart section as a thin frame with rounded corners
-    BW, RAD = 7, 26
+    import random, zlib                              # user 9 Dec 00:25: vary rounded vs square panel corners (auto = 50/50 per post, fixed by file name)
+    rounded = a.corners == "round" or (a.corners == "auto" and random.Random(zlib.crc32(os.path.basename(a.out).encode())).random() < 0.5)
+    BW, RAD = 7, (26 if rounded else 7)
     cyt = bh if a.pos == "top" else BW; chh_in = chh - BW
     o = [f'<rect width="{W}" height="{H}" rx="{RAD}" fill="{a.bg}"/>',
          f'<rect x="{BW}" y="{cyt}" width="{W - 2 * BW}" height="{chh_in}" rx="{RAD - BW}" fill="{CHART_BG}"/>',
