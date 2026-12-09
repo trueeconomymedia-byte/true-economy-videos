@@ -14,7 +14,7 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
 ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
-ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre")   # 9 Dec: logo + subheading on the chart; centred headline
+ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Lora")   # 9 Dec: logo + subheading on the chart; centred headline
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -26,7 +26,10 @@ ch = ch.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); cw = W - 2 * M
 ch = ch.resize((cw, round(ch.size[1] * cw / ch.size[0])), Image.LANCZOS)
 CHART_BG = "#%02X%02X%02X" % tuple(int(v) for v in bgc)
 buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).decode()
-FP = next(p for p in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Bold.ttf")) if os.path.exists(p))
+if a.font == "Lora":
+    FP = next(p for p in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Bold.ttf")) if os.path.exists(p))
+else:
+    FP = subprocess.run(["fc-match", "-f", "%{file}", f"{a.font}:weight=200"], capture_output=True, text=True).stdout
 def tw(s, sz, wt=700):
     f = ImageFont.truetype(FP, sz)
     try: f.set_variation_by_axes([wt])
@@ -102,7 +105,7 @@ o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y=
 y0 = by + M + CAP * ts
 for i, ln in enumerate(tl):
     _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
-    o.append(f'<text x="{_x}" y="{y0 + i * ts * 1.12:.1f}" text-anchor="{_an}" font-family="Lora" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
+    o.append(f'<text x="{_x}" y="{y0 + i * ts * 1.12:.1f}" text-anchor="{_an}" font-family="{a.font}" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
 yy = y0 + (len(tl) - 1) * ts * 1.12 + ts * 0.48 + ss * 1.32 - (ss * 1.32 - ss * CAP)
 sub_ink = a.sub_ink or a.ink
 for i, ln in enumerate(sl):
