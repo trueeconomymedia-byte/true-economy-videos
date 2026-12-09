@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
-ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF")   # user 9 Dec 00:11: black band, white headline; ap.add_argument("--sub-ink", default=None)
-ap.add_argument("--logo", default="none")   # logo and subheading stay on the chart section (user 9 Dec 00:11); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
+ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
+ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre")   # 9 Dec: logo + subheading on the chart; centred headline
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -89,11 +89,13 @@ o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y=
      f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
 y0 = by + M + CAP * ts
 for i, ln in enumerate(tl):
-    o.append(f'<text x="{M}" y="{y0 + i * ts * 1.12:.1f}" font-family="Lora" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
+    _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
+    o.append(f'<text x="{_x}" y="{y0 + i * ts * 1.12:.1f}" text-anchor="{_an}" font-family="Lora" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
 yy = y0 + (len(tl) - 1) * ts * 1.12 + ts * 0.48 + ss * 1.32 - (ss * 1.32 - ss * CAP)
 sub_ink = a.sub_ink or a.ink
 for i, ln in enumerate(sl):
-    o.append(f'<text x="{M}" y="{yy + i * ss * 1.32:.1f}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
+    _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
+    o.append(f'<text x="{_x}" y="{yy + i * ss * 1.32:.1f}" text-anchor="{_an}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
 if a.logo != "none":                                 # logo top right of the band, its top level with the headline's capitals
     lh = round(CAP * ts); col = "#FFFFFF" if a.logo == "white" else "#141414"
     o.append(te_only(W - M, by + M, lh, colour=col))
