@@ -31,7 +31,7 @@ for i, l in enumerate(["Dollar General kept 3¢", "of every $1 it made"]):
     T(W / 2, 128 + i * 92, l, 84, C['ink'], "middle", 700, "Liberation Serif")
 MX0, MX1, YT, Y0 = 60, 1020, 268, 500
 AVOID = [(80, 290, 270, 372), (900, 290, 1012, 352)]
-L, WMAX = 290, 540; k = WMAX / REV; RX = 640; DY = 180; BAR = 14
+L, WMAX = 290, 540; k = WMAX / REV; RX = 640; DY = 205; BAR = 14
 # mouth
 xt, xb = MX0, L
 for i, (v, nm, val) in enumerate(SEG):
@@ -62,10 +62,9 @@ for j, (w_amt, val, name, st, share, note, big) in enumerate(steps):
     if not final: bar(L, L + val * k, y1, C['blue']); stage(y1, big, st, share, note)
     else: bar(L, L + val * k, y1, C['dgold'])
     cur1 = L + val * k; y0 = y1
-# gold answer box
-cx = W / 2; KW = 430
-o.append(f'<rect x="{cx-KW/2}" y="{y0+60}" width="{KW}" height="88" rx="4" fill="{C["gold"]}"/>')
-T(cx, y0 + 123, "$328M kept", 58, C['ink'], "middle"); T(cx, y0 + 186, "3¢ of every $1 became profit", 28, C['ink'], "middle", 700)
+# the kept amount, labelled like the other stages, in gold (user 9 Dec 2026)
+T(L - 16, y0 + 20, "$328M", 46, C['dgold'], "end"); T(L - 16, y0 + 52, "Profit kept", 23, C['ink'], "end", 600)
+T(L - 16, y0 + 80, "3¢ per $1", 21, C['ink'], "end", 500)
 svg, _ = footer("divider", 60, W - 60, H - 34, SRC, h=40, size=16, bleed_right=W); o.append(svg)
 p = "/tmp/drafts/wide_fb.svg"
 open(p, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">' + "".join(o) + "</svg>")
