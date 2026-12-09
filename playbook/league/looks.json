@@ -69,11 +69,26 @@
   "funnel": {
    "name": "Funnel: where the money goes",
    "font": null,
-   "shown": [],
-   "last_offer": {},
+   "shown": [
+    "Playfair Display",
+    "anton",
+    "PT Serif",
+    "Frank Ruhl Libre",
+    "Spectral",
+    "IBM Plex Serif"
+   ],
+   "last_offer": {
+    "A": "Playfair Display",
+    "B": "anton",
+    "C": "PT Serif",
+    "D": "Frank Ruhl Libre",
+    "E": "Spectral",
+    "F": "IBM Plex Serif"
+   },
    "current": "Lora",
    "chart_type": "funnel / waterfall flow",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "how_business": {
    "name": "How (business) makes money?",
