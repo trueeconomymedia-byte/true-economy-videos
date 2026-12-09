@@ -16,9 +16,15 @@ ap.add_argument("--title", required=True); ap.add_argument("--sub", default="");
 ap.add_argument("--bg", default="#22387F"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)
 ap.add_argument("--logo", default="white"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
-ch = Image.open(a.chart).convert("RGB"); ch = ch.resize((W, round(ch.size[1] * W / ch.size[0])), Image.LANCZOS)
-bh = H - ch.size[1]
-if bh < 180: sys.exit(f"band only {bh} px tall - render the chart shorter")
+import numpy as np
+# user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
+# the band is exactly as tall as its text plus an even border M; the chart is trimmed to its content and given the same even border M.
+M = 56
+ch = Image.open(a.chart).convert("RGB"); arr = np.asarray(ch).astype(int); bgc = arr[2:10, 2:10].reshape(-1, 3).mean(0)
+mask = np.abs(arr - bgc).sum(2) > 40; ys, xs = np.where(mask)
+ch = ch.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); cw = W - 2 * M
+ch = ch.resize((cw, round(ch.size[1] * cw / ch.size[0])), Image.LANCZOS)
+CHART_BG = "#%02X%02X%02X" % tuple(int(v) for v in bgc)
 buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).decode()
 FP = next(p for p in ("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", os.path.join(HERE, "assets", "Lora-Bold.ttf")) if os.path.exists(p))
 def tw(s, sz, wt=700):
@@ -33,25 +39,35 @@ def wrap(s, sz, maxw, wt=700):
         if tw(t, sz, wt) <= maxw or not cur: cur = t
         else: out.append(cur); cur = w
     return out + [cur]
-M = 60; maxw = W - 2 * M - (70 if a.logo != "none" else 0); sub_ink = a.sub_ink or a.ink
-for ts in range(78, 34, -2):                       # biggest headline that fits the band in <= 3 lines with the subheading
-    tl = wrap(a.title, ts, maxw); ss = max(22, round(ts * 0.42)); sl = wrap(a.sub, ss, maxw, 400) if a.sub else []
-    need = len(tl) * ts * 1.12 + (len(sl) * ss * 1.35 + ts * 0.35 if sl else 0)
-    if len(tl) <= 3 and need <= bh - 2 * 48: break
-by = 0 if a.pos == "top" else H - bh; cy = ch.size[1] if a.pos == "bottom" else 0
-y0 = by + (bh - need) / 2 + ts * 0.85               # block centred in the band
+LOGO_W = 46 if a.logo != "none" else 0
+maxw = W - 2 * M - (LOGO_W + 20 if LOGO_W else 0)
+ts = 66
+while True:
+    tl = wrap(a.title, ts, maxw)
+    if len(tl) <= 2 or ts <= 44: break
+    ts -= 2
+ss = max(22, round(ts * 0.40)); sl = wrap(a.sub, ss, W - 2 * M, 400) if a.sub else []
+CAP, DESC = 0.70, 0.24                               # Lora cap height / descender as share of the size
+block = CAP * ts + (len(tl) - 1) * ts * 1.12 + (DESC * ts if not sl else 0)
+if sl: block += ts * 0.48 + len(sl) * ss * 1.32 - (ss * 1.32 - ss * (CAP + DESC)) + 0
+bh = round(M + block + M); chh = ch.size[1] + 2 * M; H = bh + chh
+r = H / W
+if not (0.75 <= r <= 1.25): print(f"note: picture is {W}x{H} (h/w {r:.2f}) - outside 4:3 to 4:5; Instagram refit will be needed")
+by = 0 if a.pos == "top" else chh; cy = bh if a.pos == "top" else 0
 e = lambda t: html.escape(t, quote=False)
-o = [f'<rect width="{W}" height="{H}" fill="#FAF7F0"/>', f'<image x="0" y="{bh if a.pos == "top" else 0}" width="{W}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
+o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{M}" y="{cy + M}" width="{cw}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
      f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
+y0 = by + M + CAP * ts
 for i, ln in enumerate(tl):
     o.append(f'<text x="{M}" y="{y0 + i * ts * 1.12:.1f}" font-family="Lora" font-weight="700" font-size="{ts}" fill="{a.ink}">{e(ln)}</text>')
-yy = y0 + (len(tl) - 1) * ts * 1.12 + ts * 0.35 + ss * 1.1
+yy = y0 + (len(tl) - 1) * ts * 1.12 + ts * 0.48 + ss * 1.32 - (ss * 1.32 - ss * CAP)
+sub_ink = a.sub_ink or a.ink
 for i, ln in enumerate(sl):
-    o.append(f'<text x="{M}" y="{yy + i * ss * 1.35:.1f}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
-if a.logo != "none":
-    lh = 34; col = "#FFFFFF" if a.logo == "white" else "#141414"
-    o.append(te_only(W - M + 8, by + 44 if a.pos == "top" else by + bh - 44 - lh, lh, colour=col))
+    o.append(f'<text x="{M}" y="{yy + i * ss * 1.32:.1f}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
+if a.logo != "none":                                 # logo top right of the band, its top level with the headline's capitals
+    lh = round(CAP * ts); col = "#FFFFFF" if a.logo == "white" else "#141414"
+    o.append(te_only(W - M, by + M, lh, colour=col))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(a.out[:-4] + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-h", str(a.long)] if a.long else []) + [a.out[:-4] + ".svg", "-o", a.out], check=True)
-print("ok", a.out, f"band {bh}px {a.pos}, headline {ts}px x{len(tl)} lines")
+print("ok", a.out, f"{W}x{H}, band {bh}px {a.pos}, headline {ts}px x{len(tl)} lines")
