@@ -90,7 +90,8 @@ for i, ln in enumerate(sl):
 TH = round(y + (88 if LIGHT else 96))                # text section height
 LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.6"))   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
 BP = TH - y   # user 9 Dec 02:15: logo on the TEXT margins - right edge on the text margin L, header: top level with the top text margin, footer: bottom level with the bottom text margin
-o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else TOPPAD, LH_, colour=LOGOC))
+o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70,   # 02:17: header logo top = top of the MAIN headline capitals
+                   LH_, colour=LOGOC))
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM
     H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
