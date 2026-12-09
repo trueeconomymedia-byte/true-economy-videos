@@ -14,6 +14,7 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
+ap.add_argument("--theme", default="dark"); ap.add_argument("--pos", default="bottom")   # 9 Dec 02:01: light theme (Economist cream/white text section), top or bottom
 ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
@@ -64,26 +65,41 @@ ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
 while len(hl) > 3: hs -= 2; hl = wrap(a.title, fh, hs, tw_max)
 sl = wrap(a.stand, fs, ss, sw_max) if a.stand else []
-y = ph + OM + 78; o = []
+LIGHT = a.theme == "light"
+if LIGHT:   # text section in the OTHER light colour: chart on cream -> white section; chart on white -> cream section
+    SEC = "#F6F2EA" if bgc.min() > 247 else "#FFFFFF"; INKH, INKS, LOGOC = "#141414", "#4A4640", "#141414"
+else:
+    SEC, INKH, INKS, LOGOC = BG, "#FFFFFF", "#E6E2DA", "#FFFFFF"
+TOPPAD = 84 if LIGHT else 78
+y = TOPPAD; o = []
 e = lambda t: html.escape(t, quote=False)
 if a.kicker:
     o.append(f'<text x="{L}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
     y += ks * 0.72 + 34
 for i, ln in enumerate(hl):
     y += hs * (0.72 if i == 0 else 1.14)
-    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.hfont}" font-weight="{a.hwt}" font-size="{hs}" fill="#FFFFFF">{e(ln)}</text>')
+    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.hfont}" font-weight="{a.hwt}" font-size="{hs}" fill="{INKH}">{e(ln)}</text>')
 sy0 = y + 40
 for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
-    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="#E6E2DA">{e(ln)}</text>')
+    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
 if sl:                                               # logo to the right of the standfirst, centred on it
     mid = (sy0 + y) / 2 - ss * 0.3
-    o.append(te_only(W - L, mid - LOGO * 0.42, LOGO * 0.84, colour="#FFFFFF"))
-H = round(y + 96)
+    o.append(te_only(W - L, mid - LOGO * 0.42, LOGO * 0.84, colour=LOGOC))
+TH = round(y + (88 if LIGHT else 96))                # text section height
+if LIGHT:                                            # chart full width on its own background, text section above or below it
+    CH = ch.size[1] + 2 * IM
+    H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
+    body = (f'<rect width="{W}" height="{H}" fill="{PANEL}"/><rect x="0" y="{ty}" width="{W}" height="{TH}" fill="{SEC}"/>'
+            f'<image x="{(W - cw) / 2}" y="{cy0 + IM}" width="{cw}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>'
+            f'<g transform="translate(0,{ty})">' + "".join(o) + "</g>")
+else:
+    H = ph + OM + TH
+    body = (f'<rect width="{W}" height="{H}" fill="{BG}"/><rect x="{OM}" y="{OM}" width="{pw}" height="{ph}" rx="{RAD}" fill="{PANEL}"/>'
+            f'<image x="{OM + IM}" y="{OM + IM}" width="{cw}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>'
+            f'<g transform="translate(0,{ph + OM})">' + "".join(o) + "</g>")
 if H > 1.25 * W: print(f"note: {W}x{H} is taller than 4:5 - shorten the standfirst or the chart")
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-       f'<rect width="{W}" height="{H}" fill="{BG}"/><rect x="{OM}" y="{OM}" width="{pw}" height="{ph}" rx="{RAD}" fill="{PANEL}"/>'
-       f'<image x="{OM + IM}" y="{OM + IM}" width="{cw}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>' + "".join(o) + "</svg>")
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + body + "</svg>"
 open(a.out[:-4] + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-h", str(a.long)] if a.long else []) + [a.out[:-4] + ".svg", "-o", a.out], check=True)
 print("ok", a.out, f"{W}x{H}")
