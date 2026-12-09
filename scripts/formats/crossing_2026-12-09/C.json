@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 64,
+ "fonts": {
+  "title": [
+   "Fraunces",
+   700
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "title": [
+  "Mexico has overtaken China",
+  "as America's biggest supplier"
+ ],
+ "tsize": 48,
+ "take_pos": "title",
+ "logo": "none",
+ "form": "gap",
+ "bg": "#FDFCF7"
+}

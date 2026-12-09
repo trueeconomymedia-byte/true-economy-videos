@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "DM Sans",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "form": "multiples",
+ "footer": "divider",
+ "title": [
+  "Mexico has overtaken China",
+  "as America's biggest supplier"
+ ],
+ "tsize": 58,
+ "take_pos": "none",
+ "sub": "US goods imports from each country, $ billions a year, one scale"
+}

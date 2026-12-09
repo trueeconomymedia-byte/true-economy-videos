@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "accent": "#1B4DCE",
+ "c_cn": "#DB5A2B",
+ "c_mx": "#1B4DCE",
+ "c_ca": "#D8C6AC",
+ "fonts": {
+  "title": [
+   "Young Serif",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "redrule",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "cols",
+ "logo": "full",
+ "footer": "logo_underline",
+ "fill": 0.14
+}

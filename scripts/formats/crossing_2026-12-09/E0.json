@@ -1,0 +1,9 @@
+{
+ "W": 1080,
+ "H": 1000,
+ "B": 40,
+ "show_title": false,
+ "take_pos": "none",
+ "fill": 0.14,
+ "footer": "logo_underline"
+}

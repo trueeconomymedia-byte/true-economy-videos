@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 900,
+ "B": 40,
+ "show_title": false,
+ "show_sub": true,
+ "take_pos": "none",
+ "fill": 0.14,
+ "logo": "none",
+ "fonts": {
+  "title": [
+   "Fraunces",
+   700
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "form": "step"
+}

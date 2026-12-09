@@ -41,12 +41,12 @@ def tw(s, fam, wt, size, italic=False):
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
        f'<rect width="{W}" height="{H}" fill="{BG}"/>']
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;")
-def T(x, y, s, size, f=None, fill=None, anchor="start", italic=False):
+def T(x, y, s, size, f=None, fill=None, anchor="start", italic=False, halo=False):
     f = f or FB
     out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{f[0]}" font-size="{size:.1f}" font-weight="{f[1]}" fill="{fill or INK}" text-anchor="{anchor}"'
-               + (' font-style="italic"' if italic else '') + f'>{esc(s)}</text>')
+               + (' font-style="italic"' if italic else '') + (f' stroke="{BG}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"' if halo else '') + f'>{esc(s)}</text>')
 def R(x, y, w, h, fill, rx=0): out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" fill="{fill}"' + (f' rx="{rx}"' if rx else '') + '/>')
-def bn(v): return f"${v:,.0f}bn"
+def bn(v): return f"${v:,.1f}bn" if v < 10 else f"${v:,.0f}bn"
 L, Rr = B, W - B
 
 def draw_footer(bottom):
@@ -65,8 +65,8 @@ def title_block(y, measure=False):
     keep = out
     if measure: out = []
     aw = Rr - L; al = S["title_align"]; ax = L if al == "left" else W / 2; anc = "start" if al == "left" else "middle"
-    if S["header"] == "rule": R(L, y, aw, 3, S["accent"]); y += 26
-    elif S["header"] == "bar": R(L, y, 72, 9, S["accent"]); y += 32
+    if S["header"] in ("rule", "redrule", "goldrule"): R(L, y, aw, 3, S["accent"]); y += 26
+    elif S["header"] in ("bar", "shortbar"): R(L, y, 72, 9, S["accent"]); y += 32
     if S["show_title"]:
         lines = [" ".join(S["title"])] if S["title_mode"] == "full" else S["title"]; ts = S["tsize"] if S["title_mode"] != "full" else 96
         while max(tw(t, FT[0], FT[1], ts) for t in lines) > aw: ts -= 1
@@ -140,13 +140,14 @@ def marks(X, Y, top, base):
     if S["peak"]:   # China's 2018 peak
         px, py = X(2018), Y(DATA["China"]["2018"])
         out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{S["lw"] * 1.25:.1f}" fill="{BG}" stroke="{COL["China"]}" stroke-width="{S["lw"] * 0.6:.1f}"/>')
-        T(px, py - 22, "China's 2018 peak: " + bn(DATA["China"]["2018"]), 20, FN, COL["China"], "end")
+        if py - 22 < top + 40: T(px - 16, py + 26, "China's 2018 peak: " + bn(DATA["China"]["2018"]), 20, FN, COL["China"], "end", halo=True)
+        else: T(px, py - 22, "China's 2018 peak: " + bn(DATA["China"]["2018"]), 20, FN, COL["China"], "end", halo=True)
     if S["annot"]:   # the crossing: Mexico passes China in 2023
         cx = X(2022) + (X(2023) - X(2022)) * crossing_t(); cy = Y(DATA["China"]["2022"] + (DATA["China"]["2023"] - DATA["China"]["2022"]) * crossing_t())
         out.append(f'<line x1="{X(2023):.1f}" y1="{top - 6:.1f}" x2="{X(2023):.1f}" y2="{base:.1f}" stroke="{INK}" stroke-width="1.6" stroke-dasharray="3 6"/>')
         for c in ("Mexico", "China"):
             out.append(f'<circle cx="{X(2023):.1f}" cy="{Y(DATA[c]["2023"]):.1f}" r="{S["lw"] * 1.25:.1f}" fill="{COL[c]}" stroke="{BG}" stroke-width="2"/>')
-        T(X(2023) - 10, top + 8, "2023: Mexico passes China", 20, FN, INK, "end")
+        T(X(2023) - 10, top + 8, "2023: Mexico passes China", 20, FN, INK, "end", halo=True)
 
 def crossing_t():
     a0 = DATA["Mexico"]["2022"] - DATA["China"]["2022"]; a1 = DATA["Mexico"]["2023"] - DATA["China"]["2023"]
@@ -200,7 +201,48 @@ def key(x, y, size=22):
         R(x, y - size * 0.8, size * 0.85, size * 0.85, COL[c], S["radius"] and 4); x += size * 0.85 + 9
         T(x, y, c, size, FN); x += tw(c, FN[0], FN[1], size) + 30
 
-CH = {"area": chart_area, "lines": lambda a, b: chart_area(a, b, filled=False), "step": lambda a, b: chart_area(a, b, filled=True, step=True),
+def chart_gap(y0, y1):
+    """Mexico and China lines with the space BETWEEN them filled in the leader's colour; Canada a thin grey context line"""
+    lab_w = 150; ox = 58 if S["axis"] == "left" else 0; x0 = L + ox; x1 = Rr - lab_w; top = y0 + 30; base = y1 - 46
+    X, Y = plot_xy(x0, x1, top, base); axis(X, Y, x0, x1, base)
+    m = V["Mexico"]; c = V["China"]
+    for i in range(len(YEARS) - 1):
+        a0, a1 = m[i] - c[i], m[i + 1] - c[i + 1]; xa, xb = X(YEARS[i]), X(YEARS[i + 1])
+        segs = [(0.0, 1.0)] if a0 * a1 >= 0 else [(0.0, a0 / (a0 - a1)), (a0 / (a0 - a1), 1.0)]
+        for t0, t1 in segs:
+            tm = (t0 + t1) / 2; lead = "Mexico" if (a0 + (a1 - a0) * tm) > 0 else "China"
+            P = lambda arr, t: arr[i] + (arr[i + 1] - arr[i]) * t
+            pts = [(xa + (xb - xa) * t0, Y(P(m, t0))), (xa + (xb - xa) * t1, Y(P(m, t1))), (xa + (xb - xa) * t1, Y(P(c, t1))), (xa + (xb - xa) * t0, Y(P(c, t0)))]
+            out.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{COL[lead]}" fill-opacity="{max(S["fill"], 0.3)}"/>')
+    for k in ("Canada", "China", "Mexico"):
+        lw = S["lw"] if k != "Canada" else S["lw"] * 0.55
+        out.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in series_pts(k, X, Y))}" fill="none" stroke="{COL[k]}" stroke-width="{lw}" stroke-linejoin="round"' + (' stroke-dasharray="2 6" stroke-linecap="round"' if k == "Canada" else '') + '/>')
+    marks(X, Y, top, base)
+    for k in V: out.append(f'<circle cx="{X(2025):.1f}" cy="{Y(V[k][-1]):.1f}" r="{S["lw"] * 1.3:.1f}" fill="{COL[k]}"/>')
+    end_labels(x1 + 16, {k: Y(V[k][-1]) for k in V})
+
+def chart_slope(y0, y1):
+    """slope chart across four turning-point years: 1985, 2007 (China passes Canada), 2018 (China's peak), 2025"""
+    yrs = [1985, 2007, 2018, 2025]; x0 = L + 150; x1 = Rr - 150; top = y0 + 80; base = y1 - 60
+    X = lambda i: x0 + (x1 - x0) * i / 3; Y = lambda v: base - (base - top) * v / 600
+    for i, yr in enumerate(yrs):
+        out.append(f'<line x1="{X(i):.1f}" y1="{top - 20:.1f}" x2="{X(i):.1f}" y2="{base:.1f}" stroke="{S["grid"]}" stroke-width="2"/>')
+        T(X(i), base + 44, str(yr), 26, FN, INK, "middle")
+    T(X(1), top - 34, "China passes Canada", 17, FB, MUT, "middle", italic=S["italic_sub"]); T(X(2), top - 34, "China's peak", 17, FB, MUT, "middle", italic=S["italic_sub"])
+    R(x0, base, x1 - x0, 3, INK)
+    for c in ("Canada", "China", "Mexico"):
+        pts = [(X(i), Y(DATA[c][str(yr)])) for i, yr in enumerate(yrs)]
+        out.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{COL[c]}" stroke-width="{S["lw"]}" stroke-linejoin="round"/>')
+        for (x, y), yr in zip(pts, yrs): out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{S["lw"] * 1.4:.1f}" fill="{COL[c]}"/>')
+    # values beside every dot, pushed apart so none overlap (left column to the left, others to the right)
+    for i, yr in enumerate(yrs):
+        ys = sorted(((Y(DATA[c][str(yr)]), c) for c in V), reverse=True); last = 1e9; pos = {}
+        for y, c in ys: pos[c] = min(y + 7, last - 26, base - 10); last = pos[c]
+        for c in V:
+            v = DATA[c][str(yr)]; txt = f"{c} {bn(v)}" if i == 3 else bn(v)
+            T(X(i) + (-16 if i == 0 else 18), pos[c], txt, 20 if i == 3 else 18, FN, COL[c] if c != "Canada" else MUT, "end" if i == 0 else "start", halo=True)
+
+CH = {"gap": chart_gap, "slope": chart_slope, "area": chart_area, "lines": lambda a, b: chart_area(a, b, filled=False), "step": lambda a, b: chart_area(a, b, filled=True, step=True),
       "multiples": chart_multiples, "cols": chart_cols}
 
 ftop = draw_footer(H - B)

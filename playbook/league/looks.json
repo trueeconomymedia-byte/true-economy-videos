@@ -506,7 +506,24 @@
    "name": "Crossing waves",
    "chart_type": "two overlapping filled lines with the crossover marked",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "space",
+    "B": "Archivo",
+    "C": "Spectral",
+    "D": "Crimson Text",
+    "E": "anton",
+    "F": "Merriweather"
+   },
+   "shown": [
+    "space",
+    "Archivo",
+    "Spectral",
+    "Crimson Text",
+    "anton",
+    "Merriweather"
+   ],
+   "asked": 1
   },
   "donut": {
    "name": "Donut",
