@@ -15,7 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
 ap.add_argument("--theme", default="dark"); ap.add_argument("--pos", default="bottom")   # 9 Dec 02:01: light theme (Economist cream/white text section), top or bottom
-ap.add_argument("--logo-style", default="corner"); ap.add_argument("--tab-col", default=None); ap.add_argument("--tab-ink", default="#FFFFFF"); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)   # --logo-style corner (default) | rule | rule_all | kicker | kicker_right | tag (9 Dec samples)
+ap.add_argument("--logo-style", default="sep_v"); ap.add_argument("--tab-col", default=None); ap.add_argument("--tab-ink", default="#FFFFFF"); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)   # --logo-style corner (default) | rule | rule_all | kicker | kicker_right | tag (9 Dec samples)
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
@@ -117,13 +117,13 @@ elif RULE:
     r1 = (y + ss * 0.22) if a.logo_style == "rule_all" else (HEAD_END + hs * 0.2)
     o.append(f'<rect x="{RX:.1f}" y="{r0:.1f}" width="{RW}" height="{r1 - r0:.1f}" fill="{a.kicker_col}"/>')
 else:
-    LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.6" if LIGHT else "1.2"))   # 02:18: smaller on the dark card   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
+    LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.3" if LIGHT else "1.0"))   # 02:18: smaller on the dark card   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
     BP = TH - y   # user 9 Dec 02:15: logo on the TEXT margins - right edge on the text margin L, header: top level with the top text margin, footer: bottom level with the bottom text margin
     o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70,   # 02:17: header logo top = top of the MAIN headline capitals
                        LH_, colour=LOGOC))
     if a.logo_style == "sep_v":   # thin vertical separator just left of the corner logo
-        ly = (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70; HC = "#CFC9BF" if LIGHT else "#4A4640"
-        SWD = float(os.environ.get("SEP_W", "2")); SHF = float(os.environ.get("SEP_H", "1.0")); SG = float(os.environ.get("SEP_GAP", "30"))
+        ly = (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70; HC = "#CFC9BF" if LIGHT else "#6A655E"
+        SWD = float(os.environ.get("SEP_W", "5")); SHF = float(os.environ.get("SEP_H", "1.0")); SG = float(os.environ.get("SEP_GAP", "26" if LIGHT else "22"))
         HC = os.environ.get("SEP_C", HC); sh = LH_ * SHF
         o.append(f'<rect x="{W - L - LH_ * 1.09 - SG - SWD:.1f}" y="{ly + (LH_ - sh) / 2:.1f}" width="{SWD}" height="{sh:.1f}" fill="{HC}"/>')
 if LIGHT:                                            # chart full width on its own background, text section above or below it
