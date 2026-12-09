@@ -124,7 +124,7 @@ if a.logo != "none":                                 # logo top right of the ban
 if a.frame:                                          # the framed card sits on the chart background with a small outer margin
     OM = 26; sc = (W - 2 * OM) / W; H2 = round(H * sc + 2 * OM)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H2}" viewBox="0 0 {W} {H2}">'
-           f'<rect width="{W}" height="{H2}" fill="{CHART_BG}"/><g transform="translate({OM},{OM}) scale({sc:.5f})">' + "".join(o) + "</g></svg>")
+           f'<rect width="{W}" height="{H2}" fill="{a.bg}"/><g transform="translate({OM},{OM}) scale({sc:.5f})">' + "".join(o) + "</g></svg>")
 else:
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(a.out[:-4] + ".svg", "w").write(svg)
