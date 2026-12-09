@@ -71,6 +71,9 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 - Commit and push (git pull --rebase origin main first; retry a failed push 3 times, 15 s apart).
 
 ## 4. Final message (SendUserMessage, short, phone-friendly)
+BEFORE it, SEND the scheduled pictures with SendUserFile (user 9 Dec 2026: "can we also see the Instagram render as well as the Facebook"):
+the Facebook picture AND the Instagram picture (the same file goes to TikTok as a photo post), named e.g. "<topic> Facebook.png" and
+"<topic> Instagram.png"; for a video post send the TikTok video plus the Facebook picture as before. Say "Facebook and Instagram pictures sent".
 League and slot time, series and topic with the headline number, the series' place in its league table, "QA passed", channels
 scheduled and the time (and failures), which series was first choice if it was replaced and why, then the three sheet lines:
 "Six Facebook looks: reply A-F", "Nine style experiments: reply R-Z", "Four remixes: reply J-M" (each before <slot time>), any TikTok
