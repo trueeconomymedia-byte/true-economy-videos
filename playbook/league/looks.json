@@ -88,7 +88,19 @@
    "current": "Lora",
    "chart_type": "funnel / waterfall flow",
    "still_ok": true,
-   "asked": 1
+   "asked": 1,
+   "main_style": {
+    "saved": "2026-12-09",
+    "by": "user",
+    "picture": "wide funnel (scripts/funnel_picture.py): full-width funnel redrawn from the video data, two-line question headline in PT Serif Bold, italic sub, stage labels left of the column, final amount as a gold stage label (no box), fixed footer; Facebook 1638x2048 + Instagram 1080x1350",
+    "reference": "videos/anim_funnel_earnings-dollar-general-q3-2026-2026-12-09-v4-fb.png",
+    "applies_to": [
+     "facebook",
+     "instagram"
+    ],
+    "tiktok": "animated video unchanged",
+    "dashes": "on (pending user's choice after the no-dashes test)"
+   }
   },
   "how_business": {
    "name": "How (business) makes money?",

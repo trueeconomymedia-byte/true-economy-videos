@@ -75,6 +75,7 @@ per-EPISODE "allowed" flags (`python3 /tmp/tev/scripts/anim_plan.py`).
 4g. (user 6 Dec 2026, feedback.md "THREE LOOK OPTIONS, SIX NO-RULES STYLE EXPERIMENTS, FACEBOOK PICTURE-OR-REEL DICE"): options sheet A-C;
    six style experiments U-Z of the series' chart_type from a fresh chart-type search (style_log.jsonl, no repeats); animated series roll
    fb_dice.py for the Facebook picture-or-reel choice. That entry wins over older steps here.
+4y. FUNNEL PICTURES (user 9 Dec 2026, feedback.md 2026-12-09 18:30): the funnel series' Facebook and Instagram pictures come from `scripts/funnel_picture.py <data.json> <final name>` (wide funnel redraw), not from fb_dice.py still.
 4h. (user 6 Dec 2026 00:32, feedback.md "TIKTOK = MOTION ONLY, 6-10 SECONDS"): Facebook and Instagram = pictures; TikTok only when the video moves, 6-10 s
    (long animated series keep their length); send the user only the TikTok video, never YouTube. Wins over 4e and the 10 s minimum.
 4i. (user 6 Dec 2026 02:31, feedback.md "TIKTOK FLOW VIDEOS PICK ANIMATION + BACKGROUND AT RANDOM"): flow cards' TikTok video from tt_flow.py
