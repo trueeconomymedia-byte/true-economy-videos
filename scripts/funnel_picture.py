@@ -10,11 +10,11 @@ spans the full width and runs all the way down to the footer:
   - every stage labelled to the left of the column like the video: big value (blue), stage name, share line ("31c per $1"), note;
   - the FINAL amount is labelled the same way in GOLD (#E0A800) with "Profit kept" + share - NO gold box (user 9 Dec);
   - one of the four fixed footers (te_footer, rotating per series) with the one-line source and the TE lockup;
-  - flow dashes inside the ribbons (static) unless --no-dashes; dashes never cross the mouth labels.
+  - NO flow dashes by default (user 9 Dec 2026 chose the clean version); --dashes adds static ones (never across the mouth labels).
 Numbers, widths and labels come from the SAME data.json as the video (company or generic format, see funnel_short.py) through
 funnel_short.from_company, so the picture and the video always agree; one scale (k) for the column, the peels and the red bars.
 
-  python3 funnel_picture.py data.json OUTPREFIX [--no-dashes] [--title "line1|line2"] [--sub "..."] [--series funnel]
+  python3 funnel_picture.py data.json OUTPREFIX [--dashes] [--title "line1|line2"] [--sub "..."] [--series funnel]
   -> OUTPREFIX-fb.png (1638x2048, Facebook) and OUTPREFIX-ig.png (1080x1350, Instagram and TikTok photo), plus OUTPREFIX.svg
 Title default: company -> "How much of every $1 did <Company> keep?"; generic -> headline_q lines. Sub default: company ->
 "Sales to profit, <period>"; generic -> data "fb_sub" or nothing. LOOK at the result: labels clear of ribbons, nothing clipped."""
@@ -25,7 +25,7 @@ from te_footer import footer, pick
 from PIL import ImageFont
 a = sys.argv[1:]
 def opt(k, d=None): return a[a.index(k) + 1] if k in a else d
-raw = json.load(open(a[0])); OUT = a[1]; DASH = "--no-dashes" not in a
+raw = json.load(open(a[0])); OUT = a[1]; DASH = "--dashes" in a          # user 9 Dec 2026: no flow dashes on the still pictures by default
 COMPANY = "rev" in raw and "steps" not in raw
 g = from_company(raw) if COMPANY else raw
 C = dict(blue='#3670D0', lblue='#B3CDEC', red='#D94437', lred='#F2C4BC', gold='#F0C33A', lgold='#FBE3A0', dgold='#E0A800',
