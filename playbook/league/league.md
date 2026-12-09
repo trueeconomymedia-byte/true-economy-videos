@@ -70,10 +70,11 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
   A-F (user 9 Dec 12:37 "show more variations"): AT LEAST THREE of the six options are built variations 1-5, and rotate so a run never
   repeats yesterday's set (vary dark/light, top/bottom, corners); use the band/article looks whenever the chart is square, landscape or
   needs explaining. R-Z / J-M: use them ONLY when they work for that chart (clean, nothing cramped); never forced.
-  HEADLINE FONTS (user 9 Dec 12:37): every headline in A-F and in the variations uses an APPROVED font only: the series' approved font if
-  it has one (looks.json), else one of the four approved headline fonts (Times-style, STIX Two Text, PT Serif, Libre Caslon Text -
-  te_headline.py); the band and article cards use their own approved sets above. No other headline fonts (this replaces the 6 Dec 14:58
-  "contrasting families" idea for headlines). The font reference sheet (`look_check.py fontsheet`) now shows only these approved fonts.
+  HEADLINE FONTS (user 9 Dec 12:37, set changed 12:56): every headline in A-F and in the variations uses an APPROVED font only: the
+  series' approved font if it has one (looks.json), else one of the FIVE approved headline fonts picked at random (te_headline.py):
+  Times-style, DM Serif Display, Gloock, Frank Ruhl Libre, Libre Caslon Text. EXCEPT the headline band (header/footer band), which keeps
+  Libre Franklin (clear writing), and the article cards, which keep their own approved sets above. No other headline fonts (replaces the
+  6 Dec 14:58 "contrasting families" idea for headlines). Font reference sheet: `look_check.py fontsheet` (approved fonts only).
   Rules: feedback.md 7 Dec 20:30 to 21:40, 9 Dec 00:00 to 12:37.
 - FOOTER (user 8 Dec 2026): every A-F look and every R-Z / J-M draft ends with ONE of the four fixed footers (scripts/te_footer.py:
   rule_above, divider, logo_underline, logo_underline_bleed) with a one-line source and the TE lockup logo. feedback.md 8 Dec 15:00.

@@ -25,7 +25,8 @@ def pool():
     for n, f in APPROVED: p[n] = os.path.join(FD, "headline", f)
     return p
 # user 9 Dec 2026 12:37: the font sheet shows ONLY the approved headline fonts (same list as te_headline.py), so it works as a reference card
-APPROVED = [("Times-style", "LiberationSerif-Bold.ttf"), ("STIX Two Text", "STIXTwoText-Bold.ttf"), ("PT Serif", "PTSerif-Bold.ttf"), ("Libre Caslon Text", "LibreCaslonText-Bold.ttf")]
+APPROVED = [("Times-style", "LiberationSerif-Bold.ttf"), ("DM Serif Display", "DMSerifDisplay-Regular.ttf"), ("Gloock", "Gloock-Regular.ttf"),
+            ("Frank Ruhl Libre", "FrankRuhlLibre-Bold.ttf"), ("Libre Caslon Text", "LibreCaslonText-Bold.ttf")]   # 9 Dec 12:56
 APPROVED_N = [n for n, _ in APPROVED]
 def load(): return json.load(open(REG))
 def save(d): json.dump(d, open(REG, "w"), indent=1, ensure_ascii=False); open(REG, "a").write("\n")
@@ -78,7 +79,7 @@ def main():
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]
         cur = e.get("current", "Times-style")
-        offer = dict(zip("ABCD", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
+        offer = dict(zip("ABCDE", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
         rows = ([("NOW", cur)] if cur not in APPROVED_N else []) + list(offer.items())
         W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(rows) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
         ui = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34); us = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
