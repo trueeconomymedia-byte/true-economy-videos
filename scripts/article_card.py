@@ -123,7 +123,9 @@ else:
                        LH_, colour=LOGOC))
     if a.logo_style == "sep_v":   # thin vertical separator just left of the corner logo
         ly = (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70; HC = "#CFC9BF" if LIGHT else "#4A4640"
-        o.append(f'<rect x="{W - L - LH_ * 1.09 - 30:.1f}" y="{ly:.1f}" width="2" height="{LH_:.1f}" fill="{HC}"/>')
+        SWD = float(os.environ.get("SEP_W", "2")); SHF = float(os.environ.get("SEP_H", "1.0")); SG = float(os.environ.get("SEP_GAP", "30"))
+        HC = os.environ.get("SEP_C", HC); sh = LH_ * SHF
+        o.append(f'<rect x="{W - L - LH_ * 1.09 - SG - SWD:.1f}" y="{ly + (LH_ - sh) / 2:.1f}" width="{SWD}" height="{sh:.1f}" fill="{HC}"/>')
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM
     H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
