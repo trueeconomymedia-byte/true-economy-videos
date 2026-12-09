@@ -67,14 +67,26 @@ if a.ink == "auto":                                   # white text on darker ban
     if a.logo == "auto": a.logo = "white" if dark else "black"
 LOGO_W = 46 if a.logo != "none" else 0
 maxw = W - 2 * M - (LOGO_W + 20 if LOGO_W else 0)
-ts = 66
-while True:
-    tl = wrap(a.title, ts, maxw)
-    if len(tl) <= 2 or ts <= 44: break
-    ts -= 2
+# user 9 Dec 00:15: the headline is sized so it FILLS the band - widest line exactly as wide as the band minus the side margins,
+# and the space above (to the capitals) and below (to the last baseline) equals the side margin M.
+import itertools
+words = a.title.split()
+def split_n(n):                                       # the most balanced way to break the words into n lines
+    best = None
+    for cuts in itertools.combinations(range(1, len(words)), n - 1):
+        lines = [" ".join(words[i:j]) for i, j in zip((0,) + cuts, cuts + (len(words),))]
+        wmax = max(tw(l, 100) for l in lines)
+        if best is None or wmax < best[0]: best = (wmax, lines)
+    return best
+opts = []
+for n in (1, 2, 3):
+    if n > len(words): break
+    wmax, lines = split_n(n); opts.append(((maxw) * 100 / wmax, lines))
+ok = [o for o in opts if 58 <= o[0] <= 100]           # headline between 58 and 100 px at 1080 wide: fewest lines that land in range
+ts, tl = ok[0] if ok else min(opts, key=lambda o: abs(o[0] - 76)); ts = round(min(ts, 100), 1)
 ss = max(22, round(ts * 0.40)); sl = wrap(a.sub, ss, W - 2 * M, 400) if a.sub else []
 CAP, DESC = 0.70, 0.24                               # Lora cap height / descender as share of the size
-block = CAP * ts + (len(tl) - 1) * ts * 1.12 + (DESC * ts if not sl else 0)
+block = CAP * ts + (len(tl) - 1) * ts * 1.12            # capitals of line 1 down to the last baseline
 if sl: block += ts * 0.48 + len(sl) * ss * 1.32 - (ss * 1.32 - ss * (CAP + DESC)) + 0
 bh = round(M + block + M); chh = ch.size[1] + 2 * M; H = bh + chh
 if H > 1.25 * W:                                      # taller charts make a taller card, but never past 4:5 - draw the chart smaller (centred)
