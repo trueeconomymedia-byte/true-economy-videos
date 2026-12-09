@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
-ap.add_argument("--bg", default="#22387F"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)
-ap.add_argument("--logo", default="white"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
+ap.add_argument("--bg", default="auto"); ap.add_argument("--ink", default="auto"); ap.add_argument("--sub-ink", default=None)
+ap.add_argument("--logo", default="auto"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -39,6 +39,21 @@ def wrap(s, sz, maxw, wt=700):
         if tw(t, sz, wt) <= maxw or not cur: cur = t
         else: out.append(cur); cur = w
     return out + [cur]
+if a.bg == "auto":                                    # user 9 Dec 2026: band uses a colour FROM THE CHART for cohesion - the most-used strong colour
+    sm = np.asarray(ch.resize((ch.size[0] // 4, ch.size[1] // 4))).reshape(-1, 3).astype(int)
+    sat = sm.max(1) - sm.min(1); cand = sm[sat > 60]
+    if len(cand):
+        q = (cand // 16) * 16 + 8; u, c = np.unique(q, axis=0, return_counts=True); col = u[c.argmax()]
+        sel = cand[(np.abs(cand - col).sum(1) < 48)].mean(0).astype(int); a.bg = "#%02X%02X%02X" % tuple(sel)
+    else: a.bg = "#22387F"
+    print("band colour from the chart:", a.bg)
+def _lum(hx):
+    c = [int(hx.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]; c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+if a.ink == "auto":                                   # white text on darker bands, ink on light ones
+    dark = _lum(a.bg) < 0.30; a.ink = "#FFFFFF" if dark else "#1A1A1A"
+    if a.sub_ink in (None, "auto"): a.sub_ink = "#F2F2F2" if dark else "#3A3632"
+    if a.logo == "auto": a.logo = "white" if dark else "black"
 LOGO_W = 46 if a.logo != "none" else 0
 maxw = W - 2 * M - (LOGO_W + 20 if LOGO_W else 0)
 ts = 66
@@ -51,11 +66,15 @@ CAP, DESC = 0.70, 0.24                               # Lora cap height / descend
 block = CAP * ts + (len(tl) - 1) * ts * 1.12 + (DESC * ts if not sl else 0)
 if sl: block += ts * 0.48 + len(sl) * ss * 1.32 - (ss * 1.32 - ss * (CAP + DESC)) + 0
 bh = round(M + block + M); chh = ch.size[1] + 2 * M; H = bh + chh
+if H > 1.25 * W:                                      # taller charts make a taller card, but never past 4:5 - draw the chart smaller (centred)
+    k = (1.25 * W - bh - 2 * M) / ch.size[1]; ch = ch.resize((round(ch.size[0] * k), round(ch.size[1] * k)), Image.LANCZOS)
+    buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).decode(); chh = ch.size[1] + 2 * M; H = bh + chh
+CX = (W - ch.size[0]) // 2
 r = H / W
 if not (0.75 <= r <= 1.25): print(f"note: picture is {W}x{H} (h/w {r:.2f}) - outside 4:3 to 4:5; Instagram refit will be needed")
 by = 0 if a.pos == "top" else chh; cy = bh if a.pos == "top" else 0
 e = lambda t: html.escape(t, quote=False)
-o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{M}" y="{cy + M}" width="{cw}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
+o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y="{cy + M}" width="{ch.size[0]}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
      f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
 y0 = by + M + CAP * ts
 for i, ln in enumerate(tl):
