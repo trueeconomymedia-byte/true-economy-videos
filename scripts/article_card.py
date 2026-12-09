@@ -70,6 +70,7 @@ if RULE:
     tw_max = sw_max = W - XT - L
 else:
     XT = L
+    if a.logo_style in ("corner", "sep_v") and not FOOTER: tw_max = W - 2 * L - 90 - 60 - (30 if a.logo_style == "sep_v" else 0)   # header: headline keeps clear of the logo
 KX = XT; KLH = 34   # logo styles 9 Dec 02:26 samples: kicker = TE before the kicker; kicker_right = TE level with the kicker, right margin; tag = red bookmark tab
 if a.logo_style == "kicker": KX = L + KLH * 1.09 + 22
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
@@ -97,7 +98,12 @@ for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
     o.append(f'<text x="{XT:.1f}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
 TH = round(y + (88 if LIGHT else 96))                # text section height
-if a.logo_style in ("kicker", "kicker_right", "tag"):
+if a.logo_style == "sep_rule":   # 9 Dec 02:32 samples: kicker ---- hairline ---- TE on the kicker line
+    kb = TOPPAD + ks * 0.72; SH = 40; SW = SH * 1.09; HC = "#CFC9BF" if LIGHT else "#4A4640"
+    o.append(te_only(W - L, kb - SH * 0.93, SH, colour=LOGOC))
+    x0 = KX + fk.getlength(a.kicker) * ks / 100 + 26; x1 = W - L - SW - 22; yl = kb - ks * 0.30
+    o.append(f'<rect x="{x0:.1f}" y="{yl:.1f}" width="{x1 - x0:.1f}" height="2" fill="{HC}"/>')
+elif a.logo_style in ("kicker", "kicker_right", "tag"):
     kb = TOPPAD + ks * 0.72
     if a.logo_style == "kicker": o.append(te_only(L + KLH * 1.09, kb - KLH * 0.93, KLH, colour=LOGOC))
     elif a.logo_style == "kicker_right": o.append(te_only(W - L, kb - KLH * 0.93, KLH, colour=LOGOC))
@@ -115,6 +121,9 @@ else:
     BP = TH - y   # user 9 Dec 02:15: logo on the TEXT margins - right edge on the text margin L, header: top level with the top text margin, footer: bottom level with the bottom text margin
     o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70,   # 02:17: header logo top = top of the MAIN headline capitals
                        LH_, colour=LOGOC))
+    if a.logo_style == "sep_v":   # thin vertical separator just left of the corner logo
+        ly = (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70; HC = "#CFC9BF" if LIGHT else "#4A4640"
+        o.append(f'<rect x="{W - L - LH_ * 1.09 - 30:.1f}" y="{ly:.1f}" width="2" height="{LH_:.1f}" fill="{HC}"/>')
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM
     H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
