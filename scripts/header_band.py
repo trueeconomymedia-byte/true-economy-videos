@@ -41,11 +41,22 @@ def wrap(s, sz, maxw, wt=700):
     return out + [cur]
 if a.bg == "auto":                                    # user 9 Dec 2026: band uses a colour FROM THE CHART for cohesion - the most-used strong colour
     sm = np.asarray(ch.resize((ch.size[0] // 4, ch.size[1] // 4))).reshape(-1, 3).astype(int)
-    sat = sm.max(1) - sm.min(1); cand = sm[sat > 60]
-    if len(cand):
+    sat = sm.max(1) - sm.min(1); lum = sm.mean(1)
+    # user 9 Dec 00:07: "grey might have worked better, a bit less spammy" - prefer the chart's own quiet grey; only when the chart
+    # has no grey use a soft tint of its main colour
+    greys = sm[(sat < 22) & (lum > 120) & (lum < 225) & (np.abs(sm - bgc).sum(1) > 40)]
+    cand = sm[sat > 60]
+    if len(greys) > 0.02 * len(sm):
+        q = (greys // 12) * 12 + 6; u, c = np.unique(q, axis=0, return_counts=True); col = u[c.argmax()]
+        a.bg = "#%02X%02X%02X" % tuple(greys[(np.abs(greys - col).sum(1) < 30)].mean(0).astype(int))
+    elif len(cand):
+        q = (cand // 16) * 16 + 8; u, c = np.unique(q, axis=0, return_counts=True); col = u[c.argmax()]
+        main = cand[(np.abs(cand - col).sum(1) < 48)].mean(0); tint = main * 0.35 + 255 * 0.65
+        a.bg = "#%02X%02X%02X" % tuple(tint.astype(int))
+    if False:
         q = (cand // 16) * 16 + 8; u, c = np.unique(q, axis=0, return_counts=True); col = u[c.argmax()]
         sel = cand[(np.abs(cand - col).sum(1) < 48)].mean(0).astype(int); a.bg = "#%02X%02X%02X" % tuple(sel)
-    else: a.bg = "#22387F"
+    elif a.bg == "auto": a.bg = "#B8B3AA"
     print("band colour from the chart:", a.bg)
 def _lum(hx):
     c = [int(hx.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]; c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
