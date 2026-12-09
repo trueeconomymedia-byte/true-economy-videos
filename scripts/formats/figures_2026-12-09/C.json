@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "fonts": {
+  "title": [
+   "Fraunces",
+   700
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "per_line": 20,
+ "main": "#22387F",
+ "B": 64,
+ "title_mode": "full",
+ "take_pos": "none",
+ "footer": "logo_underline",
+ "bg": "#FDFCF7"
+}

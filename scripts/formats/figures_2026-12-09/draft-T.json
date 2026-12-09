@@ -1,0 +1,37 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "main": "#E0432B",
+ "rest": "#D9CFA8",
+ "second": "#0B1736",
+ "third": "#5C82D9",
+ "accent": "#FFCA05",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 66,
+ "header": "plain",
+ "highlight": "marker",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 864,
+ "form": "ratio",
+ "title_mode": "full",
+ "logo": "none",
+ "take_pos": "none",
+ "sub": "People living in Africa, as a share of everyone on Earth"
+}

@@ -1,0 +1,38 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "main": "#C4533A",
+ "rest": "#CDBFA9",
+ "second": "#1F4E5A",
+ "third": "#D49A2A",
+ "accent": "#C4533A",
+ "fonts": {
+  "title": [
+   "Instrument Serif",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 78,
+ "header": "plain",
+ "highlight": "italic",
+ "radius": 14,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 864,
+ "form": "pies",
+ "title_mode": "full",
+ "logo": "full",
+ "footer": "rule_above",
+ "take_pos": "none",
+ "sub": "Each circle is the whole world, sized by population"
+}

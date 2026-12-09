@@ -23,10 +23,10 @@ S = {"W": 1080, "H": 1350, "B": 56, "bg": "#FBF9F0", "ink": "#141414", "muted": 
      "fonts": {"title": ["Liberation Serif", 700], "body": ["Lora", 500], "num": ["Lora", 700]},
      "title": ["By 2050, one in four", "people will be African"], "tsize": 76, "title_mode": "lines", "title_align": "left",
      "sub": "The world's people in 1950, today and 2050", "show_title": True, "show_sub": True, "italic_sub": True,
-     "takeaway": "By 2050 Africa adds about 880 million people; the rest of the world about 480 million.", "take_pos": "chart",
+     "takeaway": "From now to 2050, Africa adds about 880 million people; everywhere else, about 480 million.", "take_pos": "chart",
      "form": "rows", "per_line": 20, "footer": "divider", "logo": "full", "layout": "normal", "header": "plain", "highlight": "none",
      "hl": "one in four", "src": "Source: UN World Population Prospects 2024, medium projection", "logo_h": 43, "name_main": "Africa",
-     "name_rest": "Rest of the world", "radius": 0, "csv": ""}
+     "name_rest": "Rest of the world", "radius": 0, "csv": os.path.join(HERE, "..", "..", "data", "fetched", "figures-2026-12-09", "01-population-regions-with-projections.csv")}
 S.update(json.load(open(sys.argv[1]))); W, H, B = S["W"], S["H"], S["B"]
 INK, MUT, MAIN, REST, BG = S["ink"], S["muted"], S["main"], S["rest"], S["bg"]
 FT, FB, FN = S["fonts"]["title"], S["fonts"]["body"], S["fonts"]["num"]
@@ -165,7 +165,7 @@ def chart_grid100(y0, y1):
         T(x, yb + 56, f"{n} dots in 100", 19, FB, MUT, italic=S["italic_sub"])
 
 def chart_bars(y0, y1):
-    aw = Rr - L; ky = key_line(L, y0 + 30, 21, False, "Bars drawn to one scale") + 20; wmax = max(n[4] for n in N); bh = min(120, (y1 - ky - 3 * 62 - 2 * 30) / 3)
+    aw = Rr - L; ky = key_line(L, y0 + 30, 21, False, "Bars drawn to one scale") + 20; wmax = max(n[4] for n in N); bh = min(170, (y1 - ky - 3 * 62 - 2 * 30) / 3)
     y = ky + max(0, (y1 - ky - 3 * (62 + bh) - 60) / 2)
     for lab, na, nw, a, w in N:
         row_label(y + 44, lab, a, w); y += 62; wa = aw * a / wmax; ww = aw * w / wmax
@@ -182,7 +182,7 @@ def chart_cols(y0, y1):
         R(x, base - hw, cw, hw, REST, S["radius"]); R(x, base - ha, cw, ha, MAIN, S["radius"])
         T(x + cw / 2, base - hw - 14, bn(w), 28, FN, INK, "middle")
         if ha > 44: T(x + cw / 2, base - ha / 2 + 10, bn(a), 26, FN, on(MAIN), "middle")
-        else: T(x + cw + 10, base - ha / 2 + 8, bn(a), 22, FN, MAIN)
+        else: T(x + cw + 10, base - 10, bn(a), 22, FN, MAIN)
         T(x + cw / 2, base + 40, lab, 34, FN, INK, "middle"); T(x + cw / 2, base + 74, pct(a, w) + " in Africa", 23, FN, MAIN, "middle")
     R(L, base, aw, 3, INK)
 
@@ -193,17 +193,17 @@ def series():
     return [(y, rows[y]["Africa (UN)"], rows[y]["World"]) for y in sorted(rows)]
 
 def chart_area(y0, y1):
-    ser = series(); aw = Rr - L - 20; ky = key_line(L, y0 + 30, 21, False, "UN yearly estimates; projection after 2026") + 24; base = y1 - 50; top = ky + 40; wmax = 10e9
-    X = lambda yr: L + aw * (yr - 1950) / 100; Y = lambda v: base - (base - top) * v / wmax
+    ser = series(); OX = 62; aw = Rr - L - OX; ky = key_line(L, y0 + 30, 21, False, "UN yearly estimates; projection after 2026") + 24; base = y1 - 50; top = ky + 40; wmax = 10e9
+    X = lambda yr: L + OX + aw * (yr - 1950) / 100; Y = lambda v: base - (base - top) * v / wmax
     for gv in (2.5e9, 5e9, 7.5e9, 10e9):
-        out.append(f'<line x1="{L}" y1="{Y(gv):.1f}" x2="{L + aw:.1f}" y2="{Y(gv):.1f}" stroke="{S["grid"]}" stroke-width="1.5" stroke-dasharray="2 7"/>')
-        T(L, Y(gv) - 7, f"{gv / 1e9:g}bn", 17, FB, MUT)
+        out.append(f'<line x1="{L + OX}" y1="{Y(gv):.1f}" x2="{L + OX + aw:.1f}" y2="{Y(gv):.1f}" stroke="{S["grid"]}" stroke-width="1.5" stroke-dasharray="2 7"/>')
+        T(L + OX - 10, Y(gv) + 6, f"{gv / 1e9:g}bn", 17, FB, MUT, "end")
     pw = " ".join(f"{X(y):.1f},{Y(w):.1f}" for y, a, w in ser); pa = " ".join(f"{X(y):.1f},{Y(a):.1f}" for y, a, w in ser)
     out.append(f'<polygon points="{X(1950):.1f},{base} {pw} {X(2050):.1f},{base}" fill="{REST}"/>')
     out.append(f'<polygon points="{X(1950):.1f},{base} {pa} {X(2050):.1f},{base}" fill="{MAIN}"/>')
     out.append(f'<line x1="{X(2026):.1f}" y1="{top - 10:.1f}" x2="{X(2026):.1f}" y2="{base}" stroke="{INK}" stroke-width="2" stroke-dasharray="3 6"/>')
     T(X(2026) + 8, top + 6, "projected", 18, FB, INK, italic=True)
-    R(L, base, aw, 3, INK)
+    R(L + OX, base, aw, 3, INK)
     for lab, na, nw, a, w in N:
         yr = int(lab); x = X(yr); anc = "start" if yr == 1950 else ("end" if yr == 2050 else "middle")
         T(x, base + 34, lab, 26, FN, INK, anc)
@@ -215,19 +215,19 @@ def chart_area(y0, y1):
             T(x + dx, Y(a) + 32 if Y(a) + 40 < base else Y(a) - 10, f"{bn(a)} · {pct(a, w)}", 24, FN, on(MAIN) if Y(a) + 40 < base else INK, anc)
 
 def chart_line(y0, y1):
-    ser = series(); aw = Rr - L - 30; base = y1 - 50; top = y0 + 50; vmax = 30.0
-    X = lambda yr: L + 10 + aw * (yr - 1950) / 100; Y = lambda v: base - (base - top) * v / vmax
+    ser = series(); aw = Rr - L - 76; base = y1 - 50; top = y0 + 50; vmax = 30.0
+    X = lambda yr: L + 64 + aw * (yr - 1950) / 100; Y = lambda v: base - (base - top) * v / vmax
     for gv in (10, 20, 30):
-        out.append(f'<line x1="{L}" y1="{Y(gv):.1f}" x2="{Rr}" y2="{Y(gv):.1f}" stroke="{S["grid"]}" stroke-width="1.5" stroke-dasharray="2 7"/>'); T(L, Y(gv) - 7, f"{gv}%", 18, FB, MUT)
+        out.append(f'<line x1="{L + 64}" y1="{Y(gv):.1f}" x2="{Rr}" y2="{Y(gv):.1f}" stroke="{S["grid"]}" stroke-width="1.5" stroke-dasharray="2 7"/>'); T(L + 52, Y(gv) + 6, f"{gv}%", 18, FB, MUT, "end")
     past = " ".join(f"{X(y):.1f},{Y(100 * a / w):.1f}" for y, a, w in ser if y <= 2026); fut = " ".join(f"{X(y):.1f},{Y(100 * a / w):.1f}" for y, a, w in ser if y >= 2026)
     out.append(f'<polygon points="{X(1950):.1f},{base} {" ".join(f"{X(y):.1f},{Y(100 * a / w):.1f}" for y, a, w in ser)} {X(2050):.1f},{base}" fill="{MAIN}" fill-opacity="0.14"/>')
     out.append(f'<polyline points="{past}" fill="none" stroke="{MAIN}" stroke-width="7" stroke-linejoin="round"/>')
     out.append(f'<polyline points="{fut}" fill="none" stroke="{MAIN}" stroke-width="7" stroke-dasharray="3 9" stroke-linecap="round"/>')
-    R(L, base, Rr - L, 3, INK)
+    R(L + 64, base, Rr - L - 64, 3, INK); T((X(2026) + X(2050)) / 2 + 10, Y(22.3) + 40, "projected", 19, FB, MUT, "start", italic=True)
     for lab, na, nw, a, w in N:
         yr = int(lab); x = X(yr); v = 100 * a / w; anc = "start" if yr == 1950 else ("end" if yr == 2050 else "middle")
         out.append(f'<circle cx="{x:.1f}" cy="{Y(v):.1f}" r="11" fill="{MAIN}"/>')
-        T(x, base + 36, lab + (" (projected)" if yr == 2050 else ""), 25, FN, INK, anc)
+        T(x, base + 36, lab, 25, FN, INK, anc)
         T(x if yr != 2026 else x - 16, Y(v) - 52, pct(a, w), 40, FN, MAIN, anc if yr != 2026 else "end")
         T(x if yr != 2026 else x - 16, Y(v) - 24, f"{bn(a)} of {bn(w)}", 19, FB, MUT, anc if yr != 2026 else "end", italic=S["italic_sub"])
     T(Rr, top - 16, "Share of the world's people living in Africa", 20, FB, MUT, "end", italic=S["italic_sub"])
@@ -248,8 +248,9 @@ def chart_pies(y0, y1):
 def chart_ratio(y0, y1):
     aw = Rr - L; ky = key_line(L, y0 + 30, 21, True, "") + 10; rat = [(lab, round(w / a), a, w) for lab, a, w in D]; bh = (y1 - ky - 20) / 3
     for k, (lab, n, a, w) in enumerate(rat):
-        y = ky + k * bh; fh = min(bh - 74, 150); T(L, y + 50, lab + (" (projected)" if lab == "2050" else ""), 34, FN)
-        T(Rr, y + 50, f"about 1 in {n}", 40, FN, MAIN, "end"); pitch = min((aw * 0.62) / n, fh * 0.42 * 1.5); fy = y + 66
+        nmax = max(r[1] for r in rat); pitch = (aw * 0.62) / nmax; fh = min(bh - 74, 150, pitch * 0.84 / 0.42)   # one figure size on every row
+        y = ky + k * bh + max(0, (bh - 74 - fh) / 2); T(L, y + 50, lab + (" (projected)" if lab == "2050" else ""), 34, FN)
+        T(Rr, y + 50, f"about 1 in {n}", 40, FN, MAIN, "end"); fy = y + 66
         for i in range(n): person(L + i * pitch, fy, fh, MAIN if i == 0 else REST)
         T(Rr, fy + fh * 0.45, pct(a, w), 30, FN, INK, "end"); T(Rr, fy + fh * 0.45 + 30, f"{bn(a)} of {bn(w)} people", 19, FB, MUT, "end", italic=S["italic_sub"])
     print("ratios world/Africa:", [(lab, round(w / a, 2)) for lab, a, w in D])

@@ -503,7 +503,24 @@
    "name": "Rows of figures",
    "chart_type": "Isotype pictogram rows",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Vollkorn",
+    "B": "Archivo",
+    "C": "caveat",
+    "D": "Crimson Text",
+    "E": "Gloock",
+    "F": "DM Serif Display"
+   },
+   "shown": [
+    "Vollkorn",
+    "Archivo",
+    "caveat",
+    "Crimson Text",
+    "Gloock",
+    "DM Serif Display"
+   ],
+   "asked": 1
   },
   "bubbles": {
    "name": "Joined bubbles",

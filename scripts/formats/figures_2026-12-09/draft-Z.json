@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "main": "#1696D2",
+ "rest": "#D2D2D2",
+ "second": "#000000",
+ "third": "#FDBF11",
+ "accent": "#1696D2",
+ "fonts": {
+  "title": [
+   "Lato",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "highlight": "color",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "form": "cols",
+ "title": [
+  "By 2050, one in four",
+  "people will be African"
+ ],
+ "logo": "none",
+ "take_pos": "title"
+}

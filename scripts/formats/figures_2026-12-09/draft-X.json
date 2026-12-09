@@ -1,0 +1,41 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "main": "#E8702A",
+ "rest": "#C9C5BA",
+ "second": "#254251",
+ "third": "#E0AB26",
+ "accent": "#E8702A",
+ "fonts": {
+  "title": [
+   "Libre Baskerville",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "shortbar",
+ "highlight": "none",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "form": "line",
+ "title": [
+  "By 2050, one in four",
+  "people will be African"
+ ],
+ "logo": "full",
+ "footer": "divider",
+ "take_pos": "none",
+ "sub": "Africa's share of the world's people, 1950 to 2050"
+}

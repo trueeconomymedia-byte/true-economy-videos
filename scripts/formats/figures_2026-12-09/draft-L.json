@@ -1,0 +1,38 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "main": "#E0492F",
+ "rest": "#CFC8B8",
+ "second": "#23395B",
+ "third": "#2A9D8F",
+ "accent": "#E0492F",
+ "fonts": {
+  "title": [
+   "Bitter",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "highlight": "color",
+ "radius": 3,
+ "italic_sub": false,
+ "form": "area",
+ "title": [
+  "By 2050, one in four",
+  "people will be African"
+ ],
+ "logo": "none",
+ "take_pos": "chart",
+ "sub": "World population, 1950 to 2050, with Africa at the base"
+}
