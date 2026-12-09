@@ -14,7 +14,7 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
 ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
-ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Lora")   # 9 Dec: logo + subheading on the chart; centred headline
+ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1)   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -100,8 +100,15 @@ r = H / W
 if not (0.75 <= r <= 1.25): print(f"note: picture is {W}x{H} (h/w {r:.2f}) - outside 4:3 to 4:5; Instagram refit will be needed")
 by = 0 if a.pos == "top" else chh; cy = bh if a.pos == "top" else 0
 e = lambda t: html.escape(t, quote=False)
-o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y="{cy + M}" width="{ch.size[0]}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
-     f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
+if a.frame:                                          # the band colour wraps the chart section as a thin frame with rounded corners
+    BW, RAD = 7, 26
+    cyt = bh if a.pos == "top" else BW; chh_in = chh - BW
+    o = [f'<rect width="{W}" height="{H}" rx="{RAD}" fill="{a.bg}"/>',
+         f'<rect x="{BW}" y="{cyt}" width="{W - 2 * BW}" height="{chh_in}" rx="{RAD - BW}" fill="{CHART_BG}"/>',
+         f'<image x="{CX}" y="{cy + M}" width="{ch.size[0]}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>']
+else:
+    o = [f'<rect width="{W}" height="{H}" fill="{CHART_BG}"/>', f'<image x="{CX}" y="{cy + M}" width="{ch.size[0]}" height="{ch.size[1]}" href="data:image/png;base64,{b64}"/>',
+         f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{a.bg}"/>']
 y0 = by + M + CAP * ts
 for i, ln in enumerate(tl):
     _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
@@ -114,7 +121,12 @@ for i, ln in enumerate(sl):
 if a.logo != "none":                                 # logo top right of the band, its top level with the headline's capitals
     lh = round(CAP * ts); col = "#FFFFFF" if a.logo == "white" else "#141414"
     o.append(te_only(W - M, by + M, lh, colour=col))
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
+if a.frame:                                          # the framed card sits on the chart background with a small outer margin
+    OM = 26; sc = (W - 2 * OM) / W; H2 = round(H * sc + 2 * OM)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H2}" viewBox="0 0 {W} {H2}">'
+           f'<rect width="{W}" height="{H2}" fill="{CHART_BG}"/><g transform="translate({OM},{OM}) scale({sc:.5f})">' + "".join(o) + "</g></svg>")
+else:
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(o) + "</svg>"
 open(a.out[:-4] + ".svg", "w").write(svg)
 subprocess.run(["rsvg-convert"] + (["-h", str(a.long)] if a.long else []) + [a.out[:-4] + ".svg", "-o", a.out], check=True)
 print("ok", a.out, f"{W}x{H}, band {bh}px {a.pos}, headline {ts}px x{len(tl)} lines")
