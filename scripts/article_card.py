@@ -15,7 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
 ap.add_argument("--theme", default="dark"); ap.add_argument("--pos", default="bottom")   # 9 Dec 02:01: light theme (Economist cream/white text section), top or bottom
-ap.add_argument("--logo-style", default="corner"); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)   # --logo-style corner (default) | rule | rule_all | kicker | kicker_right | tag (9 Dec samples)
+ap.add_argument("--logo-style", default="corner"); ap.add_argument("--tab-col", default=None); ap.add_argument("--tab-ink", default="#FFFFFF"); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)   # --logo-style corner (default) | rule | rule_all | kicker | kicker_right | tag (9 Dec samples)
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
@@ -103,8 +103,8 @@ if a.logo_style in ("kicker", "kicker_right", "tag"):
     elif a.logo_style == "kicker_right": o.append(te_only(W - L, kb - KLH * 0.93, KLH, colour=LOGOC))
     else:
         TW_, TH_ = 74, 96
-        o.append(f'<rect x="{W - L - TW_}" y="0" width="{TW_}" height="{TH_}" fill="{a.kicker_col}"/>')
-        o.append(te_only(W - L - TW_ / 2 + 36 * 1.09 / 2, TH_ - 22 - 36, 36, colour="#FFFFFF"))
+        o.append(f'<rect x="{W - L - TW_}" y="0" width="{TW_}" height="{TH_}" fill="{a.tab_col or a.kicker_col}"/>')
+        o.append(te_only(W - L - TW_ / 2 + 36 * 1.09 / 2, TH_ - 22 - 36, 36, colour=a.tab_ink))
 elif RULE:
     o.append(te_only(L + LW0, FIRST_BASE - hs * 0.70, LH0, colour=LOGOC))
     r0 = (TOPPAD if a.logo_style == "rule_all" else FIRST_BASE - hs * 0.70)
