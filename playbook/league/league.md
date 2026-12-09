@@ -73,7 +73,7 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
   HEADLINE FONTS (user 9 Dec 12:37, set changed 12:56): every headline in A-F and in the variations uses an APPROVED font only: the
   series' approved font if it has one (looks.json), else one of the FIVE approved headline fonts picked at random (te_headline.py):
   Times-style, DM Serif Display, Gloock, Frank Ruhl Libre, Libre Caslon Text. EXCEPT the headline band (header/footer band), which keeps
-  Libre Franklin (clear writing), and the article cards, which keep their own approved sets above. No other headline fonts (replaces the
+  Libre Franklin (clear writing), while the article cards (dark and light) also pick their HEADLINE from these five at random (user 9 Dec 12:59; their italic standfirst keeps its set's font). No other headline fonts (replaces the
   6 Dec 14:58 "contrasting families" idea for headlines). Font reference sheet: `look_check.py fontsheet` (approved fonts only).
   Rules: feedback.md 7 Dec 20:30 to 21:40, 9 Dec 00:00 to 12:37.
 - FOOTER (user 8 Dec 2026): every A-F look and every R-Z / J-M draft ends with ONE of the four fixed footers (scripts/te_footer.py:

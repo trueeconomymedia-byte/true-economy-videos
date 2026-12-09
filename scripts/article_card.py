@@ -21,7 +21,12 @@ a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
 _pool = "AC" if a.theme == "light" else "ABC"        # user 9 Dec 02:06: Instrument Serif looked weird on the light card
 fs_key = a.fontset if a.fontset in SETS else _pool[random.Random(zlib.crc32(("f" + os.path.basename(a.out)).encode())).randrange(len(_pool))]
-hf, hw, sf = SETS[fs_key]; a.hfont = a.hfont or hf; a.hwt = a.hwt or hw; a.sfont = a.sfont or sf; print("fonts:", fs_key, a.hfont)
+hf, hw, sf = SETS[fs_key]
+if not a.hfont:   # user 9 Dec 12:59: headline in one of the FIVE approved headline fonts (te_headline.py), picked at random; standfirst keeps the set's italic
+    import random, zlib
+    HL = [("Liberation Serif", 700), ("DM Serif Display", 400), ("Gloock", 400), ("Frank Ruhl Libre", 700), ("Libre Caslon Text", 700)]
+    hf, hw = random.Random(zlib.crc32((a.title + str(__import__("datetime").date.today())).encode())).choice(HL); a.hwt = a.hwt or hw
+a.hfont = a.hfont or hf; a.hwt = a.hwt or hw; a.sfont = a.sfont or sf; print("fonts:", fs_key, a.hfont)
 def font(fam, wt=400, italic=False):
     m = lambda q: subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True).stdout
     p = m(f"{fam}:slant=100") if italic else ""
