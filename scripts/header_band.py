@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
-ap.add_argument("--bg", default="auto"); ap.add_argument("--ink", default="auto"); ap.add_argument("--sub-ink", default=None)
-ap.add_argument("--logo", default="auto"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
+ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF")   # user 9 Dec 00:11: black band, white headline; ap.add_argument("--sub-ink", default=None)
+ap.add_argument("--logo", default="none")   # logo and subheading stay on the chart section (user 9 Dec 00:11); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0)
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
