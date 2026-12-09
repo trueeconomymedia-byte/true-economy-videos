@@ -15,7 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
 ap.add_argument("--theme", default="dark"); ap.add_argument("--pos", default="bottom")   # 9 Dec 02:01: light theme (Economist cream/white text section), top or bottom
-ap.add_argument("--logo-style", default="corner")   # rule | rule_all = red-line samples 9 Dec 02:25 (awaiting pick); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)
+ap.add_argument("--logo-style", default="corner"); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)   # --logo-style corner (default) | rule | rule_all | kicker | kicker_right | tag (9 Dec samples)
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
@@ -70,6 +70,8 @@ if RULE:
     tw_max = sw_max = W - XT - L
 else:
     XT = L
+KX = XT; KLH = 34   # logo styles 9 Dec 02:26 samples: kicker = TE before the kicker; kicker_right = TE level with the kicker, right margin; tag = red bookmark tab
+if a.logo_style == "kicker": KX = L + KLH * 1.09 + 22
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
@@ -84,7 +86,7 @@ TOPPAD = 84 if LIGHT else 78
 y = TOPPAD; o = []
 e = lambda t: html.escape(t, quote=False)
 if a.kicker:
-    o.append(f'<text x="{XT:.1f}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
+    o.append(f'<text x="{KX:.1f}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
     y += ks * 0.72 + 34
 for i, ln in enumerate(hl):
     y += hs * (0.72 if i == 0 else 1.14)
@@ -95,7 +97,15 @@ for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
     o.append(f'<text x="{XT:.1f}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
 TH = round(y + (88 if LIGHT else 96))                # text section height
-if RULE:
+if a.logo_style in ("kicker", "kicker_right", "tag"):
+    kb = TOPPAD + ks * 0.72
+    if a.logo_style == "kicker": o.append(te_only(L + KLH * 1.09, kb - KLH * 0.93, KLH, colour=LOGOC))
+    elif a.logo_style == "kicker_right": o.append(te_only(W - L, kb - KLH * 0.93, KLH, colour=LOGOC))
+    else:
+        TW_, TH_ = 74, 96
+        o.append(f'<rect x="{W - L - TW_}" y="0" width="{TW_}" height="{TH_}" fill="{a.kicker_col}"/>')
+        o.append(te_only(W - L - TW_ / 2 + 36 * 1.09 / 2, TH_ - 22 - 36, 36, colour="#FFFFFF"))
+elif RULE:
     o.append(te_only(L + LW0, FIRST_BASE - hs * 0.70, LH0, colour=LOGOC))
     r0 = (TOPPAD if a.logo_style == "rule_all" else FIRST_BASE - hs * 0.70)
     r1 = (y + ss * 0.22) if a.logo_style == "rule_all" else (HEAD_END + hs * 0.2)
