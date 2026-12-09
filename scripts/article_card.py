@@ -15,7 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
 ap.add_argument("--theme", default="dark"); ap.add_argument("--pos", default="bottom")   # 9 Dec 02:01: light theme (Economist cream/white text section), top or bottom
-ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)
+ap.add_argument("--logo-style", default="corner")   # rule | rule_all = red-line samples 9 Dec 02:25 (awaiting pick); ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
@@ -63,6 +63,13 @@ RAD = 22 if rounded else 0
 L = 96; LOGO = 90; CI = 40   # user 9 Dec 02:13: logo in the section's CORNER - header: top right, footer: bottom right (CI = inset from both edges)
 FOOTER = a.theme != "light" or a.pos == "bottom"
 tw_max = W - 2 * L; sw_max = W - 2 * L - ((LOGO + 40) if FOOTER else 0)   # footer: last standfirst lines keep clear of the logo
+RULE = a.logo_style.startswith("rule")   # user 9 Dec 02:25: logo top LEFT, then a thin red vertical line beside the headline, text to its right
+_K = float(os.environ.get("LOGO_K", "1.6" if a.theme == "light" else "1.2"))
+if RULE:
+    LH0 = 62 * 0.70 * _K; LW0 = LH0 * 1.09; RX = L + LW0 + 26; RW = 5; XT = RX + RW + 30
+    tw_max = sw_max = W - XT - L
+else:
+    XT = L
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
@@ -77,21 +84,27 @@ TOPPAD = 84 if LIGHT else 78
 y = TOPPAD; o = []
 e = lambda t: html.escape(t, quote=False)
 if a.kicker:
-    o.append(f'<text x="{L}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
+    o.append(f'<text x="{XT:.1f}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
     y += ks * 0.72 + 34
 for i, ln in enumerate(hl):
     y += hs * (0.72 if i == 0 else 1.14)
     if i == 0: FIRST_BASE = y
-    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.hfont}" font-weight="{a.hwt}" font-size="{hs}" fill="{INKH}">{e(ln)}</text>')
-sy0 = y + 40
+    o.append(f'<text x="{XT:.1f}" y="{y:.1f}" font-family="{a.hfont}" font-weight="{a.hwt}" font-size="{hs}" fill="{INKH}">{e(ln)}</text>')
+HEAD_END = y; sy0 = y + 40
 for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
-    o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
+    o.append(f'<text x="{XT:.1f}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
 TH = round(y + (88 if LIGHT else 96))                # text section height
-LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.6" if LIGHT else "1.2"))   # 02:18: smaller on the dark card   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
-BP = TH - y   # user 9 Dec 02:15: logo on the TEXT margins - right edge on the text margin L, header: top level with the top text margin, footer: bottom level with the bottom text margin
-o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70,   # 02:17: header logo top = top of the MAIN headline capitals
-                   LH_, colour=LOGOC))
+if RULE:
+    o.append(te_only(L + LW0, FIRST_BASE - hs * 0.70, LH0, colour=LOGOC))
+    r0 = (TOPPAD if a.logo_style == "rule_all" else FIRST_BASE - hs * 0.70)
+    r1 = (y + ss * 0.22) if a.logo_style == "rule_all" else (HEAD_END + hs * 0.2)
+    o.append(f'<rect x="{RX:.1f}" y="{r0:.1f}" width="{RW}" height="{r1 - r0:.1f}" fill="{a.kicker_col}"/>')
+else:
+    LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.6" if LIGHT else "1.2"))   # 02:18: smaller on the dark card   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
+    BP = TH - y   # user 9 Dec 02:15: logo on the TEXT margins - right edge on the text margin L, header: top level with the top text margin, footer: bottom level with the bottom text margin
+    o.append(te_only(W - L, (TH - BP - LH_) if FOOTER else FIRST_BASE - hs * 0.70,   # 02:17: header logo top = top of the MAIN headline capitals
+                       LH_, colour=LOGOC))
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM
     H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
