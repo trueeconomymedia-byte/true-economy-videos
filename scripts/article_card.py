@@ -14,11 +14,19 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--kicker", default=""); ap.add_argument("--title", required=True); ap.add_argument("--stand", default="")
 ap.add_argument("--kicker-col", default="#E8553F"); ap.add_argument("--corners", default="auto"); ap.add_argument("--long", type=int, default=0)
-ap.add_argument("--hfont", default="Newsreader"); ap.add_argument("--hwt", type=int, default=500); ap.add_argument("--sfont", default="Newsreader")   # 9 Dec: fancier fonts
+ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader, B Instrument Serif, C Playfair Display - all three used (auto = picked per post)
+ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
+SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
+fs_key = a.fontset if a.fontset in SETS else "ABC"[random.Random(zlib.crc32(("f" + os.path.basename(a.out)).encode())).randrange(3)]
+hf, hw, sf = SETS[fs_key]; a.hfont = a.hfont or hf; a.hwt = a.hwt or hw; a.sfont = a.sfont or sf; print("fonts:", fs_key, a.hfont)
 def font(fam, wt=400, italic=False):
-    sty = ":slant=100" if italic else ""
-    p = subprocess.run(["fc-match", "-f", "%{file}", f"{fam}{sty}"], capture_output=True, text=True).stdout
+    m = lambda q: subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True).stdout
+    p = m(f"{fam}:slant=100") if italic else ""
+    if not p or "italic" not in p.lower():          # no italic file: measure with the regular/variable one (the renderer slants it)
+        import glob
+        kit = [g for g in glob.glob(os.path.expanduser("~/.fonts/kits/*")) if os.path.basename(g).lower().startswith(fam.replace(" ", "").lower()) and "italic" not in g.lower()]
+        p = kit[0] if kit else m(f"{fam}:style=Regular")
     f = ImageFont.truetype(p, 100)
     try: f.set_variation_by_axes([wt])
     except Exception: pass
@@ -29,7 +37,18 @@ def wrap(s, f, sz, maxw):
         t = (cur + " " + w).strip()
         if f.getlength(t) * sz / 100 <= maxw or not cur: cur = t
         else: out.append(cur); cur = w
-    return out + [cur] if cur else out
+    out = out + [cur] if cur else out
+    return balance(s, f, sz, len(out))
+def balance(s, f, sz, n):                            # same number of lines, but evened out (no one-word last line)
+    import itertools
+    ws = s.split()
+    if n <= 1 or n > len(ws): return [s] if n <= 1 else ws
+    best = None
+    for cuts in itertools.combinations(range(1, len(ws)), n - 1):
+        ls = [" ".join(ws[i:j]) for i, j in zip((0,) + cuts, cuts + (len(ws),))]
+        m = max(f.getlength(l) for l in ls)
+        if best is None or m < best[0]: best = (m, ls)
+    return best[1]
 # chart panel: trim the chart to its content, give it an even inner border, put it on a cream panel inset from the black edge
 ch = Image.open(a.chart).convert("RGB"); arr = np.asarray(ch).astype(int); bgc = arr[2:10, 2:10].reshape(-1, 3).mean(0)
 ys, xs = np.where(np.abs(arr - bgc).sum(2) > 40); ch = ch.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
@@ -39,7 +58,7 @@ buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).
 rounded = a.corners == "round" or (a.corners == "auto" and random.Random(zlib.crc32(os.path.basename(a.out).encode())).random() < 0.5)
 RAD = 22 if rounded else 0
 # article section, left-aligned with generous margins
-L = 96; LOGO = 92; tw_max = W - 2 * L; sw_max = W - 2 * L - LOGO - 40
+L = 96; LOGO = 92; tw_max = W - 2 * L; sw_max = W - 2 * L - LOGO - 110   # user 9 Dec: give the logo breathing room
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
