@@ -552,7 +552,9 @@
     "Gloock",
     "DM Serif Display"
    ],
-   "asked": 1
+   "asked": 1,
+   "font": "DM Serif Display",
+   "approved_on": "2026-12-09"
   },
   "bubbles": {
    "name": "Joined bubbles",
