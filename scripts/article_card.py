@@ -60,7 +60,9 @@ buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).
 rounded = a.corners == "round" or (a.corners == "auto" and random.Random(zlib.crc32(os.path.basename(a.out).encode())).random() < 0.5)
 RAD = 22 if rounded else 0
 # article section, left-aligned with generous margins
-L = 96; LOGO = 62; tw_max = W - 2 * L - LOGO - 50; sw_max = W - 2 * L   # logo sits right of the whole text block with breathing room (9 Dec 02:06)
+L = 96; LOGO = 90; CI = 40   # user 9 Dec 02:13: logo in the section's CORNER - header: top right, footer: bottom right (CI = inset from both edges)
+FOOTER = a.theme != "light" or a.pos == "bottom"
+tw_max = W - 2 * L; sw_max = W - 2 * L - ((LOGO + 40) if FOOTER else 0)   # footer: last standfirst lines keep clear of the logo
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
@@ -85,11 +87,9 @@ sy0 = y + 40
 for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
     o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
-# logo ALWAYS in the section (the chart has none): user 9 Dec 02:09 - in line with the main heading, touching the margin:
-# same height as the heading's capitals, sitting on the first heading line's baseline, right edge on the right margin
-LH_ = hs * 0.70
-o.append(te_only(W - L, FIRST_BASE - LH_, LH_, colour=LOGOC))
 TH = round(y + (88 if LIGHT else 96))                # text section height
+LH_ = hs * 0.70 * float(os.environ.get("LOGO_K", "1.6"))   # logo ALWAYS in the section (chart has none); 9 Dec 02:12 bigger
+o.append(te_only(W - CI, (TH - CI - LH_) if FOOTER else CI, LH_, colour=LOGOC))
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM
     H = TH + CH; ty = 0 if a.pos == "top" else CH; cy0 = TH if a.pos == "top" else 0
