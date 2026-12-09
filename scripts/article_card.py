@@ -19,7 +19,8 @@ ap.add_argument("--fontset", default="auto")   # user 9 Dec 00:29: A Newsreader,
 ap.add_argument("--hfont", default=None); ap.add_argument("--hwt", type=int, default=None); ap.add_argument("--sfont", default=None)   # 9 Dec: fancier fonts
 a = ap.parse_args(); W = 1080; BG = "#111111"
 SETS = {"A": ("Newsreader", 500, "Newsreader"), "B": ("Instrument Serif", 400, "Instrument Serif"), "C": ("Playfair Display", 600, "Playfair Display")}
-fs_key = a.fontset if a.fontset in SETS else "ABC"[random.Random(zlib.crc32(("f" + os.path.basename(a.out)).encode())).randrange(3)]
+_pool = "AC" if a.theme == "light" else "ABC"        # user 9 Dec 02:06: Instrument Serif looked weird on the light card
+fs_key = a.fontset if a.fontset in SETS else _pool[random.Random(zlib.crc32(("f" + os.path.basename(a.out)).encode())).randrange(len(_pool))]
 hf, hw, sf = SETS[fs_key]; a.hfont = a.hfont or hf; a.hwt = a.hwt or hw; a.sfont = a.sfont or sf; print("fonts:", fs_key, a.hfont)
 def font(fam, wt=400, italic=False):
     m = lambda q: subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True).stdout
@@ -59,7 +60,7 @@ buf = io.BytesIO(); ch.save(buf, "PNG"); b64 = base64.b64encode(buf.getvalue()).
 rounded = a.corners == "round" or (a.corners == "auto" and random.Random(zlib.crc32(os.path.basename(a.out).encode())).random() < 0.5)
 RAD = 22 if rounded else 0
 # article section, left-aligned with generous margins
-L = 96; LOGO = 92; tw_max = W - 2 * L; sw_max = W - 2 * L - LOGO - 110   # user 9 Dec: give the logo breathing room
+L = 96; LOGO = 78; tw_max = W - 2 * L - LOGO - 70; sw_max = tw_max   # logo sits right of the whole text block with breathing room (9 Dec 02:06)
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
 ks, hs, ss = 30, 62, 36
 hl = wrap(a.title, fh, hs, tw_max)
@@ -83,9 +84,9 @@ sy0 = y + 40
 for i, ln in enumerate(sl):
     y += ss * (1.6 if i == 0 else 1.42) + (8 if i == 0 else 0)
     o.append(f'<text x="{L}" y="{y:.1f}" font-family="{a.sfont}" font-style="italic" font-size="{ss}" fill="{INKS}">{e(ln)}</text>')
-if sl:                                               # logo to the right of the standfirst, centred on it
-    mid = (sy0 + y) / 2 - ss * 0.3
-    o.append(te_only(W - L, mid - LOGO * 0.42, LOGO * 0.84, colour=LOGOC))
+# logo ALWAYS in the section (the chart is rendered without its own), right-aligned on the margin and centred on the whole text block
+top_block = TOPPAD; mid = (top_block + y) / 2
+o.append(te_only(W - L, mid - LOGO / 2, LOGO, colour=LOGOC))
 TH = round(y + (88 if LIGHT else 96))                # text section height
 if LIGHT:                                            # chart full width on its own background, text section above or below it
     CH = ch.size[1] + 2 * IM

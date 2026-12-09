@@ -14,7 +14,7 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
 ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
-ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--corners", default="auto")   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
+ap.add_argument("--logo", default="white"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--corners", default="auto")   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
 a = ap.parse_args(); W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
@@ -68,9 +68,9 @@ if a.ink == "auto":                                   # white text on darker ban
     dark = _lum(a.bg) < 0.30; a.ink = "#FFFFFF" if dark else "#1A1A1A"
     if a.sub_ink in (None, "auto"): a.sub_ink = "#F2F2F2" if dark else "#3A3632"
     if a.logo == "auto": a.logo = "white" if dark else "black"
-LOGO_W = 46 if a.logo != "none" else 0
+LOGO_W = 58 if a.logo != "none" else 0
 OM_ = 26 if a.frame else 0; SC_ = (W - 2 * OM_) / W; MO = M - OM_ / SC_   # user 9 Dec 00:23: outer-edge and side black space = gap to the chart panel
-maxw = W - 2 * MO - (LOGO_W + 20 if LOGO_W else 0)
+maxw = W - 2 * MO - (2 * (LOGO_W + 64) if LOGO_W else 0)   # logo space kept on BOTH sides so the centred headline stays centred
 # user 9 Dec 00:15: the headline is sized so it FILLS the band - widest line exactly as wide as the band minus the side margins,
 # and the space above (to the capitals) and below (to the last baseline) equals the side margin M.
 import itertools
@@ -122,8 +122,8 @@ for i, ln in enumerate(sl):
     _x, _an = (W / 2, "middle") if a.align == "centre" else (M, "start")
     o.append(f'<text x="{_x}" y="{yy + i * ss * 1.32:.1f}" text-anchor="{_an}" font-family="Lora" font-style="italic" font-size="{ss}" fill="{sub_ink}">{e(ln)}</text>')
 if a.logo != "none":                                 # logo top right of the band, its top level with the headline's capitals
-    lh = round(CAP * ts); col = "#FFFFFF" if a.logo == "white" else "#141414"
-    o.append(te_only(W - M, by + M, lh, colour=col))
+    lh = 58; col = "#FFFFFF" if a.logo == "white" else "#141414"   # 9 Dec 02:06: logo lives in the band (not the chart), right margin, centred top-to-bottom
+    o.append(te_only(W - MO, by + bh / 2 - lh / 2, lh, colour=col))
 if a.frame:                                          # the framed card sits on the chart background with a small outer margin
     OM = 26; sc = (W - 2 * OM) / W; H2 = round(H * sc + 2 * OM)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H2}" viewBox="0 0 {W} {H2}">'
