@@ -14,8 +14,10 @@ from te_logo import te_only
 ap = argparse.ArgumentParser(); ap.add_argument("chart"); ap.add_argument("out")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default=""); ap.add_argument("--pos", default="top")
 ap.add_argument("--bg", default="#1A1A1A"); ap.add_argument("--ink", default="#FFFFFF"); ap.add_argument("--sub-ink", default=None)   # user 9 Dec 00:11: black band, white headline
-ap.add_argument("--logo", default="white"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--corners", default="auto")   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
-a = ap.parse_args(); W, H = map(int, a.size.split("x"))
+ap.add_argument("--logo", default="none"); ap.add_argument("--size", default="1080x1350"); ap.add_argument("--long", type=int, default=0); ap.add_argument("--align", default="centre"); ap.add_argument("--font", default="Libre Franklin"); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--corners", default="auto"); ap.add_argument("--theme", default="dark")   # 9 Dec 00:21: Libre Franklin headline; black frame round the chart, rounded corners   # 9 Dec: logo + subheading on the chart; centred headline
+a = ap.parse_args()
+if a.theme == "light": a.bg, a.ink = "#FFFFFF", "#141414"   # user 9 Dec 02:10: white band + black headline variation (frame white too)
+W, H = map(int, a.size.split("x"))
 import numpy as np
 # user 9 Dec 2026: "adjust each section so it fits the title with an even border; this can change the dimensions" -
 # the band is exactly as tall as its text plus an even border M; the chart is trimmed to its content and given the same even border M.
