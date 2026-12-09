@@ -1,0 +1,26 @@
+{
+ "W": 1080,
+ "H": 1000,
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "main": "#249972",
+ "B": 40,
+ "logo": "full",
+ "tsize": 70,
+ "take_pos": "none",
+ "footer": "divider",
+ "show_title": false
+}
