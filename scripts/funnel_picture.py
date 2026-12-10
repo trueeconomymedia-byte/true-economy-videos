@@ -30,7 +30,7 @@ COMPANY = "rev" in raw and "steps" not in raw
 g = from_company(raw) if COMPANY else raw
 C = dict(blue='#3670D0', lblue='#B3CDEC', red='#D94437', lred='#F2C4BC', gold='#F0C33A', lgold='#FBE3A0', dgold='#E0A800',
          teal='#249972', lteal='#B2DCCE', ink='#161616', grey='#5A554B')
-BG = "#FAF8F0"; W, H, M = 1080, 1350, 64
+BG = "#FAF8F0"; W, H, M = 1080, int(opt("--h", 1350)), 64   # --h: taller canvas for the video (10 Dec 20:32: stretch the chart to fill the 9:16 screen)
 F = dict(prefix='$', suffix='B', decimals=1, small='M'); F.update(g.get("fmt") or {})
 def money(v):
     x = abs(v)

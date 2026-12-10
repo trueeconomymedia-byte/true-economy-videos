@@ -10,7 +10,7 @@ import sys, os, json, math, random, subprocess
 import cairocffi as cairo
 a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 SVG, GEOM, OUT = a[0], a[1], a[2]; SECS = float(opt("--secs", 6)); FPS = 30; N = int(SECS * FPS)
-G = json.load(open(GEOM)); W, H = 1080, 1920; S = float(opt("--scale", 0.9)); CW = round(G["W"] * S); CH = round(G["H"] * S)
+G = json.load(open(GEOM)); W, H = 1080, 1920; S = float(opt("--scale", 0.94))   # with funnel_picture --video --h 1820 (10 Dec 20:32); CW = round(G["W"] * S); CH = round(G["H"] * S)
 OX, OY = round((W - CW) * 0.35), round((H - CH) / 2)
 # user 10 Dec 20:31: coin flip per post - flat background or the card PAPER (chart printed into it: multiply blend)
 PM = opt("--paper", "auto"); PAPER = (random.SystemRandom().random() < 0.5) if PM == "auto" else PM in ("1", "yes", "paper")
