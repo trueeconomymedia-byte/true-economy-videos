@@ -540,7 +540,13 @@
    "name": "Donut",
    "chart_type": "ring with 5-10 parts, total in the centre",
    "still_ok": true,
-   "main_style": null,
+   "main_style": {
+    "saved": "2026-12-10",
+    "by": "user (\"Perfect\", after choosing look A with more space above the logo and below the footer)",
+    "description": "Square 1080x1080 for Facebook (2048 px), native 4:5 rebuild (1080x1350) for Instagram/TikTok - never ig_fit refit (it opens gaps in the list). White background. One-line full-width headline (approved headline font; Gloock on the first post) + italic one-line subheading with the total. Donut on the left with the total in the hole and NO labels on the ring; ranked list on the right (colour square, name, share, dollars, thin rules between rows). Bold takeaway line under the chart, then the rule_above footer with extra space: +16 px between the rule and the logo, footer raised 22 px off the bottom border. House palette by meaning, parts largest first.",
+    "builder": "scripts/formats/donut_spending_2026-12-10.py with spec scripts/formats/donut_2026-12-10/A2.json (Facebook) and A2-ig.json (Instagram/TikTok): form list, title_mode full, footer rule_above, rule_gap 16, foot_lift 22",
+    "reference": "videos/anim_donut_people-us-household-spending-2026-12-10-v2-fb.png"
+   },
    "last_offer": {
     "A": "Times-style",
     "B": "DM Serif Display",
