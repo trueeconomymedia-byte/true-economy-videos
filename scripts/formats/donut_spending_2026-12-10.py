@@ -62,7 +62,12 @@ def draw_footer(bottom):
     if S["footer"] == "source":
         T(L, bottom - 4, src, 15, FB, MUT, italic=S["italic_sub"]); return bottom - 30
     if S["logo"] == "full":
+        bottom -= S.get("foot_lift", 0)
         svg, top = te_footer.footer(S["footer"], L, Rr, bottom, src, h=lh, size=15, ink=INK, muted=MUT, font=FB[0], italic=S["italic_sub"], bleed_right=W)
+        g = S.get("rule_gap", 0)
+        if g and S["footer"] == "rule_above":      # user 10 Dec: more space between the rule and the logo below it
+            import re
+            svg = re.sub(r'(<rect x="[^"]+" y=")([0-9.]+)', lambda m: m.group(1) + f"{float(m.group(2)) - g:.1f}", svg, count=1); top -= g
         out.append(svg); return top
     if S["logo"] == "text":
         hh = lh * 1.2; top = bottom - hh; ry = top - 10

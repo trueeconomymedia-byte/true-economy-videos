@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "title_mode": "full",
+ "title": [
+  "Where a US household's money goes"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "form": "list",
+ "footer": "rule_above",
+ "takeaway": "Housing and transport together: 50.4% of all spending.",
+ "bg": "#FFFFFF",
+ "foot_lift": 22,
+ "rule_gap": 16
+}
