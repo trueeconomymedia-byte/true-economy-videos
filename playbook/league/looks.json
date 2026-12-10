@@ -141,17 +141,16 @@
     "Abril Fatface"
    ],
    "last_offer": {
-    "A": "Frank Ruhl Libre",
-    "B": "Libre Baskerville",
-    "C": "Cardo",
-    "D": "Vollkorn",
-    "E": "Old Standard",
-    "F": "Abril Fatface"
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
    },
    "current": "Times-style",
    "chart_type": "ranked bar chart",
    "still_ok": true,
-   "asked": 1
+   "asked": 2
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",
