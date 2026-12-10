@@ -83,9 +83,18 @@ else: lines = g["headline_q"][:2]
 sub = opt("--sub", f"Sales to profit, {raw.get('period', '')}" if COMPANY else g.get("fb_sub", ""))
 ts = 60
 while max(tw(l, "PT Serif", ts) for l in lines) > W - 2 * M and ts > 36: ts -= 1
-for i, l in enumerate(lines): T(M, M + 58 + i * ts * 1.1, l, ts, C['ink'], w=700, fam="PT Serif")
-ytxt = M + 58 + (len(lines) - 1) * ts * 1.1
-if sub: T(M, ytxt + 46, sub, 24, C['grey'], w=400, style=' font-style="italic"'); ytxt += 46
+# user 10 Dec 2026 20:29: title + subheading CENTRED; the uploaded company logo (scripts/assets/logos/<key>.png) centred ABOVE the title
+import base64
+from PIL import Image as _I
+_key = "".join(ch if ch.isalnum() else "-" for ch in str(raw.get("logo_key") or raw.get("company") or "none").lower()).strip("-")
+LOGO = opt("--logo") or raw.get("logo") or os.path.join(HERE, "assets", "logos", f"{_key}.png"); TOP = M
+if os.path.exists(LOGO) and "--no-logo" not in a:
+    li = _I.open(LOGO); LHh = 66; lw = min(320, li.width * LHh / li.height); lh = lw * li.height / li.width
+    b64 = base64.b64encode(open(LOGO, "rb").read()).decode()
+    o.append(f'<image x="{(W - lw) / 2:.1f}" y="{M - 14:.1f}" width="{lw:.1f}" height="{lh:.1f}" href="data:image/png;base64,{b64}"/>'); TOP = M - 14 + lh + 4
+for i, l in enumerate(lines): T(W / 2, TOP + 58 + i * ts * 1.1, l, ts, C['ink'], "middle", w=700, fam="PT Serif")
+ytxt = TOP + 58 + (len(lines) - 1) * ts * 1.1
+if sub: T(W / 2, ytxt + 46, sub, 24, C['grey'], "middle", w=400, style=' font-style="italic"'); ytxt += 46
 svgf, ftop = footer(pick(opt("--series", "funnel")), M, W - M, H - 36, g["source"].replace("Source: ", "Source: "), h=40, size=15, bleed_right=W)
 
 # ---- geometry ----

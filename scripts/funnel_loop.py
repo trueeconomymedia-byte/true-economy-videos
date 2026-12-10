@@ -19,7 +19,7 @@ def sm(t): return t * t * (3 - 2 * t)
 rnd = random.Random(OUT); dashes = []
 for r in G["ribbons"]:
     L_ = abs(r["y1"] - r["y0"]) + 1; laps = 1 if L_ < 500 else 2       # longer ribbons move a bit faster
-    for _ in range(max(2, int(r["n"] * 1.1))):
+    for _ in range(max(4, int(r["n"] * float(opt("--density", 2.6))))):   # 10 Dec 20:29: more flow pieces
         dashes.append((r, rnd.random(), 0.12 + 0.76 * rnd.random(), 0.05 + 0.04 * rnd.random(), laps))
 def pt(r, t, u):
     s = sm(t); xa = r["a0"] + (r["b0"] - r["a0"]) * s; xb = r["a1"] + (r["b1"] - r["a1"]) * s
