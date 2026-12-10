@@ -540,7 +540,15 @@
    "name": "Donut",
    "chart_type": "ring with 5-10 parts, total in the centre",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "figures": {
    "name": "Rows of figures",

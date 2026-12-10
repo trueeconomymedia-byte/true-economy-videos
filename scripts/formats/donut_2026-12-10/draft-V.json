@@ -1,0 +1,47 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "cols": [
+  "#FF2700",
+  "#008FD5",
+  "#5E9732",
+  "#F8816C",
+  "#6CBBE1",
+  "#A0BF88",
+  "#F4B4A8",
+  "#A8D3E8",
+  "#C4D5B7",
+  "#BDBDBD"
+ ],
+ "accent": "#FF2700",
+ "fonts": {
+  "title": [
+   "Manrope",
+   800
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 810,
+ "B": 52,
+ "form": "list",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "Half goes on housing and transport"
+ ],
+ "take_pos": "none"
+}

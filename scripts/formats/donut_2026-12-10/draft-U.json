@@ -1,0 +1,45 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "cols": [
+  "#1696D2",
+  "#000000",
+  "#FDBF11",
+  "#7FC5E6",
+  "#737373",
+  "#FEDC7C",
+  "#B9E0F2",
+  "#B2B2B2",
+  "#FEECB8",
+  "#D2D2D2"
+ ],
+ "accent": "#1696D2",
+ "fonts": {
+  "title": [
+   "Lato",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 52,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "donut",
+ "ring": 0.74,
+ "logo": "full",
+ "footer": "logo_underline",
+ "label_w": 182
+}

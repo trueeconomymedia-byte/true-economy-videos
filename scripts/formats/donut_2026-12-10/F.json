@@ -1,0 +1,30 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "tsize": 50,
+ "take_pos": "title",
+ "logo": "none",
+ "form": "bars",
+ "title": [
+  "Housing and transport take half",
+  "of US household spending"
+ ],
+ "sub": "Average yearly spending per US household, 2025 \u00b7 total $81,905",
+ "bg": "#FDFCF7",
+ "footer": "rule_above"
+}

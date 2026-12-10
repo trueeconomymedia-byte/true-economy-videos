@@ -155,3 +155,16 @@
 {"date": "2026-12-10", "series": "biggest_companies", "letter": "K", "idea": "Ranked bars with a bracket on the English rows \u00b7 kit: Butter and ink \u00b7 words-only logo", "size": "1080x1350"}
 {"date": "2026-12-10", "series": "biggest_companies", "letter": "L", "idea": "Dot plot with a labelled axis, Economist look \u00b7 kit: Red rule \u00b7 no logo", "size": "1080x1350"}
 {"date": "2026-12-10", "series": "biggest_companies", "letter": "M", "idea": "Ranked columns, Guardian look \u00b7 kit: Marker and navy", "size": "1080x1350"}
+{"date": "2026-12-10", "series": "donut", "letter": "R", "idea": "R: 100-square waffle, one square = 1% (Datawrapper/Visual Capitalist part-to-whole) \u00b7 kit: Lab clean", "size": "1080x1080"}
+{"date": "2026-12-10", "series": "donut", "letter": "S", "idea": "S: area-true treemap with dollar labels (Randal Olson's household treemap) \u00b7 kit: Teal and mustard", "size": "1080x864"}
+{"date": "2026-12-10", "series": "donut", "letter": "T", "idea": "T: ranked bars with share + dollars (FT Visual Vocabulary: ranking beats slices) \u00b7 kit: Research report", "size": "1080x864"}
+{"date": "2026-12-10", "series": "donut", "letter": "U", "idea": "U: thin ring, big total in the hole \u00b7 kit: Civic bright", "size": "1080x1350"}
+{"date": "2026-12-10", "series": "donut", "letter": "V", "idea": "V: donut + ledger list, full-width headline (Datawrapper donut + table) \u00b7 kit: Stat sheet", "size": "1080x810"}
+{"date": "2026-12-10", "series": "donut", "letter": "W", "idea": "W: chart first, fat ring, shares only \u00b7 kit: Consultant blue", "size": "1080x1080"}
+{"date": "2026-12-10", "series": "donut", "letter": "X", "idea": "X: treemap, takeaway under title, bleed footer \u00b7 kit: Slab and cream", "size": "1080x1200"}
+{"date": "2026-12-10", "series": "donut", "letter": "Y", "idea": "Y: donut + list, slimmer ring, words-only logo \u00b7 kit: Apricot page", "size": "1080x1080"}
+{"date": "2026-12-10", "series": "donut", "letter": "Z", "idea": "Z: waffle with takeaway up top, no logo \u00b7 kit: Salmon ledger", "size": "1080x1200"}
+{"date": "2026-12-10", "series": "donut", "letter": "J", "idea": "J: the posted donut, Telegraph-style supplement look \u00b7 kit: Puce and teal", "size": "1080x1350"}
+{"date": "2026-12-10", "series": "donut", "letter": "K", "idea": "K: same ten parts as ranked bars (Axios-style) \u00b7 kit: Vivid brief", "size": "1080x1350"}
+{"date": "2026-12-10", "series": "donut", "letter": "L", "idea": "L: same ten parts as a treemap (Olson / OWID) \u00b7 kit: Open data", "size": "1080x1350"}
+{"date": "2026-12-10", "series": "donut", "letter": "M", "idea": "M: chart-first donut + ledger (finance-page look) \u00b7 kit: Mint ledger", "size": "1080x1350"}

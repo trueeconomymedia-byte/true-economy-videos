@@ -1,0 +1,47 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "cols": [
+  "#D55E00",
+  "#0072B2",
+  "#009E73",
+  "#E8A673",
+  "#73B1D5",
+  "#73CAB2",
+  "#F2CFB2",
+  "#B2D5E8",
+  "#B2E2D5",
+  "#BFC3C7"
+ ],
+ "accent": "#D55E00",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 46,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "waffle",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "Half of US household spending",
+  "goes on housing and transport"
+ ]
+}

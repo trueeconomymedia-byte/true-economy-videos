@@ -1,0 +1,12 @@
+{
+ "W": 1080,
+ "H": 900,
+ "B": 44,
+ "show_title": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "label_w": 182,
+ "bg": "#FBF9F0",
+ "dollars": false
+}

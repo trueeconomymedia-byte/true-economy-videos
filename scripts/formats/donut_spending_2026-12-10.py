@@ -125,7 +125,7 @@ def centre_text(cx, cy, r0):
 def chart_donut(y0, y1):
     """ring, largest part first clockwise from 12 o'clock; labels outside with leader lines: share, name, dollars (three short lines)"""
     WL = S.get("label_w", 196); lab_h = 74 if S["dollars"] else 54
-    R1 = min((y1 - y0) / 2 - 10, (Rr - L) / 2 - 70 - WL); R0 = R1 * 0.60; cx, cy = W / 2, (y0 + y1) / 2
+    R1 = min((y1 - y0) / 2 - 10, (Rr - L) / 2 - 70 - WL); R0 = R1 * S.get("ring", 0.60); cx, cy = W / 2, (y0 + y1) / 2
     a = S.get("rot", 133.6); segs = []     # start angle chosen so the six small parts sit together at 3 o'clock (labels in order, no crossing)
     for (n, d, s), col in zip(P, C):
         a1 = a + d / (TOTAL - 1) * 360; segs.append((n, d, s, col, a, a1)); a = a1
@@ -149,20 +149,21 @@ def chart_donut(y0, y1):
 
 def chart_list(y0, y1):
     """donut on the left (no labels on it), ranked list on the right: colour square, name, share, dollars"""
-    R1 = min((y1 - y0) / 2 - 8, (Rr - L) * 0.25); R0 = R1 * 0.60; cx, cy = L + R1 + 4, (y0 + y1) / 2
+    R1 = min((y1 - y0) / 2 - 8, (Rr - L) * 0.205); R0 = R1 * S.get("ring", 0.60); cx, cy = L + R1 + 4, (y0 + y1) / 2
     a = 0.0
     for (n, d, s), col in zip(P, C):
         a1 = a + d / (TOTAL - 1) * 360
         out.append(f'<path d="{arc_path(cx, cy, R0, R1, a, a1)}" fill="{col}" stroke="{BG}" stroke-width="2.5" stroke-linejoin="round"/>'); a = a1
     centre_text(cx, cy, R0)
-    x0 = cx + R1 + 56; x1 = Rr; rows = len(P); pitch = min(62, (y1 - y0) / rows); ytop = cy - pitch * rows / 2
-    fs = 22
-    while tw("Insurance and pensions", FN[0], FN[1], fs) + 190 > x1 - x0 - 36: fs -= 0.5
+    x0 = cx + R1 + 44; x1 = Rr; rows = len(P); pitch = min(66, (y1 - y0) / rows); ytop = cy - pitch * rows / 2
+    fs = min(24, pitch * 0.42)
+    while tw("Gifts and donations", FN[0], FN[1], fs) + fs * 0.9 + 12 + tw("33.9%", FN[0], FN[1], fs) + tw("$27,790", FB[0], FB[1], fs - 3) + 44 > x1 - x0: fs -= 0.5
+    wd = tw("$27,790", FB[0], FB[1], fs - 3) + 18
     for i, ((n, d, s), col) in enumerate(zip(P, C)):
         y = ytop + i * pitch + pitch * 0.62
         R(x0, y - fs * 0.8, fs * 0.9, fs * 0.9, col, S["radius"] and 3)
         T(x0 + fs * 0.9 + 12, y, n, fs, FN, INK)
-        T(x1 - 104, y, pct(s), fs, FN, INK, "end"); T(x1, y, money(d), fs - 3, FB, MUT, "end", italic=S["italic_sub"])
+        T(x1 - wd, y, pct(s), fs, FN, INK, "end"); T(x1, y, money(d), fs - 3, FB, MUT, "end", italic=S["italic_sub"])
         if i < rows - 1: LN(x0, ytop + (i + 1) * pitch + 4, x1, ytop + (i + 1) * pitch + 4, S["grid"], 1)
 
 def chart_bars(y0, y1):
@@ -173,7 +174,7 @@ def chart_bars(y0, y1):
         y = y0 + i * pitch + (pitch - bh) / 2
         T(x0 - 14, y + bh * 0.5 + fs * 0.36, n, fs, FN, INK, "end"); R(x0, y, d * k, bh, col, S["radius"])
         T(x0 + d * k + 10, y + bh * 0.5 + fs * 0.36, pct(s), fs, FN, INK)
-        T(x0 + d * k + 10 + tw(pct(s) + "  ", FN[0], FN[1], fs), y + bh * 0.5 + fs * 0.36, money(d), fs - 3, FB, MUT, italic=S["italic_sub"])
+        T(x0 + d * k + 18 + tw(pct(s), FN[0], FN[1], fs) * 1.08, y + bh * 0.5 + fs * 0.36, money(d), fs - 3, FB, MUT, italic=S["italic_sub"])
     LN(x0, y0, x0, y1, INK, 2.4)
 
 def squarify(items, x, y, w, h):
@@ -198,7 +199,7 @@ def squarify(items, x, y, w, h):
 
 def chart_treemap(y0, y1):
     """area-true squarified treemap; names and shares inside each block, small blocks named in a key line"""
-    cells = squarify([(d, (n, d, s, col)) for (n, d, s), col in zip(P, C)], L, y0, Rr - L, y1 - y0 - 40)
+    cells = squarify([(d, (n, d, s, col)) for (n, d, s), col in zip(P, C)], L, y0, Rr - L, y1 - y0 - S.get("key_room", 40))
     tiny = []
     for x, y, w, h, (n, d, s, col) in cells:
         g = 3; R(x + g / 2, y + g / 2, w - g, h - g, col, S["radius"])
@@ -211,7 +212,9 @@ def chart_treemap(y0, y1):
         else: tiny.append((n, s, col, x, y, w, h))
     x = L; ky = y1 - 8
     for n, s, col, cx, cy, w, h in tiny:
-        lab = f"{n} {pct(s)}"; R(x, ky - 15, 16, 16, col); x += 22; T(x, ky, lab, 17, FN, INK); x += tw(lab, FN[0], FN[1], 17) + 20
+        lab = f"{n} {pct(s)}"; lw = tw(lab, FN[0], FN[1], 17) * 1.1
+        if x + 22 + lw > Rr: x = L; ky += 26
+        R(x, ky - 15, 16, 16, col); x += 22; T(x, ky, lab, 17, FN, INK); x += lw + 24
 
 def chart_waffle(y0, y1):
     """100 squares, one square = 1% of spending (largest-remainder rounding of the published shares, so the squares add to 100)"""

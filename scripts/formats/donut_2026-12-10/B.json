@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 80,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Half goes on housing and transport"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "sub": "Average yearly spending per US household, 2025 \u00b7 total $81,905",
+ "logo": "text",
+ "label_w": 182,
+ "bg": "#FDFBF5"
+}

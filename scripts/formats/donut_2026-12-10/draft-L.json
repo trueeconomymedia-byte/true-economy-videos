@@ -1,0 +1,43 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cols": [
+  "#B13507",
+  "#286BBB",
+  "#2C8465",
+  "#D49077",
+  "#89AEDA",
+  "#8BBBAA",
+  "#E8C2B5",
+  "#BED3EB",
+  "#C0DAD1",
+  "#B9C0C7"
+ ],
+ "accent": "#1D3D63",
+ "fonts": {
+  "title": [
+   "Playfair Display",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 54,
+ "header": "plain",
+ "radius": 2,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "treemap",
+ "logo": "none",
+ "takeaway": "Housing alone takes about 34 cents of every dollar spent."
+}
