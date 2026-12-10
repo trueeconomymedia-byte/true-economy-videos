@@ -1,4 +1,4 @@
-# True Economy league table - 2026-12-09
+# True Economy league table - 2026-12-10
 
 Rating 1.0 = an average post. Typical = the series' usual post, best = its best post (x the average).
 
@@ -6,43 +6,43 @@ Rating 1.0 = an average post. Typical = the series' usual post, best = its best 
 
 | # | Series | Type | Rating | Typical | Best | Posts | Last |
 |---|---|---|---|---|---|---|---|
-| 1 | Wave visual: 8-10 countries compared | card | 27.87 | 18.2 | 42.7 | 5 | 2026-11-29 |
-| 2 | Who gets what (a share-out as a left-to-right flow) | animated | 14.91 | 64.11 | 51.7 | 2 | 2026-12-08 |
-| 3 | How (business) makes money? | card | 9.48 | 9.8 | 9.2 | 3 | 2026-12-05 |
-| 4 | Biggest companies / rankings | card | 7.32 | 7.5 | 7.1 | 3 | 2026-12-06 |
-| 5 | Funnel: where the money goes | animated | 6.47 | 2.07 | 20.2 | 5 | 2026-11-29 |
-| 6 | US vs UK economy | card | 3.81 | 4.04 | 3.6 | 3 | 2026-12-02 |
-| 7 | Trending now (economic) | card | 1.2 | 0.12 | 14.0 | 2 | 2026-12-07 |
+| 1 | Who gets what (a share-out as a left-to-right flow) | animated | 29.53 | 18.75 | 46.5 | 3 | 2026-12-08 |
+| 2 | Wave visual: 8-10 countries compared | card | 24.97 | 16.36 | 38.1 | 5 | 2026-11-29 |
+| 3 | How (business) makes money? | card | 8.62 | 8.99 | 8.3 | 3 | 2026-12-05 |
+| 4 | Biggest companies / rankings | card | 6.46 | 6.67 | 6.2 | 3 | 2026-12-06 |
+| 5 | Funnel: where the money goes | animated | 5.79 | 1.87 | 18.0 | 5 | 2026-12-09 |
+| 6 | US vs UK economy | card | 3.43 | 3.66 | 3.2 | 3 | 2026-12-02 |
+| 7 | Trending now (economic) | card | 1.19 | 0.14 | 12.4 | 2 | 2026-12-07 |
 
 ## Championship (17:00 UK)
 
 | # | Series | Type | Rating | Typical | Best | Posts | Last |
 |---|---|---|---|---|---|---|---|
-| 1 | Country by country (the same breakdown for 6-10 countries, bars adding to 100%) | still | 4.41 | 3.1 | 27.7 | 2 | 2026-12-05 |
-| 2 | Where does the tax go? | card | 3.06 | 31.79 | 25.7 | 1 | 2026-11-26 |
-| 3 | The long view (shares and totals over time: who grew, who shrank, one against the rest) | still | 1.88 | 7.04 | 6.3 | 1 | 2026-12-02 |
-| 4 | Half fan (one total split into 2-5 parts as a half ring) | still | 1.0 | - | - | 0 | 2026-12-08 |
-| 5 | Crossing waves (one thing overtaking another over time) | still | 1.0 | - | - | 0 | - |
+| 1 | Country by country (the same breakdown for 6-10 countries, bars adding to 100%) | still | 4.12 | 2.85 | 24.6 | 2 | 2026-12-05 |
+| 2 | Where does the tax go? | card | 2.94 | 28.61 | 22.7 | 1 | 2026-11-26 |
+| 3 | The long view (shares and totals over time: who grew, who shrank, one against the rest) | still | 1.82 | 6.41 | 5.6 | 1 | 2026-12-02 |
+| 4 | Half fan (one total split into 2-5 parts as a half ring) | still | 1.27 | 2.1 | 2.0 | 1 | 2026-12-08 |
+| 5 | Crossing waves (one thing overtaking another over time) | still | 1.0 | - | - | 0 | 2026-12-09 |
 | 6 | Donut (a total in the middle and what it is made of) | still | 1.0 | - | - | 0 | - |
 | 7 | Joined bubbles (sizes compared as area-true circles) | still | 1.0 | - | - | 0 | - |
 | 8 | Stacked columns (a total and its mix, column by column) | still | 1.0 | - | - | 0 | - |
 | 9 | Mirror totals (two running totals, one up and one down, on one scale) | still | 1.0 | - | - | 0 | - |
-| 10 | Country in colour (a country's map filled with straight bands, one per percentage) | still | 0.89 | 0.72 | 0.7 | 1 | 2026-12-07 |
-| 11 | How (finance) works | card | 0.77 | 0.27 | 2.1 | 3 | 2026-12-06 |
+| 10 | Country in colour (a country's map filled with straight bands, one per percentage) | still | 0.98 | 0.96 | 0.9 | 1 | 2026-12-07 |
+| 11 | How (finance) works | card | 0.68 | 0.25 | 1.9 | 3 | 2026-12-06 |
 
 ## League One (12:30 UK)
 
 | # | Series | Type | Rating | Typical | Best | Posts | Last |
 |---|---|---|---|---|---|---|---|
-| 1 | How (company) makes money? | card | 1.67 | 0.76 | 3.7 | 5 | 2026-12-06 |
-| 2 | Layered wedges (3-5 rivals, two numbers each) | still | 1.08 | 1.27 | 1.2 | 1 | 2026-12-07 |
-| 3 | Wealth and inequality | card | 1.02 | 0.45 | 2.3 | 2 | 2026-12-04 |
-| 4 | Sized pie (parts of a total as wedges of different length) | still | 1.0 | - | - | 0 | 2026-12-08 |
-| 5 | Score wheel (one subject rated on 5-8 measures) | still | 1.0 | - | - | 0 | - |
-| 6 | Rows of figures (people counted with simple symbols) | still | 1.0 | - | - | 0 | - |
-| 7 | Highlighted spread (how something is distributed, one part in colour) | still | 1.0 | - | - | 0 | - |
-| 8 | Country vs country | card | 0.9 | 0.47 | 1.7 | 5 | 2026-12-05 |
-| 9 | Price of... comparisons | card | 0.78 | 0.72 | 0.7 | 2 | 2026-12-04 |
-| 10 | What £100 / $100 bought then vs now | card | 0.6 | 0.5 | 0.4 | 2 | 2026-11-30 |
+| 1 | How (company) makes money? | card | 1.52 | 0.71 | 3.2 | 4 | 2026-12-06 |
+| 2 | Layered wedges (3-5 rivals, two numbers each) | still | 1.18 | 1.68 | 1.6 | 1 | 2026-12-07 |
+| 3 | Score wheel (one subject rated on 5-8 measures) | still | 1.0 | - | - | 0 | - |
+| 4 | Rows of figures (people counted with simple symbols) | still | 1.0 | - | - | 0 | 2026-12-09 |
+| 5 | Highlighted spread (how something is distributed, one part in colour) | still | 1.0 | - | - | 0 | - |
+| 6 | Wealth and inequality | card | 0.94 | 0.41 | 2.0 | 2 | 2026-12-04 |
+| 7 | Country vs country | card | 0.81 | 0.43 | 1.5 | 5 | 2026-12-05 |
+| 8 | Sized pie (parts of a total as wedges of different length) | still | 0.81 | 0.53 | 0.5 | 1 | 2026-12-08 |
+| 9 | Price of... comparisons | card | 0.73 | 0.65 | 0.6 | 2 | 2026-12-04 |
+| 10 | What £100 / $100 bought then vs now | card | 0.53 | 0.42 | 0.4 | 2 | 2026-11-30 |
 
 Moves today: none
