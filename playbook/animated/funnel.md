@@ -4,7 +4,12 @@ Look: full paper background, big Lora title at the top with the gold marker, mon
 mouth down a flow chart; costs peel off to the right in red, money joining (e.g. borrowing) comes in teal, the
 final stream turns gold and the answer lands in a gold box; the camera follows each step, then pulls back to the
 whole chart. Calm news-style sound (quiet swooshes, clear counter ticks, warm piano reveal). 30-36 s.
-Renderer: `python3 scripts/funnel_short/funnel_short.py data.json OUTDIR SLUG` (read its docstring for the data
+VIDEO (user 10 Dec 2026 20:38, replaces the count-down build): `python3 scripts/funnel_video.py data.json OUTDIR SLUG` (env AUDIO=loop.wav)
+-> SLUG-auto.mp4: the wide-funnel STILL with money flowing down every ribbon, 6 s seamless loop, 1080x1920; paper or flat by coin flip;
+company logo centred above the centred title, subtitle under the chart, small source + TE, NO footer lockup; EVERYTHING (logo included)
+inside Instagram's 4:5 centre crop (y 285-1635) so it shows in feed and Explore. Posted to TikTok + Instagram (reel); Facebook gets the
+funnel_picture.py still. Same data.json as before. The old count-down renderer below is retired (use only if the user asks):
+Old renderer: `python3 scripts/funnel_short/funnel_short.py data.json OUTDIR SLUG` (read its docstring for the data
 format). Never change the look, timing or sound inside the renderer; only the data changes.
 
 OPENING AND MONEY BAR (user default 11 Nov 2026, renderer default; never override): ONE video for every platform. It
