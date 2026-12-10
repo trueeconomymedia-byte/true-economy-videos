@@ -10,9 +10,15 @@ import sys, os, json, math, random, subprocess
 import cairocffi as cairo
 a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 SVG, GEOM, OUT = a[0], a[1], a[2]; SECS = float(opt("--secs", 6)); FPS = 30; N = int(SECS * FPS)
-G = json.load(open(GEOM)); W, H = 1080, 1920; S = float(opt("--scale", 0.86)); CW = round(G["W"] * S); CH = round(G["H"] * S)
+G = json.load(open(GEOM)); W, H = 1080, 1920; S = float(opt("--scale", 0.9)); CW = round(G["W"] * S); CH = round(G["H"] * S)
 OX, OY = round((W - CW) * 0.35), round((H - CH) / 2)
+# user 10 Dec 20:31: coin flip per post - flat background or the card PAPER (chart printed into it: multiply blend)
+PM = opt("--paper", "auto"); PAPER = (random.SystemRandom().random() < 0.5) if PM == "auto" else PM in ("1", "yes", "paper")
+svg = open(SVG).read()
+if PAPER: svg = svg.replace(f'<rect width="{G["W"]}" height="{G["H"]}" fill="{G["bg"]}"/>', "", 1); open(OUT + ".nobg.svg", "w").write(svg); SVG = OUT + ".nobg.svg"
 png = OUT + ".base.png"; subprocess.run(["rsvg-convert", "-w", str(CW), "-h", str(CH), SVG, "-o", png], check=True)
+PAPER_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets_public", "True-Economy_card-paper_1080x1920.png")
+paper = cairo.ImageSurface.create_from_png(PAPER_PNG) if PAPER else None
 base = cairo.ImageSurface.create_from_png(png)
 bg = tuple(int(G["bg"][i:i + 2], 16) / 255 for i in (1, 3, 5))
 def sm(t): return t * t * (3 - 2 * t)
@@ -31,7 +37,10 @@ cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
 for f in range(N):
-    c = cairo.Context(surf); c.set_source_rgb(*bg); c.paint(); c.set_source_surface(base, OX, OY); c.paint()
+    c = cairo.Context(surf)
+    if PAPER: c.set_source_surface(paper, 0, 0); c.paint(); c.set_operator(cairo.OPERATOR_MULTIPLY)
+    else: c.set_source_rgb(*bg); c.paint()
+    c.set_source_surface(base, OX, OY); c.paint()
     c.translate(OX, OY); c.scale(S, S); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(4)
     for r, t0, u, ln, laps in dashes:
         t = (t0 + laps * f / N) % 1.0
@@ -42,4 +51,4 @@ for f in range(N):
         col = tuple(int(r["dash"][i:i + 2], 16) / 255 for i in (1, 3, 5))
         c.set_source_rgba(*col, 0.8 * fade); c.move_to(x1, y1); c.line_to(x2, y2); c.stroke()
     surf.flush(); p.stdin.write(bytes(surf.get_data()))
-p.stdin.close(); p.wait(); os.replace(OUT + ".tmp.mp4", OUT); os.remove(png); print("ok", OUT, f"{SECS}s")
+p.stdin.close(); p.wait(); os.replace(OUT + ".tmp.mp4", OUT); os.remove(png); print("ok", OUT, f"{SECS}s", "paper" if PAPER else "flat")

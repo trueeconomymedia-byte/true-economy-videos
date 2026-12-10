@@ -46,7 +46,7 @@ steps = g["steps"]
 if COMPANY and raw.get("other", 0) < 0:          # name the small merged item (e.g. interest) instead of "other costs"
     for s in steps:
         if s.get("note") and raw.get("other_label"): s["note"] = "−" + money(-raw["other"]) + " " + raw["other_label"]
-o = [f'<rect width="{W}" height="{H}" fill="{BG}"/>']; rnd = random.Random(OUT)
+o = [] if "--nobg" in a else [f'<rect width="{W}" height="{H}" fill="{BG}"/>']; rnd = random.Random(OUT)
 def esc(t): return str(t).replace("&", "&amp;").replace("<", "&lt;")
 def T(x, y, s, size, fill, anchor="start", w=800, fam="Inter", style=""):
     o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-weight="{w}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{style}>{esc(s)}</text>')
@@ -95,7 +95,11 @@ if os.path.exists(LOGO) and "--no-logo" not in a:
 for i, l in enumerate(lines): T(W / 2, TOP + 58 + i * ts * 1.1, l, ts, C['ink'], "middle", w=700, fam="PT Serif")
 ytxt = TOP + 58 + (len(lines) - 1) * ts * 1.1
 if sub: T(W / 2, ytxt + 46, sub, 24, C['grey'], "middle", w=400, style=' font-style="italic"'); ytxt += 46
-svgf, ftop = footer(pick(opt("--series", "funnel")), M, W - M, H - 36, g["source"].replace("Source: ", "Source: "), h=40, size=15, bleed_right=W)
+if "--video" in a:   # user 10 Dec 20:31: the VIDEO has no footer (taller chart): one small source line + a small TE, no rule/lockup
+    from te_logo import te_only
+    svgf = (f'<text x="{M}" y="{H - 30}" font-family="Inter" font-weight="500" font-size="15" fill="{C["grey"]}">{esc(g["source"])}</text>'
+            + te_only(W - M, H - 30 - 26, 26, colour="#141414")); ftop = H - 40
+else: svgf, ftop = footer(pick(opt("--series", "funnel")), M, W - M, H - 36, g["source"].replace("Source: ", "Source: "), h=40, size=15, bleed_right=W)
 
 # ---- geometry ----
 MX0, MX1, YT = 64, 1016, ytxt + 66
