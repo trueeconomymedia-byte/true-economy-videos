@@ -1,0 +1,12 @@
+{
+ "W": 1080,
+ "H": 770,
+ "B": 40,
+ "show_title": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "cols",
+ "bg": "#FBF9F0",
+ "sub": "UK inflation (CPI annual rate) in each month, January 1989 to October 2026, by half-point band"
+}

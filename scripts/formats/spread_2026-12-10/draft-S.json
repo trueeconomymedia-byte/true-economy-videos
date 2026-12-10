@@ -1,0 +1,46 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c_story": "#C4533A",
+ "c_rest": "#CDBFA9",
+ "accent": "#C4533A",
+ "fonts": {
+  "title": [
+   "Instrument Serif",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "radius": 14,
+ "italic_sub": false,
+ "heat": [
+  "#E2BE7A",
+  "#CDBFA9",
+  "#E3B7A4",
+  "#D4856F",
+  "#C4533A",
+  "#723C2E"
+ ],
+ "W": 1080,
+ "H": 864,
+ "B": 62,
+ "form": "cols",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "Britain's inflation, month by month"
+ ],
+ "sub": "All 454 months, January 1989 to October 2026, sorted by annual CPI inflation rate",
+ "takeaway": "Every month above 8.4% came in 2022 or 2023."
+}

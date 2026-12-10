@@ -93,10 +93,12 @@ def title_block(y, measure=False):
     return y
 
 def key(x, y, size=20, extra="one block = one month"):
-    for col, lab in ((CS, "The 2020s (82 months)"), (CR, "1989 to 2019 (372 months)")):
+    items = ((CS, "The 2020s (82 months)"), (CR, "1989 to 2019 (372 months)")); wid = lambda t, z: tw(t, FN[0], FN[1], z) * 1.07
+    while sum(size * 0.82 + 8 + wid(l, size) + 30 for _, l in items) > Rr - L: size -= 0.5
+    for col, lab in items:
         R(x, y - size * 0.78, size * 0.82, size * 0.82, col, S["radius"] and 3); x += size * 0.82 + 8
-        T(x, y, lab, size, FN); x += tw(lab, FN[0], FN[1], size) + 26
-    if extra: T(x, y, extra, size - 2, FB, MUT, italic=S["italic_sub"])
+        T(x, y, lab, size, FN); x += wid(lab, size) + 30
+    if extra and x + tw(extra, FB[0], FB[1], size - 2, S["italic_sub"]) * 1.07 <= Rr: T(x, y, extra, size - 2, FB, MUT, italic=S["italic_sub"])
     return y + 10
 
 def chart_hist(y0, y1, blocks=True):
@@ -141,7 +143,7 @@ def chart_hbars(y0, y1):
         T(x0 + n * k + 8, y + bh * 0.5 + 6, str(n), 16, FN, MUT)
     LN(x0, y0 - 4, x0, y1 - rh + bh + 4, INK, 2.4)
     if S["target"]:
-        yt = y0 + 5 * rh - (rh - bh) / 2; LN(x0, yt, x1 + 40, yt, INK, 1.5, "3 5"); T(x1 + 40, yt - 8, "Bank of England target: 2%", 17, FN, INK, "end")
+        yt = y0 + 5 * rh - (rh - bh) / 2; LN(x0 - 6, yt, x1 + 40, yt, INK, 1.5, "3 5"); T(x0 + 10, yt + (rh - bh) / 2 + bh * 0.5 + 5.5, "2% = Bank of England target", 15.5, FN, INK)
     if S["annot"]:
         ya = y0 + 18 * rh; bx = x0 + 9 * k + 44
         LN(bx, ya, bx, y1 - rh + bh, CS, 2.4); LN(bx - 9, ya, bx, ya, CS, 2.4); LN(bx - 9, y1 - rh + bh, bx, y1 - rh + bh, CS, 2.4)
@@ -159,7 +161,7 @@ def chart_heat(y0, y1):
     c = S["heat"]; labs = ["below 1%", "1 to 3%", "3 to 5%", "5 to 7%", "7 to 8.4%", "above 8.4%"]; x = L; ky = y0 + 22
     for col, lab in zip(c, labs):
         R(x, ky - 15, 17, 17, col); x += 23; T(x, ky, lab, 16.5, FN); x += tw(lab, FN[0], FN[1], 16.5) + 16
-    y0 += 44; yrs = list(range(1989, 2027)); lw = 58; x0 = L + lw; x1 = Rr; rh = (y1 - y0 - 26) / len(yrs); cwd = (x1 - x0) / 12
+    y0 += 44; yrs = list(range(1989, 2027)); lw = 58; x0 = L + lw; x1 = Rr; rh = (y1 - y0 - 26 - (30 if S["annot"] else 0)) / len(yrs); cwd = (x1 - x0) / 12
     for j, mn in enumerate(MN): T(x0 + j * cwd + cwd / 2, y0 + 14, mn, 15, FB, MUT, "middle", italic=S["italic_sub"])
     y0 += 24; D = {(y, m): v for y, m, v in M}
     for r, yr in enumerate(yrs):
@@ -172,7 +174,7 @@ def chart_heat(y0, y1):
         r = yrs.index(2022); y = y0 + r * rh
         out.append(f'<rect x="{x0 + 3 * cwd - 1:.1f}" y="{y - 1:.1f}" width="{9 * cwd + 2:.1f}" height="{rh + 2:.1f}" fill="none" stroke="{INK}" stroke-width="2.2"/>')
         out.append(f'<rect x="{x0 - 1:.1f}" y="{y + rh - 1:.1f}" width="{5 * cwd + 2:.1f}" height="{rh + 2:.1f}" fill="none" stroke="{INK}" stroke-width="2.2"/>')
-        T(x1, y - 12, "The only 14 months above 8.4%: April 2022 to May 2023 (peak 11.1%)", 17.5, FN, INK, "end", halo=True)
+        T(x1, y1 - 2, "Outlined: the only 14 months above 8.4%, April 2022 to May 2023 (peak 11.1%)", 17, FN, INK, "end")
 
 def chart_line(y0, y1):
     """every month in date order: grey line to 2019, story colour for the 2020s, dotted line at the old high of 8.4%"""
@@ -186,8 +188,8 @@ def chart_line(y0, y1):
     LN(x0, Y(8.4), x1, Y(8.4), INK, 1.6, "3 5"); T(x0 + 150, Y(8.4) - 10, "Highest before 2020: 8.4% (1991)", 17.5, FN, INK)
     if S["target"]: LN(x0, Y(2), x1, Y(2), MUT, 1.4, "3 5"); T(x0 + 8, Y(2) + 22, "2% target", 16, FN, MUT, halo=True)
     kp = M.index((2022, 10, 11.1)); out.append(f'<circle cx="{X(kp):.1f}" cy="{Y(11.1):.1f}" r="7" fill="{CS}"/>'); T(X(kp) - 14, Y(11.1) + 2, "11.1%, October 2022", 20, FN, CS, "end")
-    out.append(f'<circle cx="{X(n - 1):.1f}" cy="{Y(3.6):.1f}" r="7" fill="{CS}"/>'); T(X(n - 1) + 4, Y(3.6) - 16, "3.6%", 20, FN, INK, "end")
-    T(X(n - 1) + 4, Y(3.6) + 34, "Oct 2026", 15.5, FB, MUT, "end", italic=S["italic_sub"])
+    out.append(f'<circle cx="{X(n - 1):.1f}" cy="{Y(3.6):.1f}" r="7" fill="{CS}"/>'); LN(X(n - 1), Y(3.6) - 10, X(n - 1), Y(6.6) + 6, INK, 1.4)
+    T(X(n - 1) + 6, Y(6.6) - 22, "Latest: 3.6%", 19, FN, INK, "end"); T(X(n - 1) + 6, Y(6.6) - 3, "October 2026", 15, FB, MUT, "end", italic=S["italic_sub"])
     if S["annot"]: T(X(kp) - 14, Y(11.1) + 27, "14 months above the old high", 16.5, FB, MUT, "end", italic=S["italic_sub"])
     for yr in (1989, 1995, 2000, 2005, 2010, 2015, 2020, 2026):
         k = next(k for k, t in enumerate(M) if t[0] == yr); T(X(k), base + 30, str(yr), 19, FN, INK, "start" if yr == 1989 else ("end" if yr == 2026 else "middle"))
@@ -218,9 +220,13 @@ def chart_dots(y0, y1):
 
 CH = {"blocks": chart_hist, "cols": lambda a, b: chart_hist(a, b, blocks=False), "hbars": chart_hbars, "heat": chart_heat, "line": chart_line, "dots": chart_dots}
 
+if S["layout"] == "chart first":      # chart on top, then one-line headline + subheading + source; logo in the top right corner (feedback 7 Dec 20:30-21:40)
+    lg = S["logo"]; S["footer"] = "source"
+    if lg == "full": out.append(te_logo.lockup(Rr, B - 8, S["logo_h"]))
+    elif lg == "text": out.append(te_logo.logo(Rr, B - 10, S["logo_h"] * 1.2, mark=False))
 ftop = draw_footer(H - B)
 if S["layout"] == "chart first":
-    S["take_pos"] = "none"; hb = title_block(0, measure=True); ty = ftop - 64 - hb; title_block(ty); ca, cb = B - 6, ty - 56
+    S["take_pos"] = "none"; hb = title_block(0, measure=True); ty = ftop - 40 - hb; title_block(ty); ca, cb = B + (30 if S["logo"] != "none" else -6), ty - 40
 else:
     y = title_block(B if S["show_title"] or S["show_sub"] else B - 20); bottom = ftop - 24
     if S["take_pos"] == "chart" and S["takeaway"]:

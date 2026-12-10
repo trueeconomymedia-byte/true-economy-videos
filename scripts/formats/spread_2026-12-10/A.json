@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 70,
+ "title_mode": "full",
+ "title": [
+  "Britain's inflation, month by month"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "sub": "All 454 months from January 1989 to October 2026, sorted by annual CPI inflation rate",
+ "form": "cols",
+ "footer": "divider",
+ "takeaway": "Every month above 8.4% came in 2022 or 2023.",
+ "annot": true
+}

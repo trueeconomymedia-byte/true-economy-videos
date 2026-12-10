@@ -578,7 +578,15 @@
    "name": "Highlighted spread",
    "chart_type": "histogram with a highlighted part",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "stackcols": {
    "name": "Stacked columns",

@@ -1,0 +1,42 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "c_story": "#E8702A",
+ "c_rest": "#C9C5BA",
+ "accent": "#E8702A",
+ "fonts": {
+  "title": [
+   "Libre Baskerville",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 44,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "heat": [
+  "#EBCC80",
+  "#C9C5BA",
+  "#F3C8AB",
+  "#ED9C6B",
+  "#E8702A",
+  "#784A2D"
+ ],
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "heat",
+ "logo": "text",
+ "take_pos": "none",
+ "sub": "UK inflation (CPI annual rate) in every month, January 1989 to October 2026"
+}

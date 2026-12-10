@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 78,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The UK's 14 highest inflation months"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "sub": "since 1989 all came in 2022-23 \u00b7 every month by its annual CPI rate",
+ "italic_sub": false,
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "form": "dots"
+}
