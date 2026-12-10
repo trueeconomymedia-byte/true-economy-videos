@@ -160,7 +160,7 @@ def chart_heat(y0, y1):
     """calendar grid: one row per year, one cell per month, colour = the rate in six steps; the top step is every month above 8.4%"""
     c = S["heat"]; labs = ["below 1%", "1 to 3%", "3 to 5%", "5 to 7%", "7 to 8.4%", "above 8.4%"]; x = L; ky = y0 + 22
     for col, lab in zip(c, labs):
-        R(x, ky - 15, 17, 17, col); x += 23; T(x, ky, lab, 16.5, FN); x += tw(lab, FN[0], FN[1], 16.5) + 16
+        R(x, ky - 11.5, 30, 10, col); x += 37; T(x, ky, lab, 16.5, FN); x += tw(lab, FN[0], FN[1], 16.5) * 1.05 + 18   # user 10 Dec: key boxes smaller and wider
     y0 += 44; yrs = list(range(1989, 2027)); lw = 58; x0 = L + lw; x1 = Rr; rh = (y1 - y0 - 26 - (30 if S["annot"] else 0)) / len(yrs); cwd = (x1 - x0) / 12
     for j, mn in enumerate(MN): T(x0 + j * cwd + cwd / 2, y0 + 14, mn, 15, FB, MUT, "middle", italic=S["italic_sub"])
     y0 += 24; D = {(y, m): v for y, m, v in M}
