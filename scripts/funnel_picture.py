@@ -94,11 +94,13 @@ if os.path.exists(LOGO) and "--no-logo" not in a:
     o.append(f'<image x="{(W - lw) / 2:.1f}" y="{M - 14:.1f}" width="{lw:.1f}" height="{lh:.1f}" href="data:image/png;base64,{b64}"/>'); TOP = M - 14 + lh + 4
 for i, l in enumerate(lines): T(W / 2, TOP + 58 + i * ts * 1.1, l, ts, C['ink'], "middle", w=700, fam="PT Serif")
 ytxt = TOP + 58 + (len(lines) - 1) * ts * 1.1
-if sub: T(W / 2, ytxt + 46, sub, 24, C['grey'], "middle", w=400, style=' font-style="italic"'); ytxt += 46
+SUB_BELOW = "--video" in a   # user 10 Dec 20:36: in the VIDEO the subheading goes UNDER the chart (above the source) and the chart moves up
+if sub and not SUB_BELOW: T(W / 2, ytxt + 46, sub, 24, C['grey'], "middle", w=400, style=' font-style="italic"'); ytxt += 46
 if "--video" in a:   # user 10 Dec 20:31: the VIDEO has no footer (taller chart): one small source line + a small TE, no rule/lockup
     from te_logo import te_only
     svgf = (f'<text x="{M}" y="{H - 30}" font-family="Inter" font-weight="500" font-size="15" fill="{C["grey"]}">{esc(g["source"])}</text>'
             + te_only(W - M, H - 30 - 26, 26, colour="#141414")); ftop = H - 40
+    if sub: svgf = f'<text x="{M}" y="{H - 64}" font-family="Inter" font-weight="400" font-size="24" fill="{C["grey"]}" font-style="italic">{esc(sub)}</text>' + svgf; ftop = H - 96
 else: svgf, ftop = footer(pick(opt("--series", "funnel")), M, W - M, H - 36, g["source"].replace("Source: ", "Source: "), h=40, size=15, bleed_right=W)
 
 # ---- geometry ----
