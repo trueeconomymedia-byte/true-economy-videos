@@ -128,3 +128,16 @@ vs aid to Ukraine; tariffs collected vs farm bailouts paid (US); Bitcoin ETF inf
 mortgage lending vs repayments; Premier League transfer fees paid vs received; net migration in vs out; oil revenue vs spending (Saudi).
 Data: monthly series by file (FRED, ONS, Eurostat, Treasury) through the GitHub request (feedback.md 8 Dec... 2026-12-07 22:20); check year
 totals against the second source (e.g. Census annual tables) within 1%. Headline says who and what with the ratio or gap in plain words.
+
+### 12. rankmap - Ranked map (ref: Visual Capitalist "Europe's government debt"; user 10 Dec 2026 22:08)
+10-30 COUNTRIES RANKED by one measure: bars on the left (name, rank circle, bar, value), the SAME heat colours filling a map of the
+region bottom-right with each country's rank number on it, so people find their own country by name or on the map. One heat scale
+(pale gold -> gold -> orange -> red -> deep red; higher = hotter, "reverse": true when lower is worse). Script: scripts/make_rankmap.py
+(any region: "region": [lon0, lon1, lat0, lat1]; Europe default). Non-ranked land pale grey.
+Fits when: one comparable measure for many neighbours from ONE official source (Eurostat, OECD, IMF, ONS regions...), the ranking is the
+story, and the region forms a compact map. Not when: under 10 countries, mixed sources/years, or spread-out countries (use bars).
+Starters: government debt % GDP (Europe); minimum wage; average rent or house price to income; energy prices for households; income tax
+on an average worker (OECD Taxing Wages); unemployment / youth unemployment; inflation; pension age; home ownership rate; GDP per person;
+US states (region box over the US) for taxes, wages, house prices.
+Data: two sources for every figure as always (e.g. Eurostat table + national statistics office); state the period in the subheading;
+ranks on unrounded values. Headline asks or states who is top in plain words.

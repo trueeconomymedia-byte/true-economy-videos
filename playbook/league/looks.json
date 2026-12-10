@@ -613,6 +613,12 @@
    "chart_type": "mirrored cumulative columns (up and down from a middle axis)",
    "still_ok": true,
    "main_style": null
+  },
+  "rankmap": {
+   "name": "Ranked map",
+   "chart_type": "ranked bars + heat map with rank numbers",
+   "still_ok": true,
+   "main_style": null
   }
  },
  "facebook_pictures_only": true,

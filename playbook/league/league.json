@@ -123,6 +123,11 @@
    "league": "championship",
    "since": "2026-12-08",
    "new": true
+  },
+  "rankmap": {
+   "league": "championship",
+   "since": "2026-12-10",
+   "new": true
   }
  },
  "moves": [
@@ -218,7 +223,7 @@
    "last": "2026-12-04"
   },
   "inflation_pocket": {
-   "name": "What \u00a3100 / $100 bought then vs now",
+   "name": "What £100 / $100 bought then vs now",
    "kind": "card",
    "posts": 2,
    "typical": 0.42,
@@ -408,6 +413,15 @@
   },
   "mirror": {
    "name": "Mirror totals (two running totals, one up and one down, on one scale)",
+   "kind": "still",
+   "posts": 0,
+   "typical": null,
+   "best": null,
+   "rating": 1.0,
+   "last": null
+  },
+  "rankmap": {
+   "name": "Ranked map (ranked bars + heat map of the same countries, rank numbers on the map)",
    "kind": "still",
    "posts": 0,
    "typical": null,

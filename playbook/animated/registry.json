@@ -1120,6 +1120,44 @@
      "priority": 50
     }
    }
+  },
+  "rankmap": {
+   "name": "Ranked map (ranked bars + heat map of the same countries, rank numbers on the map)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-10",
+   "rules": "playbook/animated/formats.md section 12 (rankmap)",
+   "chart_type": "ranked horizontal bars (10-30 countries, rank circles) + choropleth heat map of the same countries with rank numbers, one heat scale",
+   "title_zone": "approved headline font (te_headline.py), 2 lines left, one-line subheading; bars fill the left, map bottom-right behind the short bars; main style not saved yet - user approves on the first post",
+   "render": "scripts/make_rankmap.py DATA.json OUT (sample: still_data/rankmap-sample-europe-debt.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/rankmap_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Debt, tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 55
+    },
+    "people": {
+     "name": "Pay, prices and living costs",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Energy, trade and growth",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 50
+    }
+   }
   }
  }
 }

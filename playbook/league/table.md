@@ -27,6 +27,7 @@ Rating 1.0 = an average post. Typical = the series' usual post, best = its best 
 | 7 | Joined bubbles (sizes compared as area-true circles) | still | 1.0 | - | - | 0 | - |
 | 8 | Stacked columns (a total and its mix, column by column) | still | 1.0 | - | - | 0 | - |
 | 9 | Mirror totals (two running totals, one up and one down, on one scale) | still | 1.0 | - | - | 0 | - |
+| 9 | Ranked map (ranked bars + heat map of the same countries) | still | 1.0 | - | - | 0 | - |
 | 10 | Country in colour (a country's map filled with straight bands, one per percentage) | still | 0.98 | 0.96 | 0.9 | 1 | 2026-12-07 |
 | 11 | How (finance) works | card | 0.68 | 0.25 | 1.9 | 3 | 2026-12-06 |
 
