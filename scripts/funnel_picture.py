@@ -54,11 +54,12 @@ _f = {}
 def tw(t, fam, size, wt=200):
     if fam not in _f: _f[fam] = ImageFont.truetype(subprocess.run(["fc-match", "-f", "%{file}", f"{fam}:weight={wt}"], capture_output=True, text=True).stdout, 100)
     return _f[fam].getlength(t) * size / 100
-AVOID = []
+AVOID = []; RIB = []
 def sm(t): return t * t * (3 - 2 * t)
 def ribbon(a0, a1, y0, b0, b1, y1, fill, dash, n):
     m = (y0 + y1) / 2
     o.append(f'<path d="M{a0:.1f},{y0} C{a0:.1f},{m} {b0:.1f},{m} {b0:.1f},{y1} L{b1:.1f},{y1} C{b1:.1f},{m} {a1:.1f},{m} {a1:.1f},{y0} Z" fill="{fill}"/>')
+    RIB.append(dict(a0=a0, a1=a1, y0=y0, b0=b0, b1=b1, y1=y1, dash=dash, n=n))   # for funnel_loop.py (moving dashes)
     if not DASH: return
     for _ in range(n):
         t = 0.06 + 0.86 * rnd.random(); u = 0.12 + 0.76 * rnd.random(); Ln = 0.035 + 0.03 * rnd.random()
@@ -133,6 +134,7 @@ for j, s in enumerate(steps):
         stage(y1, money(s["val"]), "Profit kept" if COMPANY else s.get("stage", "Left"), share(s["val"]), None, C['dgold'])
     cur1 = L + s["val"] * k; y0 = y1
 o.append(svgf)
+if opt("--geom"): json.dump({"W": W, "H": H, "ribbons": RIB, "avoid": AVOID, "bg": BG}, open(opt("--geom"), "w"))
 open(OUT + ".svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">' + "".join(o) + "</svg>")
 subprocess.run(["rsvg-convert", "-h", "2048", OUT + ".svg", "-o", OUT + "-fb.png"], check=True)
 subprocess.run(["rsvg-convert", "-w", "1080", OUT + ".svg", "-o", OUT + "-ig.png"], check=True)
