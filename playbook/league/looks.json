@@ -618,7 +618,7 @@
    "name": "Ranked map",
    "chart_type": "ranked bars + heat map with rank numbers",
    "still_ok": true,
-   "main_style": "track bars + raised map + tone-chosen colour bands (11 Dec 2026)"
+   "main_style": "APPROVED 11 Dec 2026: plain bars + grey rank numbers, raised map with rank circles, tone-chosen colour bands (bad: dark green -> light green -> pale yellow -> gold -> orange -> red-orange -> red -> deep red), reference videos/rankmap-sample-2026-12-10.png"
   }
  },
  "facebook_pictures_only": true,

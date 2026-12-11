@@ -1128,7 +1128,7 @@
    "since": "2026-12-10",
    "rules": "playbook/animated/formats.md section 12 (rankmap)",
    "chart_type": "ranked horizontal bars (10-30 countries, rank circles) + choropleth heat map of the same countries with rank numbers, one heat scale",
-   "title_zone": "approved headline font (te_headline.py), 2 lines left, one-line subheading; bars fill the left, map bottom-right behind the short bars; main style not saved yet - user approves on the first post",
+   "title_zone": "approved headline font (te_headline.py), 2 lines left, one-line subheading; bars fill the left, map bottom-right behind the short bars; MAIN STYLE APPROVED 11 Dec 2026 (make_rankmap.py defaults)",
    "render": "scripts/make_rankmap.py DATA.json OUT (sample: still_data/rankmap-sample-europe-debt.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
    "outputs": {
     "buffer": "{slug}.png (Facebook and Instagram picture)",
