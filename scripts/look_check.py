@@ -5,7 +5,7 @@ Register: playbook/league/looks.json.   Fonts: scripts/assets/fonts/ (all open l
 
   look_check.py status  <series>                         -> "font: approved <name>" or "font: PENDING" (+ checklist lines)
   look_check.py env     <series>                         -> prints TE_TITLE_FONT=<path> (+ TE_TEXT_FONT_DIR=<dir>: ALL card text in the series font, user 6 Dec 2026) when approved; export BOTH for every build command
-  look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> reference sheet of the APPROVED headline fonts only (A-D,
+  look_check.py fontsheet <series> "<line 1>" "<line 2>" OUT.png   -> reference sheet of the APPROVED headline fonts only (A-F,
                                                             user 9 Dec 2026); records the offer in looks.json
   look_check.py approve <series> <letter | font name | keep>  -> sets the font (refused if another series owns it); "keep" = today's font
   look_check.py clear   <series>                         -> back to pending
@@ -25,7 +25,7 @@ def pool():
     for n, f in APPROVED: p[n] = os.path.join(FD, "headline", f)
     return p
 # user 9 Dec 2026 12:37: the font sheet shows ONLY the approved headline fonts (same list as te_headline.py), so it works as a reference card
-APPROVED = [("PT Serif", "PTSerif-Bold.ttf"),   # user 11 Dec 2026: replaces Times-style as the default
+APPROVED = [("PT Serif", "PTSerif-Bold.ttf"), ("Times-style", "LiberationSerif-Bold.ttf"),   # user 11 Dec 2026: PT Serif default, Times-style kept
              ("DM Serif Display", "DMSerifDisplay-Regular.ttf"), ("Gloock", "Gloock-Regular.ttf"),
             ("Frank Ruhl Libre", "FrankRuhlLibre-Bold.ttf"), ("Libre Caslon Text", "LibreCaslonText-Bold.ttf")]   # 9 Dec 12:56
 APPROVED_N = [n for n, _ in APPROVED]
@@ -81,7 +81,7 @@ def main():
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]
         cur = e.get("current", "PT Serif")
-        offer = dict(zip("ABCDE", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
+        offer = dict(zip("ABCDEFGH", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
         rows = ([("NOW", cur)] if cur not in APPROVED_N else []) + list(offer.items())
         W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(rows) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)
         ui = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34); us = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
