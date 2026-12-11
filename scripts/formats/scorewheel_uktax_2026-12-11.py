@@ -202,7 +202,27 @@ def chart_ranks(y0, y1):
     T(x0, y1 - 2, "1st (best)", 15.5, FB, MUT, italic=IT); T(x1 - 3, y1 - 2, f"{N}th", 15.5, FB, MUT, "end", italic=IT)
     T((x0 + x1) / 2, y1 - 2, f"each square = one place among the {N} OECD countries", 15.5, FB, MUT, "middle", italic=IT)
 
-CH = {"wheel": chart_polar, "fan": lambda a, b: chart_polar(a, b, fan=True), "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "ranks": chart_ranks}
+def band(r):      # rank bands, good to bad (user 11 Dec: low rank = good, high = bad, colours to match)
+    c = S.get("bands", ["#249972", "#8CC9A9", "#F0C33A", "#E58A2E", "#D94437"]); return c[min(4, (r - 1) * 5 // N)]
+def chart_rankstrip(y0, y1):
+    """rank strip: one row per measure, 38 places from 1st (best, left) to 38th (worst, right), the UK's place large; colour = how good the place is"""
+    rows = [{"name": "Overall", "rank": D["overall"]["rank"], "score": D["overall"]["score"]}] + MS; n = len(rows)
+    rh = (y1 - y0 - 74) / n; x0 = L + 16; x1 = Rr - 16; k = (x1 - x0) / (N - 1); ns = min(27, rh * 0.2 + 8); rr = min(8.5, k * 0.36)
+    for i, m in enumerate(rows):
+        y = y0 + i * rh + 4; b = band(m["rank"]); T(L, y + ns, m["name"], ns, FN, INK)
+        T(Rr, y + ns, f"score {sc(m['score'])} / 100", ns - 9, FB, MUT, "end", italic=IT)
+        cy = y + ns + rh * 0.34
+        for r in range(1, N + 1):
+            if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{mix(band(r), S["panel"] or BG, 0.5)}"/>')
+        ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{rr * 2.4:.1f}" fill="{b}" stroke="{INK}" stroke-width="2.4"/>')
+        T(ux, cy + rr * 2.4 + 27, f"UK: {ordn(m['rank'])}", 23, FN, INK, "start" if m["rank"] < 3 else "end" if m["rank"] > N - 3 else "middle")
+        if i == 0 and n > 1: LN(L, y + rh - 2, Rr, y + rh - 2, S["grid"], 1.4)
+    ay = y1 - 34
+    for r in (1, 10, 20, 30, 38): T(x0 + (r - 1) * k, ay, ordn(r), 16.5, FN, MUT, "middle")
+    T(L, y1 - 4, "Best in the OECD", 17, FN, band(1)); T(Rr, y1 - 4, "Worst in the OECD", 17, FN, band(N), "end")
+    T(W / 2, y1 - 4, f"each dot = one place among the {N} countries", 15, FB, MUT, "middle", italic=IT)
+
+CH = {"wheel": chart_polar, "fan": lambda a, b: chart_polar(a, b, fan=True), "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "ranks": chart_ranks, "rankstrip": chart_rankstrip}
 
 if S["layout"] == "chart first":      # chart on top, then one-line headline + subheading + source; logo in a top corner (feedback 7 Dec 20:30-21:40)
     lg = S["logo"]; S["footer"] = "source"
