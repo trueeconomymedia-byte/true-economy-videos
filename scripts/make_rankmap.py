@@ -27,7 +27,7 @@ a_ = sys.argv[3:]; sopt = lambda k, d: a_[a_.index(k) + 1] if k in a_ else D.get
 #   "bad"   (default - higher is worse, e.g. debt): mostly warm - deep red, red, red-orange, orange, gold, pale yellow, ONE green for the lowest
 #   "mixed" (low good / high bad, about even): green, light green, gold, orange, red
 #   "neutral" (no good/bad): blues.   "reverse": true flips (lower is worse).
-BARS = sopt("--bars", "track"); MAPS = sopt("--map", "raised"); TONE = sopt("--tone", "bad")
+BARS = sopt("--bars", "plain"); MAPS = sopt("--map", "raised"); TONE = sopt("--tone", "bad")   # 11 Dec 01:54: plain = no grey tracks
 PAL = sopt("--palette", {"bad": "warm_bands", "mixed": "green_red", "neutral": "blue"}.get(TONE, "warm_bands"))
 PALS = {"heat": ["#F8E4A6", "#F0C33A", "#E58A2E", "#D94437", "#8E2620"], "blue": ["#DCE8F7", "#B3CDEC", "#6F9BDE", "#3670D0", "#22387F"],
         "red": ["#FBE1DC", "#F2A99C", "#E46F5E", "#D94437", "#7E1F17"], "plum": ["#F1E4EF", "#D9AED3", "#BE77B3", "#A8479B", "#5E2457"],
@@ -61,7 +61,7 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><rect wi
 o.append(f'<g transform="translate({MX},{MY})">')
 ranked = {r["name"]: (i + 1, r) for i, r in enumerate(rows)}
 for nm, g in geo.items():
-    if nm in ranked: continue
+    if nm in ranked or (g["cx"] < MW * 0.3 and g["cy"] < MH * 0.25): continue   # skip unranked land poking into the bars (e.g. Iceland)
     o.append(f'<path d="{g["d"]}" fill="{LAND}" stroke="{BG}" stroke-width="0.8"/>')
 import math
 pats = []
@@ -128,6 +128,8 @@ for i, r in enumerate(rows):
                  f'<text x="{CX - 1:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="#FFFFFF">{i + 1}</text>'
                  f'<rect x="{BX:.1f}" y="{cy - bh / 2:.1f}" width="{L:.1f}" height="{bh:.1f}" fill="{c}"/>'
                  f'<text x="{BX + L - 8:.1f}" y="{cy + 6:.1f}" text-anchor="end" font-family="Inter" font-weight="800" font-size="16" fill="{tc}">{val}</text>')
+    elif BARS == "plain":    # DEFAULT: the track style without the grey track
+        o.append(rankc + f'<rect x="{BX:.1f}" y="{cy - bh / 2:.1f}" width="{L:.1f}" height="{bh:.1f}" rx="3" fill="{c}"/>' + outside)
     else:                    # round (first sample)
         o.append(f'<rect x="{BX:.1f}" y="{cy - bh / 2:.1f}" width="{L:.1f}" height="{bh:.1f}" rx="{bh / 2:.1f}" fill="{c}"/>'
                  f'<circle cx="{CX:.1f}" cy="{cy:.1f}" r="{bh / 2 + 1:.1f}" fill="{c}" stroke="{BG}" stroke-width="2"/>'
