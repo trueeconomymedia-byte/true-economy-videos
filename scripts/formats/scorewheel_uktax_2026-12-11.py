@@ -83,7 +83,8 @@ def title_block(y, measure=False):
     elif S["header"] == "bar": R(L, y, 72, 9, S["accent"]); y += 32
     if S["show_title"]:
         lines = [" ".join(S["title"])] if S["title_mode"] == "full" else S["title"]; ts = S["tsize"] if S["title_mode"] != "full" else 96
-        while max(tw(t, FT[0], FT[1], ts) for t in lines) > aw: ts -= 1
+        if S["title_mode"] == "fill": ts = 120       # user 11 Dec: headline lines sized so the longest runs the full width
+        while max(tw(t, FT[0], FT[1], ts) for t in lines) > aw: ts -= 0.5
         y += ts * 0.80
         for t in lines: T(ax, y, t, ts, FT, INK, anc); y += ts * 1.13
         y -= ts * 1.13; y += ts * 0.24
@@ -221,9 +222,10 @@ def chart_rankstrip(y0, y1):
         T(Rr, y + ns, f"score {sc(m['score'])} / 100", ns - 9, FB, MUT, "end", italic=IT)
         cy = y + ns + (ns + 2 + rh * 0.2 if S.get("notes_under") else rh * 0.34)
         for r in range(1, N + 1):
-            if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{mix(band(r), S["panel"] or BG, 0.5)}"/>')
-        ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{rr * 2.4:.1f}" fill="{b}" stroke="{S["panel"] or BG}" stroke-width="3"/>')
-        T(ux, cy + rr * 2.4 + 27, f"UK: {ordn(m['rank'])}", 23, FN, INK, "start" if m["rank"] < 3 else "end" if m["rank"] > N - 3 else "middle")
+            if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{mix(band(r), S["panel"] or BG, S.get("pale", 0.5))}"/>')
+        ux = x0 + (m["rank"] - 1) * k; ur = rr * S.get("uk_r", 2.4); ux = min(max(ux, L + ur), Rr - ur); out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{ur:.1f}" fill="{b}" stroke="{S["panel"] or BG}" stroke-width="{4 if S.get("num_in") else 3}"/>')
+        if S.get("num_in"): T(ux, cy + ur * 0.33, str(m["rank"]), ur * 0.92, FN, on(b), "middle")
+        T(ux, cy + ur + 27 - (4 if S.get("num_in") else 0), f"UK: {ordn(m['rank'])}", 23, FN, INK, "start" if m["rank"] < 3 else "end" if m["rank"] > N - 3 else "middle")
         if i == 0 and n > 1: LN(L, y + rh - 2, Rr, y + rh - 2, S["grid"], 1.4)
     ay = y1 - 34
     for r in (1, 10, 20, 30, 38): T(x0 + (r - 1) * k, ay, ordn(r), 16.5, FN, MUT, "middle")
