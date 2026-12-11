@@ -216,9 +216,10 @@ def chart_rankstrip(y0, y1):
     for i, m in enumerate(rows):
         y = y0 + i * rh + 4; b = band(m["rank"]); T(L, y + ns, m["name"], ns, FN, INK)
         nt = S.get("notes", {}).get(m["name"])       # short plain-words explainer after the row name (user 11 Dec)
-        if nt: T(L + tw(m["name"], FN[0], FN[1], ns) * 1.04 + 12, y + ns, nt, ns - 8, FB, MUT, italic=IT)
+        if nt and S.get("notes_under"): T(L, y + ns + ns - 3, f"({nt})", ns - 9, FB, MUT, italic=IT)      # user 11 Dec: in brackets, under the row name
+        elif nt: T(L + tw(m["name"], FN[0], FN[1], ns) * 1.04 + 12, y + ns, nt, ns - 8, FB, MUT, italic=IT)
         T(Rr, y + ns, f"score {sc(m['score'])} / 100", ns - 9, FB, MUT, "end", italic=IT)
-        cy = y + ns + rh * 0.34
+        cy = y + ns + (ns + 2 + rh * 0.2 if S.get("notes_under") else rh * 0.34)
         for r in range(1, N + 1):
             if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{mix(band(r), S["panel"] or BG, 0.5)}"/>')
         ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{rr * 2.4:.1f}" fill="{b}" stroke="{S["panel"] or BG}" stroke-width="3"/>')
