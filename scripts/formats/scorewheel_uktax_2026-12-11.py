@@ -63,6 +63,11 @@ def draw_footer(bottom):
         z = 15
         while tw(src, FB[0], FB[1], z, IT) > Rr - L: z -= 0.25
         T(L, bottom - 4, src, z, FB, MUT, italic=IT); return bottom - 30
+    if S["footer"] == "plain_logo":      # user 11 Dec: no footer line, logo a little lower and 20% more transparent
+        z = 15; mw = Rr - L - te_logo.lockup_width(lh) - 30
+        while tw(src, FB[0], FB[1], z, IT) > mw: z -= 0.25
+        top = bottom - lh + S.get("logo_dy", 14)
+        out.append(f'<g opacity="{S.get("logo_op", 0.8)}">' + te_logo.lockup(Rr, top, lh) + '</g>'); T(L, bottom - 4, src, z, FB, MUT, italic=IT); return bottom - lh - 14
     if S["logo"] == "full":
         svg, top = te_footer.footer(S["footer"], L, Rr, bottom, src, h=lh, size=15, ink=INK, muted=MUT, font=FB[0], italic=IT, bleed_right=W)
         out.append(svg); return top
