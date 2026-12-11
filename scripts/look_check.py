@@ -43,6 +43,7 @@ def main():
     s = a[1]; e = entry(d, s)
     if cmd == "status":
         if e.get("font"): print(f"font: approved {e['font']}")
+        elif e.get("title_font"): print(f"font: approved (title only) {e['title_font']}")   # user 11 Dec 2026: flow series title font
         else:
             print("font: PENDING")
             print(f"CHECKLIST for {s}: [ ] Title font not chosen yet - send the font sheet and ask the user to reply with a letter (or 'more').")

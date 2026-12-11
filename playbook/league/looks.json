@@ -44,7 +44,9 @@
     "reference": "videos/wave-solar-power-2026-12-11-v2-fb.png",
     "chosen_by": "user",
     "date": "2026-12-11"
-   }
+   },
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
@@ -71,7 +73,9 @@
    "style_variants": [
     "tinted flow: source and target columns, blended ribbons (formats.md)"
    ],
-   "asked": 1
+   "asked": 1,
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "funnel": {
    "name": "Funnel: where the money goes",
@@ -107,7 +111,9 @@
     ],
     "tiktok": "animated video unchanged",
     "dashes": "off (user 9 Dec 2026 18:40)"
-   }
+   },
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "how_business": {
    "name": "How (business) makes money?",
@@ -134,7 +140,9 @@
    "still_ok": true,
    "style_variants": [
     "tinted flow: source and target columns, blended ribbons (formats.md)"
-   ]
+   ],
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
@@ -166,7 +174,9 @@
    "last_offer": {},
    "current": "Times-style",
    "chart_type": "spending breakdown (Sankey / treemap)",
-   "still_ok": true
+   "still_ok": true,
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
@@ -316,7 +326,9 @@
    "asked": 1,
    "style_variants": [
     "tinted flow: source and target columns, blended ribbons (formats.md)"
-   ]
+   ],
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
   "us_vs_uk": {
    "name": "US vs UK economy",

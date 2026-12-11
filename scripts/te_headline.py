@@ -12,7 +12,12 @@ FONTS = [("LiberationSerif-Bold.ttf", "Liberation Serif"), ("DMSerifDisplay-Regu
          ("Gloock-Regular.ttf", "Gloock"), ("FrankRuhlLibre-Bold.ttf", "Frank Ruhl Libre"), ("LibreCaslonText-Bold.ttf", "Libre Caslon Text")]
 # user 9 Dec 2026 12:56: approved set = Times-style + DM Serif Display + Gloock + Frank Ruhl Libre + Libre Caslon, picked at random per
 # post for the headlines of every look/variation EXCEPT the headline band (Libre Franklin, clear writing). STIX Two Text and PT Serif dropped.
+# user 11 Dec 2026: every FLOW series uses PT Serif Bold for its headline (the title font of the Dollar General wide-funnel picture),
+# title only; other text unchanged. Wins over the random pick above for these series.
+FLOW_TITLE = ("PTSerif-Bold.ttf", "PT Serif")
+FLOW_SERIES = {"wave", "hundred", "funnel", "how_business", "how_company", "where_tax_goes"}
 def pick(series, date=None):
+    if series in FLOW_SERIES and os.path.exists(os.path.join(D, FLOW_TITLE[0])): return os.path.join(D, FLOW_TITLE[0]), FLOW_TITLE[1]
     if os.environ.get("TE_HEADLINE") in [f[1] for f in FONTS]:
         f = [x for x in FONTS if x[1] == os.environ["TE_HEADLINE"]][0]; return os.path.join(D, f[0]), f[1]
     d = datetime.date.fromisoformat(date) if date else datetime.date.today()
