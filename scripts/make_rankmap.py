@@ -23,15 +23,24 @@ rows = sorted(D["rows"], key=lambda r: -r["value"]); n = len(rows)
 vmax = max(r["value"] for r in rows); vmin = min(r["value"] for r in rows)
 # STYLE (user 11 Dec 2026 01:45: keep the layout, vary the BAR style, MAP style and HEAT colours so it is ours, not a copy)
 a_ = sys.argv[3:]; sopt = lambda k, d: a_[a_.index(k) + 1] if k in a_ else D.get(k.strip("-"), d)
-BARS = sopt("--bars", "round"); MAPS = sopt("--map", "fill"); PAL = sopt("--palette", "heat")
+# DEFAULT chosen 11 Dec 01:50 (option 6): track bars, raised map, colour BANDS; the band set follows the data ("tone"):
+#   "bad"   (default - higher is worse, e.g. debt): mostly warm - deep red, red, red-orange, orange, gold, pale yellow, ONE green for the lowest
+#   "mixed" (low good / high bad, about even): green, light green, gold, orange, red
+#   "neutral" (no good/bad): blues.   "reverse": true flips (lower is worse).
+BARS = sopt("--bars", "track"); MAPS = sopt("--map", "raised"); TONE = sopt("--tone", "bad")
+PAL = sopt("--palette", {"bad": "warm_bands", "mixed": "green_red", "neutral": "blue"}.get(TONE, "warm_bands"))
 PALS = {"heat": ["#F8E4A6", "#F0C33A", "#E58A2E", "#D94437", "#8E2620"], "blue": ["#DCE8F7", "#B3CDEC", "#6F9BDE", "#3670D0", "#22387F"],
         "red": ["#FBE1DC", "#F2A99C", "#E46F5E", "#D94437", "#7E1F17"], "plum": ["#F1E4EF", "#D9AED3", "#BE77B3", "#A8479B", "#5E2457"],
-        "gold_navy": ["#F6DE8E", "#F0C33A", "#9DA58A", "#3670D0", "#22387F"], "green_red": ["#249972", "#8FC79A", "#F0C33A", "#E58A2E", "#D94437"]}
-STOPS = PALS.get(PAL, PALS["heat"]); BUCKETS = "--buckets" in a_ or D.get("buckets")
+        "gold_navy": ["#F6DE8E", "#F0C33A", "#9DA58A", "#3670D0", "#22387F"], "green_red": ["#249972", "#8FC79A", "#F0C33A", "#E58A2E", "#D94437"],
+        "warm_bands": ["#249972", "#F6DE8E", "#F0C33A", "#E58A2E", "#E2622F", "#D94437", "#8E2620"]}
+STOPS = PALS.get(PAL, PALS["heat"]); BUCKETS = "--buckets" in a_ or D.get("buckets", PAL in ("warm_bands", "green_red"))
 def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 def heat(v):
     t = (v - vmin) / (vmax - vmin or 1); t = 1 - t if D.get("reverse") else t
-    if BUCKETS: return STOPS[min(len(STOPS) - 1, int(t * len(STOPS)))]
+    if BUCKETS:
+        if PAL == "warm_bands":   # green only for the very lowest, more room for red/orange/yellow (user 11 Dec 01:50)
+            EDG = [0.05, 0.20, 0.36, 0.52, 0.68, 0.84]; return STOPS[sum(t > e for e in EDG)]
+        return STOPS[min(len(STOPS) - 1, int(t * len(STOPS)))]
     k = min(len(STOPS) - 2, int(t * (len(STOPS) - 1))); f = t * (len(STOPS) - 1) - k
     a, b = hx(STOPS[k]), hx(STOPS[k + 1]); return "#%02X%02X%02X" % tuple(round(a[i] + (b[i] - a[i]) * f) for i in range(3))
 def dark(c): r, g, b = hx(c); return 0.299 * r + 0.587 * g + 0.114 * b < 150
@@ -124,9 +133,8 @@ for i, r in enumerate(rows):
                  f'<circle cx="{CX:.1f}" cy="{cy:.1f}" r="{bh / 2 + 1:.1f}" fill="{c}" stroke="{BG}" stroke-width="2"/>'
                  f'<text x="{CX:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12.5" fill="{tc}">{i + 1}</text>' + outside)
 if BUCKETS or MAPS == "bubbles" or PAL != "heat":   # small key bottom-right of the map
-    kx = W - M - 5 * 44; ky = ftop - 34
-    for q in range(5):
-        lo_ = vmin + (vmax - vmin) * q / 5; o.append(f'<rect x="{kx + q * 44}" y="{ky}" width="42" height="10" fill="{STOPS[q]}"/>')
+    NB = len(STOPS); kw = 220 / NB; kx = W - M - NB * kw; ky = ftop - 34
+    for q in range(NB): o.append(f'<rect x="{kx + q * kw:.1f}" y="{ky}" width="{kw - 2:.1f}" height="10" fill="{STOPS[q]}"/>')
     o.append(f'<text x="{kx}" y="{ky - 6}" font-family="Inter" font-size="13" fill="{GREY}">{fmt(vmin)}{E(D.get("unit", ""))}</text>'
              f'<text x="{W - M}" y="{ky - 6}" text-anchor="end" font-family="Inter" font-size="13" fill="{GREY}">{fmt(vmax)}{E(D.get("unit", ""))}</text>')
 if D.get("note"):

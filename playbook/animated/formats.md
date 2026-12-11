@@ -131,8 +131,10 @@ totals against the second source (e.g. Census annual tables) within 1%. Headline
 
 ### 12. rankmap - Ranked map (ref: Visual Capitalist "Europe's government debt"; user 10 Dec 2026 22:08)
 10-30 COUNTRIES RANKED by one measure: bars on the left (name, rank circle, bar, value), the SAME heat colours filling a map of the
-region bottom-right with each country's rank number on it, so people find their own country by name or on the map. One heat scale
-(pale gold -> gold -> orange -> red -> deep red; higher = hotter, "reverse": true when lower is worse). Script: scripts/make_rankmap.py
+region bottom-right with each country's rank number on it, so people find their own country by name or on the map. MAIN STYLE (user 11 Dec 2026): pale TRACK bars + grey rank
+numbers, RAISED map with rank circles, colour BANDS chosen by the data's "tone": bad (default, mostly reds/oranges/yellows, green only for
+the very lowest), mixed (green -> red), neutral (blues); "reverse": true when lower is worse. Never round bars + orange gradient (too close
+to the reference). Script: scripts/make_rankmap.py
 (any region: "region": [lon0, lon1, lat0, lat1]; Europe default). Non-ranked land pale grey.
 Fits when: one comparable measure for many neighbours from ONE official source (Eurostat, OECD, IMF, ONS regions...), the ranking is the
 story, and the region forms a compact map. Not when: under 10 countries, mixed sources/years, or spread-out countries (use bars).
