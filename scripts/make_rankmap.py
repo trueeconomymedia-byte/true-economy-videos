@@ -50,7 +50,7 @@ G = "/tmp/geo"
 if not os.path.exists(f"{G}/node_modules/d3-geo"):
     os.makedirs(G, exist_ok=True); subprocess.run(["npm", "i", "--prefix", G, "topojson-client", "d3-geo"], check=True, capture_output=True)
 shutil.copy(os.path.join(HERE, "geo_region.mjs"), f"{G}/geo_region.mjs")
-MX, MY, MW, MH = 440, 610, 630, 650
+MX, MY, MW, MH = 440, 590, 630, 615   # 11 Dec 01:55: map ends well above the footer
 lo0, lo1, la0, la1 = D.get("region", [-11, 35, 34, 71.5])
 subprocess.run(["node", f"{G}/geo_region.mjs", str(MW), str(MH), str(lo0), str(lo1), str(la0), str(la1), OUT + "-geo.json",
                 os.path.join(HERE, "assets", "geo", "countries-10m.json")], check=True, capture_output=True)
@@ -102,7 +102,7 @@ for l in lines: o.append(f'<text x="{M}" y="{y:.0f}" font-family="{hfam}" font-w
 y += 2; o.append(f'<text x="{M}" y="{y + 8:.0f}" font-family="Inter" font-size="24" fill="{GREY}">{E(D["sub"])}</text>'); y += 8
 # ---- bars ----
 svgf, ftop = footer(fpick("rankmap"), M, W - M, H - 36, D["source"], h=40, size=15, bleed_right=W)
-top = y + 34; bot = ftop - 26; rh = (bot - top) / n; bh = min(22, rh * 0.68)
+top = y + 30; bot = ftop - 58; rh = (bot - top) / n; bh = min(22, rh * 0.68)   # 11 Dec 01:55: more air above the footer
 inter = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 17) if os.path.exists("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf") else None
 NW = max((inter.getlength(r.get("label", r["name"])) if inter else 9 * len(r.get("label", r["name"]))) for r in rows)
 NX = M + NW; CX = NX + 18; BX = CX + 14; LMAX = W - M - BX - 70
@@ -135,7 +135,7 @@ for i, r in enumerate(rows):
                  f'<circle cx="{CX:.1f}" cy="{cy:.1f}" r="{bh / 2 + 1:.1f}" fill="{c}" stroke="{BG}" stroke-width="2"/>'
                  f'<text x="{CX:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12.5" fill="{tc}">{i + 1}</text>' + outside)
 if BUCKETS or MAPS == "bubbles" or PAL != "heat":   # small key bottom-right of the map
-    NB = len(STOPS); kw = 220 / NB; kx = W - M - NB * kw; ky = ftop - 34
+    NB = len(STOPS); kw = 220 / NB; kx = W - M - NB * kw; ky = ftop - 48
     for q in range(NB): o.append(f'<rect x="{kx + q * kw:.1f}" y="{ky}" width="{kw - 2:.1f}" height="10" fill="{STOPS[q]}"/>')
     o.append(f'<text x="{kx}" y="{ky - 6}" font-family="Inter" font-size="13" fill="{GREY}">{fmt(vmin)}{E(D.get("unit", ""))}</text>'
              f'<text x="{W - M}" y="{ky - 6}" text-anchor="end" font-family="Inter" font-size="13" fill="{GREY}">{fmt(vmax)}{E(D.get("unit", ""))}</text>')
