@@ -30,7 +30,7 @@
     "D": "Frank Ruhl Libre",
     "E": "Libre Caslon Text"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "asked": 2,
    "chart_type": "flow chart / Sankey bump (rank and size between two years)",
    "still_ok": true,
@@ -134,7 +134,7 @@
     "E": "Domine",
     "F": "IBM Plex Serif"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "asked": 1,
    "chart_type": "income-statement Sankey",
    "still_ok": true,
@@ -162,7 +162,7 @@
     "D": "Frank Ruhl Libre",
     "E": "Libre Caslon Text"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "ranked bar chart",
    "still_ok": true,
    "asked": 2
@@ -172,7 +172,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "spending breakdown (Sankey / treemap)",
    "still_ok": true,
    "title_font": "PT Serif",
@@ -197,7 +197,7 @@
     "E": "Neuton",
     "F": "Libre Baskerville"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "asked": 1,
    "approved_on": "2026-12-05",
    "chart_type": "100% stacked bar chart",
@@ -208,7 +208,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "comparison bar / proportion chart",
    "still_ok": true
   },
@@ -231,7 +231,7 @@
     "E": "Gloock",
     "F": "Young Serif"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "explainer diagram / process",
    "still_ok": false,
    "asked": 1,
@@ -242,7 +242,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "landscape 100% stacked area, labels inside the bands",
    "still_ok": true,
    "style_variants": [
@@ -256,7 +256,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "area / line chart, one vs the rest over time",
    "still_ok": true
   },
@@ -279,7 +279,7 @@
     "E": "Neuton",
     "F": "Young Serif"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "asked": 1,
    "approved_on": "2026-12-05",
    "signature_look": {
@@ -297,7 +297,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "then vs now basket (pictogram / bars)",
    "still_ok": true
   },
@@ -335,7 +335,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "diverging bar chart",
    "still_ok": true
   },
@@ -344,7 +344,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "comparison bar chart",
    "still_ok": true
   },
@@ -353,7 +353,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "stacked area, world shares over decades",
    "still_ok": true
   },
@@ -380,7 +380,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "ownership breakdown (stacked bar / donut / treemap)",
    "still_ok": true
   },
@@ -389,7 +389,7 @@
    "font": null,
    "shown": [],
    "last_offer": {},
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "explainer diagram",
    "still_ok": false
   },
@@ -412,7 +412,7 @@
     "E": "Zilla Slab",
     "F": "Abril Fatface"
    },
-   "current": "Times-style",
+   "current": "PT Serif",
    "chart_type": "line or bar chart (topic decides)",
    "still_ok": true,
    "asked": 1
@@ -726,18 +726,6 @@
    "code": "scripts/te_footer.py"
   }
  },
- "default_headline_font": {
-  "font": "Liberation Serif Bold",
-  "file": "scripts/assets/LiberationSerif-Bold.ttf",
-  "saved": "2026-12-08",
-  "by": "user",
-  "scope": "headline only; series with an approved series font keep it; other text unchanged",
-  "variations": [
-   "STIX Two Text Bold",
-   "Libre Caslon Text Bold",
-   "PT Serif Bold"
-  ],
-  "rotation": "te_headline.pick(series): default + 3 variations, per series per day; headline only"
- },
+ "default_headline_font": "PT Serif Bold (user 11 Dec 2026, replaces Liberation Serif Bold / Times-style)",
  "footer_rule": "every post and every no-rules draft uses one of the four fixed footers (te_footer.py; pick rotates per series per day)"
 }

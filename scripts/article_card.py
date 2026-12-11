@@ -24,7 +24,7 @@ fs_key = a.fontset if a.fontset in SETS else _pool[random.Random(zlib.crc32(("f"
 hf, hw, sf = SETS[fs_key]
 if not a.hfont:   # user 9 Dec 12:59: headline in one of the FIVE approved headline fonts (te_headline.py), picked at random; standfirst keeps the set's italic
     import random, zlib
-    HL = [("Liberation Serif", 700), ("DM Serif Display", 400), ("Gloock", 400), ("Frank Ruhl Libre", 700), ("Libre Caslon Text", 700)]
+    HL = [("PT Serif", 700), ("DM Serif Display", 400), ("Gloock", 400), ("Frank Ruhl Libre", 700), ("Libre Caslon Text", 700)]
     hf, hw = random.Random(zlib.crc32((a.title + str(__import__("datetime").date.today())).encode())).choice(HL); a.hwt = a.hwt or hw
 a.hfont = a.hfont or hf; a.hwt = a.hwt or hw; a.sfont = a.sfont or sf; print("fonts:", fs_key, a.hfont)
 def font(fam, wt=400, italic=False):

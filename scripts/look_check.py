@@ -25,7 +25,8 @@ def pool():
     for n, f in APPROVED: p[n] = os.path.join(FD, "headline", f)
     return p
 # user 9 Dec 2026 12:37: the font sheet shows ONLY the approved headline fonts (same list as te_headline.py), so it works as a reference card
-APPROVED = [("Times-style", "LiberationSerif-Bold.ttf"), ("DM Serif Display", "DMSerifDisplay-Regular.ttf"), ("Gloock", "Gloock-Regular.ttf"),
+APPROVED = [("PT Serif", "PTSerif-Bold.ttf"),   # user 11 Dec 2026: replaces Times-style as the default
+             ("DM Serif Display", "DMSerifDisplay-Regular.ttf"), ("Gloock", "Gloock-Regular.ttf"),
             ("Frank Ruhl Libre", "FrankRuhlLibre-Bold.ttf"), ("Libre Caslon Text", "LibreCaslonText-Bold.ttf")]   # 9 Dec 12:56
 APPROVED_N = [n for n, _ in APPROVED]
 def load(): return json.load(open(REG))
@@ -61,13 +62,13 @@ def main():
                 import te_headline; _p, _fam = te_headline.pick(s)
                 print(f"TE_TITLE_FONT={_p}"); print(f"TE_TITLE_FAMILY={_fam}")
             except Exception:
-                print(f"TE_TITLE_FONT={os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'LiberationSerif-Bold.ttf'))}")
+                print(f"TE_TITLE_FONT={os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'fonts', 'headline', 'PTSerif-Bold.ttf'))}")
         return 0
     if cmd == "clear": e["font"] = None; save(d); print("cleared"); return 0
     if cmd == "approve":
         pick = " ".join(a[2:]).strip()
         if pick.lower() in ("keep", "now", "current"):                          # keep today's font as the series default (may be shared: it is what the series already uses)
-            e["font"] = e.get("current", "Times-style"); e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {e['font']} (kept)"); return 0
+            e["font"] = e.get("current", "PT Serif"); e["approved_on"] = datetime.date.today().isoformat(); save(d); print(f"approved {s}: {e['font']} (kept)"); return 0
         name = e.get("last_offer", {}).get(pick.upper()) if len(pick) == 1 else next((n for n in P if n.lower() == pick.lower()), None)
         if not name or name not in P: print(f"unknown choice {pick!r}; last offer: {e.get('last_offer')}"); return 2
         o = owner(d, name)
@@ -79,7 +80,7 @@ def main():
     if cmd == "fontsheet":
         from PIL import Image, ImageDraw, ImageFont
         l1, l2, out = a[2], a[3], a[4]
-        cur = e.get("current", "Times-style")
+        cur = e.get("current", "PT Serif")
         offer = dict(zip("ABCDE", APPROVED_N)); e["last_offer"] = offer; e["asked"] = e.get("asked", 0) + 1; save(d)   # approved fonts only (9 Dec 12:37)
         rows = ([("NOW", cur)] if cur not in APPROVED_N else []) + list(offer.items())
         W, RH = 1080, 250; im = Image.new("RGB", (W, 150 + RH * len(rows) + 30), (250, 246, 240)); dr = ImageDraw.Draw(im)

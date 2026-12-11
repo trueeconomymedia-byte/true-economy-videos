@@ -8,7 +8,8 @@ Files: scripts/assets/fonts/headline/. Hand-built SVG builders name the family, 
   mkdir -p ~/.fonts/headline && cp /tmp/tev/scripts/assets/fonts/headline/*.ttf ~/.fonts/headline/ && fc-cache -f"""
 import os, sys, datetime, zlib
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "headline")
-FONTS = [("LiberationSerif-Bold.ttf", "Liberation Serif"), ("DMSerifDisplay-Regular.ttf", "DM Serif Display"),
+FONTS = [("PTSerif-Bold.ttf", "PT Serif"),   # user 11 Dec 2026: PT Serif replaces the Times-style default
+         ("DMSerifDisplay-Regular.ttf", "DM Serif Display"),
          ("Gloock-Regular.ttf", "Gloock"), ("FrankRuhlLibre-Bold.ttf", "Frank Ruhl Libre"), ("LibreCaslonText-Bold.ttf", "Libre Caslon Text")]
 # user 9 Dec 2026 12:56: approved set = Times-style + DM Serif Display + Gloock + Frank Ruhl Libre + Libre Caslon, picked at random per
 # post for the headlines of every look/variation EXCEPT the headline band (Libre Franklin, clear writing). STIX Two Text and PT Serif dropped.

@@ -177,7 +177,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
     # ---- stacked title (needs the words: --title "line one|line two" [--sub "..."])
     stacked = None
     if title:
-        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "LiberationSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
+        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "fonts", "headline", "PTSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
         words = title.replace("|", " ")
         for n in (3, 4):
             lines = wrap_words(words, n, tf)
@@ -198,7 +198,7 @@ def make(svg_path, pre, moving, lock, free_red, seed, title=None, sub=None, tfon
         if not centre: return typeset(lines, size, font, fill, T[0], y0, pitch)
         return "".join(typeset([l_], size, font, fill, T[0] + (span - text_w(l_, font) * size) / 2, y0 + i_ * pitch, pitch) for i_, l_ in enumerate(lines))
     if title:
-        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "LiberationSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
+        A_ = os.path.join(HERE, "assets"); tf = tfont or os.environ.get("TE_TITLE_FONT") or os.path.join(A_, "fonts", "headline", "PTSerif-Bold.ttf"); itf = os.path.join(A_, "LiberationSerif-Italic.ttf")
         words = title.replace("|", " "); span = W - 2 * T[0]
         for n in (1, 2):
             lines = [words] if n == 1 else wrap_words(words, 2, tf)
