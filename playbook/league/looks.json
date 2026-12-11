@@ -36,7 +36,15 @@
    "still_ok": true,
    "style_variants": [
     "tinted flow: source and target columns, blended ribbons (formats.md)"
-   ]
+   ],
+   "main_style": {
+    "name": "country colours",
+    "description": "each country ribbon in its own flag colour (palette), node bars full strength, ribbons 50% tint, flow streaks 78% (slightly lighter); light strengths when a flag colour is taken (Japan light red, Italy light green, South Korea light blue)",
+    "rule": "feedback.md 2026-12-11 19:00, applies to every flow chart whose ribbons are countries",
+    "reference": "videos/wave-solar-power-2026-12-11-v2-fb.png",
+    "chosen_by": "user",
+    "date": "2026-12-11"
+   }
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
