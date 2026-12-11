@@ -32,14 +32,14 @@ PAL = sopt("--palette", {"bad": "warm_bands", "mixed": "green_red", "neutral": "
 PALS = {"heat": ["#F8E4A6", "#F0C33A", "#E58A2E", "#D94437", "#8E2620"], "blue": ["#DCE8F7", "#B3CDEC", "#6F9BDE", "#3670D0", "#22387F"],
         "red": ["#FBE1DC", "#F2A99C", "#E46F5E", "#D94437", "#7E1F17"], "plum": ["#F1E4EF", "#D9AED3", "#BE77B3", "#A8479B", "#5E2457"],
         "gold_navy": ["#F6DE8E", "#F0C33A", "#9DA58A", "#3670D0", "#22387F"], "green_red": ["#249972", "#8FC79A", "#F0C33A", "#E58A2E", "#D94437"],
-        "warm_bands": ["#249972", "#F6DE8E", "#F0C33A", "#E58A2E", "#E2622F", "#D94437", "#8E2620"]}
+        "warm_bands": ["#249972", "#8FC79A", "#F6DE8E", "#F0C33A", "#E58A2E", "#E2622F", "#D94437", "#8E2620"]}
 STOPS = PALS.get(PAL, PALS["heat"]); BUCKETS = "--buckets" in a_ or D.get("buckets", PAL in ("warm_bands", "green_red"))
 def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 def heat(v):
     t = (v - vmin) / (vmax - vmin or 1); t = 1 - t if D.get("reverse") else t
     if BUCKETS:
         if PAL == "warm_bands":   # green only for the very lowest, more room for red/orange/yellow (user 11 Dec 01:50)
-            EDG = [0.05, 0.20, 0.36, 0.52, 0.68, 0.84]; return STOPS[sum(t > e for e in EDG)]
+            EDG = [0.03, 0.08, 0.22, 0.38, 0.53, 0.68, 0.84]; return STOPS[sum(t > e for e in EDG)]   # 11 Dec 01:53: dark green -> light green -> pale yellow (no jump)
         return STOPS[min(len(STOPS) - 1, int(t * len(STOPS)))]
     k = min(len(STOPS) - 2, int(t * (len(STOPS) - 1))); f = t * (len(STOPS) - 1) - k
     a, b = hx(STOPS[k]), hx(STOPS[k + 1]); return "#%02X%02X%02X" % tuple(round(a[i] + (b[i] - a[i]) * f) for i in range(3))
