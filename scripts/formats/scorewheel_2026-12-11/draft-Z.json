@@ -1,0 +1,35 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "c_low": "#E8702A",
+ "c_top": "#254251",
+ "c_mid": "#E0AB26",
+ "c_rest": "#C9C5BA",
+ "accent": "#E8702A",
+ "fonts": {
+  "title": [
+   "Libre Baskerville",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 44,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "form": "hbars",
+ "logo": "text",
+ "take_pos": "none"
+}

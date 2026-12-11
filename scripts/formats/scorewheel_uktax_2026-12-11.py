@@ -27,6 +27,10 @@ if len(sys.argv) > 1 and os.path.exists(sys.argv[1]): S.update(json.load(open(sy
 W, H, B = S["W"], S["H"], S["B"]; INK, MUT, BG = S["ink"], S["muted"], S["bg"]
 FT, FB, FN = S["fonts"]["title"], S["fonts"]["body"], S["fonts"]["num"]
 def col(m): return S["c_top"] if m["rank"] <= 5 else S["c_low"] if m["rank"] >= N - 5 else S["c_mid"]     # top five / bottom six / the middle
+def _rgb(h): return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+def on(c):       # white on dark fills, ink on light fills
+    r, g, b = _rgb(c); return "#FFFFFF" if 0.299 * r + 0.587 * g + 0.114 * b < 165 else S["ink"]
+def mix(a, b, t): return "#%02X%02X%02X" % tuple(round(x + (y - x) * t) for x, y in zip(_rgb(a), _rgb(b)))
 def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 def sc(v): return f"{v:.1f}" if v != 100 else "100"
 _fc = {}
@@ -100,14 +104,14 @@ def wedge(cx, cy, r, a0, a1, fill):
 
 def chart_polar(y0, y1, fan=False):
     """equal-angle wedges, best score first, clockwise; AREA carries the score (radius = R * sqrt(score / 100))"""
-    n = len(MS); ns, rs = 24, 19
+    n = len(MS); ns, rs = 24, 19; PT = 62 if H >= 1300 and S["layout"] == "normal" and S["show_title"] and S["title_mode"] == "lines" and S["take_pos"] == "chart" else 86
     lw = max(tw(w, FN[0], FN[1], ns) for m in (MS if fan else (MS[1], MS[-1])) for w in m["name"].split()) + 10      # side labels are stacked on two lines
     if fan:      # half wheel: five 36-degree wedges on a flat base
         sweep = math.pi / n; start = math.pi; cx = W / 2; padb = 70
         Rm = min((Rr - L) / 2 - 8, (y1 - y0) - padb - 74); cy = y0 + 74 + Rm + max(0, ((y1 - y0) - padb - 74 - Rm) / 2)
     else:
         sweep = 2 * math.pi / n; start = -math.pi / 2 - sweep / 2; cx = W / 2
-        Rm = min(((Rr - L) / 2 - lw) / 0.951 - 26, (y1 - y0 - 62 - 52) / 2); cy = y0 + 62 + Rm + max(0, (y1 - y0 - 62 - 52 - 2 * Rm) / 2)
+        Rm = min(((Rr - L) / 2 - lw) / 0.951 - 26, (y1 - y0 - PT - 52) / 2); cy = y0 + PT + Rm + max(0, (y1 - y0 - PT - 52 - 2 * Rm) / 2)
     rad = lambda v: Rm * math.sqrt(v / 100)
     # rings (drawn first, under the wedges) and their numbers on the ray between the two shortest wedges
     for v in (25, 50, 75, 100):
@@ -121,7 +125,7 @@ def chart_polar(y0, y1, fan=False):
         chk.append((0.5 * r * r * sweep) / m["score"])
         # score inside the wedge
         rr = r * 0.63; z = min(58 if m["score"] > 90 else 46, r * 0.21 + 4) * (0.82 if fan else 1)
-        T(cx + rr * math.cos(am), cy + rr * math.sin(am) + z * 0.35, sc(m["score"]), z, FN, S["white_in"], "middle")
+        T(cx + rr * math.cos(am), cy + rr * math.sin(am) + z * 0.35, sc(m["score"]), z, FN, on(col(m)), "middle")
         # name + rank outside the 100 ring
         lx, ly = cx + (Rm + 22) * math.cos(am), cy + (Rm + 22) * math.sin(am); c = math.cos(am); anc = "start" if c > 0.3 else "end" if c < -0.3 else "middle"
         if fan:
@@ -149,9 +153,9 @@ def chart_hbars(y0, y1):
     for v in (0, 25, 50, 75, 100): LN(x0 + v * k, y0, x0 + v * k, y1 - 30, S["grid"], 1.3, None if v == 0 else "2 7"); T(x0 + v * k, y1 - 6, str(v), 16, FN, MUT, "start" if v == 0 else "end" if v == 100 else "middle")
     for i, m in enumerate(MS):
         y = y0 + i * rh + 8; T(x0, y + ns, m["name"], ns, FN, INK); by = y + ns + 12
-        R(x0, by, 100 * k, bh, S["c_rest"] + "55" if len(S["c_rest"]) == 7 else S["c_rest"], S["radius"]); R(x0, by, m["score"] * k, bh, col(m), S["radius"])
+        R(x0, by, 100 * k, bh, mix(S["c_rest"], S["panel"] or BG, 0.6), S["radius"]); R(x0, by, m["score"] * k, bh, col(m), S["radius"])
         z = min(34, bh * 0.62); inside = m["score"] > 30
-        T(x0 + m["score"] * k - 12, by + bh / 2 + z * 0.35, sc(m["score"]), z, FN, S["white_in"], "end")
+        T(x0 + m["score"] * k - 12, by + bh / 2 + z * 0.35, sc(m["score"]), z, FN, on(col(m)), "end")
         rt = f"{ordn(m['rank'])} of {N}"; T(x1, y + ns, rt, ns - 4, FB, MUT, "end", italic=IT)
         if S["median"]:
             mx = x0 + m["median"] * k; LN(mx, by - 5, mx, by + bh + 5, INK, 2.6)

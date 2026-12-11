@@ -1,0 +1,36 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "c_low": "#5B2EBD",
+ "c_top": "#F2664A",
+ "c_mid": "#149A8F",
+ "c_rest": "#CBC3DE",
+ "accent": "#5B2EBD",
+ "fonts": {
+  "title": [
+   "Sora",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 44,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "strip",
+ "logo": "full",
+ "footer": "divider",
+ "take_pos": "none"
+}

@@ -1,0 +1,35 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "c_low": "#C8372D",
+ "c_top": "#0E4C7A",
+ "c_mid": "#F0A21A",
+ "c_rest": "#B4C4CD",
+ "accent": "#C8372D",
+ "fonts": {
+  "title": [
+   "IBM Plex Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 44,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "hbars",
+ "logo": "none",
+ "take_pos": "none"
+}

@@ -1,0 +1,36 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "c_low": "#E0432B",
+ "c_top": "#0B1736",
+ "c_mid": "#5C82D9",
+ "c_rest": "#D9CFA8",
+ "accent": "#FFCA05",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 46,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "ranks",
+ "logo": "full",
+ "footer": "logo_underline",
+ "take_pos": "none"
+}

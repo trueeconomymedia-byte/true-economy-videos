@@ -511,7 +511,15 @@
    "name": "Score wheel",
    "chart_type": "polar wedges on a 0-100 scale",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "crossing": {
    "name": "Crossing waves",
