@@ -6,7 +6,8 @@ D = P["twh"]
 order = ["China", "United States", "India", "Japan", "Germany", "Brazil", "Spain", "Australia", "Italy", "South Korea"]   # China (red) first = drawn behind
 lab = {"United States": "US"}
 flags = {"China": "CN", "United States": "US", "India": "IN", "Japan": "JP", "Germany": "DE", "Brazil": "BR", "Spain": "ES", "Australia": "AU", "Italy": "IT", "South Korea": "KR"}
-col = {n: BLUE_L for n in order}; col["China"] = RED; col["United States"] = BLUE
+col = {"China": "#D94437", "United States": "#3670D0", "India": "#E58A2E", "Japan": "#EFA9A3", "Germany": "#F0C33A",
+       "Brazil": "#249972", "Spain": "#9F130E", "Australia": "#22387F", "Italy": "#B2DCCE", "South Korea": "#B3CDEC"}   # country colours (user 11 Dec)
 V0 = {n: D["2015"][n] for n in order}; V1 = {n: D["2025"][n] for n in order}
 both = order
 def fmt(v): return f"{v:.1f}" if v < 10 else f"{v:,.0f}"
@@ -64,7 +65,8 @@ def name(x, cy, n, anchor):
     for i, t in enumerate(ls):
         c.text(x, cy + FN * 0.36 + (i - (len(ls) - 1) / 2) * FN * 1.1, t, FN, INK, "b", anchor)
 with c.group("body"):
-    for n in both: c.ribbon(XL + NW, G0[n][0], G0[n][1], XR, G1[n][0], G1[n][1], col[n], 0.6, True)
+    for n in both: c.ribbon(XL + NW, G0[n][0], G0[n][1], XR, G1[n][0], G1[n][1], col[n], 0.5, True)
+    for f_ in c.anim["flow"]: f_[6] = solid(f_[6], 0.78)      # flow streaks slightly lighter than the country colour (user 11 Dec)
     for n in V0: c.rect(XL, G0[n][0], NW, max(h0[n], 0.6), col[n])
     for n in V1: c.rect(XR, G1[n][0], NW, G1[n][1] - G1[n][0], col[n])
     top0 = G0[o0[0]][0]
