@@ -1,0 +1,34 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "c_us": "#A62B62",
+ "c_rest": "#C8C8C4",
+ "c_sum": "#3AA6B5",
+ "accent": "#A62B62",
+ "fonts": {
+  "title": [
+   "Spectral",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "strip",
+ "logo": "text",
+ "take_pos": "title"
+}

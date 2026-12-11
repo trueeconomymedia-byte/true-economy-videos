@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "tsize": 44,
+ "take_pos": "none",
+ "logo": "none",
+ "form": "hbars",
+ "bg": "#FDFCF7",
+ "footer": "source"
+}

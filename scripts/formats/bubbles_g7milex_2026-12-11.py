@@ -144,7 +144,8 @@ def chart_row(y0, y1):
         rr = r[i] * k; cx = x + rr; C(cx, base - rr, rr, colr(i)); chk.append(math.pi * rr * rr / v)
         if i == 0: label_in(cx, base - rr, rr, 0)
         else:
-            T(cx, base + 34, money(v), 22, FN, INK, "middle"); T(cx, base + 60, short, 18, FB, MUT, "middle", italic=IT)
+            if i % 2: T(cx, base - 2 * rr - 40, money(v), 21, FN, INK, "middle"); T(cx, base - 2 * rr - 16, short, 17, FB, MUT, "middle", italic=IT)
+            else: T(cx, base + 30, money(v), 21, FN, INK, "middle"); T(cx, base + 54, short, 17, FB, MUT, "middle", italic=IT)
         x += 2 * rr + gap
     LN(L, base, Rr, base, INK, 2)
     T((L + Rr) / 2, y1 - 6, "Circle area = spending", 16, FB, MUT, "middle", italic=IT)
@@ -167,22 +168,24 @@ def chart_cols(y0, y1):
 
 def chart_strip(y0, y1):
     """two bars on one scale: the US, and the other six stacked end to end"""
-    x0 = L; x1 = Rr; k = (x1 - x0) / 954.0; bh = min(150, (y1 - y0 - 200) / 2); ya = y0 + 60; yb = ya + bh + 130
+    x0 = L; x1 = Rr; k = (x1 - x0) / 954.0; bh = min(210, (y1 - y0 - 250) / 2); ya = y0 + max(60, ((y1 - y0) - (2 * bh + 190)) / 2); yb = ya + bh + 130
     T(x0, ya - 16, "United States", 26, FN, INK); R(x0, ya, 954 * k, bh, S["c_us"], S["radius"]); T(x0 + 22, ya + bh / 2 + 22, "$954bn", 60, FN, on(S["c_us"]))
     T(x0, yb - 16, "The other six G7 members together", 26, FN, INK); x = x0
+    small = []
     shades = [mix(S["c_rest"], S["c_sum"], t) for t in (0.55, 0.42, 0.30, 0.18, 0.08, 0.0)]
     for j, (name, short, v) in enumerate(DATA[1:]):
         w = v * k; R(x, yb, w, bh, shades[j], 0); R(x + w - 1.5, yb, 3, bh, S["panel"] or BG)
-        T(x + w / 2, yb + bh / 2 + 4, short, min(19, w / 4.2), FN, on(shades[j]), "middle"); T(x + w / 2, yb + bh / 2 + 28, f"{v:g}", min(19, w / 4), FB, on(shades[j]), "middle")
+        if w >= 78: T(x + w / 2, yb + bh / 2 + 4, short, 17, FN, on(shades[j]), "middle"); T(x + w / 2, yb + bh / 2 + 28, f"${v:g}bn", 16, FB, on(shades[j]), "middle")
+        else: small.append(f"{short} ${v:g}bn")
         x += w
     T(x + 16, yb + bh / 2 + 18, "$419bn", 50, FN, INK)
     LN(x, yb - 10, x, yb + bh + 10, INK, 2, "4 5"); LN(x0 + 954 * k, ya + bh + 4, x0 + 954 * k, yb - 10, INK, 1.4, "2 6")
-    T(x0, yb + bh + 40, "US$ billions, 2025 · both bars on one scale", 16, FB, MUT, italic=IT)
+    T(x0, yb + bh + 40, ("Also in the lower bar: " + ", ".join(small) + " · " if small else "") + "both bars on one scale", 16, FB, MUT, italic=IT)
 
 def chart_squares(y0, y1):
     """area-true squares standing on one baseline, biggest first"""
     s = [math.sqrt(v) for _, _, v in DATA]; gap = 12
-    k = min((Rr - L - gap * 6) / sum(s), (y1 - y0 - 120) / s[0]); base = y1 - 80; x = L + (Rr - L - (sum(s) * k + gap * 6)) / 2; chk = []
+    k = min((Rr - L - gap * 6) / sum(s), (y1 - y0 - 120) / s[0]); base = min(y1 - 80, y0 + (y1 - y0 + s[0] * k) / 2 + 10); x = L + (Rr - L - (sum(s) * k + gap * 6)) / 2; chk = []
     for i, (name, short, v) in enumerate(DATA):
         a = s[i] * k; R(x, base - a, a, a, colr(i), S["radius"]); chk.append(a * a / v)
         if i == 0: label_in(x + a / 2, base - a / 2, a / 2, 0)
@@ -191,7 +194,20 @@ def chart_squares(y0, y1):
     LN(L, base, Rr, base, INK, 2); T((L + Rr) / 2, y1 - 6, "Square area = spending", 16, FB, MUT, "middle", italic=IT)
     assert max(chk) / min(chk) < 1.01
 
-CH = {"bubbles": chart_bubbles, "row": chart_row, "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "squares": chart_squares}
+def chart_tiles(y0, y1):
+    """treemap: the G7 total as one rectangle, the US block on the left, the other six stacked on the right; AREA-true"""
+    tot = 954.0 + REST; x0 = L; x1 = Rr; ya = y0 + 8; yb = y1 - 40; Wd = x1 - x0; Hd = yb - ya; gap = 4
+    wu = Wd * 954.0 / tot; R(x0, ya, wu - gap / 2, Hd, S["c_us"], S["radius"]); label_in(x0 + wu / 2, ya + Hd / 2, min(wu, Hd) / 2, 0)
+    T(x0 + wu / 2, ya + Hd / 2 + 110, f"{954 / tot * 100:.0f}% of all G7 military spending", 22, FB, on(S["c_us"]), "middle", italic=IT)
+    y = ya; chk = [(wu * Hd) / 954.0]; xr = x0 + wu + gap / 2; wr = x1 - xr
+    for i, (name, short, v) in enumerate(DATA[1:], 1):
+        h = Hd * v / REST; R(xr, y, wr, h - gap, S["c_rest"], S["radius"]); chk.append(((wr + gap / 2) * h) / v)
+        z = min(26, h * 0.42); T(xr + 16, y + h / 2 + z * 0.35 - gap / 2, short, z, FN, on(S["c_rest"])); T(x1 - 16, y + h / 2 + z * 0.35 - gap / 2, money(v), z, FN, on(S["c_rest"]), "end")
+        y += h
+    T(x0, y1 - 8, "Box area = spending · the whole box = all seven G7 countries ($1,373bn)", 16, FB, MUT, italic=IT)
+    assert max(chk) / min(chk) < 1.01, chk
+
+CH = {"bubbles": chart_bubbles, "row": chart_row, "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "squares": chart_squares, "tiles": chart_tiles}
 
 if S["layout"] == "chart first":
     lg = S["logo"]; S["footer"] = "source"
