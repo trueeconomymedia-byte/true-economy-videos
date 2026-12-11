@@ -217,7 +217,7 @@ def chart_rankstrip(y0, y1):
         y = y0 + i * rh + 4; b = band(m["rank"]); T(L, y + ns, m["name"], ns, FN, INK)
         nt = S.get("notes", {}).get(m["name"])       # short plain-words explainer after the row name (user 11 Dec)
         if nt and S.get("notes_under"): T(L, y + ns + ns - 3, f"({nt})", ns - 9, FB, MUT, italic=IT)      # user 11 Dec: in brackets, under the row name
-        elif nt: T(L + tw(m["name"], FN[0], FN[1], ns) * 1.04 + 12, y + ns, nt, ns - 8, FB, MUT, italic=IT)
+        elif nt: T(L + tw(m["name"], FN[0], FN[1], ns) * 1.04 + 12, y + ns, f"({nt})" if S.get("notes_brackets") else nt, ns - 8, FB, MUT, italic=IT)
         T(Rr, y + ns, f"score {sc(m['score'])} / 100", ns - 9, FB, MUT, "end", italic=IT)
         cy = y + ns + (ns + 2 + rh * 0.2 if S.get("notes_under") else rh * 0.34)
         for r in range(1, N + 1):
