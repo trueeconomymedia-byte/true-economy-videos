@@ -215,6 +215,8 @@ def chart_rankstrip(y0, y1):
     rh = (y1 - y0 - 74) / n; x0 = L + 16; x1 = Rr - 16; k = (x1 - x0) / (N - 1); ns = min(27, rh * 0.2 + 8); rr = min(8.5, k * 0.36)
     for i, m in enumerate(rows):
         y = y0 + i * rh + 4; b = band(m["rank"]); T(L, y + ns, m["name"], ns, FN, INK)
+        nt = S.get("notes", {}).get(m["name"])       # short plain-words explainer after the row name (user 11 Dec)
+        if nt: T(L + tw(m["name"], FN[0], FN[1], ns) * 1.04 + 12, y + ns, nt, ns - 8, FB, MUT, italic=IT)
         T(Rr, y + ns, f"score {sc(m['score'])} / 100", ns - 9, FB, MUT, "end", italic=IT)
         cy = y + ns + rh * 0.34
         for r in range(1, N + 1):
