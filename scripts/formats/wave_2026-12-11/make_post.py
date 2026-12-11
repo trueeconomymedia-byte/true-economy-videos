@@ -30,12 +30,14 @@ c = Card()
 L1, L2 = "Which country makes the", "most solar power?"
 size = min(76.0, 948 / width("tt", L1, 1)); b1 = math.ceil(size * 0.76) + 3; pitch = size * 0.93
 NOHEAD = os.environ.get("NOHEAD") == "1"
-if NOHEAD: b1, pitch = -48, 0
+if NOHEAD: b1, pitch = -20, 0
 with c.group("title"):
     for ln, by in (() if NOHEAD else ((L1, b1), (L2, b1 + pitch))):
         c.text(0, by, ln, size, INK, "tt")
-    c.text(0, b1 + pitch + 44, "Solar electricity, terawatt-hours a year,", 22, GREY, "m")
-    c.text(0, b1 + pitch + 72, "10 biggest producers · 2015 vs 2025", 22, GREY, "m")
+    if os.environ.get("BARE") != "1":
+        c.text(0, b1 + pitch + 44, "Solar electricity, terawatt-hours a year,", 22, GREY, "m")
+    if os.environ.get("BARE") != "1":
+        c.text(0, b1 + pitch + 72, "10 biggest producers · 2015 vs 2025", 22, GREY, "m")
 l2w = width("tt", L2, size); subw = max(width("m", "Solar electricity, terawatt-hours a year,", 22), width("m", "10 biggest producers · 2015 vs 2025", 22))
 print("title size", size, "line1 w", width("tt", L1, size), "line2 w", l2w, "sub w", subw)
 c.top = 16 if NOHEAD else b1 + 78 - 44
@@ -81,8 +83,8 @@ with c.group("toplabels"):
         cy = (G1[n][0] + G1[n][1]) / 2; fv = 26 if n in RIV else 17
         c.text(XR - 12, cy + fv * 0.36, fmt(V1[n]), fv, INK, "b", "r")
 c.anim["red_behind"] = True
-c.footer("China makes 30 times as much as in 2015; the US, 10 times")
-c.source("Source: Our World in Data (Ember, Energy Institute) · checked with China NEA and US EIA")
+if os.environ.get("BARE") != "1": c.footer("China makes 30 times as much as in 2015; the US, 10 times")
+if os.environ.get("BARE") != "1": c.source("Source: Our World in Data (Ember, Energy Institute) · checked with China NEA and US EIA")
 c.save(OUT, logo=os.environ.get("NOLOGO") != "1")
 for n in V1: assert abs((G1[n][1] - G1[n][0]) / k - V1[n]) < 1e-6
 for n in V0: assert abs(h0[n] / k - V0[n]) < 1e-6

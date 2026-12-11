@@ -24,15 +24,14 @@
     "PT Serif"
    ],
    "last_offer": {
-    "A": "Abril Fatface",
-    "B": "Frank Ruhl Libre",
-    "C": "IBM Plex Serif",
-    "D": "Spectral",
-    "E": "Newsreader",
-    "F": "PT Serif"
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
    },
    "current": "Times-style",
-   "asked": 1,
+   "asked": 2,
    "chart_type": "flow chart / Sankey bump (rank and size between two years)",
    "still_ok": true,
    "style_variants": [

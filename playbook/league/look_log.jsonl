@@ -86,3 +86,4 @@
 {"date": "2026-12-10", "series": "donut", "name": "A (user edit): full-width headline, donut + ranked list, white, more space above the logo and below the footer", "chosen_by": "user"}
 {"date": "2026-12-10", "series": "biggest_companies", "name": "S: ranked columns left to right, 5:4 (kit Salmon ledger, words-only logo)", "free": true, "finding": "ranked columns (FT Visual Vocabulary magnitude)", "kit": "salmon-ledger", "chosen_by": "user"}
 {"date": "2026-12-10", "series": "biggest_companies", "name": "S edited by user: England red #C8102E for English clubs, number-led title", "free": true, "kit": "salmon-ledger", "chosen_by": "user"}
+{"date": "2026-12-11", "series": "wave", "name": "P: normal card look (look_options could not fit the tall ribbon card into 4:5; Facebook picture rebuilt at TE_CARD_H=1214, equal 44 px sides)", "chosen_by": "run"}
