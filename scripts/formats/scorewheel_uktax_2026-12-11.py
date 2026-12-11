@@ -91,6 +91,11 @@ def title_block(y, measure=False):
         ss = 24
         while tw(S["sub"], FB[0], FB[1], ss, IT) > aw: ss -= 0.5
         y += ss + 12; T(ax, y, S["sub"], ss, FB, MUT, anc, italic=IT); y += 8
+    for dl in S.get("desc", []):       # description lines under the subheading (user 11 Dec)
+        dz = S.get("desc_size", 22)
+        while tw(dl, FB[0], FB[1], dz) > aw: dz -= 0.5
+        y += dz + 10; T(ax, y, dl, dz, FB, INK, anc)
+    if S.get("desc"): y += 10
     if S["take_pos"] == "title" and S["takeaway"]:
         s2 = 25
         while tw(S["takeaway"], FN[0], FN[1], s2) > aw: s2 -= 0.5
@@ -214,7 +219,7 @@ def chart_rankstrip(y0, y1):
         cy = y + ns + rh * 0.34
         for r in range(1, N + 1):
             if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{mix(band(r), S["panel"] or BG, 0.5)}"/>')
-        ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{rr * 2.4:.1f}" fill="{b}" stroke="{INK}" stroke-width="2.4"/>')
+        ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{rr * 2.4:.1f}" fill="{b}" stroke="{S["panel"] or BG}" stroke-width="3"/>')
         T(ux, cy + rr * 2.4 + 27, f"UK: {ordn(m['rank'])}", 23, FN, INK, "start" if m["rank"] < 3 else "end" if m["rank"] > N - 3 else "middle")
         if i == 0 and n > 1: LN(L, y + rh - 2, Rr, y + rh - 2, S["grid"], 1.4)
     ay = y1 - 34

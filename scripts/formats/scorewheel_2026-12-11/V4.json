@@ -1,0 +1,30 @@
+{
+ "W": 1080,
+ "H": 980,
+ "B": 40,
+ "form": "rankstrip",
+ "take_pos": "none",
+ "show_sub": false,
+ "logo": "none",
+ "bg": "#F6F2EA",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "italic_sub": false,
+ "show_title": false,
+ "footer": "source"
+}

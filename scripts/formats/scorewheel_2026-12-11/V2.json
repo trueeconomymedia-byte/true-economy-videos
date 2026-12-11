@@ -1,0 +1,33 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "rankstrip",
+ "take_pos": "none",
+ "show_sub": false,
+ "logo": "full",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "title": [
+  "UK taxes: 1st in the OECD on one",
+  "measure, bottom six on two"
+ ],
+ "tsize": 58,
+ "desc": [
+  "A US think tank, the Tax Foundation, ranks 38 OECD countries on tax design: low rates",
+  "and simple rules place higher. 1st is the best place, 38th the worst."
+ ],
+ "footer": "rule_above"
+}
