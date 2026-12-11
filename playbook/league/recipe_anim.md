@@ -1,3 +1,4 @@
+> 11 Dec 2026 (user, feedback.md 19:40): NO TikTok copy any more - skip every TT_RIGHT / tt_flow.py / -tt step below; TikTok and Instagram both get the one full-width video.
 # Recipe: ANIMATED Shorts (funnel, thennow, h2h, hundred) and STILL chart series (onevsrest, bycountry, worldshares, longview).
 Used by any league slot. HOW to make them is unchanged from the old 5pm Daily Post. The series is GIVEN by the league plan
 (howbig stays rested). Do not use anim_plan.py's can_post_today or its series/ranking limits; for the funnel still respect its

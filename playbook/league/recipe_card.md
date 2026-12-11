@@ -1,3 +1,4 @@
+> 11 Dec 2026 (user, feedback.md 19:40): NO TikTok copy any more - skip every TT_RIGHT / tt_flow.py / -tt step below; TikTok and Instagram both get the one full-width video.
 # Recipe: CARD series (the 14 series in playbook/series.json). Used by any league slot. HOW to make it is unchanged from the old Daily Post.
 The series is GIVEN by the league plan (do not use the rotation, fallbacks or daily_plan.py). Slug = short-topic-words.
 
