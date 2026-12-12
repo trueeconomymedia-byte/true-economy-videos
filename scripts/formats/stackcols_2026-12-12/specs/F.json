@@ -1,0 +1,31 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ],
+ "tsize": 60,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "logo": "none",
+ "text_align": "centre",
+ "sub": "China's share of yearly CO2 from fossil fuels and cement, 1990-2025",
+ "takeaway": "In 1990 China made 11% of the world's CO2. In 2025 it made 32%.",
+ "take_pos": "title",
+ "form": "line",
+ "key": "none"
+}

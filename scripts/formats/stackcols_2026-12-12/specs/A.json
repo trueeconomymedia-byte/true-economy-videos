@@ -1,0 +1,26 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 70,
+ "title_mode": "full",
+ "title": [
+  "China now emits almost a third of the world's CO2"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "footer": "divider",
+ "take_pos": "none",
+ "form": "stack"
+}

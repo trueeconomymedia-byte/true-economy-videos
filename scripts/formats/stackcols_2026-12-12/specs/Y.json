@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c_main": "#2251FF",
+ "c_rest": "#C5CED6",
+ "accent": "#2251FF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Consultant blue",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "five",
+ "logo": "text",
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ]
+}

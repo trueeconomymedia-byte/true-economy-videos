@@ -1,0 +1,23 @@
+{
+ "W": 1080,
+ "H": 800,
+ "B": 56,
+ "show_title": false,
+ "logo": "none",
+ "take_pos": "none",
+ "form": "area",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "c_main": "#DB444B",
+ "c_rest": "#B8BAAA",
+ "accent": "#E3120B",
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   800
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Red rule",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "pair",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ]
+}
