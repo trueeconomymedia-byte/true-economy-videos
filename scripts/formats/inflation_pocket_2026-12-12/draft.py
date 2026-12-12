@@ -150,7 +150,9 @@ elif form == "bars2":
 elif form == "hbars":
     rows = [("2009-07", "July 2009"), ("2014-07", "July 2014"), ("2018-07", "July 2018"), ("2022-07", "July 2022"), ("2026-11", "November 2026")]
     lw = 190; bx = x0 + lw; mw = x1 - bx - 8; py0 = y0 + 50; pitch = (y1 - py0) / len(rows); bh = pitch * 0.56
-    lab = "Each bar is $7.25 an hour: what it buys in July 2009 dollars, and what rising prices took"; T(x0, y0 + 22, lab, FN, fit(lab, FN, 23, CWd), ink)
+    if not S.get("no_barlabel"):
+        lab = "Each bar is $7.25 an hour: what it buys in July 2009 dollars, and what rising prices took"; T(x0, y0 + 22, lab, FN, fit(lab, FN, 23, CWd), ink)
+    else: py0 = y0 + 10
     for i, (k, nm) in enumerate(rows):
         r = WAGE * base / cpi[k]; by = py0 + i * pitch + (pitch - bh) / 2; fin = i == len(rows) - 1; wk = mw * r / WAGE
         T(x0, by + bh / 2 + 8, nm, FN, 23, ink); R(bx, by, wk, bh, CK if fin else mix(CK, bg, 0.35)); R(bx + wk, by, mw - wk, bh, CL if fin else CLL)
