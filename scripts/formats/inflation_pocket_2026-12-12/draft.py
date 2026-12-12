@@ -67,7 +67,7 @@ def block(y, measure=False):
         for l in lines:
             y += ts * 0.92
             if not measure: T(ax, y, l, FT, ts, ink, an)
-            y += ts * 0.16
+            y += ts * S.get("lead", 0.16)
         y += 10
     if sub:
         ssz = fit(sub, FB, S.get("sub_size", 25), CWd, it_sub)

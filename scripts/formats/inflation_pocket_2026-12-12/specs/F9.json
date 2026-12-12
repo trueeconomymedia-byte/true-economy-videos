@@ -1,0 +1,32 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "tsize": 80,
+ "form": "hbars",
+ "logo": "none",
+ "take_pos": "title",
+ "bg": "#FDFCF7",
+ "title": [
+  "US minimum wage is still $7.25,",
+  "but it buys what $4.65 did in 2009"
+ ],
+ "takeaway": "Prices have risen 56% since the wage was last raised, in July 2009.",
+ "no_barlabel": true,
+ "sub": "US minimum wage buying power since its last rise, in July 2009 dollars",
+ "lead": 0.36
+}
