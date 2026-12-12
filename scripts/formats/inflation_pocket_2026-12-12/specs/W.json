@@ -1,0 +1,37 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "c_lost": "#E0432B",
+ "c_keep": "#0B1736",
+ "accent": "#FFCA05",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Butter and ink",
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "need",
+ "logo": "text",
+ "title": [
+  "America's $7.25 minimum wage",
+  "would need to be $11.31 today"
+ ],
+ "sub": "Hourly wage needed to buy what $7.25 bought in July 2009 \u00b7 July 2009 to November 2026"
+}

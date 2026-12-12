@@ -1,0 +1,36 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "c_lost": "#C8372D",
+ "c_keep": "#0E4C7A",
+ "accent": "#C8372D",
+ "fonts": {
+  "title": [
+   "IBM Plex Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Sky paper",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "cols",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "$7.25 an hour buys 36% less than in 2009"
+ ]
+}

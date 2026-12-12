@@ -1,0 +1,38 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "c_lost": "#C70000",
+ "c_keep": "#052962",
+ "accent": "#FFE500",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Marker and navy",
+ "W": 1080,
+ "H": 1200,
+ "B": 72,
+ "form": "area",
+ "logo": "text",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "$7.25 an hour buys 36% less than in 2009"
+ ],
+ "take_pos": "none"
+}

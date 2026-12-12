@@ -296,10 +296,18 @@
    "name": "What £100 / $100 bought then vs now",
    "font": null,
    "shown": [],
-   "last_offer": {},
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
    "current": "PT Serif",
    "chart_type": "then vs now basket (pictogram / bars)",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "how_company": {
    "name": "How (company) makes money?",

@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 78,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "$7.25 an hour buys 36% less than in 2009"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "form": "cols",
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "take_pos": "none"
+}

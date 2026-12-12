@@ -1,0 +1,34 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "c_lost": "#D55E00",
+ "c_keep": "#0072B2",
+ "accent": "#D55E00",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 54,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Lab clean",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "coins",
+ "coin_cols": 6,
+ "logo": "full",
+ "footer": "logo_underline"
+}
