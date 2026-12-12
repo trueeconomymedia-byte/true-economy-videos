@@ -414,16 +414,16 @@
    ],
    "last_offer": {
     "A": "PT Serif",
-    "B": "Vollkorn",
-    "C": "Gloock",
-    "D": "caveat",
-    "E": "Zilla Slab",
-    "F": "Abril Fatface"
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
    "current": "PT Serif",
    "chart_type": "line or bar chart (topic decides)",
    "still_ok": true,
-   "asked": 1
+   "asked": 2
   },
   "mapfill": {
    "name": "Country in colour",

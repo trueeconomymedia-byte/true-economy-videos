@@ -1,0 +1,38 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "c_lost": "#FF6A1A",
+ "c_keep": "#2E5BE6",
+ "accent": "#FF6A1A",
+ "fonts": {
+  "title": [
+   "DM Sans",
+   800
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Vivid brief",
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "form": "dots",
+ "logo": "none",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The Fed is raising interest rates again"
+ ],
+ "take_pos": "none"
+}

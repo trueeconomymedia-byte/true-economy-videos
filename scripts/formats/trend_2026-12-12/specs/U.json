@@ -1,0 +1,33 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "c_lost": "#1B4DCE",
+ "c_keep": "#141414",
+ "accent": "#1B4DCE",
+ "fonts": {
+  "title": [
+   "Young Serif",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Apricot page",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "moments",
+ "logo": "full",
+ "footer": "rule_above"
+}

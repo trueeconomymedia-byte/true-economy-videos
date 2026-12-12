@@ -1,0 +1,39 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "c_lost": "#E0432B",
+ "c_keep": "#0B1736",
+ "accent": "#FFCA05",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Butter and ink",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "moments",
+ "logo": "full",
+ "layout": "chart first",
+ "logo_top": true,
+ "title_mode": "full",
+ "title": [
+  "The Fed is raising interest rates again"
+ ],
+ "take_pos": "none"
+}

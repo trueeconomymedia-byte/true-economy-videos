@@ -1,0 +1,33 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c_lost": "#C4533A",
+ "c_keep": "#1F4E5A",
+ "accent": "#C4533A",
+ "fonts": {
+  "title": [
+   "Instrument Serif",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "step",
+ "logo": "text",
+ "take_pos": "title"
+}

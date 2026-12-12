@@ -1,0 +1,32 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "c_lost": "#C8372D",
+ "c_keep": "#0E4C7A",
+ "accent": "#C8372D",
+ "fonts": {
+  "title": [
+   "IBM Plex Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Sky paper",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "step",
+ "logo": "none"
+}

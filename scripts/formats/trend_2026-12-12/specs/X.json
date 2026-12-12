@@ -1,0 +1,33 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "c_lost": "#B13507",
+ "c_keep": "#286BBB",
+ "accent": "#1D3D63",
+ "fonts": {
+  "title": [
+   "Playfair Display",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "change",
+ "logo": "full",
+ "footer": "logo_underline_bleed"
+}
