@@ -25,10 +25,10 @@ def sm(t): return t * t * (3 - 2 * t)
 rnd = random.Random(OUT); dashes = []
 for r in G["ribbons"]:
     L_ = abs(r["y1"] - r["y0"]) + 1; laps = 1 if L_ < 500 else 2       # longer ribbons move a bit faster
-    k = max(3, int(r["n"] * float(opt("--density", 1.5)))); off = rnd.random()
+    k = max(4, int(r["n"] * float(opt("--density", 3.2)))); off = rnd.random()
     for i in range(k):   # user 13 Dec: more spread out -> evenly spread (R2 low-discrepancy) positions instead of random clumps
-        t0 = (off + i * 0.7548776662) % 1.0; u = 0.12 + 0.76 * ((0.5 + i * 0.5698402910) % 1.0)
-        dashes.append((r, t0, u, 0.045 + 0.02 * rnd.random(), laps))
+        t0 = (off + i * 0.7548776662) % 1.0; u = 0.05 + 0.90 * ((0.5 + i * 0.5698402910) % 1.0)   # user 13 Dec: fill the gaps near the edges
+        dashes.append((r, t0, u, 0.05 + 0.04 * rnd.random(), laps))   # original dash length (user: same shape as before)
 def pt(r, t, u):
     s = sm(t); xa = r["a0"] + (r["b0"] - r["a0"]) * s; xb = r["a1"] + (r["b1"] - r["a1"]) * s
     return xa + (xb - xa) * u, r["y0"] + (r["y1"] - r["y0"]) * t
