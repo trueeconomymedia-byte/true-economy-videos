@@ -85,8 +85,8 @@ if form in ("mirror", "mirror_area", "monthly", "split", "ratio"):
     if form == "ratio":
         T(M, top_y + 110, "$1.38", 128, cout, 800, font=S.get("numfont", BF)); T(M + 400, top_y + 52, "spent for every", 26, ink, 600); T(M + 400, top_y + 86, "$1 the US government", 26, ink, 600); T(M + 400, top_y + 120, "took in, Oct 2024-Nov 2026", 26, ink, 600)
         ct = top_y + 170
-    T(L - 4, ct + 4, "Money in" if form != "monthly" else "Money in each month", 20, ink, 700); ct += 22
-    T(L - 4, chart_bottom - 2, "Money out" if form != "monthly" else "Money out each month", 20, ink, 700); cb = chart_bottom - 30
+    T(L - 4, ct + 4, S.get("lab_in", "Money in") if form != "monthly" else "Money in each month", 20, ink, 700); ct += 22
+    T(L - 4, chart_bottom - 2, S.get("lab_out", "Money out") if form != "monthly" else "Money out each month", 20, ink, 700); cb = chart_bottom - 30
     mt, mb = max(A), max(B); upx = (cb - ct - gap) / (mt + mb) * 0.97; ax1 = ct + mt * upx * 1.0 + 6; ax2 = ax1 + gap
     cw = (Rr - L) / n; bw = cw * S.get("barw", 0.82)
     for t in ticks(max(mt, mb)):
@@ -111,11 +111,11 @@ if form in ("mirror", "mirror_area", "monthly", "split", "ratio"):
         T(Rr + 10, ax1 - R[18] * upx + 8, "April:", 15, mut); T(Rr + 10, ax1 - R[18] * upx + 26, "tax bills", 15, mut)
         endlab(Rr + 10, ax1 - 120, tn(CR[-1]), "in, in total"); endlab(Rr + 10, ax2 + 100, tn(CO[-1]), "out, in total")
     else:
-        endlab(Rr + 10, ax1 - CR[-1] * upx + 16, tn(CR[-1]), "taken in", cin if S.get("colnum") else None)
+        endlab(Rr + 10, ax1 - CR[-1] * upx + 16, tn(CR[-1]), S.get("end_in", "taken in"), cin if S.get("colnum") else None)
         endlab(Rr + 10, ax2 + CO[-1] * upx - 30, tn(CO[-1]), "spent", cout if S.get("colnum") else None)
         if form == "split":
             ym = min(ax2 + CR[-1] * upx + 30, ax2 + CO[-1] * upx - 80); T(Rr + 10, ym - 6, "$4.35tn", 20, cout, 700); T(Rr + 10, ym + 14, "borrowed", 15, mut)
-            ym = ax2 + CR[-1] / 2 * upx; T(Rr + 10, ym, "covered by", 15, mut); T(Rr + 10, ym + 18, "money in", 15, mut)
+            ym = ax2 + CR[-1] / 2 * upx; T(Rr + 10, ym, S.get("cov1", "covered by"), 15, mut); T(Rr + 10, ym + 18, S.get("cov2", "money in"), 15, mut)
 elif form == "overlay":
     ct = top_y + 20; cb = chart_bottom - 40; mx = CO[-1] * 1.04; upx = (cb - ct) / mx; cw = (Rr - L) / n; bw = cw * 0.84
     for t in ticks(mx): yy = cb - t * upx; line(L, yy, Rr, yy, grid); T(L - 8, yy + 5, f"${t/1000:g}tn", 15, mut, 400, "end")
