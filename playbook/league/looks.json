@@ -664,7 +664,16 @@
    "name": "Mirror totals",
    "chart_type": "mirrored cumulative columns (up and down from a middle axis)",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "rankmap": {
    "name": "Ranked map",
