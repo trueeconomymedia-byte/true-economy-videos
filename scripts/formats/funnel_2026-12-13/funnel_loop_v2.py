@@ -39,20 +39,29 @@ cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s"
 if opt("--audio"): cmd += ["-stream_loop", "-1", "-i", opt("--audio"), "-shortest", "-c:a", "aac", "-b:a", "192k"]
 cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT + ".tmp.mp4"]
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); card = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+# user 13 Dec 2026 (reference: the US tax-dollar flow): streaks a SOFT shade, close to their ribbon's own light fill, and SOLID so
+# overlapping streaks never get darker. Each streak = ribbon fill mixed TONE of the way toward the dash colour; the ends fade by mixing
+# back to the fill (not by transparency). Streaks are drawn on the flat card first, then the card is printed onto the paper once.
+FILL = {"#3670D0": "#B3CDEC", "#D94437": "#F2C4BC", "#C89B12": "#FBE3A0", "#249972": "#B2DCCE", "#F0C33A": "#FBE3A0"}
+TONE = float(opt("--tone", 0.42))
+hx = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 for f in range(N):
-    c = cairo.Context(surf)
-    if PAPER: c.set_source_surface(paper, 0, 0); c.paint(); c.set_operator(cairo.OPERATOR_MULTIPLY)
-    else: c.set_source_rgb(*bg); c.paint()
-    c.set_source_surface(base, OX, OY); c.paint()
-    c.translate(OX, OY); c.scale(S, S); c.set_line_cap(cairo.LINE_CAP_BUTT); c.set_line_width(5)
+    k_ = cairo.Context(card); k_.set_operator(cairo.OPERATOR_SOURCE); k_.set_source_rgba(0, 0, 0, 0); k_.paint(); k_.set_operator(cairo.OPERATOR_OVER)
+    k_.set_source_surface(base, OX, OY); k_.paint()
+    k_.translate(OX, OY); k_.scale(S, S); k_.set_line_cap(cairo.LINE_CAP_BUTT); k_.set_line_width(5)
     for r, t0, u, ln, laps in dashes:
         t = (t0 + laps * f / N) % 1.0
         if t + ln > 0.98 or t < 0.02: continue
         (x1, y1), (x2, y2) = pt(r, t, u), pt(r, t + ln, u)
         if hidden(x1, y1) or hidden(x2, y2): continue
-        fade = min(1, (t - 0.02) / 0.08, (0.98 - t - ln) / 0.08)
-        col = tuple(int(r["dash"][i:i + 2], 16) / 255 for i in (1, 3, 5))
-        c.set_source_rgba(*col, 0.55 * fade); c.move_to(x1, y1); c.line_to(x2, y2); c.stroke()
+        fade = max(0.0, min(1, (t - 0.02) / 0.08, (0.98 - t - ln) / 0.08))
+        dc = hx(r["dash"]); fc = hx(FILL.get(r["dash"].upper(), r["dash"])); m = TONE * fade
+        k_.set_source_rgb(*(fc[i] + (dc[i] - fc[i]) * m for i in range(3))); k_.move_to(x1, y1); k_.line_to(x2, y2); k_.stroke()
+    card.flush()
+    c = cairo.Context(surf)
+    if PAPER: c.set_source_surface(paper, 0, 0); c.paint(); c.set_operator(cairo.OPERATOR_MULTIPLY)
+    else: c.set_source_rgb(*bg); c.paint()
+    c.set_source_surface(card, 0, 0); c.paint()
     surf.flush(); p.stdin.write(bytes(surf.get_data()))
 p.stdin.close(); p.wait(); os.replace(OUT + ".tmp.mp4", OUT); os.remove(png); print("ok", OUT, f"{SECS}s", "paper" if PAPER else "flat")
