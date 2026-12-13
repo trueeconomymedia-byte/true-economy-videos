@@ -8,7 +8,8 @@ VIDEO (user 10 Dec 2026 20:38, replaces the count-down build): `python3 scripts/
 -> SLUG-auto.mp4: the wide-funnel STILL with money flowing down every ribbon, 6 s seamless loop, 1080x1920; paper or flat by coin flip;
 company logo centred above the centred title, subtitle under the chart, small source + TE, NO footer lockup; EVERYTHING (logo included)
 inside Instagram's 4:5 centre crop (y 285-1635) so it shows in feed and Explore. Posted to TikTok + Instagram (reel); Facebook gets the
-funnel_picture.py still. Same data.json as before. The old count-down renderer below is retired (use only if the user asks):
+funnel_picture.py still. Same data.json as before.
+UPDATED 13 Dec 2026 (user approved, feedback.md 2026-12-13 20:05): full 9:16 card, logo ABOVE the 4:5 crop, segment labels ABOVE the mouth, streaks like the other flow videos in a soft solid shade (overlaps never darker). Built into funnel_video.py. The old count-down renderer below is retired (use only if the user asks):
 Old renderer: `python3 scripts/funnel_short/funnel_short.py data.json OUTDIR SLUG` (read its docstring for the data
 format). Never change the look, timing or sound inside the renderer; only the data changes.
 
