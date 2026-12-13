@@ -1,14 +1,72 @@
-{"headline_q": ["How much of every $1", "did Broadcom keep?", "$1"],
- "headline_a": ["Broadcom kept 44¢", "of every $1 it made", "44¢"],
+{
+ "headline_q": [
+  "Broadcom made $35.4B.",
+  "How much did it keep?",
+  "$35.4bn"
+ ],
+ "headline_a": [
+  "Broadcom kept 44¢",
+  "of every $1 it made",
+  "44¢"
+ ],
  "fb_sub": "Sales to profit, the quarter to 1 Nov 2026",
- "fmt": {"prefix": "$", "suffix": "B", "decimals": 1},
- "start": {"value": 35.442, "label": "Revenue"},
- "segments": [{"lines": ["Chips"], "value": 26.534}, {"lines": ["Software"], "value": 8.908}],
+ "fmt": {
+  "prefix": "$",
+  "suffix": "B",
+  "decimals": 1
+ },
+ "start": {
+  "value": 35.442,
+  "label": "Revenue"
+ },
+ "segments": [
+  {
+   "lines": [
+    "Chips"
+   ],
+   "value": 26.534
+  },
+  {
+   "lines": [
+    "Software"
+   ],
+   "value": 8.908
+  }
+ ],
  "steps": [
-  {"kind": "cost", "amt": 16.006, "name": "Cost of sales, R&D & admin", "stage": "Operating profit", "val": 19.436},
-  {"kind": "cost", "amt": 0.781, "name": "Interest & other", "stage": "Profit before tax", "val": 18.655},
-  {"kind": "cost", "amt": 2.936, "name": "Tax", "stage": "Profit kept", "val": 15.719}],
- "share": {"style": "per", "sym": "¢", "of": "$1"},
- "final": {"text": "$15.7B kept", "sub": "44¢ of every $1 became profit", "tease": "$?? kept", "tease_sub": "How much of every $1 became profit?"},
+  {
+   "kind": "cost",
+   "amt": 16.006,
+   "name": "Cost of sales, R&D & admin",
+   "stage": "Operating profit",
+   "val": 19.436
+  },
+  {
+   "kind": "cost",
+   "amt": 0.781,
+   "name": "Interest & other",
+   "stage": "Profit before tax",
+   "val": 18.655
+  },
+  {
+   "kind": "cost",
+   "amt": 2.936,
+   "name": "Tax",
+   "stage": "Profit kept",
+   "val": 15.719
+  }
+ ],
+ "share": {
+  "style": "per",
+  "sym": "¢",
+  "of": "$1"
+ },
+ "final": {
+  "text": "$15.7B kept",
+  "sub": "44¢ of every $1 became profit",
+  "tease": "$?? kept",
+  "tease_sub": "How much of every $1 became profit?"
+ },
  "source": "Source: Broadcom Q4 FY2026 results, 9 Dec 2026 (quarter to 1 Nov 2026) · GAAP",
- "logo_key": "broadcom"}
+ "logo_key": "broadcom"
+}
