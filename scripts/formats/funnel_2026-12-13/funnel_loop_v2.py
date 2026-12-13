@@ -23,12 +23,14 @@ base = cairo.ImageSurface.create_from_png(png)
 bg = tuple(int(G["bg"][i:i + 2], 16) / 255 for i in (1, 3, 5))
 def sm(t): return t * t * (3 - 2 * t)
 rnd = random.Random(OUT); dashes = []
+# user 13 Dec 2026: match the proven flow videos (video_card_flat.py "flow"): one streak per ~31 px square of ribbon, phases spread
+# evenly with jitter, lanes random, every streak the SAME length (~30 px) and the SAME speed (~70 px/s) on every ribbon
+SP = float(opt("--spacing", 21)); SPEED = float(opt("--speed", 70)); DL = float(opt("--dash", 18))
 for r in G["ribbons"]:
-    L_ = abs(r["y1"] - r["y0"]) + 1; laps = 1 if L_ < 500 else 2       # longer ribbons move a bit faster
-    k = max(4, int(r["n"] * float(opt("--density", 3.2)))); off = rnd.random()
-    for i in range(k):   # user 13 Dec: more spread out -> evenly spread (R2 low-discrepancy) positions instead of random clumps
-        t0 = (off + i * 0.7548776662) % 1.0; u = 0.05 + 0.90 * ((0.5 + i * 0.5698402910) % 1.0)   # user 13 Dec: fill the gaps near the edges
-        dashes.append((r, t0, u, 0.05 + 0.04 * rnd.random(), laps))   # original dash length (user: same shape as before)
+    L_ = abs(r["y1"] - r["y0"]) + 1; wd = (abs(r["a1"] - r["a0"]) + abs(r["b1"] - r["b0"])) / 2
+    k = int(max(3, round(wd * L_ / SP ** 2))); laps = int(max(1, round(SPEED * SECS / L_)))
+    for i in range(k):
+        dashes.append((r, (i + rnd.random() * 0.8) / k, 0.04 + 0.92 * rnd.random(), DL / L_, laps))
 def pt(r, t, u):
     s = sm(t); xa = r["a0"] + (r["b0"] - r["a0"]) * s; xb = r["a1"] + (r["b1"] - r["a1"]) * s
     return xa + (xb - xa) * u, r["y0"] + (r["y1"] - r["y0"]) * t
@@ -43,7 +45,7 @@ for f in range(N):
     if PAPER: c.set_source_surface(paper, 0, 0); c.paint(); c.set_operator(cairo.OPERATOR_MULTIPLY)
     else: c.set_source_rgb(*bg); c.paint()
     c.set_source_surface(base, OX, OY); c.paint()
-    c.translate(OX, OY); c.scale(S, S); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(4)
+    c.translate(OX, OY); c.scale(S, S); c.set_line_cap(cairo.LINE_CAP_BUTT); c.set_line_width(5)
     for r, t0, u, ln, laps in dashes:
         t = (t0 + laps * f / N) % 1.0
         if t + ln > 0.98 or t < 0.02: continue
@@ -51,6 +53,6 @@ for f in range(N):
         if hidden(x1, y1) or hidden(x2, y2): continue
         fade = min(1, (t - 0.02) / 0.08, (0.98 - t - ln) / 0.08)
         col = tuple(int(r["dash"][i:i + 2], 16) / 255 for i in (1, 3, 5))
-        c.set_source_rgba(*col, 0.8 * fade); c.move_to(x1, y1); c.line_to(x2, y2); c.stroke()
+        c.set_source_rgba(*col, 0.55 * fade); c.move_to(x1, y1); c.line_to(x2, y2); c.stroke()
     surf.flush(); p.stdin.write(bytes(surf.get_data()))
 p.stdin.close(); p.wait(); os.replace(OUT + ".tmp.mp4", OUT); os.remove(png); print("ok", OUT, f"{SECS}s", "paper" if PAPER else "flat")
