@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "id": "rank:rest:funnel",
+  "kind": "rank_rest",
+  "series": "funnel",
+  "pool": "animated",
+  "big": true,
+  "evidence": {
+   "live_series": 17,
+   "room_for": 7,
+   "score": 83.1,
+   "videos": 6
+  },
+  "recommendation": "The animated schedule has 17 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (Funnel) to make room"
+ }
+]

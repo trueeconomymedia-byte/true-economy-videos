@@ -102,5 +102,47 @@
   "hour_to": 18,
   "match": "State Pension",
   "series": "how_finance"
+ },
+ {
+  "date": "2026-12-08",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "poorest half|wealth",
+  "series": "anim_hundred_world"
+ },
+ {
+  "date": "2026-12-09",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "Dollar General",
+  "series": "anim_funnel_earnings"
+ },
+ {
+  "date": "2026-12-13",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "Broadcom",
+  "series": "anim_funnel_earnings"
+ },
+ {
+  "date": "2026-12-08",
+  "hour_from": 12,
+  "hour_to": 13,
+  "match": "currency|reserves|US dollar",
+  "series": "anim_sizedpie_money"
+ },
+ {
+  "date": "2026-12-09",
+  "hour_from": 12,
+  "hour_to": 13,
+  "match": "World population|2050",
+  "series": "anim_figures_world"
+ },
+ {
+  "date": "2026-12-13",
+  "hour_from": 12,
+  "hour_to": 13,
+  "match": "world GDP|China up|Share of world",
+  "series": "anim_longview_economy"
  }
 ]
