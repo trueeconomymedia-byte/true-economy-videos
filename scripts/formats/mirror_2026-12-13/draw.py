@@ -71,6 +71,7 @@ if S.get("layout") == "chart_first" and not S.get("notitle"):
     yy -= 14
     for ln in reversed(wrap(title, chars)): T(M, yy, ln, tsize, ink, TW, font=TF); yy -= tsize * 1.08
     chart_bottom = yy - 40
+chart_bottom -= S.get("botpad", 0)
 L, Rr = M + S.get("lpad", 92), W - M - S.get("rpad", 120)
 form = S["form"]
 def ticks(maxv, step=None):
