@@ -1,0 +1,48 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "fonts": {
+  "title": [
+   "Instrument Serif",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "accent": "#C4533A",
+ "italic_sub": false,
+ "header": "plain",
+ "tsize": 60,
+ "cols": {
+  "China": "#C4533A",
+  "Japan": "#1F4E5A",
+  "United States": "#D49A2A",
+  "EU": "#E4C282",
+  "UK": "#899C9A",
+  "India": "#DC9E8A",
+  "Rest of world": "#CDBFA9"
+ },
+ "W": 1080,
+ "H": 864,
+ "form": "lines",
+ "only": [
+  "United States",
+  "EU",
+  "China",
+  "Japan"
+ ],
+ "title": [
+  "China passed Japan in 2010"
+ ],
+ "title_mode": "full",
+ "logo": "text",
+ "sub": "Share of world GDP in US dollars, the four biggest economies, every year 1990\u20132025"
+}

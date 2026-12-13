@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   800
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "accent": "#E3120B",
+ "italic_sub": false,
+ "header": "redrule",
+ "tsize": 60,
+ "cols": {
+  "China": "#DB444B",
+  "Japan": "#006BA2",
+  "United States": "#3EBCD2",
+  "EU": "#9EDEE8",
+  "UK": "#80B5D0",
+  "India": "#EDA2A5",
+  "Rest of world": "#B8BAAA"
+ },
+ "W": 1080,
+ "H": 1080,
+ "form": "cols5",
+ "title": [
+  "China up, Japan down, US the same"
+ ],
+ "title_mode": "full",
+ "logo": "text",
+ "sub": "Each economy's share of world GDP in US dollars, every five years 1990\u20132025"
+}

@@ -1,0 +1,42 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "fonts": {
+  "title": [
+   "IBM Plex Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "accent": "#C8372D",
+ "italic_sub": false,
+ "header": "plain",
+ "tsize": 56,
+ "cols": {
+  "China": "#C8372D",
+  "Japan": "#0E4C7A",
+  "United States": "#F0A21A",
+  "EU": "#EAC886",
+  "UK": "#789CB6",
+  "India": "#D69290",
+  "Rest of world": "#B4C4CD"
+ },
+ "W": 1080,
+ "H": 810,
+ "form": "twobars",
+ "title": [
+  "The world economy, 1990 and 2025"
+ ],
+ "title_mode": "full",
+ "logo": "none",
+ "sub": "Each economy's share of world GDP in US dollars"
+}

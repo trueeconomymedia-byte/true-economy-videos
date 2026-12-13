@@ -241,7 +241,14 @@
    "name": "The long view (a long year-by-year history of shares, with dated event markers)",
    "font": null,
    "shown": [],
-   "last_offer": {},
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
    "current": "PT Serif",
    "chart_type": "landscape 100% stacked area, labels inside the bands",
    "still_ok": true,
@@ -249,7 +256,8 @@
     "highlighted stack with a half-of-total line",
     "highlighted lines (one colour among grey)"
    ],
-   "post_size": "1080x720 (3:2 exception)"
+   "post_size": "1080x720 (3:2 exception)",
+   "asked": 1
   },
   "onevsrest": {
    "name": "One vs the rest (one country or company against everyone else, over time)",
