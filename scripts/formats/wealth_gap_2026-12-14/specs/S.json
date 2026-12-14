@@ -1,0 +1,41 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cols": [
+  "#B9C0C7",
+  "#B13507",
+  "#2C8465",
+  "#286BBB"
+ ],
+ "accent": "#1D3D63",
+ "fonts": {
+  "title": [
+   "Playfair Display",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "slope",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "Boomers own over half of US wealth"
+ ],
+ "take_pos": "none"
+}

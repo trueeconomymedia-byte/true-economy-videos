@@ -1,0 +1,42 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "cols": [
+  "#D9CFA8",
+  "#E0432B",
+  "#5C82D9",
+  "#0B1736"
+ ],
+ "accent": "#FFCA05",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Butter and ink",
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "avg",
+ "logo": "text",
+ "title": [
+  "Boomer households average $2.4m.",
+  "Millennial and Gen Z ones, $413,000"
+ ],
+ "sub": "Average wealth per US household by generation (total wealth \u00f7 households) \u00b7 Q2 2026",
+ "take_pos": "none"
+}

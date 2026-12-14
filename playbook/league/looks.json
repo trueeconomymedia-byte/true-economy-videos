@@ -207,10 +207,18 @@
    "name": "Wealth and inequality",
    "font": null,
    "shown": [],
-   "last_offer": {},
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
    "current": "PT Serif",
    "chart_type": "comparison bar / proportion chart",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "how_finance": {
    "name": "How (finance) works",

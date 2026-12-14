@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "tsize": 52,
+ "form": "avg",
+ "logo": "none",
+ "take_pos": "none",
+ "bg": "#FDFCF7",
+ "title": [
+  "Boomer households average $2.4m.",
+  "Millennial and Gen Z ones, $413,000"
+ ],
+ "sub": "Average wealth per US household by generation (total wealth \u00f7 households) \u00b7 Q2 2026"
+}
