@@ -688,7 +688,16 @@
    "name": "Ranked map",
    "chart_type": "ranked bars + heat map with rank numbers",
    "still_ok": true,
-   "main_style": "APPROVED 11 Dec 2026: plain bars + grey rank numbers, raised map with rank circles, tone-chosen colour bands (bad: dark green -> light green -> pale yellow -> gold -> orange -> red-orange -> red -> deep red), reference videos/rankmap-sample-2026-12-10.png"
+   "main_style": "APPROVED 11 Dec 2026: plain bars + grey rank numbers, raised map with rank circles, tone-chosen colour bands (bad: dark green -> light green -> pale yellow -> gold -> orange -> red-orange -> red -> deep red), reference videos/rankmap-sample-2026-12-10.png",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   }
  },
  "facebook_pictures_only": true,
