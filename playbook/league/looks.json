@@ -219,7 +219,14 @@
    "current": "PT Serif",
    "chart_type": "comparison bar / proportion chart",
    "still_ok": true,
-   "asked": 1
+   "asked": 1,
+   "main_style": {
+    "saved": "2026-12-14",
+    "chosen_by": "user",
+    "reference": "videos/wealth_gap-wealth-by-generation-2026-12-14-v2-fb.png",
+    "builder": "scripts/formats/wealth_gap_2026-12-14/draft.py with specs/V3.json",
+    "description": "Cleaner card (user: the first card was 'a bit busy ... cleaner chart fonts could help'; picked variation 3): one-line full-width serif headline, one plain subheading, chart labels and numbers in a clean sans (Libre Franklin, not the serif), slim columns with light joining bands, every part named once beside the chart, no small explainer notes (birth years, '= 100%' lines), no bold takeaway line under the chart, generous equal border, rule_above footer with a one-line source and the TE logo. 1080x1350 (Facebook 1638x2048)."
+   }
   },
   "how_finance": {
    "name": "How (finance) works",
@@ -310,7 +317,7 @@
    "still_ok": true
   },
   "inflation_pocket": {
-   "name": "What £100 / $100 bought then vs now",
+   "name": "What \u00a3100 / $100 bought then vs now",
    "font": null,
    "shown": [],
    "last_offer": {

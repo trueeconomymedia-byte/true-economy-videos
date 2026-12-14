@@ -98,18 +98,18 @@ def band(xa, a0, a1, xb, b0, b1, fill):
 def hband(ya, a0, a1, yb, b0, b1, fill):
     ym = (ya + yb) / 2; PATH(f"M{a0:.1f},{ya:.1f} C{a0:.1f},{ym:.1f} {b0:.1f},{ym:.1f} {b0:.1f},{yb:.1f} L{b1:.1f},{yb:.1f} C{b1:.1f},{ym:.1f} {a1:.1f},{ym:.1f} {a1:.1f},{ya:.1f} Z", fill)
 if form == "flow":
-    lw = max(tw(n, FN, 25) for i in range(4) for n in NAME2[i]) + 18; rw = tw("$97.4tn", FN, 32) + 22
-    cw = min(200, (x1 - x0 - lw - rw) * 0.31); A0 = x0 + lw; A1 = A0 + cw; B1 = x1 - rw; B0 = B1 - cw; py0 = y0 + 64; k = (y1 - py0) / 100
-    T((A0 + A1) / 2, py0 - 40, "Share of households", FN, 24, ink, "middle"); T((A0 + A1) / 2, py0 - 14, f"{TH/1e6:.0f} million households = 100%", FB, 16, muted, "middle", it_sub)
-    T((B0 + B1) / 2, py0 - 40, "Share of wealth", FN, 24, ink, "middle"); T((B0 + B1) / 2, py0 - 14, f"${TW/1e6:.1f} trillion = 100%", FB, 16, muted, "middle", it_sub)
+    lw = max(tw(n, FN, 25) for i in range(4) for n in NAME2[i]) + 18; rw = (tw("$97.4tn", FN, 32) + 22) if S.get("tn", True) else S.get("rpad", 0)
+    cw = min(S.get("cw", 200), (x1 - x0 - lw - rw) * 0.31); A0 = x0 + lw; A1 = A0 + cw; B1 = x1 - rw; B0 = B1 - cw; py0 = y0 + 64; k = (y1 - py0) / 100
+    T((A0 + A1) / 2, py0 - (40 if S.get("notes", True) else 20), "Share of households", FN, 24, ink, "middle"); S.get("notes", True) and T((A0 + A1) / 2, py0 - 14, f"{TH/1e6:.0f} million households = 100%", FB, 16, muted, "middle", it_sub)
+    T((B0 + B1) / 2, py0 - (40 if S.get("notes", True) else 20), "Share of wealth", FN, 24, ink, "middle"); S.get("notes", True) and T((B0 + B1) / 2, py0 - 14, f"${TW/1e6:.1f} trillion = 100%", FB, 16, muted, "middle", it_sub)
     ya = yb = py0
     for i, g in enumerate(G):
         ha, hb = g["h"] * k, g["w"] * k; c = COLS[i]
-        band(A1, ya, ya + ha, B0, yb, yb + hb, mix(c, bg, 0.68)); R(A0, ya + 1.5, cw, ha - 3, c); R(B0, yb + 1.5, cw, hb - 3, c)
-        names_left(A0 - 18, ya + ha / 2, i, born=ha > 62 or True)
+        band(A1, ya, ya + ha, B0, yb, yb + hb, mix(c, bg, S.get("tint", 0.68))); R(A0, ya + 1.5, cw, ha - 3, c); R(B0, yb + 1.5, cw, hb - 3, c)
+        names_left(A0 - 18, ya + ha / 2, i, born=S.get("born", True))
         fs = 42 if ha > 70 else 30; T((A0 + A1) / 2, ya + ha / 2 + fs * 0.34, pct(g["h"]), FN, fs, on(c), "middle")
         fs = 42 if hb > 70 else 30; T((B0 + B1) / 2, yb + hb / 2 + fs * 0.34, pct(g["w"]), FN, fs, on(c), "middle")
-        T(B1 + 18, yb + hb / 2 + 11, tn(g), FN, 32, ink); ya += ha; yb += hb
+        S.get("tn", True) and T(B1 + 18, yb + hb / 2 + 11, tn(g), FN, 32, ink); ya += ha; yb += hb
 elif form == "hflow":
     py0 = y0 + 126; bh = min(120, (y1 - py0 - 70) * 0.30); pa = py0; pb = y1 - bh - 60; k = (x1 - x0) / 100
     T(x0, pa - 92, f"Share of US households ({TH/1e6:.0f} million = 100%)", FN, 23, ink); T(x0, pb + bh + 32, f"Share of household wealth (${TW/1e6:.1f} trillion = 100%)", FN, 23, ink)

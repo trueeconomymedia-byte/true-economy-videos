@@ -1,0 +1,32 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "form": "flow",
+ "footer": "rule_above",
+ "italic_sub": false,
+ "B": 76,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "title_mode": "full",
+ "title": [
+  "Boomers own over half of US wealth"
+ ],
+ "born": false,
+ "notes": false,
+ "cw": 170,
+ "tint": 0.8,
+ "take_pos": "none",
+ "sub": "Share of US households and of household wealth, by generation \u00b7 Q2 2026"
+}

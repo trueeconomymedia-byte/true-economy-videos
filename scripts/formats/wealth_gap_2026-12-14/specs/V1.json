@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "form": "flow",
+ "footer": "rule_above",
+ "italic_sub": false,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "born": false,
+ "notes": false,
+ "tsize": 54
+}
