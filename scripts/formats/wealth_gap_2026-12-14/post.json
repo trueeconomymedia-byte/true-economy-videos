@@ -1,0 +1,10 @@
+{"topic": "US household wealth by generation, Q2 2026 (Fed Distributional Financial Accounts, updated 18 Sep 2026)",
+ "quarter": "2026:Q2",
+ "gens": [
+  {"id": "Silent", "name": "Silent generation and older", "born": "born before 1946", "networth_musd": 19782164, "households": 8915670, "share_pub": 10.7},
+  {"id": "BabyBoom", "name": "Baby boomers", "born": "born 1946-64", "networth_musd": 97402190, "households": 41082180, "share_pub": 52.5},
+  {"id": "GenX", "name": "Generation X", "born": "born 1965-80", "networth_musd": 47661921, "households": 34843857, "share_pub": 25.7},
+  {"id": "Millennial", "name": "Millennials and Gen Z", "born": "born 1981 or later", "networth_musd": 20804749, "households": 50356090, "share_pub": 11.2}],
+ "sources": {
+  "primary": ["https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (Fed DFA data files: dfa-generation-levels-detail.csv net worth and household count, dfa-generation-shares.csv; fetched 14 Dec 2026 into data/fetched/wealth_gap-2026-12-14)", "https://www.federalreserve.gov/releases/z1/dataviz/dfa/index.html (last update 18 Sep 2026)"],
+  "second": ["https://walnutinvest.com/stats/wealth-by-generation (Q2 2026 table: $19.8T 10.7% 8.9M 6.6%; $97.4T 52.5% 41.1M 30.4%; $47.7T 25.7% 34.8M 25.8%; $20.8T 11.2% 50.4M 37.2%; total $185.7T, 135.2M)", "https://www.voronoiapp.com/money/Ranked-US-Wealth-by-Generation-in-2026-9135 (1 Oct 2026: boomers $97.4tn, 52% of wealth, 30% of households; millennials and Gen Z 11% of wealth, 37% of households; total $185.7tn)"]}}
