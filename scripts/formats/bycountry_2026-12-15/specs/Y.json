@@ -1,0 +1,40 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "cash": "#A62B62",
+ "card": "#3AA6B5",
+ "phone": "#E3A63B",
+ "other": "#C8C8C4",
+ "accent": "#A62B62",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Puce and teal",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "gap",
+ "logo": "text",
+ "takeaway": "",
+ "title": [
+  "Where cash still beats cards in Europe"
+ ],
+ "title_mode": "full",
+ "sub": "Gap between cash and physical cards, percentage points of in-person payments \u00b7 2026"
+}

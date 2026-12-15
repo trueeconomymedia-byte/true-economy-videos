@@ -1,0 +1,34 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "cash": "#990F3D",
+ "card": "#0F5499",
+ "phone": "#2BA6A0",
+ "other": "#C2B5A7",
+ "accent": "#990F3D",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   600
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 60,
+ "header": "bar",
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "split",
+ "logo": "none"
+}
