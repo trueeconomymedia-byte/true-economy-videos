@@ -1,0 +1,13 @@
+{
+ "request": "bycountry-2026-12-15",
+ "files": [
+  {
+   "url": "https://www.ecb.europa.eu/stats/ecb_surveys/space/shared/pdf/ecb.space2026.en.pdf",
+   "ok": true,
+   "file": "01-ecb.space2026.en.pdf",
+   "bytes": 1974093,
+   "content_type": "application/pdf"
+  }
+ ],
+ "fetched_at": "2026-12-15 08:47 UTC"
+}
