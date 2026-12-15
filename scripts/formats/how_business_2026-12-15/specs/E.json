@@ -1,0 +1,23 @@
+{
+ "bg": "#FFFFFF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "form": "slope",
+ "logo": "full",
+ "footer": "rule_above"
+}

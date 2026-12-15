@@ -1,0 +1,28 @@
+{
+ "bg": "#FFFFFF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 864,
+ "B": 66,
+ "form": "hstack",
+ "logo": "text",
+ "text_align": "centre",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "Cinemark keeps more from snacks than tickets"
+ ]
+}

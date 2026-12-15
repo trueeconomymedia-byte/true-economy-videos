@@ -1,0 +1,28 @@
+{
+ "bg": "#FBF9F0",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 1080,
+ "B": 70,
+ "form": "cols",
+ "layout": "chart first",
+ "logo": "full",
+ "logo_top": true,
+ "title_mode": "full",
+ "title": [
+  "Cinemark keeps more from snacks than tickets"
+ ]
+}
