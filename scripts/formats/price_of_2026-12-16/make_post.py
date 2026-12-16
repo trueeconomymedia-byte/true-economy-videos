@@ -1,0 +1,23 @@
+import sys, json, os
+sys.path.insert(0, "/tmp/tev/scripts"); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from te_lib import *
+from data import ROWS, RATIO
+SLUG = os.environ.get("SLUG", "petrol-tank-by-country"); OUT = f"/mnt/user-data/outputs/{SLUG}.svg"
+BF = float(os.environ.get("BARFRAC", "0.56")); TAKE = os.environ.get("NOTAKE") is None
+c = Card()
+if os.environ.get("NOTITLE"): c.title(" ", " ")
+else: c.title("A tank of petrol costs $116 in", "the Netherlands, $46 in the US")
+c.subtitle("Price of 50 litres (13.2 US gallons) of petrol, in US dollars, 7 December 2026")
+y0 = c.top - 52; y1 = c.bottom - (34 if TAKE else 6); pitch = (y1 - y0) / len(ROWS); bh = pitch * BF
+BX = 238; MW = 948 - BX - 96; top = ROWS[0][2]
+with c.group("body"):
+    for i, (n, l, t, code) in enumerate(ROWS):
+        yc = y0 + (i + .5) * pitch
+        c.flag(21, yc, 20, code); c.text(54, yc - 1, n, 27, INK, "b"); c.text(54, yc + 23, f"${l:.2f} a litre", 19, GREY, "m")
+        col = RED if i == 0 else BLUE if n == "US" else BLUE_L
+        w = MW * t / top; c.rect(BX, yc - bh / 2, w, bh, col); c.text(BX + w + 13, yc + 12, f"${t:.0f}", 35, INK, "b")
+    c.rect(BX - 3, y0 + 2, 3, y1 - y0 - 4, INK)
+if TAKE: c.footer(f"The Dutch pay 2.5 times the US price for the same tank")
+assert 2.45 <= RATIO < 2.55
+c.source("Sources: European Commission, UK DESNZ, Japan METI, US EIA, ECB · standard grade, tax included")
+c.save(OUT, anim={}, logo=not os.environ.get("NOLOGO")); print(OUT)
