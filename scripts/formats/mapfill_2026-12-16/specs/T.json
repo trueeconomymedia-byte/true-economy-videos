@@ -1,0 +1,38 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "uk": "#3A6FC4",
+ "eu": "#0D1A45",
+ "aas": "#E8B83A",
+ "els": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Civic bright",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "abroad",
+ "logo": "none",
+ "title": [
+  "Who supplies the 42% of food",
+  "the UK does not produce"
+ ],
+ "tsize": 58,
+ "sub": "Share of all food eaten in the UK, 2025, by farm-gate value",
+ "headbar": "left_thin_34"
+}

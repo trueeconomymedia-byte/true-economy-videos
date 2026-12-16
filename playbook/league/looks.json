@@ -465,12 +465,12 @@
     "dot map (formats.md, style variants)"
    ],
    "last_offer": {
-    "A": "Libre Baskerville",
-    "B": "Young Serif",
-    "C": "PT Serif",
-    "D": "Neuton",
-    "E": "Newsreader",
-    "F": "DM Serif Display"
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
    "shown": [
     "Libre Baskerville",
@@ -480,7 +480,7 @@
     "Newsreader",
     "DM Serif Display"
    ],
-   "asked": 1,
+   "asked": 2,
    "main_style": {
     "approved": "2026-12-07",
     "by": "user (\"Perfect\", \"Nice all done\")",

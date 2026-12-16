@@ -1,0 +1,36 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "uk": "#D94437",
+ "eu": "#2E8F6C",
+ "aas": "#17458F",
+ "els": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapstrip",
+ "logo": "none",
+ "title": [
+  "Where the UK\u2019s food comes from"
+ ],
+ "tsize": 80,
+ "headbar": "top_thick"
+}

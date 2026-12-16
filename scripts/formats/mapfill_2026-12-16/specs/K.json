@@ -1,0 +1,33 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1F2F63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "uk": "#9F130E",
+ "eu": "#3A6FC4",
+ "aas": "#2E8F6C",
+ "els": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 2,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapzoom",
+ "logo": "text",
+ "tsize": 70,
+ "headbar": "left_thick_34"
+}

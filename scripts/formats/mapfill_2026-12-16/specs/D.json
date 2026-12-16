@@ -1,0 +1,29 @@
+{
+ "uk": "#2E8F6C",
+ "eu": "#3A6FC4",
+ "aas": "#E8B83A",
+ "els": "#A3978A",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FAF7F0",
+ "W": 1080,
+ "H": 840,
+ "B": 50,
+ "form": "mapbar",
+ "logo": "none",
+ "title": [],
+ "big": 42,
+ "sm": 24
+}
