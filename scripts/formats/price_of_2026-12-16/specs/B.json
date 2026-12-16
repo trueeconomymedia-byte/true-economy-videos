@@ -1,0 +1,29 @@
+{
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "title": [
+  "What a tank of petrol costs, by country"
+ ],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 1200,
+ "B": 76,
+ "form": "hbars",
+ "text_align": "centre",
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "headbar": "top_thin",
+ "tsize": 96
+}

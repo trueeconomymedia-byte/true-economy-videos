@@ -317,7 +317,7 @@
    "still_ok": true
   },
   "inflation_pocket": {
-   "name": "What \u00a3100 / $100 bought then vs now",
+   "name": "What £100 / $100 bought then vs now",
    "font": null,
    "shown": [],
    "last_offer": {
@@ -375,10 +375,18 @@
    "name": "Price of... comparisons",
    "font": null,
    "shown": [],
-   "last_offer": {},
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
    "current": "PT Serif",
    "chart_type": "comparison bar chart",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "worldshares": {
    "name": "Shares of the world (how a world total splits between the big players over decades)",

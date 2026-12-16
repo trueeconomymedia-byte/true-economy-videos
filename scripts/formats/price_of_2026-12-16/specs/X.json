@@ -1,0 +1,39 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "hi": "#DD7F2E",
+ "lo": "#1F2F63",
+ "mid": "#D9CFBF",
+ "dot": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "title": [
+  "What a tank of petrol costs, by country"
+ ],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 810,
+ "B": 54,
+ "form": "cols",
+ "logo": "full",
+ "footer": "logo_underline",
+ "tsize": 80,
+ "headbar": "top_thick",
+ "bar_frac": 0.6
+}

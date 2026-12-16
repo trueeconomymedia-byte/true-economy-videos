@@ -1,0 +1,38 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "hi": "#9F130E",
+ "lo": "#17458F",
+ "mid": "#D9CFBF",
+ "dot": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "title": [
+  "A tank of petrol costs $116 in",
+  "the Netherlands, $46 in the US"
+ ],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "inside",
+ "logo": "none",
+ "tsize": 58,
+ "headbar": "top_thin"
+}

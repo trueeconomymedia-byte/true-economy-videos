@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "dot": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "title": [
+  "A tank of petrol costs $116 in",
+  "the Netherlands, $46 in the US"
+ ],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 1200,
+ "B": 66,
+ "form": "lolli",
+ "logo": "full",
+ "footer": "divider",
+ "headbar": "left_thick_34",
+ "tsize": 52
+}
