@@ -4,10 +4,14 @@ from te_lib import *
 from data import ROWS, RATIO
 SLUG = os.environ.get("SLUG", "petrol-tank-by-country"); OUT = f"/mnt/user-data/outputs/{SLUG}.svg"
 BF = float(os.environ.get("BARFRAC", "0.56")); TAKE = os.environ.get("NOTAKE") is None
+SUB = "Price of 50 litres (13.2 US gallons), in US dollars, 7 December 2026"
 c = Card()
 if os.environ.get("NOTITLE"): c.title(" ", " ")
-else: c.title("A tank of petrol costs $116 in", "the Netherlands, $46 in the US")
-c.subtitle("Price of 50 litres (13.2 US gallons) of petrol, in US dollars, 7 December 2026")
+else:
+    T1 = "Cost of a tank of petrol by country"; ts = min(66, 948 * .995 / width("tt", T1, 1)); b = math.ceil(ts * .76) + 3      # v2 (user 16 Dec): chart-style title, one line
+    with c.group("title"): c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 44, SUB, 25, GREY, "m")
+    c.top = b + 44 + 100
+if os.environ.get("NOTITLE"): c.subtitle(SUB)
 y0 = c.top - 52; y1 = c.bottom - (34 if TAKE else 6); pitch = (y1 - y0) / len(ROWS); bh = pitch * BF
 BX = 238; MW = 948 - BX - 96; top = ROWS[0][2]
 with c.group("body"):
