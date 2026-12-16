@@ -24,9 +24,12 @@ def ribbons(x0,x1,y0,h,cols,bg,tint=.5,node=22,gap=6,order=G):
     return "".join(o),pos
 def svg(W,H,bg,body): return f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{bg}"/>{body}</svg>'
 def main_picture(W=1080,H=1350,B=70,bg="#FFFFFF",cols=("#E8B83A","#9F130E","#3A6FC4","#A3978A"),tcols=("#B48A0E","#9F130E","#17458F","#111111"),
-                 title=("The top 1% own more stock","than the other 99%"),sub="Stocks and funds owned by US households, by wealth group",font="PT Serif",body="Inter",foot="divider",ts=62):
-    o=[tx(B,B+ts*.76+i*ts*1.1,t,ts,font,"#111111",700) for i,t in enumerate(title)]
-    y=B+ts*.76+(len(title)-1)*ts*1.1+46; o.append(tx(B,y,sub,25,body,"#5A554B",500))
+                 title=("The top 1% own more stock","than the other 99%"),sub="Stocks and funds owned by US households, by wealth group",font="PT Serif",body="Inter",foot="divider",ts=62,bar=None):
+    import te_headbar as hb
+    sp=hb.spec(bar) if bar else None; X=B+(sp["t"]+sp["gap"] if sp else 0)
+    o=[tx(X,B+ts*.76+i*ts*1.1,t,ts,font,"#111111",700) for i,t in enumerate(title)]
+    y=B+ts*.76+(len(title)-1)*ts*1.1+46; o.append(tx(X,y,sub,25,body,"#5A554B",500))
+    if bar: o.append(hb.svg(bar,B,B+2,B+ts*.76+ts*1.1+ts*.2))
     f,top=footer(foot,B,W-B,H-B,SRC,font=body,size=15,bleed_right=W); 
     hy=y+56; o.append(tx(B+150,hy,"100% of US households",20,body,"#5A554B",600)); o.append(tx(W-B-123,hy,"100% of their stocks",20,body,"#5A554B",600,"end"))
     y0=hy+18; h=top-66-y0
@@ -34,4 +37,4 @@ def main_picture(W=1080,H=1350,B=70,bg="#FFFFFF",cols=("#E8B83A","#9F130E","#3A6
     for (n,a,b),(l,q),c in zip(G,p,tcols):
         o.append(tx(B+137,l+8 if a>1 else l+8,n,22,body,c,700,"end")); o.append(tx(W-B-104,q+16,f"{b}%",46,body,c,700))
     return svg(W,H,bg,"".join(o)+f)
-if __name__=="__main__": open(sys.argv[1],"w").write(main_picture())
+if __name__=="__main__": open(sys.argv[1],"w").write(main_picture(bar=sys.argv[2] if len(sys.argv)>2 else None))
