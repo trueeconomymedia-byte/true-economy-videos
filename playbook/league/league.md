@@ -50,6 +50,7 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 3. J-M FOUR REMIXES OF TODAY'S POST (feedback.md 12:40): same information as the default post, 1080x1350, Instagram-focused sources first.
 - FONTS SETUP (8 Dec 2026): mkdir -p ~/.fonts/headline && cp /tmp/tev/scripts/assets/fonts/headline/*.ttf ~/.fonts/headline/ && fc-cache -f
   (headline font rotation, te_headline.py; feedback.md 8 Dec 15:10).
+- HEADLINE BAR (user 16 Dec 2026, feedback.md 16 Dec 01:27): eight approved shapes, `python3 /tmp/tev/scripts/te_headbar.py pick <series> <1|2>`; one-line headline = dash on top (thick or thin), two-line = dash on top or vertical bar left (thick or thin, 34 or 44 px gap). Rotate them across A-F, R-Z and J-M; series with a saved no-bar default keep it on the main post.
 - PALETTE (user 16 Dec 2026, feedback.md 16 Dec 00:55): A-F, R-Z and J-M drafts use ONLY the True Economy palette for data colours (`python3 /tmp/tev/scripts/te_palette.py list`); R-Z and J-M headlines use an approved headline font. kit_pick.py already returns kits moved onto these rules. Backgrounds, headers, footers and their fonts are unchanged. Run `te_palette.py check` on every draft SVG before the sheet goes out.
 - LOOK: every R-Z and J-M draft is built in ONE approved style kit: `python3 /tmp/tev/scripts/kit_pick.py <chart type> 13 --log <series>`,
   first 9 kits -> R-Z, next 4 -> J-M (feedback.md 23:35). Kit fonts: `mkdir -p ~/.fonts/kits && cp /tmp/tev/scripts/assets/fonts/kits/*.ttf ~/.fonts/kits/ && fc-cache -f`.
