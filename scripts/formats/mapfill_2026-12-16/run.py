@@ -9,6 +9,7 @@ def kit(i, c=("main", "second", "third"), **kw):
 G = dict(uk="#2E8F6C", eu="#3A6FC4", aas="#E8B83A", els="#A3978A")
 def h(t, **kw): s = dict(G, fonts={"title": t, "body": ["DM Sans", 500], "num": ["DM Sans", 700]}, bg="#FAF7F0"); s.update(kw); return s
 SP = {
+ "V2": h(["Frank Ruhl Libre", 700], W=1080, H=1350, B=66, form="mapbar8", logo="full", footer="divider", headbar="left_thick_44", tsize=88, sub_size=28, gap_top=56, gap_bot=62),
  "A": h(["Gloock", 400], W=1080, H=1080, B=76, form="mapbar", layout="chart first", logo="full", title=T1, tsize=90),
  "B": h(["DM Serif Display", 400], W=1080, H=1200, B=76, form="mapbar", text_align="centre", logo="text", bg="#FFFFFF", title=T1, tsize=90, headbar="top_thin"),
  "C": h(["Libre Franklin", 700], W=1080, H=900, B=44, form="bars", logo="full", footer="divider", title=[]),

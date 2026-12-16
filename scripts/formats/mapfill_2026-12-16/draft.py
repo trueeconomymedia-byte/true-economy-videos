@@ -149,6 +149,17 @@ elif form == "mapall":   # map in eight bands, every origin named by its own ban
             if d > 0: ys[i] -= d / 2; ys[i + 1] += d / 2
     sh = max(0, ys[-1] + 14 - y1); ys = [y - (sh if i > 0 else 0) for i, y in enumerate(ys)]
     for (nm, v, c), (py, px, _), yy, cc in zip(ORD, pts, ys, cols): C(px + 10, py, 4, ink); L(px + 10, py, lx - 12, yy, ink, 1.6); T(lx, yy + 10, f"{v}%", BB, 31); T(lx + 78, yy + 10, nm, FB, z)
+elif form == "mapbar8":  # v2 (user 16 Dec): saved map + 100% bar, all eight origins named, tints of the same four colours
+    shade = {"Asia": .28, "South America": .5, "North America": .28, "Australasia": .5}; cols = [mix(C4[c], bg, shade.get(nm, 0)) for nm, v, c in ORD]; vals = [v for _, v, _ in ORD]
+    h = y1 - y0; z = 26; big = 33; lw = 84 + max(tw(d[0], FB, z) for d in ORD); mw = h * MA; bw = 54; lead = 52; ga = min(150, CW - mw - bw - lead - lw); xs = x0 + (CW - mw - ga - bw - lead - lw) / 2
+    pts = ukmap(xs, y0, h, vals, cols, gap=2); bx = xs + mw + ga; ms = vbar(bx, y0, bw, h, vals, cols)
+    R(bx, y0, 0, 0, bg); g4 = [(0, 0), (1, 1), (2, 4), (5, 7)]
+    for a, b in g4:
+        i = (a + b) // 2; m = (ms[a] - h * vals[a] / 200 + ms[b] + h * vals[b] / 200) / 2; arrow(pts[i][1] + 12, pts[i][0], bx - 9, m)
+    ys = list(ms); g = 45; ys[-1] = y1 + 2 - 10
+    for i in range(6, -1, -1): ys[i] = min(ys[i], ys[i + 1] - g)
+    lx = bx + bw + lead
+    for (nm, v, c), m, yy in zip(ORD, ms, ys): o.append(f'<polyline points="{bx+bw+5:.1f},{m:.1f} {lx-10:.1f},{yy:.1f}" fill="none" stroke="{ink}" stroke-width="1.8"/>'); T(lx, yy + 11, f"{v}%", BB, big); T(lx + 84, yy + 10, nm, FB, z)
 elif form == "mapzoom":  # map 58 / 42, then the 42 opened up as its own bar list
     h = y1 - y0; mw = h * MA; pts = ukmap(x0, y0, h, [58, 42], [C4[0], C4[1]]); lx = x0 + mw + 80; py, px, _ = pts[0]
     L(px + 12, py - 60, lx - 14, py - 60, ink, 2); C(px + 12, py - 60, 4.5, ink) if False else None; T(lx, py - 46, "58%", BB, 70, C4[0]); T(lx + 3, py - 10, "from the UK", FB, 29)
