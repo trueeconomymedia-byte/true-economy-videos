@@ -15,8 +15,8 @@ SUB = "Price of 50 litres in pounds, tax included, 7 December 2026"
 c = Card()
 if os.environ.get("NOTITLE"): c.title(" ", " ")
 else:
-    T1 = "Cost of a tank of petrol by country"; ts = min(66, 948 * .995 / width("tt", T1, 1)); b = math.ceil(ts * .76) + 3      # v2 (user 16 Dec): chart-style title, one line
-    with c.group("title"): c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 44, SUB, 25, GREY, "m")
+    T1 = "Cost of a tank of petrol by country"; ts = min(66, 948 * .995 / width("tt", T1, 1)); D = 8 + 20; b = D + math.ceil(ts * .76) + 3      # v2 (user 16 Dec): chart-style title, one line
+    with c.group("title"): c.rect(0, 0, 84, 8, INK); c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 44, SUB, 25, GREY, "m")
     c.top = b + 44 + 100
 if os.environ.get("NOTITLE"): c.subtitle(SUB)
 y0 = c.top - 52; y1 = c.bottom - (34 if TAKE else 6); pitch = (y1 - y0) / len(ROWS); bh = pitch * BF
