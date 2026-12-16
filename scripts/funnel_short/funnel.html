@@ -36,8 +36,8 @@ if(D.bg_image){document.getElementById('stage').style.background=`url(${D.bg_ima
 else{$('tex1').src=D.tex1;$('tex2').src=D.tex2;}
 const MASKFADE=!!D.bg_image;   // textured paper image: fade the chart itself (no flat colour bands over the texture)
 const TITLE_MARK=false;   // no gold highlight behind title words (user rule 4 Dec 2026); set true to bring it back
-const C={blue:'#3670D0',lblue:'#B3CDEC',red:'#D94437',lred:'#F2C4BC',gold:'#F0C33A',lgold:'#FBE3A0',dgold:'#E0A800',
- teal:'#249972',lteal:'#B2DCCE',ink:'#161616',paper:'#F2EFE8'};
+const C={blue:'#3A6FC4',lblue:'#B5CBE6',red:'#D94437',lred:'#F2C4BC',gold:'#E8B83A',lgold:'#FBE3A0',dgold:'#E0A800',
+ teal:'#2E8F6C',lteal:'#B5D9CB',ink:'#161616',paper:'#F2EFE8'};
 const W=$('world'),DEFS=$('defs');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};

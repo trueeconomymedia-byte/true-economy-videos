@@ -23,21 +23,27 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.basePen import NullPen
 
 W, H = 948, int(os.environ.get("TE_CARD_H", "1300"))   # TE_CARD_H (user 6 Dec 2026): rebuild a card at another shape for a square or 1080x1200 post, so the border stays equal
-RED, BLUE, YEL = "#D94437", "#3670D0", "#F0C33A"           # True Economy red / blue / yellow (gold #F0C33A from the user's reference, 9 Nov)
+RED, BLUE, YEL = "#D94437", "#3A6FC4", "#E8B83A"           # True Economy red / blue / yellow (gold #E8B83A from the user's reference, 9 Nov)
 # TITLE HIGHLIGHT (user, 4 Dec 2026: "it can come across as an ad ... rather than focusing on the chart first", set "as a rule for now"):
 # no gold block behind words in any headline. Gold stays for the key number / answer INSIDE the chart. To bring the highlight
 # back, set TE_TITLE_MARK=1 in the environment (or change the default here); nothing else needs touching.
 TITLE_MARK = os.environ.get("TE_TITLE_MARK", "0") == "1"
-GREEN = "#249972"; GREEN_L = "#B2DCCE"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
-BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3CDEC", "#B3CDEC"
+GREEN = "#2E8F6C"; GREEN_L = "#B5D9CB"           # teal-green (focal gain, WHITE text on it) + light teal (context, ink text). Stock Market Today keeps its own #6CBF3F
+BLUE_D, BLUE_L, BLUE_XL = "#3A6FC4", "#B5CBE6", "#B5CBE6"
 # EXPANDED PALETTE (user-approved 29 Nov 2026, for charts with many parts): the base colours above stay the base; these are tuned to sit on the paper.
-NAVY, PLUM, ORANGE, ROSE, OLIVE = "#22387F", "#A8479B", "#E58A2E", "#D4688F", "#8A9A46"
-# PALETTE CHECK (user approved 5 Dec 2026): 8 clear colours = blue, red, green, gold, navy, light blue + MAGENTA PLUM #A8479B (replaces the old plum
+NAVY, PLUM, ORANGE, ROSE, OLIVE = "#1F2F63", "#9C4A8C", "#DD7F2E", "#D4688F", "#8A9A46"
+# PALETTE CHECK (user approved 5 Dec 2026): 8 clear colours = blue, red, green, gold, navy, light blue + MAGENTA PLUM #9C4A8C (replaces the old plum
 # #84509F, which was too close to blue) + orange (never next to gold). ROSE and OLIVE are RETIRED (confusable with red/green/orange, worst for
 # colour-blind viewers): the names stay defined for old data only, never pick them. Each colour also has a light and a dark strength:
-FAMILIES = {"blue": ("#B3CDEC", "#3670D0", "#0F4498"), "red": ("#EFA9A3", "#D94437", "#9F130E"), "green": ("#B2DCCE", "#249972", "#006A49"),
-            "gold": ("#F7E5B6", "#F0C33A", "#BC9400"), "navy": ("#C2D1F4", "#22387F", "#0E1D5C"), "plum": ("#EDC1E4", "#A8479B", "#751D6B"),
-            "orange": ("#F0C8A8", "#E58A2E", "#AE5F00")}      # (light, main, dark); more than 8 parts in one chart -> group the smallest into "Other" (taupe)
+FAMILIES = {"blue": ("#B5CBE6", "#3A6FC4", "#17458F"), "red": ("#EFA9A3", "#D94437", "#9F130E"), "green": ("#B5D9CB", "#2E8F6C", "#0B6348"),
+            "gold": ("#F5E3B5", "#E8B83A", "#B48A0E"), "navy": ("#C3CFEC", "#1F2F63", "#0D1A45"), "plum": ("#E8C3E0", "#9C4A8C", "#6C2360"),
+            "orange": ("#EFC9AB", "#DD7F2E", "#A65A0A")}      # (light, main, dark); more than 8 parts in one chart -> group the smallest into "Other" (taupe)
+# TUNED PALETTE (user approved 16 Dec 2026, "tuned looks good"): the same seven families a touch warmer and softer so they sit cleanly on cream
+# or white with a slightly retro feel. Red is UNCHANGED. Old -> new mains: blue #3670D0 -> #3A6FC4, green #249972 -> #2E8F6C, gold #F0C33A ->
+# #E8B83A, navy #22387F -> #1F2F63, plum #A8479B -> #9C4A8C, orange #E58A2E -> #DD7F2E, light blue #B3CDEC -> #B5CBE6 (lights and darks moved to
+# match). te_palette.py is the single list every Shorts card, A-F variation and no-rules draft picks from (python3 te_palette.py list / check).
+MAROON = "#6B2B30"                                       # extra dark (16 Dec 2026): ONLY the darkest step of a heat scale / heat map, never a category colour
+LINE = "#D5CDBD"                                         # grid / guide lines (a touch lighter than SAND so a faint line never reads as an "Other" bar)
 TAUPE, SAND, RED_L = "#A3978A", "#D9CFBF", "#EFA9A3"      # taupe/sand = "rest of world" / "other" (never a cool grey); RED_L = light red tint
 INK, GREY, PALE = "#111111", "#5A554B", "#EEEEEC"      # GREY is a warm dark grey (user 9 Nov); PALE is retired: do not use cool grey fills on the paper cards
 X0, CW = 0, 948                                             # left margin, content width (right edge = 948)
@@ -276,7 +282,7 @@ class Card:
     def alluvial(s, cols, series, x_left, x_right, y_top, y_bottom, colors, flags=None, node_w=16, gap=4, fmt=None,
                  label_cols=(0, -1), animate=True, op=0.9, small=14):
         """Wave / bump-ribbon chart: ranked stacks at each time column joined by smooth S-curve ribbons whose width = value.
-        cols = ["1980","2000","2025"]; series = {"US":[2.9,10.3,30.6], ...} (None = absent in that column); colors = {"US": "#3670D0", ...};
+        cols = ["1980","2000","2025"]; series = {"US":[2.9,10.3,30.6], ...} (None = absent in that column); colors = {"US": "#3A6FC4", ...};
         flags = {"US":"US"}; fmt = lambda v: f"${v:.1f}T". Stacks are bottom-aligned, largest on top, same scale for every column.
         Draw inside `with c.group("body")`; labels are drawn in the same group. Returns {name:[(x,y0,y1),...]} node geometry."""
         n = len(cols); xs = [x_left + (x_right - x_left - node_w) * i / (n - 1) for i in range(n)]

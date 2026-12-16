@@ -5,7 +5,7 @@ simple subheading, labels off the right with leader lines, source bottom left, T
 Instagram pictures only (1080x1350), no TikTok.
   python3 make_mapfill.py DATA.json OUT_PREFIX
 DATA: {"country": "United Kingdom" (Natural Earth name), "title": ["line 1", "line 2"], "sub": "...", "source": "Source: ...",
-       "parts": [{"name": "Gas", "pct": 30.4, "col": "#E58A2E"}, ...]   (largest first; top band first),
+       "parts": [{"name": "Gas", "pct": 30.4, "col": "#DD7F2E"}, ...]   (largest first; top band first),
        optional "rest": {"name": "Everyone else", "col": "#D9D4CB"}  -> for ONE (or few) percentages: the remainder is filled plain and labelled,
        optional "font": "DM Sans" (series font checklist), "bg": "#FAF7F0", "paper": true (paper background)}
 Parts plus rest must add to 100 (+-0.6, rounding); the script refuses otherwise (exit 4). Text needing & is escaped automatically.

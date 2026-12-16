@@ -8,10 +8,10 @@ Fills are cut by AREA from the rasterised outline, so 50% really covers half the
 DATA common: "title": ["line 1", "line 2"], "sub": "...", "source": "Source: ...", "verdict": "one line", optional "font" (default Bitter,
              the series' approved font), "bg" (default #FAF7F0), "paper": true
 MODE "fill" (default) - one percentage each, filled from the bottom up like a glass:
-  "countries": [{"name": "United Kingdom", "label": "UK", "pct": 50.4, "col": "#3670D0"}, {...}]
+  "countries": [{"name": "United Kingdom", "label": "UK", "pct": 50.4, "col": "#3A6FC4"}, {...}]
   optional "unit_label": "of electricity from renewables" (printed under each big number)
 MODE "bands" - the same breakdown for both, bands top to bottom, largest first (order fixed by the FIRST country):
-  "mode": "bands", "parts": [{"name": "Gas", "col": "#E58A2E"}, ...],
+  "mode": "bands", "parts": [{"name": "Gas", "col": "#DD7F2E"}, ...],
   "countries": [{"name": "United Kingdom", "label": "UK", "pcts": [30.4, 29.2, ...]}, {...}]   (each adds to 100 +-0.6, else exit 4)
 Country names are Natural Earth names. Long thin countries (Chile, Norway, Vietnam...) do not fill well: exit 5 if a map's height:width
 is above 2.6 or below 0.38 - pick another pair. Mainland only by default (geo_main.mjs drops far-away overseas parts and specks; "whole": true on a country keeps them). Prints the area check."""
@@ -56,7 +56,7 @@ def frame(level=1.0):
     for i, (mp, c) in enumerate(zip(maps, C)):
         X0 = BXS[i] - 20; o.append(f'<g clip-path="url(#c{i})">')
         if MODE == "fill":
-            col = c.get("col", ["#3670D0", "#E58A2E"][i])
+            col = c.get("col", ["#3A6FC4", "#DD7F2E"][i])
             o.append(f'<rect x="{X0}" y="{BY - 20}" width="{BW + 40}" height="{BH + 40}" fill="{col}" fill-opacity="0.18"/>')
             share = c["pct"] / 100 * level; yc = cut_from_top(mp, 1 - share) if share > 0 else mp["bot"]
             o.append(f'<rect x="{X0}" y="{mp["dy"] + yc:.2f}" width="{BW + 40}" height="{BH:.2f}" fill="{col}"/>')

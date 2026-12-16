@@ -9,7 +9,7 @@ DATA.json:
   "title", "sub", "source"
   "x": ["2022-01", ...]                    one label per period (months "YYYY-MM", quarters "YYYY-Qn" or years)
   "top":    {"label": "What America bought from China", "parts": [{"name": "...", "col": "#D94437", "values": [...]}, ...]}  (first part = bottom of stack)
-  "bottom": {"label": "What America sold to China",     "parts": [{"name": "...", "col": "#3670D0", "values": [...]}]}
+  "bottom": {"label": "What America sold to China",     "parts": [{"name": "...", "col": "#3A6FC4", "values": [...]}]}
   "cumulative": true                       values are per-period amounts -> the script adds them up (false = already running totals)
   "prefix": "$", "suffix": "bn", "divide": 1000 (optional, e.g. millions -> billions)
   optional "note": {"i": 12, "side": "top", "text": ["By 2023 ...", "..."]}, "bg": "#F6F1E7", "font": "Lora"

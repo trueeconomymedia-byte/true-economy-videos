@@ -16,7 +16,7 @@ DARK = LAY == "E"; BG = "#141414" if DARK else D.get("bg", "#FAF7F0"); INK = "#F
 GREY = "#A8A39A" if DARK else "#5A5A5A"; LAND = "#2A2A2A" if DARK else "#E6E1D8"; EDGE = BG
 rows = sorted(D["rows"], key=lambda r: -r["value"]); n = len(rows); rank = {r["name"]: i + 1 for i, r in enumerate(rows)}
 vmax = max(r["value"] for r in rows); vmin = min(r["value"] for r in rows)
-STOPS = ["#F8E4A6", "#F0C33A", "#E58A2E", "#D94437", "#8E2620"]
+STOPS = ["#F8E4A6", "#E8B83A", "#DD7F2E", "#D94437", "#8E2620"]
 def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 def heat(v):
     t = (v - vmin) / (vmax - vmin or 1); t = 1 - t if D.get("reverse") else t

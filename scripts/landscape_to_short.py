@@ -2,7 +2,7 @@
 """True Economy: landscape video -> 9:16 Short.
 Usage: python3 landscape_to_short.py IN.mov OUT.mp4 "Title line 1" "Title line 2" "words to mark gold"
 Layout: whole video full-width, centred vertically on the Shorts paper (no crop);
-centred two-line Lora Bold title above it with the gold #F0C33A marker; no box, no bar.
+centred two-line Lora Bold title above it with the gold #E8B83A marker; no box, no bar.
 Needs: ffmpeg, numpy, scipy, Pillow, Lora-Variable.ttf (set LORA below)."""
 import sys, json, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

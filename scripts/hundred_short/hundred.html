@@ -11,7 +11,7 @@ svg{position:absolute;left:0;top:0}
 </style></head><body><div id="stage"><svg id="sv" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <script>
 const TITLE_MARK=false;   // no gold highlight behind title words (user rule 4 Dec 2026); set true to bring it back
-const C={blue:'#3670D0',lblue:'#B3CDEC',red:'#D94437',lred:'#F2C4BC',gold:'#F0C33A',ink:'#111111',paper:'#FBF8F1',grey:'#5A554B',line:'#CFC8B8'};
+const C={blue:'#3A6FC4',lblue:'#B5CBE6',red:'#D94437',lred:'#F2C4BC',gold:'#E8B83A',ink:'#111111',paper:'#FBF8F1',grey:'#5A554B',line:'#CFC8B8'};
 const NS='http://www.w3.org/2000/svg';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
@@ -42,7 +42,7 @@ let D,TL,P;
 function BUILD(d){
  D=d;const G=D.groups,last=G[G.length-1];P=[...G.slice(0,-1),...last.split].map(p=>({...p}));
  let n=0,sh=0;P.forEach((p,k)=>{p.a1=Y1-n*U;p.a0=Y1-(n+p.n)*U;p.b1=Y1-sh*U;p.b0=Y1-(sh+p.share)*U;p.i0=n;n+=p.n;sh+=p.share;
-  p.gold=k===P.length-1;p.fill=p.gold?LG:p.colour==='red'?C.lred:p.colour==='teal'?'#B2DCCE':C.lblue;p.ink=p.gold?C.gold:p.colour==='red'?C.red:p.colour==='teal'?'#249972':C.blue;   // colours: red, blue (default), teal; the last part is always gold
+  p.gold=k===P.length-1;p.fill=p.gold?LG:p.colour==='red'?C.lred:p.colour==='teal'?'#B5D9CB':C.lblue;p.ink=p.gold?C.gold:p.colour==='red'?C.red:p.colour==='teal'?'#2E8F6C':C.blue;   // colours: red, blue (default), teal; the last part is always gold
   p.dash=p.gold?DG:p.ink;
   let s=17+k*31;const R=()=>{s=(s*9301+49297)%233280;return s/233280};const nd=Math.max(4,Math.round(((p.a1-p.a0)+(p.b1-p.b0))/2/8));
   p.ds=[];for(let q=0;q<nd;q++)p.ds.push({u:.08+.84*R(),ph:R(),sp:.85+.3*R(),ln:.035+.035*R()})});

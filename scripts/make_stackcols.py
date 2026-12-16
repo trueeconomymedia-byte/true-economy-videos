@@ -9,7 +9,7 @@ Landscape 3:2 (1080x720; Facebook at 2048 wide). Instagram gets the 4:5 refit (i
 
 DATA.json: "title", "sub", "source", optional "note"
   "x": ["2023-11", ...]                    periods (YYYY-MM for months, YYYY for years)
-  "layers": [{"name": "Gas", "col": "#E58A2E", "values": [...]}, {"name": "Everything else", "values": [...]}]   story layer FIRST (bottom)
+  "layers": [{"name": "Gas", "col": "#DD7F2E", "values": [...]}, {"name": "Everything else", "values": [...]}]   story layer FIRST (bottom)
             rest layers default to grey #B8B3AA; at most 3 layers (story + 1-2 greys)
   "prefix": "$", "suffix": "B", "decimals": 0, optional "size": [1080, 720], "bg", "font"
 """

@@ -43,7 +43,7 @@ surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); card = cairo.ImageSurface(
 # user 13 Dec 2026 (reference: the US tax-dollar flow): streaks a SOFT shade, close to their ribbon's own light fill, and SOLID so
 # overlapping streaks never get darker. Each streak = ribbon fill mixed TONE of the way toward the dash colour; the ends fade by mixing
 # back to the fill (not by transparency). Streaks are drawn on the flat card first, then the card is printed onto the paper once.
-FILL = {"#3670D0": "#B3CDEC", "#D94437": "#F2C4BC", "#C89B12": "#FBE3A0", "#249972": "#B2DCCE", "#F0C33A": "#FBE3A0"}
+FILL = {"#3A6FC4": "#B5CBE6", "#D94437": "#F2C4BC", "#C89B12": "#FBE3A0", "#2E8F6C": "#B5D9CB", "#E8B83A": "#FBE3A0"}
 TONE = float(opt("--tone", 0.42))
 hx = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 for f in range(N):

@@ -2,7 +2,7 @@
 """MARKETS_MOVE "DAY CANDLES" CARD (user-approved 3 Dec 2026, Bitcoin -10% card). Standard card for every markets_move story
 (Bitcoin, gold, silver, oil, FX pairs). STATIC (no animation), WHITE background (render with TE_BG_WHITE=1), headline spans the full width,
 the chart is the day's 30-minute candles with only two labels: an OPEN price line (black dotted, gold tag, ink text) and a CLOSE price line
-(dotted, red tag when the day is down / teal #249972 when up, white text) with trading-site price tags in Inter. No gridlines, axis or other text.
+(dotted, red tag when the day is down / teal #2E8F6C when up, white text) with trading-site price tags in Inter. No gridlines, axis or other text.
 usage: python3 make_post_daycandles.py config.json
 config.json: {"symbol":"BTC-USD","day":"2026-12-03","prev_close":58868.0,"line1":"Bitcoin falls {pct}% in a day,","line2":"its lowest since August 2024",
   "mark":"{pct}%","footer":"...","source":"Source: Yahoo Finance (BTC-USD, 30-minute candles, UTC day) · 3 Dec 2026","out":"/mnt/user-data/outputs/<slug>.svg","decimals":0}

@@ -12,6 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from PIL import Image, ImageDraw, ImageFont
 from te_logo import logo
 KITS = json.load(open(os.path.join(HERE, "..", "playbook", "league", "kits.json")))["kits"]
+if "--raw" not in sys.argv:                      # 16 Dec 2026: show the kits as the drafts now use them (house palette + approved headline font)
+    sys.path.insert(0, HERE); from te_palette import house_kit; KITS = [house_kit(k) for k in KITS]
 FDIR = os.path.join(HERE, "assets", "fonts", "kits")
 W, H = 1080, 1350
 DATA = [("ICBC", 7.65, "main"), ("Agricultural Bank", 6.97, "main"), ("China Construction", 6.52, "main"), ("Bank of China", 5.48, "main"),
@@ -156,11 +158,11 @@ def sheet(outdir, dest, a, b):
     rows = (len(ks) + cols - 1) // cols
     im = Image.new("RGB", (P * 2 + cols * TWd + (cols - 1) * G, HEAD + P + rows * (TH + CAP + G)), "#1C1C1E"); d = ImageDraw.Draw(im)
     f = lambda s, b=False: ImageFont.truetype(os.path.join(HERE, "assets", "fonts", "family", "DMSans", "Bold.ttf" if b else "Medium.ttf"), s)
-    d.text((P, 30), f"STYLE KITS {a}-{b}  -  same chart, {len(ks)} looks. Reply with the numbers you like", fill="#F0C33A", font=f(25, True))
+    d.text((P, 30), f"STYLE KITS {a}-{b}  -  same chart, {len(ks)} looks. Reply with the numbers you like", fill="#E8B83A", font=f(25, True))
     for i, k in enumerate(ks):
         x = P + (i % cols) * (TWd + G); y = HEAD + P + (i // cols) * (TH + CAP + G)
         t = Image.open(os.path.join(outdir, k["id"] + ".png")).convert("RGB").resize((TWd, TH), Image.LANCZOS); im.paste(t, (x, y))
-        d.ellipse((x, y + TH + 14, x + 46, y + TH + 60), fill="#F0C33A"); nn = str(k["n"]); wn = d.textlength(nn, font=f(24, True))
+        d.ellipse((x, y + TH + 14, x + 46, y + TH + 60), fill="#E8B83A"); nn = str(k["n"]); wn = d.textlength(nn, font=f(24, True))
         d.text((x + 23 - wn / 2, y + TH + 21), nn, fill="#1C1C1E", font=f(24, True))
         d.text((x + 58, y + TH + 14), k["name"], fill="#FFFFFF", font=f(26, True))
         d.text((x + 58, y + TH + 48), k["mood"], fill="#B9B9BE", font=f(19))

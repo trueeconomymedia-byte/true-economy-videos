@@ -10,8 +10,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.basePen import NullPen
 
 W, H = 948, 1300
-RED, BLUE, YEL = "#D94437", "#3670D0", "#F0C33A"
-BLUE_D, BLUE_L, BLUE_XL = "#3670D0", "#B3CDEC", "#B3CDEC"
+RED, BLUE, YEL = "#D94437", "#3A6FC4", "#E8B83A"
+BLUE_D, BLUE_L, BLUE_XL = "#3A6FC4", "#B5CBE6", "#B5CBE6"
 INK, GREY = "#111111", "#555555"
 IF = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
 

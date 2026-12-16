@@ -28,8 +28,8 @@ def opt(k, d=None): return a[a.index(k) + 1] if k in a else d
 raw = json.load(open(a[0])); OUT = a[1]; DASH = "--dashes" in a          # user 9 Dec 2026: no flow dashes on the still pictures by default
 COMPANY = "rev" in raw and "steps" not in raw
 g = from_company(raw) if COMPANY else raw
-C = dict(blue='#3670D0', lblue='#B3CDEC', red='#D94437', lred='#F2C4BC', gold='#F0C33A', lgold='#FBE3A0', dgold='#E0A800',
-         teal='#249972', lteal='#B2DCCE', ink='#161616', grey='#5A554B')
+C = dict(blue='#3A6FC4', lblue='#B5CBE6', red='#D94437', lred='#F2C4BC', gold='#E8B83A', lgold='#FBE3A0', dgold='#E0A800',
+         teal='#2E8F6C', lteal='#B5D9CB', ink='#161616', grey='#5A554B')
 BG = "#FAF8F0"; W, H, M = 1080, int(opt("--h", 1350)), 64   # --h: taller canvas for the video (10 Dec 20:32: stretch the chart to fill the 9:16 screen)
 F = dict(prefix='$', suffix='B', decimals=1, small='M'); F.update(g.get("fmt") or {})
 def money(v):

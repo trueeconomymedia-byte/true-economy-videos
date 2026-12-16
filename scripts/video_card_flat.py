@@ -42,8 +42,8 @@ if _MOVING and not solid_for(True) and getattr(INK, "solid", True):        # use
     INK = Inker(W, H, solid=False)
 print("animation layers:", list(anim), flush=True)
 
-PCOL = {"#3670D0": (54, 112, 208), "#B3CDEC": (54, 112, 208),
-        "#D94437": (217, 68, 55), "#249972": (36, 153, 114), "#3B3A38": (70, 68, 64), "#C4BFB6": (140, 134, 124), "#FFF205": (217, 205, 0), "#EDE22E": (208, 199, 30), "#F0C33A": (232, 178, 36)}
+PCOL = {"#3A6FC4": (54, 112, 208), "#B5CBE6": (54, 112, 208),
+        "#D94437": (217, 68, 55), "#2E8F6C": (36, 153, 114), "#3B3A38": (70, 68, 64), "#C4BFB6": (140, 134, 124), "#FFF205": (217, 205, 0), "#EDE22E": (208, 199, 30), "#E8B83A": (232, 178, 36)}
 class _PC(dict):                                   # streak colour for ANY ribbon colour (look options recolour ribbons): the ribbon's own hex, a little deeper
     def get(s, col, default=None):
         if col in s: return s[col]

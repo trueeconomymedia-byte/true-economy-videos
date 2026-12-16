@@ -29,10 +29,10 @@ a_ = sys.argv[3:]; sopt = lambda k, d: a_[a_.index(k) + 1] if k in a_ else D.get
 #   "neutral" (no good/bad): blues.   "reverse": true flips (lower is worse).
 BARS = sopt("--bars", "plain"); MAPS = sopt("--map", "raised"); TONE = sopt("--tone", "bad")   # 11 Dec 01:54: plain = no grey tracks
 PAL = sopt("--palette", {"bad": "warm_bands", "mixed": "green_red", "neutral": "blue"}.get(TONE, "warm_bands"))
-PALS = {"heat": ["#F8E4A6", "#F0C33A", "#E58A2E", "#D94437", "#8E2620"], "blue": ["#DCE8F7", "#B3CDEC", "#6F9BDE", "#3670D0", "#22387F"],
-        "red": ["#FBE1DC", "#F2A99C", "#E46F5E", "#D94437", "#7E1F17"], "plum": ["#F1E4EF", "#D9AED3", "#BE77B3", "#A8479B", "#5E2457"],
-        "gold_navy": ["#F6DE8E", "#F0C33A", "#9DA58A", "#3670D0", "#22387F"], "green_red": ["#249972", "#8FC79A", "#F0C33A", "#E58A2E", "#D94437"],
-        "warm_bands": ["#249972", "#8FC79A", "#F6DE8E", "#F0C33A", "#E58A2E", "#E2622F", "#D94437", "#8E2620"]}
+PALS = {"heat": ["#F8E4A6", "#E8B83A", "#DD7F2E", "#D94437", "#8E2620"], "blue": ["#DCE8F7", "#B5CBE6", "#6F9BDE", "#3A6FC4", "#1F2F63"],
+        "red": ["#FBE1DC", "#F2A99C", "#E46F5E", "#D94437", "#7E1F17"], "plum": ["#F1E4EF", "#D9AED3", "#BE77B3", "#9C4A8C", "#5E2457"],
+        "gold_navy": ["#F6DE8E", "#E8B83A", "#9DA58A", "#3A6FC4", "#1F2F63"], "green_red": ["#2E8F6C", "#8FC79A", "#E8B83A", "#DD7F2E", "#D94437"],
+        "warm_bands": ["#2E8F6C", "#8FC79A", "#F6DE8E", "#E8B83A", "#DD7F2E", "#E2622F", "#D94437", "#8E2620"]}
 STOPS = PALS.get(PAL, PALS["heat"]); BUCKETS = "--buckets" in a_ or D.get("buckets", PAL in ("warm_bands", "green_red"))
 def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 def heat(v):

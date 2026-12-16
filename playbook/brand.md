@@ -9,7 +9,7 @@
 - Title: Charter bold serif, up to 92 px, two lines max, yellow marker (#EDE22E) behind the key word. Subtitle 24 px grey Inter Medium. Footer 30 px Inter Bold, one punchy takeaway sentence. Source line 15 px grey: "Source: <names> · <year/date>" with real middle dots. [29 Nov 2026: superseded: subtitle, footer and all labels are now Lora (textbook type), see feedback.md]
 
 ## Colours
-- True Economy red #D94437 (negative, loss, danger, "the highlight country/company"), blue #3670D0 (primary), light blue #B3CDEC, gold #F0C33A (marker, highlights, "net/keeps"), green #1FA35C (gains only), ink #111111, grey #5A554B (warm); no pale boxes.
+- True Economy red #D94437 (negative, loss, danger, "the highlight country/company"), blue #3A6FC4 (primary), light blue #B5CBE6, gold #E8B83A (marker, highlights, "net/keeps"), green #2E8F6C (gains only), navy #1F2F63, plum #9C4A8C, orange #DD7F2E, ink #111111, grey #5A554B (warm); no pale boxes. Tuned palette approved 16 Dec 2026: the full list (light / main / dark, maroon for the darkest heat step) is scripts/te_palette.py; every Shorts card, A-F variation and no-rules draft picks only from it.
 - Red must be the exact True Economy red, never orange-ish.
 
 ## Style (from the user's stated preferences)
@@ -51,7 +51,7 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 
 - Stock Market Today: tiles flash AND a soft light sweep passes through the green/red price-line fill (no arrows).
 
-- Gain colour (7 Nov, final): teal-green #249972 (focal, WHITE text) + light teal #B2DCCE (context, ink text). Text on any dark fill is white; ink on light fills. Stock Market Today keeps #6CBF3F.
+- Gain colour (7 Nov, final): teal-green #2E8F6C (focal, WHITE text) + light teal #B5D9CB (context, ink text). Text on any dark fill is white; ink on light fills. Stock Market Today keeps #6CBF3F.
 
 - CARD SURFACE (from 8 Nov 2026, supersedes plain white + film grain): static embossed watercolour-paper texture from scripts/te_paper.py on every card video EXCEPT Stock Market Today (video_card, video_flow; Stock Market Today / video_mkts stays plain white with flat black tab, shadow kept): soft warm greige (237,234,227), crisp fine tooth, uniform from a distance, graphics printed into the paper, whole card sharpened, logo tab = soft black (17,17,17) with a hint of tooth. All static (no per-frame grain). See feedback.md 2026-11-08 PAPER.
 
@@ -59,7 +59,7 @@ Before building, write one line: "the one comparison/idea is ___". Then:
 
 - Logo tab (8 Nov 2026): new "E" logo from scripts/assets/te_E.png, coloured/textured as the card paper; black tab ~RGB(23,22,21) warm with paper grain; light-from-above lighting on the card. Stock Market Today keeps its plain white look.
 
-- (9 Nov 2026) Headline = Lora Bold, marker band in gold #F0C33A (replaces all yellow), bar beside headline = black short / tall / none only. See feedback.md 2026-11-09.
+- (9 Nov 2026) Headline = Lora Bold, marker band in gold #E8B83A (replaces all yellow), bar beside headline = black short / tall / none only. See feedback.md 2026-11-09.
 
 - (9 Nov 2026) Paper brightness +6%: BASE paper colour is now (251,248,241) = #FBF8F1 (same warm hue, brighter; was #EDEAE3). Set in scripts/te_paper.py.
 

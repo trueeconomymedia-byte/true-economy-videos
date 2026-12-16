@@ -29,11 +29,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 W, H = 948, 1300
-FAM = {"blue": ("#B3CDEC", "#3670D0", "#0F4498"), "red": ("#EFA9A3", "#D94437", "#9F130E"), "green": ("#B2DCCE", "#249972", "#006A49"),
-       "gold": ("#F7E5B6", "#F0C33A", "#BC9400"), "navy": ("#C2D1F4", "#22387F", "#0E1D5C"), "plum": ("#EDC1E4", "#A8479B", "#751D6B"),
-       "orange": ("#F0C8A8", "#E58A2E", "#AE5F00")}
+FAM = {"blue": ("#B5CBE6", "#3A6FC4", "#17458F"), "red": ("#EFA9A3", "#D94437", "#9F130E"), "green": ("#B5D9CB", "#2E8F6C", "#0B6348"),
+       "gold": ("#F5E3B5", "#E8B83A", "#B48A0E"), "navy": ("#C3CFEC", "#1F2F63", "#0D1A45"), "plum": ("#E8C3E0", "#9C4A8C", "#6C2360"),
+       "orange": ("#EFC9AB", "#DD7F2E", "#A65A0A")}
 OLD = {"#84509F": "plum", "#D4688F": "plum", "#8A9A46": "green"}                 # retired colours still found in older cards
 KNOWN = {h.upper(): (f, i) for f, t in FAM.items() for i, h in enumerate(t)}
+# 16 Dec 2026: the palette was tuned (te_lib.py). Cards drawn before that still carry the old hexes, so they stay recognised as the same family/strength.
+_PRE = {"blue": ("#B3CDEC", "#3670D0", "#0F4498"), "green": ("#B2DCCE", "#249972", "#006A49"), "gold": ("#F7E5B6", "#F0C33A", "#BC9400"),
+        "navy": ("#C2D1F4", "#22387F", "#0E1D5C"), "plum": ("#EDC1E4", "#A8479B", "#751D6B"), "orange": ("#F0C8A8", "#E58A2E", "#AE5F00")}
+KNOWN.update({h.upper(): (f, i) for f, t in _PRE.items() for i, h in enumerate(t) if h.upper() not in KNOWN})
 BGS = {"cream": (251, 249, 240), "light cream": (253, 251, 246), "white": (255, 255, 255)}
 def _lin(c): return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 def _gam(c): c = max(0.0, min(1.0, c)); return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
@@ -59,7 +63,7 @@ def with_tints(mp, seen, cols):
     for h in seen:
         if h in OLD or h in out or chroma(h) < 0.012: continue           # palette tints (e.g. #CFDFF2) may move too, but only as real tints (below)
         # only a real TINT of a recolourable colour moves (the colour mixed with white). Fixed 6 Dec 2026: the old hue match also
-        # recoloured tints of LOCKED colours (India's #84A7E1 ribbon of locked #3670D0) and flag blues (#000080, #0057B7 ...).
+        # recoloured tints of LOCKED colours (India's #84A7E1 ribbon of locked #3A6FC4) and flag blues (#000080, #0057B7 ...).
         def tint(hx, b):
             c = [int(hx[i:i + 2], 16) for i in (1, 3, 5)]; bb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
             ts = [(c[i] - bb[i]) / max(1, 255 - bb[i]) for i in range(3)]
