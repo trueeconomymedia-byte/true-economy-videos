@@ -149,3 +149,4 @@
 {"date": "2026-12-17", "series": "halffan", "name": "option F", "sig": "ranked bars 1080x864", "chosen_by": "run", "option": true}
 {"date": "2026-12-17", "series": "country_vs_country", "name": "v2 (user edit: light blue #B5CBE6 thick bar above the headline)", "chosen_by": "user"}
 {"date": "2026-12-17", "series": "halffan", "name": "v2: gold dash, joined segments (user edit)", "sig": "as the post, gold thin dash, no gaps between segments", "chosen_by": "user"}
+{"date": "2026-12-17", "series": "halffan", "name": "v3: claret, navy and gold, Lora labels (user pick, style 2)", "sig": "joined half ring + table, gold thin dash, Lora text, green/red change column", "chosen_by": "user"}
