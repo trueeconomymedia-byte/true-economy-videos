@@ -1,0 +1,32 @@
+{
+"bg": "#F8F8F5",
+"ink": "#1C1C1C",
+"muted": "#666666",
+"grid": "#DEDEDA",
+"tfont": "DM Serif Display",
+"tw": 400,
+"body": "Libre Franklin",
+"col": {
+"cb": "#9C4A8C",
+"bar": "#2E8F6C",
+"jew": "#E8B83A",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#9C4A8C",
+"bar": null,
+"form": "fan",
+"table": true,
+"title": [
+"Where the world’s gold goes"
+],
+"foot": "divider",
+"order": [
+"cb",
+"jew",
+"bar",
+"etf",
+"tech"
+]
+}

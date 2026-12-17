@@ -73,7 +73,7 @@ else:
     if S["logo"] == "full": f_, ft = footer(S["foot"], B, W - B, H - B, S["src"], h=S.get("lh", 46), size=16.5, ink=INK, muted=MUT, font=S["body"], bleed_right=W); out.append(f_)
     else:
         lw = 0
-        if S["logo"] == "text": out.append(logo(W - B, H - B - 60, 62, mark=False)); lw = 140
+        if S["logo"] == "text": out.append(logo(W - B, H - B - 60, 62, mark=False)); lw = 185
         sz = fit(S["src"], 16.5, CW - lw, None, 500); T(B, H - B - 5, S["src"], sz, 500, MUT); ft = H - B - (60 if lw else 24)
         if S["foot"] == "rule_above": L(B, ft - 10, W - B, ft - 10, INK, 2.2); ft -= 12
     Y1 = ft - S.get("gapb", 34)
@@ -126,7 +126,10 @@ def donut(x0, y0, x1, y1):
     else: th = S.get("th", 360) if S["table"] else 0; Ro = min((x1 - x0) / 2, (y1 - y0 - th - (36 if th else 0)) / 2); cx, cy = (x0 + x1) / 2, y0 + Ro
     arcs(cx, cy, Ro, Ro * S["hole"], 90, 360, Ro * .16); r = Ro * S["hole"]
     z = fit(S["centre"][0], 60, r * 1.6, None, 700); T(cx, cy + z * .12, S["centre"][0], z, 700, None, "middle"); T(cx, cy + z * .95, S["centre"][1], z * .58, 500, MUT, "middle")
-    if side: table(x0 + 2 * Ro + 44, max(y0, cy - 215), x1, min(y1, cy + 205))
+    if side:
+        xl = x0 + 2 * Ro + 44; rh = 78; ya = cy - rh * 2.5
+        for i, (k, nm, v, v0) in enumerate(O):
+            yy = ya + i * rh; L(xl, yy, x1, yy, S["grid"], 1.5) if i else None; R(xl, yy + rh / 2 - 12, 24, 24, COL[k], 0); T(xl + 36, yy + rh / 2 + 9, nm, fit(nm, 27, x1 - xl - 36 - 80), 700 if k == "cb" else 500); T(x1, yy + rh / 2 + 9, f"{v:.0f}t", 27, 700, None, "end")
     elif S["table"]: table(x0, cy + Ro + 36, x1, y1)
 def legend(x0, y0, x1, y1, years=False):
     n = len(O); rh = (y1 - y0) / n; fs = min(34, rh * .40)
@@ -145,6 +148,7 @@ def treemap(x0, y0, x1, y1):
     A = (x1 - x0) * (y1 - y0) / TOT; g = 3
     def cell(x, yy, w, h, k):
         d = BY[k]; R(x + g, yy + g, w - 2 * g, h - 2 * g, COL[k]); print(f"   {k} area/t {w * h / d[2]:.1f}"); fc = on(COL[k]); p = min(h * .36, w * .26, 96)
+        if h < 110: T(x + 24, yy + h / 2 + 11, f"{d[1]} {PC[k]}%", 30, 700, fc); return
         T(x + 24, yy + 22 + p * .74, f"{PC[k]}%", p, 700, fc); z = min(32, fit(d[1], 60, w - 44)); T(x + 24, yy + 22 + p * .74 + z * 1.25, d[1], z, 600, fc)
         if h > 190: T(x + 24, yy + 22 + p * .74 + z * 2.4, f"{d[2]:.0f} tonnes", z * .86, 500, fc)
     w1 = (340.1 + 321.2) * A / (y1 - y0); ha = 340.1 * A / w1; cell(x0, y0, w1, ha, "jew"); cell(x0, y0 + ha, w1, y1 - y0 - ha, "cb")
@@ -170,8 +174,8 @@ def stack2(x0, y0, x1, y1):      # two 100% columns, a year apart, bands joined
     T(xa + cwid / 2, y0 + 26, "Summer 2025" if 0 else "Jul–Sep 2025", 25, 600, MUT, "middle"); T(xb + cwid / 2, y0 + 26, "Jul–Sep 2026", 25, 700, None, "middle"); a = b = yt
     order = S.get("sorder", ["cb", "jew", "bar", "etf", "tech"])
     for q in order:
-        k, nm, v, v0 = BY[q]; ha, hb = v0 / TOT0 * h, v / TOT * h; c = COL[k]; rgb = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; bg = [int(BG[i:i + 2], 16) for i in (1, 3, 5)]; o = .42 if q == "cb" else .22
-        tint = "#%02X%02X%02X" % tuple(round(p * o + s * (1 - o)) for p, s in zip(rgb, bg)); out.append(f'<path d="M{xa + cwid:.1f},{a:.1f} L{xb:.1f},{b:.1f} V{b + hb:.1f} L{xa + cwid:.1f},{a + ha:.1f} Z" fill="{tint}"/>')
+        k, nm, v, v0 = BY[q]; ha, hb = v0 / TOT0 * h, v / TOT * h; c = COL[k]; rgb = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; bg = [int(BG[i:i + 2], 16) for i in (1, 3, 5)]; from_ = None
+        import te_palette as tp; fam = next((t for t in tp.FAMILIES.values() if c in t), None); tint = fam[0] if fam and q == "cb" else "#EFEAE0"; out.append(f'<path d="M{xa + cwid:.1f},{a:.1f} L{xb:.1f},{b:.1f} V{b + hb:.1f} L{xa + cwid:.1f},{a + ha:.1f} Z" fill="{tint}"/>')
         R(xa, a + 1.5, cwid, ha - 3, c, 0); R(xb, b + 1.5, cwid, hb - 3, c, 0); fs = 40 if q == "cb" else 32
         T(xa + cwid / 2, a + ha / 2 + fs * .35, f"{PC0[k]}%", fs, 700, on(c), "middle"); T(xb + cwid / 2, b + hb / 2 + fs * .35, f"{PC[k]}%", fs, 700, on(c), "middle")
         z = fit(nm, 30, x1 - xb - cwid - 20, None, 700); T(xb + cwid + 18, b + hb / 2 + z * .35, nm, z, 700 if q == "cb" else 500); a += ha; b += hb
@@ -196,7 +200,7 @@ def slope(x0, y0, x1, y1):
     la = {"jew": 0, "cb": 13, "bar": 0, "etf": 13, "tech": 0}; la = {"jew": 0, "cb": -9, "bar": 0, "etf": 13, "tech": 0}
     for k, nm, v, v0 in sorted(D, key=lambda d: d[0] == "cb"):
         f = k == "cb"; L(xa, Y(v0), xb, Y(v), COL[k], 11 if f else 6); out.append(f'<circle cx="{xa}" cy="{Y(v0):.1f}" r="{12 if f else 8}" fill="{COL[k]}"/><circle cx="{xb}" cy="{Y(v):.1f}" r="{12 if f else 8}" fill="{COL[k]}"/>')
-        z = 30; T(xa - 22, Y(v0) + 10 + la[k], f"{v0:.0f}", z - 2, 700 if f else 600, None, "end"); s = f"{v:.0f}t"; dy = {"jew": -4, "cb": 14}.get(k, 10); T(xb + 24, Y(v) + dy, s, z, 700); T(xb + 24 + tw(s, z, None, 700) + 12, Y(v) + dy, nm, fit(nm, 27, x1 - xb - 36 - tw(s, z, None, 700)), 700 if f else 500)
+        z = 30; None if k == "etf" else T(xa - 22, Y(v0) + 10, f"{v0:.0f}", z - 2, 700 if f else 600, None, "end"); s = f"{v:.0f}t"; dy = {"jew": -4, "cb": 14}.get(k, 10); T(xb + 24, Y(v) + dy, s, z, 700); T(xb + 24 + tw(s, z, None, 700) + 12, Y(v) + dy, nm, fit(nm, 27, x1 - xb - 36 - tw(s, z, None, 700)), 700 if f else 500)
 def bar100(x0, y0, x1, y1):
     rows = [("Jul–Sep 2025", 3, TOT0, PC0), ("Jul–Sep 2026", 2, TOT, PC)]; lg = 60; h = (y1 - y0 - lg) / 2; bh = min(h * .62, 190); x = x0; gap = 34; tot = sum(tw(d[1], 24, None, 600) + 34 for d in O) + gap * 4; fs = 24 * min(1, (x1 - x0) / tot)
     for k, nm, *_ in O: R(x, y0 + 4, fs, fs, COL[k], 0); T(x + fs + 8, y0 + 4 + fs * .84, nm, fs, 600); x += tw(nm, fs, None, 600) + fs + 8 + gap * fs / 24

@@ -1,0 +1,36 @@
+{
+"bg": "#F0F0F0",
+"ink": "#222222",
+"muted": "#6B6B6B",
+"grid": "#D0D0D0",
+"tfont": "PT Serif",
+"tw": 700,
+"body": "Manrope",
+"col": {
+"cb": "#D94437",
+"bar": "#3A6FC4",
+"jew": "#2E8F6C",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#D94437",
+"bar": null,
+"W": 1080,
+"H": 1200,
+"form": "donut",
+"th": 390,
+"hole": 0.54,
+"title": [
+"Where the world’s gold goes"
+],
+"logo": "text",
+"foot": "x",
+"order": [
+"cb",
+"jew",
+"bar",
+"etf",
+"tech"
+]
+}

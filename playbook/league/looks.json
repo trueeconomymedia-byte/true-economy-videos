@@ -1,805 +1,805 @@
 {
-  "about": "Series style register (user, 5 Dec 2026). Tool: scripts/look_check.py. Each series gets its own fixed title font, chosen by the user; a run asks every time until it is approved.",
-  "rules": [
-    "Main title always ABOVE the chart, never at the bottom (user 5 Dec).",
-    "Background never darker than the current cream; cream to white allowed.",
-    "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
-    "Fonts: fixed per series, unique to the series, never random per post.",
-    "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec).",
-    "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS (now THREE, A-C, 6 Dec)'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet.",
-    "SIGNATURE LOOKS: a look the user chooses for a series belongs to that series (series[...].signature_look). Other series never offer it; the tool refuses its layout when --series and --log are given.",
-    "6 Dec 2026: look sheet = THREE options A-C; no-rules drafts = SIX style experiments U-Z of the series' chart_type; Facebook picture-or-reel dice for animated series with still_ok true (fb_dice.py). See feedback.md 6 Dec.",
-    "6 Dec 2026 00:11: FACEBOOK = PICTURES ONLY. No Facebook reels from any series; fb_dice.py always says STILL. See feedback.md."
-  ],
-  "series": {
-    "wave": {
-      "name": "Wave visual: 8-10 countries compared",
-      "font": null,
-      "shown": [
-        "Abril Fatface",
-        "Frank Ruhl Libre",
-        "IBM Plex Serif",
-        "Spectral",
-        "Newsreader",
-        "PT Serif"
-      ],
-      "last_offer": {
-        "A": "Times-style",
-        "B": "DM Serif Display",
-        "C": "Gloock",
-        "D": "Frank Ruhl Libre",
-        "E": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "asked": 2,
-      "chart_type": "flow chart / Sankey bump (rank and size between two years)",
-      "still_ok": true,
-      "style_variants": [
-        "tinted flow: source and target columns, blended ribbons (formats.md)"
-      ],
-      "main_style": {
-        "name": "country colours",
-        "description": "each country ribbon in its own flag colour (palette), node bars full strength, ribbons 50% tint, flow streaks 78% (slightly lighter); light strengths when a flag colour is taken (Japan light red, Italy light green, South Korea light blue)",
-        "rule": "feedback.md 2026-12-11 19:00, applies to every flow chart whose ribbons are countries",
-        "reference": "videos/wave-solar-power-2026-12-11-v2-fb.png",
-        "chosen_by": "user",
-        "date": "2026-12-11"
-      },
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "hundred": {
-      "name": "Who gets what (a share-out as a left-to-right flow)",
-      "font": null,
-      "shown": [
-        "Spectral",
-        "Old Standard",
-        "PT Serif",
-        "Source Serif",
-        "Young Serif",
-        "Gloock"
-      ],
-      "last_offer": {
-        "A": "Spectral",
-        "B": "Old Standard",
-        "C": "PT Serif",
-        "D": "Source Serif",
-        "E": "Young Serif",
-        "F": "Gloock"
-      },
-      "current": "Lora",
-      "chart_type": "Sankey / flow share-out",
-      "still_ok": true,
-      "style_variants": [
-        "tinted flow: source and target columns, blended ribbons (formats.md)"
-      ],
-      "asked": 1,
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "funnel": {
-      "name": "Funnel: where the money goes",
-      "font": null,
-      "shown": [
-        "Playfair Display",
-        "anton",
-        "PT Serif",
-        "Frank Ruhl Libre",
-        "Spectral",
-        "IBM Plex Serif"
-      ],
-      "last_offer": {
-        "A": "Playfair Display",
-        "B": "anton",
-        "C": "PT Serif",
-        "D": "Frank Ruhl Libre",
-        "E": "Spectral",
-        "F": "IBM Plex Serif"
-      },
-      "current": "Lora",
-      "chart_type": "funnel / waterfall flow",
-      "still_ok": true,
-      "asked": 1,
-      "main_style": {
-        "saved": "2026-12-09",
-        "by": "user",
-        "picture": "wide funnel (scripts/funnel_picture.py): full-width funnel redrawn from the video data, two-line question headline in PT Serif Bold, italic sub, stage labels left of the column, final amount as a gold stage label (no box), fixed footer; Facebook 1638x2048 + Instagram 1080x1350",
-        "reference": "videos/anim_funnel_earnings-dollar-general-q3-2026-2026-12-09-v4-fb.png",
-        "applies_to": [
-          "facebook",
-          "instagram"
-        ],
-        "tiktok": "animated video unchanged",
-        "dashes": "off (user 9 Dec 2026 18:40)"
-      },
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "how_business": {
-      "name": "How (business) makes money?",
-      "font": null,
-      "shown": [
-        "Zilla Slab",
-        "Playfair Display",
-        "DM Sans",
-        "Gloock",
-        "Domine",
-        "IBM Plex Serif"
-      ],
-      "last_offer": {
-        "A": "Zilla Slab",
-        "B": "Playfair Display",
-        "C": "DM Sans",
-        "D": "Gloock",
-        "E": "Domine",
-        "F": "IBM Plex Serif"
-      },
-      "current": "PT Serif",
-      "asked": 1,
-      "chart_type": "income-statement Sankey",
-      "still_ok": true,
-      "style_variants": [
-        "tinted flow: source and target columns, blended ribbons (formats.md)"
-      ],
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "biggest_companies": {
-      "name": "Biggest companies / rankings",
-      "font": null,
-      "shown": [
-        "Frank Ruhl Libre",
-        "Libre Baskerville",
-        "Cardo",
-        "Vollkorn",
-        "Old Standard",
-        "Abril Fatface"
-      ],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "ranked bar chart",
-      "still_ok": true,
-      "asked": 3
-    },
-    "where_tax_goes": {
-      "name": "Where does the tax go?",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "spending breakdown (Sankey / treemap)",
-      "still_ok": true,
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "bycountry": {
-      "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
-      "font": "Fraunces",
-      "shown": [
-        "Fraunces",
-        "Source Serif",
-        "Bitter",
-        "Alegreya",
-        "Neuton",
-        "Libre Baskerville"
-      ],
-      "last_offer": {
-        "A": "Fraunces",
-        "B": "Source Serif",
-        "C": "Bitter",
-        "D": "Alegreya",
-        "E": "Neuton",
-        "F": "Libre Baskerville"
-      },
-      "current": "PT Serif",
-      "asked": 1,
-      "approved_on": "2026-12-05",
-      "chart_type": "100% stacked bar chart",
-      "still_ok": true
-    },
-    "wealth_gap": {
-      "name": "Wealth and inequality",
-      "font": null,
-      "shown": [],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "comparison bar / proportion chart",
-      "still_ok": true,
-      "asked": 1,
-      "main_style": {
-        "saved": "2026-12-14",
-        "chosen_by": "user",
-        "reference": "videos/wealth_gap-wealth-by-generation-2026-12-14-v2-fb.png",
-        "builder": "scripts/formats/wealth_gap_2026-12-14/draft.py with specs/V3.json",
-        "description": "Cleaner card (user: the first card was 'a bit busy ... cleaner chart fonts could help'; picked variation 3): one-line full-width serif headline, one plain subheading, chart labels and numbers in a clean sans (Libre Franklin, not the serif), slim columns with light joining bands, every part named once beside the chart, no small explainer notes (birth years, '= 100%' lines), no bold takeaway line under the chart, generous equal border, rule_above footer with a one-line source and the TE logo. 1080x1350 (Facebook 1638x2048)."
-      }
-    },
-    "how_finance": {
-      "name": "How (finance) works",
-      "font": "DM Sans",
-      "shown": [
-        "DM Sans",
-        "Vollkorn",
-        "DM Serif Display",
-        "Archivo",
-        "Gloock",
-        "Young Serif"
-      ],
-      "last_offer": {
-        "A": "DM Sans",
-        "B": "Vollkorn",
-        "C": "DM Serif Display",
-        "D": "Archivo",
-        "E": "Gloock",
-        "F": "Young Serif"
-      },
-      "current": "PT Serif",
-      "chart_type": "explainer diagram / process",
-      "still_ok": false,
-      "asked": 1,
-      "approved_on": "2026-12-06"
-    },
-    "longview": {
-      "name": "The long view (a long year-by-year history of shares, with dated event markers)",
-      "font": null,
-      "shown": [],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "landscape 100% stacked area, labels inside the bands",
-      "still_ok": true,
-      "style_variants": [
-        "highlighted stack with a half-of-total line",
-        "highlighted lines (one colour among grey)"
-      ],
-      "post_size": "1080x720 (3:2 exception)",
-      "asked": 1
-    },
-    "onevsrest": {
-      "name": "One vs the rest (one country or company against everyone else, over time)",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "area / line chart, one vs the rest over time",
-      "still_ok": true
-    },
-    "country_vs_country": {
-      "name": "Country vs country",
-      "font": "Bitter",
-      "shown": [
-        "Newsreader",
-        "Bitter",
-        "Source Serif",
-        "Libre Baskerville",
-        "Neuton",
-        "Young Serif"
-      ],
-      "last_offer": {
-        "A": "Newsreader",
-        "B": "Bitter",
-        "C": "Source Serif",
-        "D": "Libre Baskerville",
-        "E": "Neuton",
-        "F": "Young Serif"
-      },
-      "current": "PT Serif",
-      "asked": 1,
-      "approved_on": "2026-12-05",
-      "signature_look": {
-        "chosen": "2026-12-05",
-        "from": "user edit of option F (Italy vs Spain)",
-        "layout": "two lines|under title|where it is now|balanced centre",
-        "description": "Minimal title that is just the comparison ('Italy vs Spain'), NO subheading, the key STACKED directly under the title, chart running LEFT TO RIGHT with a labelled Y axis, each country in its own colour, whole card inset to about 92% for more border, near-white background. The chart and key do the talking.",
-        "rule": "This combination belongs to country_vs_country. Its own posts start from it. No other series may offer it as an option: not the layout (the tool refuses it) and not the same mix of minimal title + stacked key under the title + left-to-right + y axis in a rebuild."
-      },
-      "chart_type": "map vs map: two country outlines the same size, each filled by area to its share (or the same band breakdown)",
-      "still_ok": true
-    },
-    "inflation_pocket": {
-      "name": "What £100 / $100 bought then vs now",
-      "font": null,
-      "shown": [],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "then vs now basket (pictogram / bars)",
-      "still_ok": true,
-      "asked": 1
-    },
-    "how_company": {
-      "name": "How (company) makes money?",
-      "font": null,
-      "shown": [
-        "DM Serif Display",
-        "Gloock",
-        "Old Standard",
-        "DM Sans",
-        "Newsreader",
-        "Zilla Slab"
-      ],
-      "last_offer": {
-        "A": "DM Serif Display",
-        "B": "Gloock",
-        "C": "Old Standard",
-        "D": "DM Sans",
-        "E": "Newsreader",
-        "F": "Zilla Slab"
-      },
-      "current": "Lora",
-      "chart_type": "income-statement Sankey",
-      "still_ok": true,
-      "asked": 1,
-      "style_variants": [
-        "tinted flow: source and target columns, blended ribbons (formats.md)"
-      ],
-      "title_font": "PT Serif",
-      "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
-    },
-    "us_vs_uk": {
-      "name": "US vs UK economy",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "diverging bar chart",
-      "still_ok": true
-    },
-    "price_of": {
-      "name": "Price of... comparisons",
-      "font": null,
-      "shown": [],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "comparison bar chart",
-      "still_ok": true,
-      "asked": 1,
-      "main_style": {
-        "saved": "2026-12-16",
-        "by": "user ('Nice', after asking for each change in chat)",
-        "reference": "videos/price_of-petrol-tank-by-country-2026-12-16-v5-fb.png",
-        "builder": "scripts/formats/price_of_2026-12-16/make_post.py with TE_CARD_H=1216 BARFRAC=0.6, then picture.py OUT_PREFIX",
-        "description": "1080x1350. One-line full-width CHART TITLE ('Cost of a tank of petrol by country'), not a finding headline, with the thick black dash above it; italic subtitle. Ranked horizontal bars with flags, unit price small under each name, value outside the bar. Prices in POUNDS (audience mainly British). No highlighted bars: heat colours by value, dark red for the dearest through red, orange and gold to pale yellow for the cheapest. One takeaway line, fixed footer. Roomy even spacing: build at the exact picture shape, never let the fitting tool squeeze the gaps; gap above the chart = gap below it; 68 px border on all sides."
-      }
-    },
-    "worldshares": {
-      "name": "Shares of the world (how a world total splits between the big players over decades)",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "stacked area, world shares over decades",
-      "still_ok": true
-    },
-    "h2h": {
-      "name": "Head to head (two rivals, rounds and a scoreboard)",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "Lora",
-      "chart_type": "head-to-head bars with rounds and a scoreboard",
-      "still_ok": false
-    },
-    "thennow": {
-      "name": "Then vs now (the line rides through time)",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "Lora",
-      "chart_type": "line chart through time",
-      "still_ok": true
-    },
-    "who_owns": {
-      "name": "Who owns...?",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "ownership breakdown (stacked bar / donut / treemap)",
-      "still_ok": true
-    },
-    "explained": {
-      "name": "Explained: Why are / Why do / What are",
-      "font": null,
-      "shown": [],
-      "last_offer": {},
-      "current": "PT Serif",
-      "chart_type": "explainer diagram",
-      "still_ok": false
-    },
-    "trend": {
-      "name": "Trending now (economic)",
-      "font": null,
-      "shown": [
-        "PT Serif",
-        "Vollkorn",
-        "Gloock",
-        "caveat",
-        "Zilla Slab",
-        "Abril Fatface"
-      ],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "current": "PT Serif",
-      "chart_type": "line or bar chart (topic decides)",
-      "still_ok": true,
-      "asked": 2
-    },
-    "mapfill": {
-      "name": "Country in colour",
-      "chart_type": "country map filled with straight area-true bands (one per share)",
-      "still_ok": true,
-      "style_variants": [
-        "dot map (formats.md, style variants)"
-      ],
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "shown": [
-        "Libre Baskerville",
-        "Young Serif",
-        "PT Serif",
-        "Neuton",
-        "Newsreader",
-        "DM Serif Display"
-      ],
-      "asked": 2,
-      "main_style": {
-        "approved": "2026-12-07",
-        "by": "user (\"Perfect\", \"Nice all done\")",
-        "description": "map + 100% bar: the country's map filled with area-true horizontal bands, a 100% bar to its right split by the same shares, a dotted arrow from each band's area-middle to the middle of its own bar section, labels (big % + name; long names stacked on two lines) beside each bar section; map+bar+labels block at 90%, horizontally centred then nudged 22 px right and 32 px up (visual centre); title, subtitle, source bottom left, logo bottom right as make_mapfill.py; DM Sans until a font is approved",
-        "builder": "scripts/make_mapfill_bar.py (same data JSON as make_mapfill.py)",
-        "file": "videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png"
-      }
-    },
-    "halffan": {
-      "name": "Half fan",
-      "chart_type": "half ring, angle = share",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "Zilla Slab",
-        "B": "PT Serif",
-        "C": "IBM Plex Serif",
-        "D": "Gloock",
-        "E": "Young Serif",
-        "F": "Spectral"
-      },
-      "shown": [
-        "Zilla Slab",
-        "PT Serif",
-        "IBM Plex Serif",
-        "Gloock",
-        "Young Serif",
-        "Spectral"
-      ],
-      "asked": 1,
-      "note_2026_12_08": "the 8 Dec post went out as draft U (a donut) at the user's request; NOT saved as the half fan main style (user)"
-    },
-    "wedges": {
-      "name": "Layered wedges",
-      "chart_type": "equal-angle wedges, inner and outer area-true",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "IBM Plex Serif",
-        "B": "Neuton",
-        "C": "Archivo",
-        "D": "Domine",
-        "E": "Newsreader",
-        "F": "Libre Baskerville"
-      },
-      "shown": [
-        "IBM Plex Serif",
-        "Neuton",
-        "Archivo",
-        "Domine",
-        "Newsreader",
-        "Libre Baskerville"
-      ],
-      "asked": 1
-    },
-    "sizedpie": {
-      "name": "Sized pie",
-      "chart_type": "equal-angle wedges, length area-true",
-      "still_ok": true,
-      "main_style": {
-        "approved": "2026-12-08",
-        "by": "user (chose look E, asked for a currency sign in each segment, picked sign font 2 = Inter, then 'a softer version of the card and printed ink', strength 2 = 60%)",
-        "description": "1080x864 (5:4). One-line full-width headline, italic one-line subheading. Sized pie on the left with NO labels on the wedges: a currency sign (or the thing's own symbol) inside each segment in Inter Bold, white on dark fills and ink on light ones, none on 'All others'. Ranked list on the right: colour square, name, value, thin rules between rows. Bold takeaway line under the chart, two-line source bottom left, logo bottom right. Fraunces for all text (font approval still pending on the font sheet). Colours by meaning from the palette. Finish: decided per post by the finish dice (scripts/finish_pick.py: about half flat, half card texture + printed ink at a drawn softness; user 8 Dec 13:00). Instagram = 4:5 refit (ig_fit.py on the flat picture, then soft_paper.py); TikTok photo = the Facebook picture.",
-        "builder": "scripts/formats/sizedpie_reserves_2026-12-08.py with spec scripts/formats/sizedpie_2026-12-08/E-signs-inter.json (form rose_table, signs, sign_font Inter), then scripts/soft_paper.py",
-        "file": "videos/sizedpie-main-style-reference-2026-12-08-usd-green.png",
-        "colours": "by what each part IS: US dollar green (user 8 Dec: 'usd should have been coloured as green'), euro gold, yen plum, pound navy, renminbi red, rest taupe"
-      },
-      "last_offer": {
-        "A": "Newsreader",
-        "B": "Cardo",
-        "C": "caveat",
-        "D": "Source Serif",
-        "E": "Neuton",
-        "F": "Gloock"
-      },
-      "shown": [
-        "Newsreader",
-        "Cardo",
-        "caveat",
-        "Source Serif",
-        "Neuton",
-        "Gloock"
-      ],
-      "asked": 1
-    },
-    "scorewheel": {
-      "name": "Score wheel",
-      "chart_type": "polar wedges on a 0-100 scale",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "Times-style",
-        "B": "DM Serif Display",
-        "C": "Gloock",
-        "D": "Frank Ruhl Libre",
-        "E": "Libre Caslon Text"
-      },
-      "asked": 1
-    },
-    "crossing": {
-      "name": "Crossing waves",
-      "chart_type": "two overlapping filled lines with the crossover marked",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "space",
-        "B": "Archivo",
-        "C": "Spectral",
-        "D": "Crimson Text",
-        "E": "anton",
-        "F": "Merriweather"
-      },
-      "shown": [
-        "space",
-        "Archivo",
-        "Spectral",
-        "Crimson Text",
-        "anton",
-        "Merriweather"
-      ],
-      "asked": 1
-    },
-    "donut": {
-      "name": "Donut",
-      "chart_type": "ring with 5-10 parts, total in the centre",
-      "still_ok": true,
-      "main_style": {
-        "saved": "2026-12-10",
-        "by": "user (\"Perfect\", after choosing look A with more space above the logo and below the footer)",
-        "description": "Square 1080x1080 for Facebook (2048 px), native 4:5 rebuild (1080x1350) for Instagram/TikTok - never ig_fit refit (it opens gaps in the list). White background. One-line full-width headline (approved headline font; Gloock on the first post) + italic one-line subheading with the total. Donut on the left with the total in the hole and NO labels on the ring; ranked list on the right (colour square, name, share, dollars, thin rules between rows). Bold takeaway line under the chart, then the rule_above footer with extra space: +16 px between the rule and the logo, footer raised 22 px off the bottom border. House palette by meaning, parts largest first.",
-        "builder": "scripts/formats/donut_spending_2026-12-10.py with spec scripts/formats/donut_2026-12-10/A2.json (Facebook) and A2-ig.json (Instagram/TikTok): form list, title_mode full, footer rule_above, rule_gap 16, foot_lift 22",
-        "reference": "videos/anim_donut_people-us-household-spending-2026-12-10-v2-fb.png"
-      },
-      "last_offer": {
-        "A": "Times-style",
-        "B": "DM Serif Display",
-        "C": "Gloock",
-        "D": "Frank Ruhl Libre",
-        "E": "Libre Caslon Text"
-      },
-      "asked": 1
-    },
-    "figures": {
-      "name": "Rows of figures",
-      "chart_type": "Isotype pictogram rows",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "Vollkorn",
-        "B": "Archivo",
-        "C": "caveat",
-        "D": "Crimson Text",
-        "E": "Gloock",
-        "F": "DM Serif Display"
-      },
-      "shown": [
-        "Vollkorn",
-        "Archivo",
-        "caveat",
-        "Crimson Text",
-        "Gloock",
-        "DM Serif Display"
-      ],
-      "asked": 1,
-      "font": "DM Serif Display",
-      "approved_on": "2026-12-09"
-    },
-    "bubbles": {
-      "name": "Joined bubbles",
-      "chart_type": "packed area-true circles",
-      "still_ok": true,
-      "main_style": null
-    },
-    "spread": {
-      "name": "Highlighted spread",
-      "chart_type": "histogram with a highlighted part",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "Times-style",
-        "B": "DM Serif Display",
-        "C": "Gloock",
-        "D": "Frank Ruhl Libre",
-        "E": "Libre Caslon Text"
-      },
-      "asked": 1
-    },
-    "stackcols": {
-      "name": "Stacked columns",
-      "chart_type": "stacked column chart",
-      "still_ok": true,
-      "main_style": "saved 2026-12-08 21:15 (user approved): make_stackcols.py default - story layer + grey, key top left, end labels, 3:2, grey TE logo in the bottom-right corner; reference picture videos/stackcols-default-2026-12-08.png",
-      "post_size": "1080x720 (3:2 exception)",
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "asked": 1
-    },
-    "mirror": {
-      "name": "Mirror totals",
-      "chart_type": "mirrored cumulative columns (up and down from a middle axis)",
-      "still_ok": true,
-      "main_style": null,
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "asked": 1
-    },
-    "rankmap": {
-      "name": "Ranked map",
-      "chart_type": "ranked bars + heat map with rank numbers",
-      "still_ok": true,
-      "main_style": "APPROVED 11 Dec 2026: plain bars + grey rank numbers, raised map with rank circles, tone-chosen colour bands (bad: dark green -> light green -> pale yellow -> gold -> orange -> red-orange -> red -> deep red), reference videos/rankmap-sample-2026-12-10.png",
-      "last_offer": {
-        "A": "PT Serif",
-        "B": "Times-style",
-        "C": "DM Serif Display",
-        "D": "Gloock",
-        "E": "Frank Ruhl Libre",
-        "F": "Libre Caslon Text"
-      },
-      "asked": 1
-    }
+ "about": "Series style register (user, 5 Dec 2026). Tool: scripts/look_check.py. Each series gets its own fixed title font, chosen by the user; a run asks every time until it is approved.",
+ "rules": [
+  "Main title always ABOVE the chart, never at the bottom (user 5 Dec).",
+  "Background never darker than the current cream; cream to white allowed.",
+  "Animated posts may be textured or flat (option, not fixed) - not applied yet, wait for the layout settings build.",
+  "Fonts: fixed per series, unique to the series, never random per post.",
+  "Until a series font is approved the series keeps its CURRENT font; the sheet shows it first and the user can reply KEEP to make it the series default (user 5 Dec).",
+  "LOOKS: live from 5 Dec 2026 for card and still-chart posts - see feedback.md 'A NEW LOOK FOR EVERY POST + SIX OTHER OPTIONS (now THREE, A-C, 6 Dec)'; posted looks are logged in look_log.jsonl. Bar width, axis style and element order are not variable yet.",
+  "SIGNATURE LOOKS: a look the user chooses for a series belongs to that series (series[...].signature_look). Other series never offer it; the tool refuses its layout when --series and --log are given.",
+  "6 Dec 2026: look sheet = THREE options A-C; no-rules drafts = SIX style experiments U-Z of the series' chart_type; Facebook picture-or-reel dice for animated series with still_ok true (fb_dice.py). See feedback.md 6 Dec.",
+  "6 Dec 2026 00:11: FACEBOOK = PICTURES ONLY. No Facebook reels from any series; fb_dice.py always says STILL. See feedback.md."
+ ],
+ "series": {
+  "wave": {
+   "name": "Wave visual: 8-10 countries compared",
+   "font": null,
+   "shown": [
+    "Abril Fatface",
+    "Frank Ruhl Libre",
+    "IBM Plex Serif",
+    "Spectral",
+    "Newsreader",
+    "PT Serif"
+   ],
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "asked": 2,
+   "chart_type": "flow chart / Sankey bump (rank and size between two years)",
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ],
+   "main_style": {
+    "name": "country colours",
+    "description": "each country ribbon in its own flag colour (palette), node bars full strength, ribbons 50% tint, flow streaks 78% (slightly lighter); light strengths when a flag colour is taken (Japan light red, Italy light green, South Korea light blue)",
+    "rule": "feedback.md 2026-12-11 19:00, applies to every flow chart whose ribbons are countries",
+    "reference": "videos/wave-solar-power-2026-12-11-v2-fb.png",
+    "chosen_by": "user",
+    "date": "2026-12-11"
+   },
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
-  "facebook_pictures_only": true,
-  "shared_style_variants": {
-    "running_line": {
-      "name": "Up-down running line",
-      "added": "2026-12-07",
-      "added_by": "user (chat, US jobs November post)",
-      "reference": "videos/running-line-reference-square-2026-12-07.png",
-      "builder": "scripts/make_post_trend_line.py",
-      "description": "SQUARE 1080x1080. Headline on ONE line across the full width in smaller serif type, italic subtitle saying what the line measures. Change-over-time line: green where it rises and red where it falls, one even line weight, small matching dots; faint green fill under rises, faint red wedge below a dotted line at the previous peak; no floating labels and no end-total label; each period's change written in full (+144,000, -6,000) as a small Inter figure under its period name, green up / red down; axis numbers in full in light grey Inter, dotted gridlines; a SMALL one-line footer (22) for the extra fact so the chart is the main focus; source; logo bottom right; equal 40 px border.",
-      "fits_when": "The story is a change over time with clear rises and falls, 3-12 real data points, one series, AND the start point means something (start of the year, a peak or low, a policy change, a named event) and the chart says why it starts there (subtitle, e.g. 'since Liberation Day'). Never start a running total at an arbitrary recent month just to fit the story. Not for shares of a whole, rankings or many-item comparisons.",
-      "suits": [
-        "trend",
-        "longview",
-        "us_vs_uk",
-        "wealth_gap",
-        "inflation_pocket",
-        "price_of",
-        "how_finance",
-        "crossing"
-      ],
-      "use": "Any card or still series may post it when it is the clearest form for that day's data, or offer it as one of the A-F options / a rebuilt option. It never becomes a series' main style unless the user saves it for that series.",
-      "size": "1080x1080 (square); Instagram refit to 4:5 with ig_fit.py",
-      "replaced": "the first 4:5 version (two-line headline, larger footer), user 7 Dec 2026: 'Replace the one we used earlier'",
-      "not_for": "'What happened this month' data releases (jobs reports, monthly inflation, monthly GDP, retail sales): use columns of each period's change over the last 12 periods (latest bar highlighted, negative bars red, a dotted line for the 12-month average) so the viewer sees the normal pace. User 7 Dec 2026 after a TikTok comment on the jobs post: 'Why pick August as the baseline?'"
-    }
+  "hundred": {
+   "name": "Who gets what (a share-out as a left-to-right flow)",
+   "font": null,
+   "shown": [
+    "Spectral",
+    "Old Standard",
+    "PT Serif",
+    "Source Serif",
+    "Young Serif",
+    "Gloock"
+   ],
+   "last_offer": {
+    "A": "Spectral",
+    "B": "Old Standard",
+    "C": "PT Serif",
+    "D": "Source Serif",
+    "E": "Young Serif",
+    "F": "Gloock"
+   },
+   "current": "Lora",
+   "chart_type": "Sankey / flow share-out",
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ],
+   "asked": 1,
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
-  "logo": {
-    "default": "te_lockup",
-    "saved": "2026-12-08",
+  "funnel": {
+   "name": "Funnel: where the money goes",
+   "font": null,
+   "shown": [
+    "Playfair Display",
+    "anton",
+    "PT Serif",
+    "Frank Ruhl Libre",
+    "Spectral",
+    "IBM Plex Serif"
+   ],
+   "last_offer": {
+    "A": "Playfair Display",
+    "B": "anton",
+    "C": "PT Serif",
+    "D": "Frank Ruhl Libre",
+    "E": "Spectral",
+    "F": "IBM Plex Serif"
+   },
+   "current": "Lora",
+   "chart_type": "funnel / waterfall flow",
+   "still_ok": true,
+   "asked": 1,
+   "main_style": {
+    "saved": "2026-12-09",
     "by": "user",
-    "description": "black TE lettering from the user's logo + stacked left-aligned 'True / Economy' (Lora Bold); TE as tall as the word block (cap top of True to the tail of the y) and raised 6.75% to centre on the gap between the words; black on light, white on dark",
-    "asset": "scripts/assets/te_mark_black.png",
-    "code": "scripts/te_logo.py lockup()",
-    "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png"
+    "picture": "wide funnel (scripts/funnel_picture.py): full-width funnel redrawn from the video data, two-line question headline in PT Serif Bold, italic sub, stage labels left of the column, final amount as a gold stage label (no box), fixed footer; Facebook 1638x2048 + Instagram 1080x1350",
+    "reference": "videos/anim_funnel_earnings-dollar-general-q3-2026-2026-12-09-v4-fb.png",
+    "applies_to": [
+     "facebook",
+     "instagram"
+    ],
+    "tiktok": "animated video unchanged",
+    "dashes": "off (user 9 Dec 2026 18:40)"
+   },
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
-  "footer_variants": {
-    "source_on_line": {
-      "n": 1,
-      "saved": "2026-12-08",
-      "by": "user",
-      "description": "one short source line (about 15 px, warm grey) on the left and the TE lockup on the right, both just above one thin full-width ink line (about 2.4 px) from the left border to the logo's right edge; about 15 px clear space between source baseline and line; no takeaway line",
-      "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png",
-      "builder": "scripts/formats/halffan_tenure_2026-12-08.py + scripts/formats/halffan_2026-12-08/U-v17.json",
-      "status": "saved 8 Dec 14:30, NOT one of the four fixed footers (user 15:00)"
-    },
-    "rule_above": {
-      "fixed": true,
-      "saved": "2026-12-08",
-      "by": "user",
-      "description": "thin full-width line just above the footer row; source left, logo right",
-      "reference": "scripts/formats/halffan_2026-12-08/F2b.json",
-      "code": "scripts/te_footer.py"
-    },
-    "divider": {
-      "fixed": true,
-      "saved": "2026-12-08",
-      "by": "user",
-      "description": "source left; logo right with a thin upright divider left of it",
-      "reference": "scripts/formats/halffan_2026-12-08/F6b.json",
-      "code": "scripts/te_footer.py"
-    },
-    "logo_underline": {
-      "fixed": true,
-      "saved": "2026-12-08",
-      "by": "user",
-      "description": "source left; line under the logo only",
-      "reference": "scripts/formats/halffan_2026-12-08/F8.json",
-      "code": "scripts/te_footer.py"
-    },
-    "logo_underline_bleed": {
-      "fixed": true,
-      "saved": "2026-12-08",
-      "by": "user",
-      "description": "source left; line under the logo running off the right edge of the picture",
-      "reference": "scripts/formats/halffan_2026-12-08/F9.json",
-      "code": "scripts/te_footer.py"
-    }
+  "how_business": {
+   "name": "How (business) makes money?",
+   "font": null,
+   "shown": [
+    "Zilla Slab",
+    "Playfair Display",
+    "DM Sans",
+    "Gloock",
+    "Domine",
+    "IBM Plex Serif"
+   ],
+   "last_offer": {
+    "A": "Zilla Slab",
+    "B": "Playfair Display",
+    "C": "DM Sans",
+    "D": "Gloock",
+    "E": "Domine",
+    "F": "IBM Plex Serif"
+   },
+   "current": "PT Serif",
+   "asked": 1,
+   "chart_type": "income-statement Sankey",
+   "still_ok": true,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ],
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
   },
-  "default_headline_font": "PT Serif Bold (user 11 Dec 2026, replaces Liberation Serif Bold / Times-style)",
-  "footer_rule": "every post and every no-rules draft uses one of the four fixed footers (te_footer.py; pick rotates per series per day)"
+  "biggest_companies": {
+   "name": "Biggest companies / rankings",
+   "font": null,
+   "shown": [
+    "Frank Ruhl Libre",
+    "Libre Baskerville",
+    "Cardo",
+    "Vollkorn",
+    "Old Standard",
+    "Abril Fatface"
+   ],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "ranked bar chart",
+   "still_ok": true,
+   "asked": 3
+  },
+  "where_tax_goes": {
+   "name": "Where does the tax go?",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "spending breakdown (Sankey / treemap)",
+   "still_ok": true,
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
+  },
+  "bycountry": {
+   "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
+   "font": "Fraunces",
+   "shown": [
+    "Fraunces",
+    "Source Serif",
+    "Bitter",
+    "Alegreya",
+    "Neuton",
+    "Libre Baskerville"
+   ],
+   "last_offer": {
+    "A": "Fraunces",
+    "B": "Source Serif",
+    "C": "Bitter",
+    "D": "Alegreya",
+    "E": "Neuton",
+    "F": "Libre Baskerville"
+   },
+   "current": "PT Serif",
+   "asked": 1,
+   "approved_on": "2026-12-05",
+   "chart_type": "100% stacked bar chart",
+   "still_ok": true
+  },
+  "wealth_gap": {
+   "name": "Wealth and inequality",
+   "font": null,
+   "shown": [],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "comparison bar / proportion chart",
+   "still_ok": true,
+   "asked": 1,
+   "main_style": {
+    "saved": "2026-12-14",
+    "chosen_by": "user",
+    "reference": "videos/wealth_gap-wealth-by-generation-2026-12-14-v2-fb.png",
+    "builder": "scripts/formats/wealth_gap_2026-12-14/draft.py with specs/V3.json",
+    "description": "Cleaner card (user: the first card was 'a bit busy ... cleaner chart fonts could help'; picked variation 3): one-line full-width serif headline, one plain subheading, chart labels and numbers in a clean sans (Libre Franklin, not the serif), slim columns with light joining bands, every part named once beside the chart, no small explainer notes (birth years, '= 100%' lines), no bold takeaway line under the chart, generous equal border, rule_above footer with a one-line source and the TE logo. 1080x1350 (Facebook 1638x2048)."
+   }
+  },
+  "how_finance": {
+   "name": "How (finance) works",
+   "font": "DM Sans",
+   "shown": [
+    "DM Sans",
+    "Vollkorn",
+    "DM Serif Display",
+    "Archivo",
+    "Gloock",
+    "Young Serif"
+   ],
+   "last_offer": {
+    "A": "DM Sans",
+    "B": "Vollkorn",
+    "C": "DM Serif Display",
+    "D": "Archivo",
+    "E": "Gloock",
+    "F": "Young Serif"
+   },
+   "current": "PT Serif",
+   "chart_type": "explainer diagram / process",
+   "still_ok": false,
+   "asked": 1,
+   "approved_on": "2026-12-06"
+  },
+  "longview": {
+   "name": "The long view (a long year-by-year history of shares, with dated event markers)",
+   "font": null,
+   "shown": [],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "landscape 100% stacked area, labels inside the bands",
+   "still_ok": true,
+   "style_variants": [
+    "highlighted stack with a half-of-total line",
+    "highlighted lines (one colour among grey)"
+   ],
+   "post_size": "1080x720 (3:2 exception)",
+   "asked": 1
+  },
+  "onevsrest": {
+   "name": "One vs the rest (one country or company against everyone else, over time)",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "area / line chart, one vs the rest over time",
+   "still_ok": true
+  },
+  "country_vs_country": {
+   "name": "Country vs country",
+   "font": "Bitter",
+   "shown": [
+    "Newsreader",
+    "Bitter",
+    "Source Serif",
+    "Libre Baskerville",
+    "Neuton",
+    "Young Serif"
+   ],
+   "last_offer": {
+    "A": "Newsreader",
+    "B": "Bitter",
+    "C": "Source Serif",
+    "D": "Libre Baskerville",
+    "E": "Neuton",
+    "F": "Young Serif"
+   },
+   "current": "PT Serif",
+   "asked": 1,
+   "approved_on": "2026-12-05",
+   "signature_look": {
+    "chosen": "2026-12-05",
+    "from": "user edit of option F (Italy vs Spain)",
+    "layout": "two lines|under title|where it is now|balanced centre",
+    "description": "Minimal title that is just the comparison ('Italy vs Spain'), NO subheading, the key STACKED directly under the title, chart running LEFT TO RIGHT with a labelled Y axis, each country in its own colour, whole card inset to about 92% for more border, near-white background. The chart and key do the talking.",
+    "rule": "This combination belongs to country_vs_country. Its own posts start from it. No other series may offer it as an option: not the layout (the tool refuses it) and not the same mix of minimal title + stacked key under the title + left-to-right + y axis in a rebuild."
+   },
+   "chart_type": "map vs map: two country outlines the same size, each filled by area to its share (or the same band breakdown)",
+   "still_ok": true
+  },
+  "inflation_pocket": {
+   "name": "What £100 / $100 bought then vs now",
+   "font": null,
+   "shown": [],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "then vs now basket (pictogram / bars)",
+   "still_ok": true,
+   "asked": 1
+  },
+  "how_company": {
+   "name": "How (company) makes money?",
+   "font": null,
+   "shown": [
+    "DM Serif Display",
+    "Gloock",
+    "Old Standard",
+    "DM Sans",
+    "Newsreader",
+    "Zilla Slab"
+   ],
+   "last_offer": {
+    "A": "DM Serif Display",
+    "B": "Gloock",
+    "C": "Old Standard",
+    "D": "DM Sans",
+    "E": "Newsreader",
+    "F": "Zilla Slab"
+   },
+   "current": "Lora",
+   "chart_type": "income-statement Sankey",
+   "still_ok": true,
+   "asked": 1,
+   "style_variants": [
+    "tinted flow: source and target columns, blended ribbons (formats.md)"
+   ],
+   "title_font": "PT Serif",
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
+  },
+  "us_vs_uk": {
+   "name": "US vs UK economy",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "diverging bar chart",
+   "still_ok": true
+  },
+  "price_of": {
+   "name": "Price of... comparisons",
+   "font": null,
+   "shown": [],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "comparison bar chart",
+   "still_ok": true,
+   "asked": 1,
+   "main_style": {
+    "saved": "2026-12-16",
+    "by": "user ('Nice', after asking for each change in chat)",
+    "reference": "videos/price_of-petrol-tank-by-country-2026-12-16-v5-fb.png",
+    "builder": "scripts/formats/price_of_2026-12-16/make_post.py with TE_CARD_H=1216 BARFRAC=0.6, then picture.py OUT_PREFIX",
+    "description": "1080x1350. One-line full-width CHART TITLE ('Cost of a tank of petrol by country'), not a finding headline, with the thick black dash above it; italic subtitle. Ranked horizontal bars with flags, unit price small under each name, value outside the bar. Prices in POUNDS (audience mainly British). No highlighted bars: heat colours by value, dark red for the dearest through red, orange and gold to pale yellow for the cheapest. One takeaway line, fixed footer. Roomy even spacing: build at the exact picture shape, never let the fitting tool squeeze the gaps; gap above the chart = gap below it; 68 px border on all sides."
+   }
+  },
+  "worldshares": {
+   "name": "Shares of the world (how a world total splits between the big players over decades)",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "stacked area, world shares over decades",
+   "still_ok": true
+  },
+  "h2h": {
+   "name": "Head to head (two rivals, rounds and a scoreboard)",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "Lora",
+   "chart_type": "head-to-head bars with rounds and a scoreboard",
+   "still_ok": false
+  },
+  "thennow": {
+   "name": "Then vs now (the line rides through time)",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "Lora",
+   "chart_type": "line chart through time",
+   "still_ok": true
+  },
+  "who_owns": {
+   "name": "Who owns...?",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "ownership breakdown (stacked bar / donut / treemap)",
+   "still_ok": true
+  },
+  "explained": {
+   "name": "Explained: Why are / Why do / What are",
+   "font": null,
+   "shown": [],
+   "last_offer": {},
+   "current": "PT Serif",
+   "chart_type": "explainer diagram",
+   "still_ok": false
+  },
+  "trend": {
+   "name": "Trending now (economic)",
+   "font": null,
+   "shown": [
+    "PT Serif",
+    "Vollkorn",
+    "Gloock",
+    "caveat",
+    "Zilla Slab",
+    "Abril Fatface"
+   ],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "current": "PT Serif",
+   "chart_type": "line or bar chart (topic decides)",
+   "still_ok": true,
+   "asked": 2
+  },
+  "mapfill": {
+   "name": "Country in colour",
+   "chart_type": "country map filled with straight area-true bands (one per share)",
+   "still_ok": true,
+   "style_variants": [
+    "dot map (formats.md, style variants)"
+   ],
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "shown": [
+    "Libre Baskerville",
+    "Young Serif",
+    "PT Serif",
+    "Neuton",
+    "Newsreader",
+    "DM Serif Display"
+   ],
+   "asked": 2,
+   "main_style": {
+    "approved": "2026-12-07",
+    "by": "user (\"Perfect\", \"Nice all done\")",
+    "description": "map + 100% bar: the country's map filled with area-true horizontal bands, a 100% bar to its right split by the same shares, a dotted arrow from each band's area-middle to the middle of its own bar section, labels (big % + name; long names stacked on two lines) beside each bar section; map+bar+labels block at 90%, horizontally centred then nudged 22 px right and 32 px up (visual centre); title, subtitle, source bottom left, logo bottom right as make_mapfill.py; DM Sans until a font is approved",
+    "builder": "scripts/make_mapfill_bar.py (same data JSON as make_mapfill.py)",
+    "file": "videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png"
+   }
+  },
+  "halffan": {
+   "name": "Half fan",
+   "chart_type": "half ring, angle = share",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "shown": [
+    "Zilla Slab",
+    "PT Serif",
+    "IBM Plex Serif",
+    "Gloock",
+    "Young Serif",
+    "Spectral"
+   ],
+   "asked": 2,
+   "note_2026_12_08": "the 8 Dec post went out as draft U (a donut) at the user's request; NOT saved as the half fan main style (user)"
+  },
+  "wedges": {
+   "name": "Layered wedges",
+   "chart_type": "equal-angle wedges, inner and outer area-true",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "IBM Plex Serif",
+    "B": "Neuton",
+    "C": "Archivo",
+    "D": "Domine",
+    "E": "Newsreader",
+    "F": "Libre Baskerville"
+   },
+   "shown": [
+    "IBM Plex Serif",
+    "Neuton",
+    "Archivo",
+    "Domine",
+    "Newsreader",
+    "Libre Baskerville"
+   ],
+   "asked": 1
+  },
+  "sizedpie": {
+   "name": "Sized pie",
+   "chart_type": "equal-angle wedges, length area-true",
+   "still_ok": true,
+   "main_style": {
+    "approved": "2026-12-08",
+    "by": "user (chose look E, asked for a currency sign in each segment, picked sign font 2 = Inter, then 'a softer version of the card and printed ink', strength 2 = 60%)",
+    "description": "1080x864 (5:4). One-line full-width headline, italic one-line subheading. Sized pie on the left with NO labels on the wedges: a currency sign (or the thing's own symbol) inside each segment in Inter Bold, white on dark fills and ink on light ones, none on 'All others'. Ranked list on the right: colour square, name, value, thin rules between rows. Bold takeaway line under the chart, two-line source bottom left, logo bottom right. Fraunces for all text (font approval still pending on the font sheet). Colours by meaning from the palette. Finish: decided per post by the finish dice (scripts/finish_pick.py: about half flat, half card texture + printed ink at a drawn softness; user 8 Dec 13:00). Instagram = 4:5 refit (ig_fit.py on the flat picture, then soft_paper.py); TikTok photo = the Facebook picture.",
+    "builder": "scripts/formats/sizedpie_reserves_2026-12-08.py with spec scripts/formats/sizedpie_2026-12-08/E-signs-inter.json (form rose_table, signs, sign_font Inter), then scripts/soft_paper.py",
+    "file": "videos/sizedpie-main-style-reference-2026-12-08-usd-green.png",
+    "colours": "by what each part IS: US dollar green (user 8 Dec: 'usd should have been coloured as green'), euro gold, yen plum, pound navy, renminbi red, rest taupe"
+   },
+   "last_offer": {
+    "A": "Newsreader",
+    "B": "Cardo",
+    "C": "caveat",
+    "D": "Source Serif",
+    "E": "Neuton",
+    "F": "Gloock"
+   },
+   "shown": [
+    "Newsreader",
+    "Cardo",
+    "caveat",
+    "Source Serif",
+    "Neuton",
+    "Gloock"
+   ],
+   "asked": 1
+  },
+  "scorewheel": {
+   "name": "Score wheel",
+   "chart_type": "polar wedges on a 0-100 scale",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
+  },
+  "crossing": {
+   "name": "Crossing waves",
+   "chart_type": "two overlapping filled lines with the crossover marked",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "space",
+    "B": "Archivo",
+    "C": "Spectral",
+    "D": "Crimson Text",
+    "E": "anton",
+    "F": "Merriweather"
+   },
+   "shown": [
+    "space",
+    "Archivo",
+    "Spectral",
+    "Crimson Text",
+    "anton",
+    "Merriweather"
+   ],
+   "asked": 1
+  },
+  "donut": {
+   "name": "Donut",
+   "chart_type": "ring with 5-10 parts, total in the centre",
+   "still_ok": true,
+   "main_style": {
+    "saved": "2026-12-10",
+    "by": "user (\"Perfect\", after choosing look A with more space above the logo and below the footer)",
+    "description": "Square 1080x1080 for Facebook (2048 px), native 4:5 rebuild (1080x1350) for Instagram/TikTok - never ig_fit refit (it opens gaps in the list). White background. One-line full-width headline (approved headline font; Gloock on the first post) + italic one-line subheading with the total. Donut on the left with the total in the hole and NO labels on the ring; ranked list on the right (colour square, name, share, dollars, thin rules between rows). Bold takeaway line under the chart, then the rule_above footer with extra space: +16 px between the rule and the logo, footer raised 22 px off the bottom border. House palette by meaning, parts largest first.",
+    "builder": "scripts/formats/donut_spending_2026-12-10.py with spec scripts/formats/donut_2026-12-10/A2.json (Facebook) and A2-ig.json (Instagram/TikTok): form list, title_mode full, footer rule_above, rule_gap 16, foot_lift 22",
+    "reference": "videos/anim_donut_people-us-household-spending-2026-12-10-v2-fb.png"
+   },
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
+  },
+  "figures": {
+   "name": "Rows of figures",
+   "chart_type": "Isotype pictogram rows",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "Vollkorn",
+    "B": "Archivo",
+    "C": "caveat",
+    "D": "Crimson Text",
+    "E": "Gloock",
+    "F": "DM Serif Display"
+   },
+   "shown": [
+    "Vollkorn",
+    "Archivo",
+    "caveat",
+    "Crimson Text",
+    "Gloock",
+    "DM Serif Display"
+   ],
+   "asked": 1,
+   "font": "DM Serif Display",
+   "approved_on": "2026-12-09"
+  },
+  "bubbles": {
+   "name": "Joined bubbles",
+   "chart_type": "packed area-true circles",
+   "still_ok": true,
+   "main_style": null
+  },
+  "spread": {
+   "name": "Highlighted spread",
+   "chart_type": "histogram with a highlighted part",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "Times-style",
+    "B": "DM Serif Display",
+    "C": "Gloock",
+    "D": "Frank Ruhl Libre",
+    "E": "Libre Caslon Text"
+   },
+   "asked": 1
+  },
+  "stackcols": {
+   "name": "Stacked columns",
+   "chart_type": "stacked column chart",
+   "still_ok": true,
+   "main_style": "saved 2026-12-08 21:15 (user approved): make_stackcols.py default - story layer + grey, key top left, end labels, 3:2, grey TE logo in the bottom-right corner; reference picture videos/stackcols-default-2026-12-08.png",
+   "post_size": "1080x720 (3:2 exception)",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
+  },
+  "mirror": {
+   "name": "Mirror totals",
+   "chart_type": "mirrored cumulative columns (up and down from a middle axis)",
+   "still_ok": true,
+   "main_style": null,
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
+  },
+  "rankmap": {
+   "name": "Ranked map",
+   "chart_type": "ranked bars + heat map with rank numbers",
+   "still_ok": true,
+   "main_style": "APPROVED 11 Dec 2026: plain bars + grey rank numbers, raised map with rank circles, tone-chosen colour bands (bad: dark green -> light green -> pale yellow -> gold -> orange -> red-orange -> red -> deep red), reference videos/rankmap-sample-2026-12-10.png",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
+  }
+ },
+ "facebook_pictures_only": true,
+ "shared_style_variants": {
+  "running_line": {
+   "name": "Up-down running line",
+   "added": "2026-12-07",
+   "added_by": "user (chat, US jobs November post)",
+   "reference": "videos/running-line-reference-square-2026-12-07.png",
+   "builder": "scripts/make_post_trend_line.py",
+   "description": "SQUARE 1080x1080. Headline on ONE line across the full width in smaller serif type, italic subtitle saying what the line measures. Change-over-time line: green where it rises and red where it falls, one even line weight, small matching dots; faint green fill under rises, faint red wedge below a dotted line at the previous peak; no floating labels and no end-total label; each period's change written in full (+144,000, -6,000) as a small Inter figure under its period name, green up / red down; axis numbers in full in light grey Inter, dotted gridlines; a SMALL one-line footer (22) for the extra fact so the chart is the main focus; source; logo bottom right; equal 40 px border.",
+   "fits_when": "The story is a change over time with clear rises and falls, 3-12 real data points, one series, AND the start point means something (start of the year, a peak or low, a policy change, a named event) and the chart says why it starts there (subtitle, e.g. 'since Liberation Day'). Never start a running total at an arbitrary recent month just to fit the story. Not for shares of a whole, rankings or many-item comparisons.",
+   "suits": [
+    "trend",
+    "longview",
+    "us_vs_uk",
+    "wealth_gap",
+    "inflation_pocket",
+    "price_of",
+    "how_finance",
+    "crossing"
+   ],
+   "use": "Any card or still series may post it when it is the clearest form for that day's data, or offer it as one of the A-F options / a rebuilt option. It never becomes a series' main style unless the user saves it for that series.",
+   "size": "1080x1080 (square); Instagram refit to 4:5 with ig_fit.py",
+   "replaced": "the first 4:5 version (two-line headline, larger footer), user 7 Dec 2026: 'Replace the one we used earlier'",
+   "not_for": "'What happened this month' data releases (jobs reports, monthly inflation, monthly GDP, retail sales): use columns of each period's change over the last 12 periods (latest bar highlighted, negative bars red, a dotted line for the 12-month average) so the viewer sees the normal pace. User 7 Dec 2026 after a TikTok comment on the jobs post: 'Why pick August as the baseline?'"
+  }
+ },
+ "logo": {
+  "default": "te_lockup",
+  "saved": "2026-12-08",
+  "by": "user",
+  "description": "black TE lettering from the user's logo + stacked left-aligned 'True / Economy' (Lora Bold); TE as tall as the word block (cap top of True to the tail of the y) and raised 6.75% to centre on the gap between the words; black on light, white on dark",
+  "asset": "scripts/assets/te_mark_black.png",
+  "code": "scripts/te_logo.py lockup()",
+  "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png"
+ },
+ "footer_variants": {
+  "source_on_line": {
+   "n": 1,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "one short source line (about 15 px, warm grey) on the left and the TE lockup on the right, both just above one thin full-width ink line (about 2.4 px) from the left border to the logo's right edge; about 15 px clear space between source baseline and line; no takeaway line",
+   "reference": "videos/anim_halffan_housing-england-tenure-2026-12-08-v17-fb.png",
+   "builder": "scripts/formats/halffan_tenure_2026-12-08.py + scripts/formats/halffan_2026-12-08/U-v17.json",
+   "status": "saved 8 Dec 14:30, NOT one of the four fixed footers (user 15:00)"
+  },
+  "rule_above": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "thin full-width line just above the footer row; source left, logo right",
+   "reference": "scripts/formats/halffan_2026-12-08/F2b.json",
+   "code": "scripts/te_footer.py"
+  },
+  "divider": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; logo right with a thin upright divider left of it",
+   "reference": "scripts/formats/halffan_2026-12-08/F6b.json",
+   "code": "scripts/te_footer.py"
+  },
+  "logo_underline": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; line under the logo only",
+   "reference": "scripts/formats/halffan_2026-12-08/F8.json",
+   "code": "scripts/te_footer.py"
+  },
+  "logo_underline_bleed": {
+   "fixed": true,
+   "saved": "2026-12-08",
+   "by": "user",
+   "description": "source left; line under the logo running off the right edge of the picture",
+   "reference": "scripts/formats/halffan_2026-12-08/F9.json",
+   "code": "scripts/te_footer.py"
+  }
+ },
+ "default_headline_font": "PT Serif Bold (user 11 Dec 2026, replaces Liberation Serif Bold / Times-style)",
+ "footer_rule": "every post and every no-rules draft uses one of the four fixed footers (te_footer.py; pick rotates per series per day)"
 }

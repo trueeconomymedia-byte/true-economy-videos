@@ -140,3 +140,10 @@
 {"date": "2026-12-17", "series": "funnel", "name": "option D", "sig": "Dark article card, DM Serif headline, TE corner logo", "chosen_by": "run", "option": true}
 {"date": "2026-12-17", "series": "funnel", "name": "option E", "sig": "Two-line DM Serif, thick left bar, no logo · 1080x1350", "chosen_by": "run", "option": true}
 {"date": "2026-12-17", "series": "funnel", "name": "option F", "sig": "Waterfall, Gloock, thick top dash · 1080x1080", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "Gold half ring", "sig": "one-line headline, thin dash, fan + table, 1080x1350, cream", "chosen_by": "run"}
+{"date": "2026-12-17", "series": "halffan", "name": "option A", "sig": "chart first 1080x900 white", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "option B", "sig": "dark headline band, fan", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "option C", "sig": "light article card, 100% bars", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "option D", "sig": "then/now columns, left bar 1080x1080", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "option E", "sig": "donut centred 1080x1080", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "halffan", "name": "option F", "sig": "ranked bars 1080x864", "chosen_by": "run", "option": true}
