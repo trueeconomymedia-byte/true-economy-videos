@@ -1158,6 +1158,120 @@
      "priority": 50
     }
    }
+  },
+  "rankflags": {
+   "name": "Ranked flags (15-30 countries ranked, flag + bar, one country highlighted - the comments series)",
+   "kind": "still",
+   "status": "paused",
+   "since": "2026-12-17",
+   "rules": "playbook/animated/formats.md section 13 (rankflags)",
+   "chart_type": "long ranked horizontal bars with a flag and rank per row, one palette family light->dark, one highlighted country in red",
+   "title_zone": "approved headline font (te_headline.py) + approved headline bar (te_headbar.py), 1-2 lines, one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/rankflags-sample-2026-12-17.png)",
+   "render": "scripts/make_rankflags.py DATA.json OUT (sample: still_data/rankflags-sample-relax.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/rankflags_bank.jsonl",
+   "episodes": {
+    "time": {
+     "name": "Time, work and holidays",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 55
+    },
+    "money": {
+     "name": "Pay, tax and living costs",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 55
+    },
+    "life": {
+     "name": "Homes, age and everyday life",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   }
+  },
+  "flagscale": {
+   "name": "Flags to scale (touching flags sized by each country's total, numbered, key underneath)",
+   "kind": "still",
+   "status": "paused",
+   "since": "2026-12-17",
+   "rules": "playbook/animated/formats.md section 14 (flagscale)",
+   "chart_type": "treemap of flags: each flag's area = its share of the total, rank number on each flag, three-column key (country, figure, short fact)",
+   "title_zone": "approved headline font + headline bar, 1-2 lines, one-line subheading that says the area shows the total, bold question above the fixed footer; look approved 17 Dec 2026 (videos/flagscale-sample-2026-12-17.png)",
+   "render": "scripts/make_flagscale.py DATA.json OUT (sample: still_data/flagscale-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/flagscale_bank.jsonl",
+   "episodes": {
+    "trade": {
+     "name": "Trade and production",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Economies, debt and reserves",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and resources",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   }
+  },
+  "flagpath": {
+   "name": "Flag path (top 15-25 as same-size flags joined by a dotted arrow path, one fact each)",
+   "kind": "still",
+   "status": "paused",
+   "since": "2026-12-17",
+   "rules": "playbook/animated/formats.md section 15 (flagpath)",
+   "chart_type": "grid of same-size flags in rows of five, joined in rank order by a dotted arrow line; rank, country, figure and one fact under each",
+   "title_zone": "approved headline font + headline bar, 1-2 lines, one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/flagpath-sample-2026-12-17.png)",
+   "render": "scripts/make_flagpath.py DATA.json OUT (sample: still_data/flagpath-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/flagpath_bank.jsonl",
+   "episodes": {
+    "trade": {
+     "name": "Trade and companies",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Wealth, tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   }
   }
  }
 }

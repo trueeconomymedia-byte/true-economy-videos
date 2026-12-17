@@ -145,3 +145,33 @@ on an average worker (OECD Taxing Wages); unemployment / youth unemployment; inf
 US states (region box over the US) for taxes, wages, house prices.
 Data: two sources for every figure as always (e.g. Eurostat table + national statistics office); state the period in the subheading;
 ranks on unrounded values. Headline asks or states who is top in plain words.
+
+### 13. rankflags - Ranked flags (user 17 Dec 2026 23:52; idea from a long "time to relax" country ranking: "great for getting comments")
+15-30 COUNTRIES RANKED by one everyday measure: rank, flag, name, bar, value on every row; bars run light -> dark in ONE palette
+family; ONE country highlighted in red with a bold name; a bold question above the footer ("Where does your country rank?") and the
+same question ends every caption. Script: scripts/make_rankflags.py. Reference: videos/rankflags-sample-2026-12-17.png.
+TOPIC = THE COMMENT TEST (proposed by Claude 17 Dec, NOT yet tuned on our own comment data - the weekly brain review should track
+comments per post and reweight): score each candidate 0-2 on (1) PERSONAL - about the viewer's own life (time, pay, rent, holidays,
+tax, retirement, commute), not the economy in general; (2) MY COUNTRY IS IN IT - 20+ countries including the UK and US and the big
+audience countries; (3) A SURPRISE in the order; (4) ARGUABLE - people can say "not where I live"; (5) ONE SIMPLE NUMBER (hours,
+days, pounds, %). Post the highest scorer (7+ of 10) that verifies. "GDP growth" fails 1 and 4; "paid holiday days" passes all five.
+Fits when: one comparable measure, one period, ONE official source for all rows (OECD, Eurostat, World Bank, ILO) + a second source
+check. Not when: under 15 countries (use bars), mixed years, or a measure that needs explaining.
+Highlight: the country the story is about; if none, leave "highlight" out. Ties share a rank. Flags: ISO two-letter "code".
+
+### 14. flagscale - Flags to scale (user 17 Dec 2026 23:52: "the flag visual bit all slightly touching ... a key underneath")
+10-25 countries as ONE block of touching flags: each flag's AREA is its share of the total, a rank number on each flag, and a
+three-column key underneath (rank, country, bold figure, optional 1-2 word fact under a small column label, e.g. TOP EXPORT).
+Script: scripts/make_flagscale.py (tries several layouts and keeps the one that crops the flags least).
+Reference: videos/flagscale-sample-2026-12-17.png.
+Fits when: the numbers are TOTALS that add up and the size gap is the story (exports, GDP, reserves, output, spending). Never for
+rates, averages or per-person figures (area would mean nothing - use rankflags). Top 20 reads cleaner than 25 when the tail is small.
+The subheading must say that the flag's area shows the total. Two sources for every figure AND every fact.
+
+### 15. flagpath - Flag path (user 17 Dec 2026 23:52: "the same size with some line of arrows going between them")
+A top 15 / 20 / 25 as SAME-SIZE flags in rows of five, joined in rank order by a dotted ink line with arrowheads that snakes from
+row to row; under each flag: rank, country, bold figure and ONE short fact line. Script: scripts/make_flagpath.py.
+Reference: videos/flagpath-sample-2026-12-17.png. Our own look - never the reference's solid numbered snake.
+Fits when: every country also has a fact worth reading (top export, biggest company, main industry). Not when there is no fact per
+country (use rankflags) or the size gap is the story (use flagscale). Rows in multiples of five. Two sources for figures and facts.
+flagscale and flagpath may cover the same kind of topic but never the same topic within 56 days of each other.

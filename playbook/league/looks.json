@@ -728,6 +728,24 @@
     "F": "Libre Caslon Text"
    },
    "asked": 1
+  },
+  "rankflags": {
+   "name": "Ranked flags",
+   "chart_type": "ranked flag bars, one highlighted",
+   "still_ok": true,
+   "main_style": "sample approved 17 Dec 2026, reference videos/rankflags-sample-2026-12-17.png (make_rankflags.py defaults)"
+  },
+  "flagscale": {
+   "name": "Flags to scale",
+   "chart_type": "touching flags sized by total + key",
+   "still_ok": true,
+   "main_style": "sample approved 17 Dec 2026, reference videos/flagscale-sample-2026-12-17.png (make_flagscale.py defaults)"
+  },
+  "flagpath": {
+   "name": "Flag path",
+   "chart_type": "same-size flags joined by a dotted arrow path",
+   "still_ok": true,
+   "main_style": "sample approved 17 Dec 2026, reference videos/flagpath-sample-2026-12-17.png (make_flagpath.py defaults)"
   }
  },
  "facebook_pictures_only": true,
