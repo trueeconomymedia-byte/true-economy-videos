@@ -88,7 +88,7 @@ def table(x0, y0, x1, y1, dense=False):
     for i, (k, nm, v, v0) in enumerate(O):
         ya = y0 + hh + i * rh; yc = ya + rh / 2 + fs * .35; f = k == "cb"; L(x0, ya, x1, ya, S["grid"], 1.5)
         R(x0, ya + rh / 2 - fs * .42, fs * .84, fs * .84, COL[k], 0); T(x0 + fs * 1.3, yc, nm, fit(nm, fs, (x1 - x0) * .5), 700 if f else 500)
-        T(c2, yc, f"{v:.0f}", fs, 700 if f else 500, None, "end"); T(c3, yc, sg(CH[k]), fs, 700 if f else 500, S.get("hot") if f else None, "end")
+        T(c2, yc, f"{v:.0f}", fs, 700 if f else 500, None, "end"); T(c3, yc, sg(CH[k]), fs, 700 if f else (600 if S.get("updown") else 500), (("#2E8F6C" if CH[k] > 0 else "#D94437") if S.get("updown") else S.get("hot") if f else None), "end")
     return y0 + hh + n * rh
 def pol(cx, cy, r, a): return cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a))
 def ring(cx, cy, Ro, Ri, a0, a1, c):
