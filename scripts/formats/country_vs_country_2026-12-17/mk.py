@@ -9,8 +9,12 @@ def fin(lv):
     a='y="1262" font-family="Bitter" font-weight="400" font-size="17" fill="#5A5A5A">Maps drawn the same size, not to scale'
     assert a in s; s=s.replace(a,'y="1232" font-family="Bitter" font-weight="400" font-size="19" fill="#5A5A5A">Maps are filled to each national share, not by region. Drawn the same size, not to scale')
     s=s.replace("Italy's","Italy’s").replace('y="1122" ','y="1146" ')
+    # v2 (user 17 Dec): thick dash above the headline in light blue; everything but the note/footer moves down 26 px
+    bg=f'<rect width="1080" height="1350" fill="#FAF7F0"/>'; assert bg in s
+    s=s.replace(bg,bg+'<g transform="translate(0,26)"><rect x="66" y="38" width="96" height="9" fill="#B5CBE6"/>',1)
+    n='<text x="66" y="1232"'; assert n in s; s=s.replace(n,'</g>'+n,1)
     return s
-OUT="/mnt/user-data/outputs/uk-vs-italy-graduates"
+OUT="/mnt/user-data/outputs/uk-vs-italy-graduates-v2"
 open(OUT+".svg","w").write(fin(1.0))
 subprocess.run(["rsvg-convert","-h","2048",OUT+".svg","-o",OUT+"-fb.png"],check=True)
 subprocess.run(["rsvg-convert","-w","1080",OUT+".svg","-o",OUT+"-ig.png"],check=True)
