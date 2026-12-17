@@ -1,0 +1,6 @@
+{"title":["The UK has nearly double Italy's","share of young graduates"],
+"sub":"Share of 25 to 34-year-olds with a higher education qualification, 2025",
+"unit_label":"of 25 to 34-year-olds",
+"verdict":"That is 61 in every 100 young adults in the UK, and 31 in Italy",
+"source":"Source: OECD, Education at a Glance 2026",
+"countries":[{"name":"United Kingdom","label":"UK","pct":61.2,"col":"#1F2F63"},{"name":"Italy","label":"Italy","pct":31.1,"col":"#2E8F6C"}]}
