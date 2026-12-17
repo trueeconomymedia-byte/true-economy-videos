@@ -127,3 +127,9 @@
 {"date": "2026-12-16", "series": "mapfill", "name": "v2 (user edit: headline bar and eight origins from E, today's colours)", "letter": "E", "chosen_by": "user"}
 {"date": "2026-12-16", "series": "mapfill", "name": "v3 (user edit: v1 map placement, headline bar, small labels for the small origins)", "chosen_by": "user"}
 {"date": "2026-12-16", "series": "hundred", "name": "P + vertical headline bar (left_thick_34)", "chosen_by": "user"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "A", "name": "chart first"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "B", "name": "headline band dark"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "C", "name": "light article card"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "D", "name": "full-width headline, thick dash"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "E", "name": "left thick bar, words logo"}
+{"date": "2026-12-17", "series": "country_vs_country", "letter": "F", "name": "100 squares, no logo"}
