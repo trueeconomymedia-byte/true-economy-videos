@@ -133,3 +133,10 @@
 {"date": "2026-12-17", "series": "country_vs_country", "letter": "D", "name": "full-width headline, thick dash"}
 {"date": "2026-12-17", "series": "country_vs_country", "letter": "E", "name": "left thick bar, words logo"}
 {"date": "2026-12-17", "series": "country_vs_country", "letter": "F", "name": "100 squares, no logo"}
+{"date": "2026-12-17", "series": "funnel", "name": "P (funnel main style)", "sig": "wide funnel redraw, PT Serif question headline, logo_underline_bleed footer · 1638x2048", "chosen_by": "run"}
+{"date": "2026-12-17", "series": "funnel", "name": "option A", "sig": "Chart first, left to right, Frank Ruhl Libre, logo top right · 1080x1080", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "funnel", "name": "option B", "sig": "Full-width centred Libre Caslon, left to right, words-only logo · 1080x864", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "funnel", "name": "option C", "sig": "White headline band top, square corners · Libre Franklin", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "funnel", "name": "option D", "sig": "Dark article card, DM Serif headline, TE corner logo", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "funnel", "name": "option E", "sig": "Two-line DM Serif, thick left bar, no logo · 1080x1350", "chosen_by": "run", "option": true}
+{"date": "2026-12-17", "series": "funnel", "name": "option F", "sig": "Waterfall, Gloock, thick top dash · 1080x1080", "chosen_by": "run", "option": true}
