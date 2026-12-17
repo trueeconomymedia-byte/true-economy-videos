@@ -1,0 +1,20 @@
+{
+ "request": "funnel-2026-12-17b",
+ "files": [
+  {
+   "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/annex-9-levelisation-allowance-methodology-and-levelised-cap-levels.xlsx",
+   "ok": true,
+   "file": "01-annex-9-levelisation-allowance-methodology-and-levelised-cap-levels.xlsx",
+   "bytes": 1453948,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/default-tariff-cap-level.xlsx",
+   "ok": true,
+   "file": "02-default-tariff-cap-level.xlsx",
+   "bytes": 5352055,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  }
+ ],
+ "fetched_at": "2026-12-17 08:32 UTC"
+}
