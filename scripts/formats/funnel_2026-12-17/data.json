@@ -1,0 +1,14 @@
+{"headline_q":["A typical energy bill: £2,166.","How much does the supplier keep?","£2,166"],
+ "headline_a":["Your supplier keeps £52","of a £2,166 bill","£52"],
+ "fb_sub":"Great Britain price cap, January to March 2027 · yearly cost at typical use",
+ "fmt":{"prefix":"£","suffix":"","decimals":0},
+ "start":{"value":2166,"label":"Yearly bill"},
+ "segments":[{"lines":["Gas"],"value":1149},{"lines":["Electricity"],"value":1017}],
+ "steps":[
+  {"kind":"cost","amt":1216,"name":"The gas and electricity itself","stage":"Left after energy","val":950},
+  {"kind":"cost","amt":417,"name":"Pipes, pylons and wires","stage":"After networks","val":533},
+  {"kind":"cost","amt":297,"name":"Running costs and bad debt","stage":"After running costs","val":236},
+  {"kind":"cost","amt":184,"name":"Levies, VAT and other","stage":"Supplier profit","val":52}],
+ "share":{"style":"per","sym":"p","of":"£1"},
+ "final":{"text":"£52 profit","sub":"2p of every £1","tease":"£?? kept","tease_sub":"How much is supplier profit?"},
+ "source":"Source: Ofgem price cap model, 25 Nov 2026 · dual fuel, paid by direct debit · rounded to £1"}
