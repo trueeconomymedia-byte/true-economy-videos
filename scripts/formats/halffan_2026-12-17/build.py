@@ -106,7 +106,7 @@ def arcs(cx, cy, Ro, Ri, start, sweep, ps):
         am = start - sweep * (c + v / 2) / TOT; c += v; x, yy = pol(cx, cy, (Ro + Ri) / 2, am); fc = on(COL[k]); ls = short(nm); bw = Ro - Ri
         print(f"   {k}: {sweep * v / TOT:.2f} deg / {v} t = {sweep / TOT:.5f}")
         if PC[k] < 10:
-            if sweep == 180: s = f"{nm} {PC[k]}%"; z = fit(s, ps * .5, bw * .86, None, 700); T(x, yy + z * .35, s, z, 700, fc, "middle")
+            if sweep == 180: s = f"{nm} {PC[k]}%"; z = fit(s, ps * .5, bw * .76, None, 700); T(x + 3, yy + z * .50, s, z, 700, fc, "middle")
             else: T(x, yy + ps * .2, f"{PC[k]}%", ps * .55, 700, fc, "middle")
         else:
             ns = min(ps * .46, min(fit(l, 99, bw * .80) for l in ls)); hh = ps * .74 + len(ls) * ns * 1.12 + 6; yt = yy - hh / 2 + ps * .74
