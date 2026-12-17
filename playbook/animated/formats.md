@@ -33,6 +33,8 @@ One total split into 2-5 parts, drawn as a half ring; each part's ANGLE is its s
 leader lines. Fits when: 2-5 parts adding to 100, one part clearly the story. Not when: more than 5 parts (use donut), change over time.
 Starters: who holds UK government debt; how a UK pay rise is split by tax; US federal revenue by source; who owns US shares;
 where a streaming pound goes; UK electricity by fossil / renewable / nuclear; household spending needs vs wants vs saving.
+MAIN STYLE (user, 17 Dec 2026): `scripts/make_halffan.py DATA.json OUT` - joined slim half ring, percentages only on the wheel, table underneath with the names,
+green/red changes, Lora text, thin dash above the headline in the LARGEST part's colour. This replaces the leader-line labels above. looks.json halffan.main_style.
 
 ### 2. wedges - Layered wedges (ref: Denmark / Sweden / Norway, two rings each)
 3-5 rivals, each a wedge of equal angle, with TWO numbers each: an inner wedge (then, or part) and an outer wedge (now, or whole),

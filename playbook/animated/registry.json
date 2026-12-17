@@ -633,11 +633,11 @@
    "since": "2026-12-06",
    "rules": "playbook/animated/formats.md section 1 (halffan)",
    "chart_type": "half ring, angle = share",
-   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
-   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 1); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "title_zone": "one-line full-width headline under a thin dash in the largest part's colour (main style saved 17 Dec 2026, looks.json)",
+   "render": "python3 /tmp/tev/scripts/make_halffan.py DATA.json /mnt/user-data/outputs/{slug}  -> {slug}-fb.png (2048 long, Facebook), {slug}-ig.png (1080x1350, Instagram + TikTok photo)",
    "outputs": {
-    "buffer": "{slug}.png (Facebook and Instagram picture)",
-    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+    "buffer": "{slug}-fb.png (Facebook), {slug}-ig.png (Instagram)",
+    "tiktok": "{slug}-ig.png as a TikTok photo post (automatic; user adds a sound in the app after it goes live)"
    },
    "idea_bank": "playbook/animated/halffan_bank.jsonl",
    "episodes": {

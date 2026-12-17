@@ -500,7 +500,13 @@
    "name": "Half fan",
    "chart_type": "half ring, angle = share",
    "still_ok": true,
-   "main_style": null,
+   "main_style": {
+    "saved": "2026-12-17",
+    "by": "user ('Nice that looks good also remember this as default but the color bar at the top matches the largest color used on the chart')",
+    "reference": "videos/anim_halffan_money-where-gold-goes-2026-12-17-v4-fb.png",
+    "builder": "scripts/make_halffan.py DATA.json OUT (sample playbook/animated/still_data/halffan-sample-gold.json)",
+    "description": "1080x1350 cream. Thin dash above a one-line full-width chart-title headline (Times-style bold), the dash in the COLOUR OF THE LARGEST PART of the wheel (not black). Slim half ring with the segments joined, no white gaps; only the percentages on the wheel, small and one size, no names. Total and a short grey line in the middle. Table underneath in wheel order: colour square + name, one or two number columns, the story row bold; changes green when up, red when down. All text except the headline in Lora. Few colour families that suit the topic, neighbours clearly different, sand for the smallest/other part. Fixed footer, no takeaway line."
+   },
    "last_offer": {
     "A": "PT Serif",
     "B": "Times-style",
@@ -518,7 +524,9 @@
     "Spectral"
    ],
    "asked": 2,
-   "note_2026_12_08": "the 8 Dec post went out as draft U (a donut) at the user's request; NOT saved as the half fan main style (user)"
+   "note_2026_12_08": "the 8 Dec post went out as draft U (a donut) at the user's request; NOT saved as the half fan main style (user)",
+   "title_font": "Times-style",
+   "title_font_note": "user 17 Dec 2026: headline kept as on the approved gold card (Liberation Serif Bold); all other text Lora"
   },
   "wedges": {
    "name": "Layered wedges",

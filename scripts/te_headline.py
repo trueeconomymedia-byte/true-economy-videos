@@ -17,7 +17,9 @@ FONTS = [("PTSerif-Bold.ttf", "PT Serif"), ("LiberationSerif-Bold.ttf", "Liberat
 # title only; other text unchanged. Wins over the random pick above for these series.
 FLOW_TITLE = ("PTSerif-Bold.ttf", "PT Serif")
 FLOW_SERIES = {"wave", "hundred", "funnel", "how_business", "how_company", "where_tax_goes"}
+SERIES_TITLE = {"halffan": ("LiberationSerif-Bold.ttf", "Liberation Serif")}   # user 17 Dec 2026: saved with the Half fan main style
 def pick(series, date=None):
+    if series in SERIES_TITLE: f = SERIES_TITLE[series]; return os.path.join(D, f[0]), f[1]
     if series in FLOW_SERIES and os.path.exists(os.path.join(D, FLOW_TITLE[0])): return os.path.join(D, FLOW_TITLE[0]), FLOW_TITLE[1]
     if os.environ.get("TE_HEADLINE") in [f[1] for f in FONTS]:
         f = [x for x in FONTS if x[1] == os.environ["TE_HEADLINE"]][0]; return os.path.join(D, f[0]), f[1]
