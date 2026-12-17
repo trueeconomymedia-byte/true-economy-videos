@@ -82,13 +82,13 @@ X0, X1 = B, W - B
 def short(n): return {"Gold funds (ETFs)": ["Gold", "funds"], "Bars and coins": ["Bars and", "coins"], "Central banks": ["Central", "banks"]}.get(n, [n])
 # ---- pieces
 def table(x0, y0, x1, y1, dense=False):
-    n = len(O); hh = 44; rh = min((y1 - y0 - hh) / n, 74); fs = min(30, rh * .50); hs = fs * .72
+    n = len(O); hh = 44; rh = min((y1 - y0 - hh) / n, 74); fs = min(S.get("tfs", 30), rh * .50); hs = fs * .72
     c2, c3 = x1 - (x1 - x0) * .27, x1
     T(c2, y0 + hh - 16, "Tonnes", hs, 500, MUT, "end"); T(c3, y0 + hh - 16, "On a year earlier", fit("On a year earlier", hs, (x1 - x0) * .25), 500, MUT, "end")
     for i, (k, nm, v, v0) in enumerate(O):
         ya = y0 + hh + i * rh; yc = ya + rh / 2 + fs * .35; f = k == "cb"; L(x0, ya, x1, ya, S["grid"], 1.5)
         R(x0, ya + rh / 2 - fs * .42, fs * .84, fs * .84, COL[k], 0); T(x0 + fs * 1.3, yc, nm, fit(nm, fs, (x1 - x0) * .5), 700 if f else 500)
-        T(c2, yc, f"{v:.0f}", fs, 700 if f else 500, None, "end"); T(c3, yc, sg(CH[k]), fs, 700 if f else 500, None, "end")
+        T(c2, yc, f"{v:.0f}", fs, 700 if f else 500, None, "end"); T(c3, yc, sg(CH[k]), fs, 700 if f else 500, S.get("hot") if f else None, "end")
     return y0 + hh + n * rh
 def pol(cx, cy, r, a): return cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a))
 def ring(cx, cy, Ro, Ri, a0, a1, c):
@@ -110,8 +110,8 @@ def arcs(cx, cy, Ro, Ri, start, sweep, ps):
             else: T(x, yy + ps * .2, f"{PC[k]}%", ps * .55, 700, fc, "middle")
         else:
             ns = min(ps * .46, min(fit(l, 99, bw * .80) for l in ls)); hh = ps * .74 + len(ls) * ns * 1.12 + 6; yt = yy - hh / 2 + ps * .74
-            T(x, yt, f"{PC[k]}%", ps, 700, fc, "middle")
-            for j, l in enumerate(ls): T(x, yt + 6 + (j + 1) * ns * 1.08, l, ns, 600, fc, "middle")
+            T(x, yt, f"{PC[k]}%", ps * S.get("pk", 1), S.get("pw", 700), fc, "middle")
+            for j, l in enumerate(ls): T(x, yt + 6 + (j + 1) * ns * 1.08, l, ns, S.get("nw", 600), fc, "middle")
 def fan(x0, y0, x1, y1):
     th = 0
     if S["table"]: th = S.get("th", 370)
