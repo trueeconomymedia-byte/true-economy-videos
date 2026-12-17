@@ -61,7 +61,7 @@ else:
         left = S["bar"] and S["bar"].startswith("left")
         if S["kicker"]: T(ax, y + 20, S["kicker"], 24, 700, S.get("accent", "#D94437"), an); y += 42
         if S["bar"] and not left:
-            sp = te_headbar.spec(S["bar"], W); out.append(te_headbar.svg(S["bar"], B if an == "start" else CX - 48, y, card_w=W, ink=INK)); y += sp["t"] + sp["gap"]
+            sp = te_headbar.spec(S["bar"], W); out.append(te_headbar.svg(S["bar"], B if an == "start" else CX - 48, y, card_w=W, ink=S.get("barcol", INK))); y += sp["t"] + sp["gap"]
         if left: sp = te_headbar.spec(S["bar"], W); tx = B + sp["t"] + sp["gap"]
         ts = min(fit(l, S["tsize"], W - B - tx, tf, S["tw"]) for l in tl); ytop = y; y += ts * .70
         for i, l in enumerate(tl): T(tx if an == "start" else CX, y + i * ts * 1.12, l, ts, S["tw"], None, an, tf)
@@ -96,11 +96,11 @@ def ring(cx, cy, Ro, Ri, a0, a1, c):
     out.append('<path d="M' + " L".join(f"{a:.2f},{b:.2f}" for a, b in p) + f' Z" fill="{c}"/>')
 def arcs(cx, cy, Ro, Ri, start, sweep, ps):
     c = 0
-    for k, nm, v, v0 in O: a0 = start - sweep * c / TOT; c += v; ring(cx, cy, Ro, Ri, a0, start - sweep * c / TOT, COL[k])
+    for i, (k, nm, v, v0) in enumerate(O): a0 = start - sweep * c / TOT; c += v; ring(cx, cy, Ro, Ri, a0, start - sweep * c / TOT - (.15 if not S.get("seams", True) and i < len(O) - 1 else 0), COL[k])
     c = 0
     for i, (k, nm, v, v0) in enumerate(O):
         a0 = start - sweep * c / TOT; c += v
-        if i or sweep == 360: p, q = pol(cx, cy, Ri - 2, a0), pol(cx, cy, Ro + 2, a0); L(*p, *q, BG, 5)
+        if S.get("seams", True) and (i or sweep == 360): p, q = pol(cx, cy, Ri - 2, a0), pol(cx, cy, Ro + 2, a0); L(*p, *q, BG, 5)
     c = 0
     for k, nm, v, v0 in O:
         am = start - sweep * (c + v / 2) / TOT; c += v; x, yy = pol(cx, cy, (Ro + Ri) / 2, am); fc = on(COL[k]); ls = short(nm); bw = Ro - Ri
