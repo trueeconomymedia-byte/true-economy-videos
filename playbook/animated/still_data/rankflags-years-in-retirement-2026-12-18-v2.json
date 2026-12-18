@@ -1,0 +1,163 @@
+{
+ "title": [
+  "Who gets the longest retirement?"
+ ],
+ "sub": "Average years of life after leaving work, 30 largest OECD countries, 2024",
+ "source": "Source: OECD Pensions at a Glance 2025 (estimates) · average of the figures for men and women",
+ "ask": "Where does your country rank?",
+ "family": "green",
+ "decimals": 1,
+ "date": "2026-12-18",
+ "rows": [
+  {
+   "code": "fr",
+   "name": "France",
+   "value": 24.3
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "value": 23.5
+  },
+  {
+   "code": "be",
+   "name": "Belgium",
+   "value": 23.5
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "value": 22.9
+  },
+  {
+   "code": "at",
+   "name": "Austria",
+   "value": 22.8
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "value": 22.3
+  },
+  {
+   "code": "ch",
+   "name": "Switzerland",
+   "value": 22.1
+  },
+  {
+   "code": "no",
+   "name": "Norway",
+   "value": 22.1
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "value": 22.1
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "value": 21.9
+  },
+  {
+   "code": "fi",
+   "name": "Finland",
+   "value": 21.9
+  },
+  {
+   "code": "gb",
+   "name": "United Kingdom",
+   "value": 21.4
+  },
+  {
+   "code": "se",
+   "name": "Sweden",
+   "value": 21.0
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "value": 20.7
+  },
+  {
+   "code": "de",
+   "name": "Germany",
+   "value": 20.7
+  },
+  {
+   "code": "pl",
+   "name": "Poland",
+   "value": 20.5
+  },
+  {
+   "code": "pt",
+   "name": "Portugal",
+   "value": 20.5
+  },
+  {
+   "code": "tr",
+   "name": "Türkiye",
+   "value": 20.4
+  },
+  {
+   "code": "nl",
+   "name": "Netherlands",
+   "value": 20.3
+  },
+  {
+   "code": "sk",
+   "name": "Slovakia",
+   "value": 20.3
+  },
+  {
+   "code": "dk",
+   "name": "Denmark",
+   "value": 20.3
+  },
+  {
+   "code": "cz",
+   "name": "Czechia",
+   "value": 19.7
+  },
+  {
+   "code": "ie",
+   "name": "Ireland",
+   "value": 19.7
+  },
+  {
+   "code": "il",
+   "name": "Israel",
+   "value": 19.4
+  },
+  {
+   "code": "co",
+   "name": "Colombia",
+   "value": 19.1
+  },
+  {
+   "code": "hu",
+   "name": "Hungary",
+   "value": 18.8
+  },
+  {
+   "code": "cl",
+   "name": "Chile",
+   "value": 18.6
+  },
+  {
+   "code": "kr",
+   "name": "South Korea",
+   "value": 18.5
+  },
+  {
+   "code": "us",
+   "name": "United States",
+   "value": 18.4
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 16.5
+  }
+ ]
+}
