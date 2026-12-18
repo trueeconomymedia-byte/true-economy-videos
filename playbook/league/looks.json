@@ -733,7 +733,16 @@
    "name": "Ranked flags",
    "chart_type": "ranked flag bars, one highlighted",
    "still_ok": true,
-   "main_style": "sample approved 17 Dec 2026, reference videos/rankflags-sample-2026-12-17.png (make_rankflags.py defaults)"
+   "main_style": "sample approved 17 Dec 2026, reference videos/rankflags-sample-2026-12-17.png (make_rankflags.py defaults)",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "flagscale": {
    "name": "Flags to scale",
