@@ -13,7 +13,9 @@ RATING  each post = its primary metric / that platform's median over all league 
 MOVES   checked every day, at most one swap per boundary per 7 days: the best series of the lower league swaps with the worst of
         the upper league when it beats it by 15%+, both have 3+ matured posts, and neither moved in the last 7 days.
 PLAN    never the same series two days running in a slot, never a series twice on one day, at most 2 posts per series per 7
-        days; the series waiting longest relative to its turn goes first, the rest follow as fallbacks."""
+        days; the series waiting longest relative to its turn goes first, the rest follow as fallbacks.
+        FAST TRACK (user 18 Dec 2026): a registry entry with "fast_track": {"posts": 3, "every_days": 7} goes first in its slot whenever
+        it has not posted for every_days, until it has that many posts; then the normal turn applies. All other plan rules still hold."""
 import json, os, sys, math, statistics as st, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "playbook", "brain"); L = os.path.join(ROOT, "playbook", "league")
@@ -122,6 +124,7 @@ def table(now, init=False, dry=False):
 def plan(slot, now):
     S = json.load(open(os.path.join(L, "league.json"))); T = S["ratings"]; log = jl(os.path.join(L, "log.jsonl"))
     mine = [s for s, v in S["series"].items() if v["league"] == slot]
+    FAST = {k: v["fast_track"] for k, v in json.load(open(os.path.join(ROOT, "playbook", "animated", "registry.json")))["series"].items() if isinstance(v.get("fast_track"), dict)}
     def days(s, slot_only=False):
         ds = [dt.date.fromisoformat(x["date"]) for x in log if x.get("series") == s and x.get("status") == "scheduled" and (not slot_only or x.get("slot") == slot)]
         if T[s].get("last") and not slot_only: ds.append(dt.date.fromisoformat(T[s]["last"]))
@@ -134,7 +137,10 @@ def plan(slot, now):
         elif since <= 1 and len(mine) > 1: why = "posted yesterday"
         elif week >= 2: why = "2 posts in the last 7 days"
         turn = max(1.0, len(mine) / (1 + 0.5 * (T[s]["rating"] > 1.5)))                   # stronger series come round a little sooner
-        out.append({"series": s, "name": T[s]["name"], "kind": T[s]["kind"], "rating": T[s]["rating"], "days_since": since, "allowed": why == "ok", "why": why, "priority": round(since / turn, 2)})
+        pr = since / turn; ft = FAST.get(s)
+        if ft and len(set(d)) < ft.get("posts", 3):                                        # FAST TRACK (user 18 Dec 2026): a new series the user backs posts every "every_days" until it has "posts" posts
+            pr = 10 + since / ft.get("every_days", 7) if since >= ft.get("every_days", 7) else 0.0; why = why if why != "ok" else "ok (fast track)"
+        out.append({"series": s, "name": T[s]["name"], "kind": T[s]["kind"], "rating": T[s]["rating"], "days_since": since, "allowed": why.startswith("ok"), "why": why, "priority": round(pr, 2)})
     out.sort(key=lambda x: (not x["allowed"], -x["priority"], -x["rating"]))
     print(json.dumps({"date": now.isoformat(), "slot": slot, "league": SLOTS[slot][0], "post_time_uk": SLOTS[slot][1], "candidates": out}, indent=1))
 if __name__ == "__main__":

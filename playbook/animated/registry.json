@@ -1196,7 +1196,13 @@
      "priority": 50
     }
    },
-   "start_league": "league_one"
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
   },
   "flagscale": {
    "name": "Flags to scale (touching flags sized by each country's total, numbered, key underneath)",
@@ -1235,7 +1241,13 @@
      "priority": 50
     }
    },
-   "start_league": "league_one"
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
   },
   "flagpath": {
    "name": "Flag path (top 15-25 as same-size flags joined by a dotted arrow path, one fact each)",
@@ -1274,7 +1286,13 @@
      "priority": 50
     }
    },
-   "start_league": "league_one"
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
   }
  }
 }
