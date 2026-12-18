@@ -11,7 +11,7 @@ ts = min(72, 948 * .995 / width("tt", T1, 1)); b = D + math.ceil(ts * .76) + 3
 with c.group("title"):
     c.rect(0, 0, 84, 8, INK); c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 46, "Share of grocery sales, 12 weeks to 29 November 2026", 26, GREY, "m")
 hy = b + 46 + 74; y0 = hy + 18; y1 = c.bottom - 30; p = (y1 - y0) / len(ROWS)
-XP, XN, XB, XA, XC = 30, 68, 252, 826, 932; MW = 410; BL = "#3A6FC4"
+XP, XN, XB, XA, XC = 30, 68, 252, 868, 932; MW = 440; BL = "#3A6FC4"
 with c.group("body"):
     c.text(XP, hy, "Pos", 22, GREY, "m", "m"); c.text(XN, hy, "Supermarket", 22, GREY, "m"); c.text(XB, hy, "Share of sales", 22, GREY, "m"); c.text(XC, hy, "Places moved in a year", 22, GREY, "m", "r")
     for i, (n, v, o) in enumerate(ROWS):
@@ -20,7 +20,7 @@ with c.group("body"):
         c.text(XP, yc + 11, str(i + 1), 30, INK, "b", "m"); c.text(XN, yc + 12, n.replace("'", "’"), 31, INK, "b"); w = MW * v / 28.0; c.rect(XB, yc - p * .28, w, p * .56, k if d else BL); c.text(XB + w + 12, yc + 12, f"{v:.1f}%", 33, INK, "b")
         if d: s = -1 if d > 0 else 1; c.polygon([(XA - 14, yc - s * 12), (XA + 14, yc - s * 12), (XA, yc + s * 13)], k)
         else: c.rect(XA - 13, yc - 3, 26, 6, k)
-        c.text(XC, yc + 12, f"{'up' if d > 0 else 'down'} {abs(d)}" if d else "same", 28, k, "b", "r")
+        if d: c.text(XA + 30, yc + 11, str(abs(d)), 32, k, "b")
     c.rect(0, y0 - 1.5, 948, 3, INK)
 c.footer("Lidl has overtaken Morrisons, and Ocado has passed Iceland")
 c.source("Source: Worldpanel by Numerator, 8 December 2026 · Great Britain · M&S not included")
