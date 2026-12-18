@@ -1,0 +1,42 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "pal": [
+  "#1F2F63",
+  "#C3CFEC",
+  "#E8B83A",
+  "#B5CBE6",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "notecol": "#121212",
+ "tsize": 64,
+ "H": 1350,
+ "B": 60,
+ "form": "receipt",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "The UK\u2019s bill for",
+  "every \u00a31 it raises"
+ ],
+ "headbar": "top_thick"
+}

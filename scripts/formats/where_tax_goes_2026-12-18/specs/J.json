@@ -1,0 +1,49 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#E8B83A",
+  "#C3CFEC",
+  "#0D1A45",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Apricot page",
+ "notecol": "#141414",
+ "tsize": 66,
+ "H": 1350,
+ "B": 66,
+ "form": "sankey",
+ "ins": true,
+ "all": true,
+ "gp": 12,
+ "vs": 30,
+ "vs_": 0,
+ "rw": 250,
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "For every \u00a31 the UK raises,",
+  "it plans to spend \u00a31.08"
+ ],
+ "sub": "Pence per \u00a31 raised, 2027-28 forecast",
+ "source": "Source: HM Treasury, Budget 2026; OBR \u00b7 pence rounded"
+}

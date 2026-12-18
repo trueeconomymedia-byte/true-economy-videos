@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "pal": [
+  "#DD7F2E",
+  "#EFC9AB",
+  "#9C4A8C",
+  "#B5CBE6",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "notecol": "#17181C",
+ "tsize": 84,
+ "H": 1350,
+ "B": 66,
+ "form": "rowsfall",
+ "logo": "none",
+ "title": [
+  "How Britain\u2019s \u00a31 runs out"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "pal": [
+  "#9C4A8C",
+  "#E8C3E0",
+  "#E8B83A",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "notecol": "#1C1C1C",
+ "tsize": 90,
+ "H": 1350,
+ "B": 66,
+ "form": "jelly",
+ "kids": true,
+ "logo": "text",
+ "headbar": "top_thin"
+}
