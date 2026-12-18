@@ -177,7 +177,17 @@
    "chart_type": "spending breakdown (Sankey / treemap)",
    "still_ok": true,
    "title_font": "PT Serif",
-   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)"
+   "title_font_note": "user 11 Dec 2026: all flow posts use PT Serif Bold for the headline only (feedback.md 11 Dec 19:50)",
+   "main_style": {
+    "saved": "2026-12-18",
+    "chosen_by": "user",
+    "applies_to": "the series' Facebook picture, and the Instagram picture whenever Instagram gets a picture; NOT the moving video (its look is unchanged)",
+    "layout": "1080x1350, white background (#FFFFFF), even 70 px border; thin black dash above the headline (te_headbar top_thin), no side bar; two-line Times-style bold headline (Liberation Serif Bold) flush left; one grey subheading; the series' top-to-bottom flow; one bold takeaway line; source left, TE lockup right with the line under it (te_footer logo_underline)",
+    "text": "all text except the headline in Libre Franklin (values bold)",
+    "colours": "deep set: navy #1F2F63, blue #3A6FC4, gold #E8B83A, light blue #B5CBE6, dark green #0B6348, taupe #A3978A for everything else; money raised green #2E8F6C, borrowing red #D94437",
+    "build": "scripts/formats/where_tax_goes_2026-12-18/draft.py with spec scripts/formats/where_tax_goes_2026-12-18/specs/F3.json (form jelly; data in data.py): copy the folder, change data.py and the spec's title/sub/source, then rsvg-convert -w 1638 -h 2048 (Facebook) and -w 1080 (Instagram)",
+    "reference": "scripts/formats/where_tax_goes_2026-12-18/picture-main-style-reference.png"
+   }
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
