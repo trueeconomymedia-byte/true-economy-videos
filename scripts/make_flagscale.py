@@ -33,7 +33,7 @@ tiles = best[1]; G = 1.25
 LEFT = {"cn", "us", "au", "sg", "nz", "my", "tw", "gr", "cl", "tr", "pk", "dz", "lr", "cu", "pr", "uy", "tg"}   # detail sits at the hoist: crop from the right
 for i, (r, (x, y, w, h)) in enumerate(zip(rows, tiles)):
     x = X + x + G; y = Y + y + G; w -= 2 * G; h -= 2 * G
-    o.append(flag(r["code"], x, y, w, h, "t", "xMinYMid" if r["code"] in LEFT else "xMidYMid", 0))
+    o.append(flag(r["code"], x, y, w, h, "t", "xMinYMin" if r["code"] in LEFT else "xMidYMid", 0))
     rr = max(11, min(19, math.sqrt(w * h) * .075)); o.append(dot(x + rr + 7, y + rr + 7, rr, i + 1, True))
 ky = y1 - KH; kw = WW / KC; facts = any(r.get("fact") for r in rows)
 nx = 30; vx = nx + max(tw(r["name"], 16) for r in rows) + 10 + max(tw(r["label"], 16.5, 800) for r in rows)

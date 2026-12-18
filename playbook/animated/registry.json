@@ -1166,7 +1166,7 @@
    "since": "2026-12-17",
    "rules": "playbook/animated/formats.md section 13 (rankflags)",
    "chart_type": "long ranked horizontal bars with a flag and rank per row, one palette family light->dark, one highlighted country in red",
-   "title_zone": "approved headline font (te_headline.py) + approved headline bar (te_headbar.py), 1-2 lines, one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/rankflags-sample-2026-12-17.png)",
+   "title_zone": "approved headline font (te_headline.py) + approved headline bar (te_headbar.py), ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/rankflags-sample-2026-12-17.png)",
    "render": "scripts/make_rankflags.py DATA.json OUT (sample: still_data/rankflags-sample-relax.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
    "outputs": {
     "buffer": "{slug}.png (Facebook and Instagram picture)",
@@ -1204,7 +1204,7 @@
    "since": "2026-12-17",
    "rules": "playbook/animated/formats.md section 14 (flagscale)",
    "chart_type": "treemap of flags: each flag's area = its share of the total, rank number on each flag, three-column key (country, figure, short fact)",
-   "title_zone": "approved headline font + headline bar, 1-2 lines, one-line subheading that says the area shows the total, bold question above the fixed footer; look approved 17 Dec 2026 (videos/flagscale-sample-2026-12-17.png)",
+   "title_zone": "approved headline font + headline bar, ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading that says the area shows the total, bold question above the fixed footer; look approved 17 Dec 2026 (videos/flagscale-sample-2026-12-17.png)",
    "render": "scripts/make_flagscale.py DATA.json OUT (sample: still_data/flagscale-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
    "outputs": {
     "buffer": "{slug}.png (Facebook and Instagram picture)",
@@ -1242,7 +1242,7 @@
    "since": "2026-12-17",
    "rules": "playbook/animated/formats.md section 15 (flagpath)",
    "chart_type": "grid of same-size flags in rows of five, joined in rank order by a dotted arrow line; rank, country, figure and one fact under each",
-   "title_zone": "approved headline font + headline bar, 1-2 lines, one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/flagpath-sample-2026-12-17.png)",
+   "title_zone": "approved headline font + headline bar, ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/flagpath-sample-2026-12-17.png)",
    "render": "scripts/make_flagpath.py DATA.json OUT (sample: still_data/flagpath-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
    "outputs": {
     "buffer": "{slug}.png (Facebook and Instagram picture)",

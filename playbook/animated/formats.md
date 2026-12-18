@@ -175,3 +175,5 @@ Reference: videos/flagpath-sample-2026-12-17.png. Our own look - never the refer
 Fits when: every country also has a fact worth reading (top export, biggest company, main industry). Not when there is no fact per
 country (use rankflags) or the size gap is the story (use flagscale). Rows in multiples of five. Two sources for figures and facts.
 flagscale and flagpath may cover the same kind of topic but never the same topic within 56 days of each other.
+HEADLINE for 13, 14 and 15 (user 18 Dec 2026 00:19): ONE line by default so the visual gets the room (short and plain, about 32
+characters or fewer; the script shrinks it to fit, never below 40 px); two lines ONLY when it really cannot be said in one.

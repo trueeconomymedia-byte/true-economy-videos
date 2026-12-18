@@ -3,7 +3,8 @@
 flagpath (same-size flags joined by a dotted arrow path). Flags: scripts/assets/flags/<iso2>.svg (flag-icons, MIT).
 Everything is on the tuned palette (te_palette), headline = approved font (te_headline) + approved headline bar (te_headbar),
 footer = one of the four fixed footers (te_footer), real TE logo. 1080x1350.
-DATA shared by all three: "title": ["line 1", "line 2"], "sub": "...", "source": "Source: ...", "ask": "Where does your country rank?"
+DATA shared by all three: "title": ["ONE line"] (DEFAULT, user 18 Dec 2026: one line leaves more room for the visual; two lines
+  ["line 1", "line 2"] only when the headline really cannot be said in one - head() prints a warning), "sub": "...", "source": "Source: ...", "ask": "Where does your country rank?"
   (optional bold question above the footer, the comment hook), "rows": [{"code": "gb", "name": "United Kingdom", "value": 5.1,
   "label": "$1.23tn" (optional, else prefix/decimals/unit), "fact": "Top export: gold" (optional)}], "prefix", "unit", "decimals"."""
 import sys, os, json, base64, subprocess, html, math
@@ -46,6 +47,7 @@ def head(series, D, M):
     else: x = M + s["t"] + s["gap"]
     size = 60; f = ImageFont.truetype(path, 100)
     while size > 40 and max(f.getlength(l) for l in lines) * size / 100 > W - M - x: size -= 1
+    if len(lines) > 1: print('note: two-line headline - one line is the default for the flag series (use two only if really needed)')
     lh = size * 1.14; y0 = y
     for i, l in enumerate(lines): o.append(T(x, y + size * .82 + i * lh, l, size, INK, 700 if fam in ("PT Serif", "Liberation Serif", "Frank Ruhl Libre", "Libre Caslon Text") else 400, fam))
     yb = y + lh * len(lines)
