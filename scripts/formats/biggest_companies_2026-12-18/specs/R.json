@@ -1,0 +1,44 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "hi": "#9F130E",
+ "lo": "#17458F",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#17458F",
+  "#2E8F6C"
+ ],
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "notecol": "#33302E",
+ "tsize": 62,
+ "H": 1350,
+ "B": 60,
+ "form": "receipt",
+ "takeaway": "Highlighted: the two biggest gains in share over a year",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Where every \u00a3100 of Britain\u2019s",
+  "grocery money goes"
+ ],
+ "sub": "Spending at supermarkets, 12 weeks to 29 November 2026",
+ "headbar": "top_thick"
+}
