@@ -57,7 +57,7 @@ def block(y, draw=True):
         ss = fit(sub, FB, g("sub_size", 24), mw, it); y += ts * .22 + ss * 1.25
         if draw: T(x, y, sub, FB, ss, muted, an, it)
     return y + 8
-if not title: y0 = B + (34 if sub else 0); y1 = ft - 24; (T(left, B + 18, sub, FB, fit(sub, FB, 24, cw, it), muted, it=it) if sub else None)
+if not title: y0 = B + (58 if sub else 0); y1 = ft - 24; (T(left, B + 18, sub, FB, fit(sub, FB, 24, cw, it), muted, it=it) if sub else None)
 elif chart_first:
     bh = block(0, False); ty = ft - 34 - bh; block(ty); y0 = B; y1 = ty - 56
 else: y0 = block(B) + g("gap_top", 34); y1 = ft - 26
@@ -91,9 +91,9 @@ if form == "sankey":                               # left to right; "ins": taxes
         y += h + gi; yy += h
     R(xm, yT, nw, REC * k, GRN); R(xm, yT + REC * k, nw, BOR * k, REDC); y = y0; yy = yT
     if INS: T(xm + nw / 2, yT - 14, "£1.08 spent", FN, vs * .8, ink, "middle")
-    for nm, v in outs:
+    for i_, (nm, v) in enumerate(outs):
         h = v * k * TME / 1506; ribH(xm + nw, yy, h, xr - nw, y, h, cl(nm), g("tint", .5)); R(xr - nw, y, nw, h, cl(nm)); m = y + h / 2; e = tw("88p", FN, vs) + 14
-        T(xr + 12, m + vs * .35, q(v), FN, vs); TT = wrap(nm, FB, ns, rw - e - 12)
+        T(xr + 12, m + vs * .35, q(v), FN, vs); TT = [nm] if g("all") and i_ > 4 else wrap(nm, FB, ns, rw - e - 12)
         for i, l in enumerate(TT): T(xr + 12 + e, m + ns * .35 + (i - (len(TT) - 1) / 2) * ns * 1.08, l, FB, fit(l, FB, ns, rw - e - 10))
         y += h + gp; yy += h
 elif form == "jelly":
@@ -168,13 +168,13 @@ elif form == "rowsfall":                           # line by line, every item, h
         v2 = v * TME / 1506; a, b = run - v2, run; run = a; pos = max(a, 0)
         if b > 0: R(X(pos), yc - h / 2, (b - pos) * k, h, cl(nm) if nm in C6 else PAL[5])
         if a < 0: R(X(a), yc - h / 2, (min(b, 0) - a) * k, h, REDC)
-        T(X(b) + 12, yc + 10, q(v), FN, 28)
+        T((X(b) if b > 0 else X(0)) + 12, yc + 10, q(v), FN, 28)
     L(X(0), y0, X(0), y1, ink, 2.5); T(X(0) + 130, y1 - u * 1.5 + 10, "Red: the 8p borrowed", FN, 25, REDC)
 elif form == "strip":                              # one long £1.08 ruler
     h = (y1 - y0) * .34; yb = y0 + (y1 - y0) * .34; k = cw / TME; x = x0
     L(x0, yb - 16, x0 + REC * k, yb - 16, GRN, 6); T(x0, yb - 34, "£1.00 raised", FN, 34, GRN); L(x0 + REC * k + 5, yb - 16, x1, yb - 16, REDC, 6); T(x1, yb - 34, "8p borrowed", FN, 34, REDC, "end")
     for i, (nm, v) in enumerate(OUT6):
-        w = v * TME / 1506 * k; R(x, yb, w - 4, h, cl(nm)); T(x + w / 2 - 2, yb + h / 2 + 15, q(v), FN, min(46, w * .42), on(cl(nm)), "middle"); TL(x + w / 2 - 2, yb + h + 34, nm, FB, 23, max(w + 4, 108), ink, "middle"); x += w
+        w = v * TME / 1506 * k; R(x, yb, w - 4, h, cl(nm)); T(x + w / 2 - 2, yb + h / 2 + 15, q(v), FN, min(46, w * .42), on(cl(nm)), "middle"); TL(x + w / 2 - 2 - (8 if nm == "Education" else 0), yb + h + 34 + (40 if nm == "Defence" else 0), nm, FB, 23, max(w + 4, 108), ink, "middle"); (L(x + w / 2 - 2, yb + h + 6, x + w / 2 - 2, yb + h + 48, muted, 2) if nm == "Defence" else None); x += w
 elif form == "vcols":
     pp = cw / 6; top = y0 + 46; lab = 62; k = (y1 - top - lab) / 430
     for i, (nm, v) in enumerate(OUT6): x = x0 + i * pp; bw = pp * .72; a = x + (pp - bw) / 2; R(a, y1 - lab - v * k, bw, v * k, cl(nm), rad); T(x + pp / 2, y1 - lab - v * k - 12, q(v), FN, 40, ink, "middle"); TL(x + pp / 2, y1 - lab + 28, nm, FB, 23, pp, ink, "middle")

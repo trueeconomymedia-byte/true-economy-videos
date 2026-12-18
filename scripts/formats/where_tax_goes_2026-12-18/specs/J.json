@@ -35,9 +35,8 @@
  "ins": true,
  "all": true,
  "gp": 12,
- "vs": 30,
- "vs_": 0,
- "rw": 250,
+ "val_size": 30,
+ "rw": 330,
  "logo": "full",
  "footer": "rule_above",
  "title": [
