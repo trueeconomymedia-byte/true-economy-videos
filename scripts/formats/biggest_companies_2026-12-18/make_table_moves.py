@@ -9,7 +9,7 @@ assert len({o for _, _, o in ROWS}) == 10 and {n: m for n, m in MOVE.items() if 
 c = Card(); T1 = "Britain’s biggest supermarkets"; D = 32
 ts = min(72, 948 * .995 / width("tt", T1, 1)); b = D + math.ceil(ts * .76) + 3
 with c.group("title"):
-    c.rect(0, 0, 84, 8, "#3A6FC4"); c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 46, "Share of grocery sales, 12 weeks to 29 November 2026", 26, GREY, "m")
+    c.rect(0, 0, 84, 8, INK); c.text(0, b, T1, ts, INK, "tt"); c.text(0, b + 46, "Share of grocery sales, 12 weeks to 29 November 2026", 26, GREY, "m")
 hy = b + 46 + 74; y0 = hy + 18; y1 = c.bottom - 30; p = (y1 - y0) / len(ROWS)
 XP, XN, XB, XA, XC = 30, 68, 252, 868, 932; MW = 440; BL = "#3A6FC4"
 with c.group("body"):
