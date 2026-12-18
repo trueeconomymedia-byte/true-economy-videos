@@ -16,7 +16,7 @@ with c.group("body"):
     c.text(XP, hy, "Pos", 22, GREY, "m", "m"); c.text(XN, hy, "Supermarket", 22, GREY, "m"); c.text(XB, hy, "Share of sales", 22, GREY, "m")
     KT = "Moved one place in a year"; kx = 948 - width("m", KT, 22); c.text(kx, hy, KT, 22, GREY, "m")
     c.polygon([(kx - 52, hy), (kx - 34, hy), (kx - 43, hy - 16)], GRN); c.polygon([(kx - 30, hy - 16), (kx - 12, hy - 16), (kx - 21, hy)], RD)
-    c.rect(0, y0 - 1.5, 948, 3, INK)
+    c.rect(0, y0 - .75, 948, 1.5, GREY)
     for i in range(1, len(ROWS) + 1): c.rect(0, y0 + i * p - .75, 948, 1.5, "#D5CDBD")
     for i, (n, v, o) in enumerate(ROWS):
         yc = y0 + (i + .5) * p; d = MOVE[n]; k = GRN if d > 0 else RD if d < 0 else GREY
