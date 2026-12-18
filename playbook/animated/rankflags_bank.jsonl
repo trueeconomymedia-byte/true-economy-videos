@@ -13,3 +13,4 @@
 {"idea": "Household savings rate", "status": "new"}
 {"idea": "Average wage in purchasing-power dollars (OECD)", "status": "new"}
 {"idea": "Paid maternity and paternity leave weeks (OECD family database)", "status": "new"}
+{"idea": "Years in retirement: expected life after leaving work (OECD Pensions at a Glance)", "status": "used", "used_on": "2026-12-18"}
