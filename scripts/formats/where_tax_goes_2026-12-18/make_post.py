@@ -13,7 +13,7 @@ outs = [("Pensions", "and benefits", SP, BLUE, None), ("Health", "", HE, BLUE_L,
         ("Everything else", "transport, police,", PSS + TR + HO + PO + OT + IN, TAUPE, "housing, social care")]
 tot = sum(o[2] for o in outs); assert abs(tot - tme) < 3
 p = [round(o[2] / rec * 100) for o in outs]; print(p, sum(p), round(tme/rec*100, 2), round(bor/rec*100, 2)); assert sum(p) == 108
-c = Card(); c.title("For every £1 the UK raises,", "it plans to spend £1.08", accent="none")
+c = Card(); c.title("For every £1 the UK government", "raises, it plans to spend £1.08", accent="none")
 c.subtitle("UK public finances, 2027-28 forecast · £1,392bn in, £1,504bn out")
 k = 4.3; EB = 14; c.anim["vflow"] = []
 def vrib(ys, a0, a1, yd, b0, b1, col):
