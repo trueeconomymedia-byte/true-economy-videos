@@ -20,3 +20,4 @@
 {"date": "2026-12-16", "series": "mapfill", "finish": "flat"}
 {"date": "2026-12-17", "series": "halffan", "finish": "flat"}
 {"date": "2026-12-18", "series": "rankflags", "finish": "flat"}
+{"date": "2026-12-18", "series": "biggest_companies", "finish": "paper", "paper": 0.57, "ink": 0.77}
