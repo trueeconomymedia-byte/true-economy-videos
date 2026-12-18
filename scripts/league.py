@@ -76,8 +76,9 @@ def table(now, init=False, dry=False):
     if not S["series"]:
         for i, s in enumerate(rank):            # starting table: by rating (ratings of series with few posts are already pulled towards 1.0)
             S["series"][s] = {"league": "premier" if i < 5 else "championship" if i < 11 else "league_one", "since": now.isoformat()}
-    for s in T:
-        S["series"].setdefault(s, {"league": "championship", "since": now.isoformat(), "new": True})   # new series start in the CHAMPIONSHIP (user 6 Dec 2026)
+    START = {k: v["start_league"] for k, v in json.load(open(os.path.join(ROOT, "playbook", "animated", "registry.json")))["series"].items() if v.get("start_league") in ORDER}
+    for s in T:   # new series start in the CHAMPIONSHIP (user 6 Dec 2026) unless the registry entry names a "start_league" (18 Dec 2026: the flag series start in League One, the Championship being full)
+        S["series"].setdefault(s, {"league": START.get(s, "championship"), "since": now.isoformat(), "new": True})
     S["series"] = {s: v for s, v in S["series"].items() if s in T}
     moved = []
     for up in ("premier", "championship"):                                                   # empty seats first, top down, from ANY lower league
