@@ -758,7 +758,16 @@
    "name": "Flags to scale",
    "chart_type": "touching flags sized by total + key",
    "still_ok": true,
-   "main_style": "sample approved 17 Dec 2026, reference videos/flagscale-sample-2026-12-17.png (make_flagscale.py defaults)"
+   "main_style": "sample approved 17 Dec 2026, reference videos/flagscale-sample-2026-12-17.png (make_flagscale.py defaults)",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "flagpath": {
    "name": "Flag path",
