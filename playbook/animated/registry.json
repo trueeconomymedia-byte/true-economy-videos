@@ -1210,7 +1210,7 @@
    "status": "trial",
    "since": "2026-12-18",
    "rules": "playbook/animated/formats.md section 14 (flagscale)",
-   "chart_type": "treemap of flags: each flag's area = its share of the total, rank number on each flag, three-column key (country, figure, short fact)",
+   "chart_type": "treemap of flags: each flag's area = its share of the total, rank number on each flag, three-column key (bold country name, lighter % of the world total beside it, small grey amount)",
    "title_zone": "approved headline font + headline bar, ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading that says the area shows the total, bold question above the fixed footer; look approved 17 Dec 2026 (videos/flagscale-sample-2026-12-17.png)",
    "render": "scripts/make_flagscale.py DATA.json OUT (sample: still_data/flagscale-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
    "outputs": {

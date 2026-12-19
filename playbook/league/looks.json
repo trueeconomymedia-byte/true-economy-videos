@@ -758,7 +758,13 @@
    "name": "Flags to scale",
    "chart_type": "touching flags sized by total + key",
    "still_ok": true,
-   "main_style": "sample approved 17 Dec 2026, reference videos/flagscale-sample-2026-12-17.png (make_flagscale.py defaults)",
+   "main_style": {
+    "saved": "2026-12-19",
+    "by": "user ('Nice save this', on the coffee post after: '% figure should be more important in the key underneath', 'after the country name tho and country name should also stand out', '% should be less bold but next to the names')",
+    "reference": "videos/anim_flagscale_trade-who-grows-the-worlds-coffee-2026-12-19-v4-fb.png",
+    "builder": "scripts/make_flagscale.py DATA.json OUT with \"world\" set (example playbook/animated/still_data/flagscale-coffee-2026-12-19.json)",
+    "description": "The approved 17 Dec layout (touching flags sized by each total, rank numbers, one-line headline, question above a fixed footer) with a new key: rank, BOLD country name, its % of the world total right beside the name at the same size in a lighter weight, then the raw amount small and grey. Subheading says the figures are shares of the world total and that flag area = the total. The world total is verified like every other figure."
+   },
    "last_offer": {
     "A": "PT Serif",
     "B": "Times-style",

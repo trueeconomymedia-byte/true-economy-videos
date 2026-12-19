@@ -167,6 +167,9 @@ Reference: videos/flagscale-sample-2026-12-17.png.
 Fits when: the numbers are TOTALS that add up and the size gap is the story (exports, GDP, reserves, output, spending). Never for
 rates, averages or per-person figures (area would mean nothing - use rankflags). Top 20 reads cleaner than 25 when the tail is small.
 The subheading must say that the flag's area shows the total. Two sources for every figure AND every fact.
+KEY = MAIN STYLE (user, 19 Dec 2026): rank, bold country name, lighter % of the world total right beside it, raw amount small and grey.
+Set "world" (the verified world total) and "amount_unit" in DATA; the script does the rest. This replaces the bold-figure + fact key above;
+the old key is only for a total with no verified world figure. looks.json flagscale.main_style.
 
 ### 15. flagpath - Flag path (user 17 Dec 2026 23:52: "the same size with some line of arrows going between them")
 A top 15 / 20 / 25 as SAME-SIZE flags in rows of five, joined in rank order by a dotted ink line with arrowheads that snakes from
