@@ -1,0 +1,37 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "hi": "#D94437",
+ "second": "#D9CFBF",
+ "third": "#17458F",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Sky paper",
+ "notecol": "#0F1E2B",
+ "tsize": 80,
+ "H": 1080,
+ "B": 64,
+ "form": "minute",
+ "logo": "none",
+ "title": [
+  "China builds 66 vehicles a minute"
+ ],
+ "sub": "Cars, vans, trucks and buses built per minute in 2025 (year\u2019s total \u00f7 525,600 minutes)",
+ "source": "Source: OICA 2025, our sums \u00b7 Germany is cars only"
+}

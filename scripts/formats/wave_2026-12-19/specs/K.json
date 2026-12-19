@@ -1,0 +1,36 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "hi": "#D94437",
+ "second": "#0B6348",
+ "third": "#DD7F2E",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Terracotta and pine",
+ "notecol": "#2F2A25",
+ "tsize": 90,
+ "H": 1350,
+ "B": 62,
+ "form": "panels",
+ "logo": "text",
+ "title": [
+  "Ten car-making countries, one scale"
+ ],
+ "plain": "#0B6348"
+}

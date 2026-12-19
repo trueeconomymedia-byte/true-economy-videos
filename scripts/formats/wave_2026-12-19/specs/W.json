@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "hi": "#DD7F2E",
+ "second": "#3A6FC4",
+ "third": "#9C4A8C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "notecol": "#17181C",
+ "tsize": 90,
+ "H": 810,
+ "B": 54,
+ "form": "donuts",
+ "logo": "none",
+ "title": [
+  "China\u2019s share of the world\u2019s vehicles: 4% to 36%"
+ ],
+ "sub": "Share of all cars, vans, trucks and buses built in the world"
+}
