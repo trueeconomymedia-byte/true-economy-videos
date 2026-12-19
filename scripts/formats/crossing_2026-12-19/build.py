@@ -52,6 +52,7 @@ def header(y, measure=False):
         if sp and sp["kind"] == "left": x += sp["t"] + sp["gap"]; aw -= sp["t"] + sp["gap"]
         ts = S["tsize"]
         while max(tw(t, FT, ts) for t in tt) > aw: ts -= .5
+        if S.get("rule"): R(L, y, Rr - L, 3, S["rule"]); y += 28
         if sp and sp["kind"] == "top": R(L, y, sp["w"], sp["t"], S["bar_col"] or INK); y += sp["t"] + sp["gap"]
         y0 = y; y += ts * .74
         for i, t in enumerate(tt): T(W / 2 if c else x, y, t, ts, FT, INK, "middle" if c else "start"); y += ts * 1.12
@@ -91,8 +92,8 @@ def area(y0, y1, mode="area"):
     if S["annot"]:
         px, py = X(1964), Y(b[1964]); ln(px, Y(b[1964]) + 12, px, Y(d[1964]) - 9, INK, 2, "3 6"); dot(px, py, 8.5, CB, True)
         T(px + 18, py - 4, "1964: 1,015,000 births", a, FN, CB, halo=False)
-        h = min(a * .88, 19); gy = Y(760000) + h * .3
-        for n, t in enumerate(("404,000", "more births", "than deaths")): T(px - 11, gy + n * h * 1.18, t, h, FN, INK, "end")
+        h = min(a * .88, 19, (Y(662000) - Y(786000)) / 2.75); gy = Y(786000) + h * .8
+        for n, t in enumerate(("404,000", "more births", "than deaths")[:3 if Y(662000) - Y(786000) > 56 else 2]): T(px - 11, gy + n * h * 1.18, t, h, FN, INK, "end")
         qx, qy = X(1976), Y(d[1976]); dot(qx, qy, 8, INK, True); ln(qx, qy + 10, qx, qy + 74, INK, 2, "3 6")
         T(qx, qy + 74 + a, "1976: deaths edge past", a * .95, FN, INK, "middle"); T(qx, qy + 74 + a * 2.1, "births, by 5,000", a * .95, FN, INK, "middle")
         T(X(2012) - 4, Y(b[2012]) - 16, "2012: 813,000", a * .95, FN, CB, "middle")
@@ -111,8 +112,7 @@ def net(y0, y1):
     for yr in (1950, 1965, 1980, 1995, 2010, 2025): T(X(yr - 1950) + bw / 2, base + 72, str(yr), 22, FN, INK, "start" if yr == 1950 else ("end" if yr == 2025 else "middle"))
     T(X(15) + 22, Y(404000) + 14, "1964: 404,000 more", a, FN, CB); T(X(15) + 22, Y(404000) + 14 + a * 1.2, "births than deaths", a, FN, CB)
     T(X(62), Y(b[2011] - d[2011]) - 16, "2011: +256,000", a, FN, CB, "middle")
-    for yr, an in ((1976, "middle"), (2020, "middle")): T(X(yr - 1950) + bw / 2, base + 40, "1976" if yr == 1976 else "2020, 2023 and 2025", 18, FN, CD, an)
-    T(X(38), base + 40, "Years with more deaths", 18, FN, CD, "middle")
+    T(x1, base + 38, "Below the line: more deaths than births (1976, 2020, 2023, 2025)", 18, FN, CD, "end")
 
 def mirror(y0, y1):
     a = S["asize"]; x0 = L + 104; x1 = Rr; mid = (y0 + y1) / 2 + 10; hh = (y1 - y0) / 2 - 34; n = 76; bw = (x1 - x0) / n; sc = hh / 1.03e6
@@ -135,7 +135,7 @@ def cols(y0, y1):
         T(gx + bw + 2, base + 36, str(y), 25, FN, INK, "middle")
     R(L, base, Rr - L, 3, INK)
 def dumbbell(y0, y1):
-    key(L, y0 + 30); ys = (1955, 1964, 1970, 1976, 1985, 1995, 2005, 2012, 2020, 2025); x0 = L + 92; x1 = Rr - 60; top = y0 + 92; base = y1 - 44; X = lambda v: x0 + (x1 - x0) * (v - 5e5) / 5.4e5; rh = (base - top) / len(ys)
+    key(L, y0 + 30); ys = (1955, 1964, 1970, 1976, 1985, 1995, 2005, 2012, 2020, 2025); x0 = L + 92; x1 = Rr - 96; top = y0 + 92; base = y1 - 44; X = lambda v: x0 + (x1 - x0) * (v - 5e5) / 5.4e5; rh = (base - top) / len(ys)
     for t in (500000, 600000, 700000, 800000, 900000, 1000000): ln(X(t), top - 14, X(t), base, S["grid"], 1.5, "2 7"); T(X(t), base + 30, f"{t:,}", 17, FB, MUT, "middle")
     for i, y in enumerate(ys):
         cy = top + rh * (i + .5); T(L, cy + 9, str(y), 26, FN); p, q = X(b[y]), X(d[y]); out.append(f'<line x1="{p:.1f}" y1="{cy:.1f}" x2="{q:.1f}" y2="{cy:.1f}" stroke="{CB if b[y] > d[y] else CD}" stroke-opacity=".35" stroke-width="13"/>')
@@ -146,7 +146,7 @@ def multiples(y0, y1):
     for j, (n, v, o, c) in enumerate((("Births", B, X_, CB), ("Deaths", X_, B, CD))):
         top = y0 + j * (ph + g) + 46; base = y0 + j * (ph + g) + ph - 34; X = lambda yr: x0 + (x1 - x0) * (yr - 1950) / 75; Y = lambda q: base - (base - top) * q / 1.05e6
         for t in (500000, 1000000): ln(x0, Y(t), x1, Y(t), S["grid"], 1.5, "2 7"); T(x0 - 12, Y(t) + 6, f"{t:,}", 18, FB, MUT, "end")
-        poly([(x0, base)] + [(X(y), Y(q)) for y, q in zip(YEARS, v)] + [(x1, base)], c, .22); path([(X(y), Y(q)) for y, q in zip(YEARS, o)], S["grid"], 3); path([(X(y), Y(q)) for y, q in zip(YEARS, v)], c, S["lw"]); R(x0, base, x1 - x0, 2.5, INK); dot(x1, Y(v[-1]), 9, c)
+        poly([(x0, base)] + [(X(y), Y(q)) for y, q in zip(YEARS, v)] + [(x1, base)], c, .22); path([(X(y), Y(q)) for y, q in zip(YEARS, o)], "#A3978A", 2.5); path([(X(y), Y(q)) for y, q in zip(YEARS, v)], c, S["lw"]); R(x0, base, x1 - x0, 2.5, INK); dot(x1, Y(v[-1]), 9, c)
         T(x0, top - 14, n, 32, FN, c); T(x1, top - 14, "2025: 650,000", 25, FN, INK, "end")
         if j == 0: dot(X(1964), Y(b[1964]), 7, c, True); T(X(1964) + 16, Y(b[1964]) + 4, "1964: 1,015,000", 20, FN, c)
         for yr in (1950, 1975, 2000, 2025): T(X(yr), base + 28, str(yr), 20, FN, INK, "start" if yr == 1950 else ("end" if yr == 2025 else "middle"))
@@ -160,7 +160,73 @@ def ratio(y0, y1):
     dot(X(1964), Y(r[1964]), 8, CB, True); T(X(1964) + 18, Y(r[1964]) + 2, f"1964: {r[1964]:.0f} births for every 100 deaths", a, FN, CB)
     T(X(2011), Y(r[2011]) - 16, f"2011: {r[2011]:.0f}", a, FN, CB, "middle"); dot(x1, Y(r[2025]), 10, CD); T(x1 + 18, Y(100) - 8, "2025", 24, FN, MUT); T(x1 + 18, Y(100) + 24, f"{r[2025]:.0f}", 34, FN, CD)
     for yr in (1950, 1965, 1980, 1995, 2010, 2025): T(X(yr), base + 34, str(yr), 22, FN, INK, "start" if yr == 1950 else ("end" if yr == 2025 else "middle"))
-CH = {"area": area, "step": lambda p, q: area(p, q, "step"), "lines": lambda p, q: area(p, q, "lines"), "gap": lambda p, q: area(p, q, "gap"), "net": net, "mirror": mirror, "cols": cols, "dumbbell": dumbbell, "multiples": multiples, "ratio": ratio}
+def scatter(y0, y1):
+    """births across, deaths up, one dot a year joined in time order; the diagonal = level"""
+    a = S["asize"]; side = min(Rr - L - 110, y1 - y0 - 136); x0 = L + 104; base = y1 - 84; top = base - side; x1 = Rr - 10; lo, hx, hy = 5e5, 1.05e6, 7.5e5
+    X = lambda v: x0 + (x1 - x0) * (v - lo) / (hx - lo); Y = lambda v: base - (base - top) * (v - lo) / (hy - lo)
+    for t in (500000, 600000, 700000): ln(x0, Y(t), x1, Y(t), S["grid"], 1.5, "2 7"); T(x0 - 12, Y(t) + 6, f"{t:,}", 18, FB, MUT, "end")
+    for t in (500000, 600000, 700000, 800000, 900000, 1000000): T(X(t), base + 30, f"{t:,}", 18, FB, MUT, "start" if t == 500000 else "middle")
+    T(x0, top - 16, "Deaths a year", a, FN, CD); T(x1, base + 64, "Births a year", a, FN, CB, "end"); ln(x0, base, x1, base, INK, 2)
+    poly([(X(lo), Y(lo)), (X(hy), Y(hy)), (X(lo), Y(hy))], CD, .16); ln(X(lo), Y(lo), X(hy), Y(hy), INK, 2.5, "3 6")
+    T(x0 + 14, Y(7.2e5), "More deaths", a, FN, CD); T(x0 + 14, Y(7.2e5) + a * 1.15, "than births", a, FN, CD)
+    pts = [(X(b[y]), Y(d[y])) for y in YEARS]; path(pts, CB, 4)
+    for y, (x, q) in zip(YEARS, pts): dot(x, q, 5, CB)
+    for y, dx, dy, an in ((1950, 14, 24, "start"), (1964, 0, 34, "middle"), (1976, 14, -14, "start"), (2012, 0, 34, "middle"), (2025, -16, 24, "end")):
+        x, q = X(b[y]), Y(d[y]); dot(x, q, 10, CD if y in (1976, 2025) else CB); T(x + dx, q + dy, str(y), a * 1.1, FN, INK, an, halo=True)
+def rows(y0, y1):
+    """pairs of rows: deaths fixed at 100 squares, births as many as there were for them"""
+    ys = (1964, 1990, 2012, 2025); a = S["asize"]; rh = (y1 - y0) / 4; c = (Rr - L) / 56; q = c * .80
+    for i, y in enumerate(ys):
+        v = round(100 * b[y] / d[y]); t = y0 + i * rh + 12; T(L, t + 28, str(y), 38, FN); T(L + 104, t + 26, f"{v} births", a * 1.15, FN, CB); w = tw(f"{v} births", FN, a * 1.15); T(L + 104 + w + 8, t + 26, "for every 100 deaths", a, FB, MUT)
+        for j in range(v): R(L + (j // 3) * c, t + 46 + (j % 3) * c, q, q, CB)
+        for j in range(100): R(L + (j // 3) * c, t + 46 + 3.6 * c + (j % 3) * c, q, q, CD)
+def stripes(y0, y1):
+    a = S["asize"]; top = y0 + 46; base = y1 - 44; w = (Rr - L) / 76; mix = lambda c, t: "#" + "".join(f"{round(int(c[i:i+2],16)*t+255*(1-t)):02X}" for i in (1, 3, 5))
+    fam = S.get("steps", ["#B5CBE6", "#7C9FD6", "#3A6FC4", "#17458F"])
+    for i, y in enumerate(YEARS):
+        g = B[i] - X_[i]; c = CD if g < 0 else fam[0 if g < 5e4 else 1 if g < 1.25e5 else 2 if g < 2.5e5 else 3]; R(L + i * w, top, w + .4, base - top, c)
+    for y, t in ((1964, "1964: 404,000 more births"), (2011, "2011: 256,000 more")): x = L + (y - 1950 + .5) * w; ln(x, top - 12, x, top, INK, 2.5); T(x, top - 18, t, a, FN, INK, "middle")
+    for yr in (1950, 1965, 1980, 1995, 2010, 2025): T(L + (yr - 1950 + .5) * w, base + 34, str(yr), 23, FN, INK, "start" if yr == 1950 else ("end" if yr == 2025 else "middle"))
+def stripekey(y0, y1):
+    fam = S.get("steps", ["#B5CBE6", "#7C9FD6", "#3A6FC4", "#17458F"]); kx = L; sz = 21
+    for c, t in ((CD, "More deaths"), (fam[0], "Under 50,000 more births"), (fam[1], "50,000-125,000"), (fam[2], "125,000-250,000"), (fam[3], "Over 250,000")): R(kx, y1 - 22, sz, sz, c); T(kx + sz + 7, y1 - 4, t, 18, FN, INK); kx += sz + 7 + tw(t, FN, 18) + 16
+    stripes(y0, y1 - 52)
+def decades(y0, y1):
+    g = [(f"{s}s" if s < 2020 else "2020-25", sum(b[y] - d[y] for y in range(s, min(s + 10, 2026))) / (10 if s < 2020 else 6)) for s in range(1950, 2030, 10)]; top = y0 + 26; rh = (y1 - top) / 8; x0 = L + 150; sc = (Rr - x0 - 130) / max(v for _, v in g)
+    for i, (n, v) in enumerate(g):
+        cy = top + rh * (i + .5); T(L, cy + 10, n, 28, FN); R(x0, cy - rh * .31, v * sc, rh * .62, CD if i == 7 else CB); T(x0 + v * sc + 14, cy + 10, f"{round(v / 1000) * 1000:,}", 28, FN, CD if i == 7 else INK)
+    ln(x0, top, x0, y1, INK, 2.5)
+def circles(y0, y1):
+    ys = (1964, 2025); a = S["asize"]; cw = (Rr - L) / 2; r0 = min(cw * .235, (y1 - y0 - 170) * .44); kk = r0 / (1014672 ** .5); cy = y0 + 96 + r0
+    for i, y in enumerate(ys):
+        cx = L + cw * (i + .5); rb, rd = kk * b[y] ** .5, kk * d[y] ** .5; T(cx, y0 + 50, str(y), 46, FN, INK, "middle"); gap = 6; x1_ = cx - (rb + rd + gap) / 2 + 0
+        for x, r, c, n, v in ((cx - rd - gap / 2 - (rb - rd) / 2 + 0, rb, CB, "births", b[y]), (cx + rb + gap / 2 - (rb - rd) / 2, rd, CD, "deaths", d[y])):
+            yy = cy + r0 - r; out.append(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{r:.1f}" fill="{c}"/>'); T(x, yy + 2, k(v), fit("1,015,000", FN, 30, 2 * r * .82), FN, "#FFFFFF", "middle"); T(x, yy + 30, n, 23, FN, "#FFFFFF", "middle")
+        T(cx, cy + r0 + 52, "404,000 more births" if y == 1964 else "Level, within 1,000", a * 1.15, FN, CB if y == 1964 else CD, "middle")
+def hero(y0, y1):
+    hh = 132; cw = (Rr - L) / 2
+    for i, (y, u, v) in enumerate(((1964, "1,015,000", "611,000"), (2025, "650,000", "650,000"))):
+        x = L + i * cw + (14 if i else 0); T(x, y0 + 36, str(y), 27, FN, MUT)
+        for j, (n, t, c) in enumerate((("births", u, CB), ("deaths", v, CD))): T(x, y0 + 80 + j * 46, t, 44, FN, c); T(x + tw(t, FN, 44) + 12, y0 + 80 + j * 46, n, 25, FN, INK)
+    ln(L + cw - 4, y0 + 14, L + cw - 4, y0 + 130, S["grid"], 2); area(y0 + hh + 10, y1)
+def combo(y0, y1):
+    """lines on top, births minus deaths underneath, same years"""
+    h = (y1 - y0) * .60; area(y0, y0 + h, S.get("top", "area")); t0 = y0 + h + 34; T(L, t0 + 8, "Births minus deaths", 27, FN); x0 = L + 104; x1 = Rr - 132; top = t0 + 34; base = y1 - 24; sc = (base - top) / 4.2e5; w = (x1 - x0) / 75
+    for t in (200000, 400000): ln(x0, base - t * sc, x1, base - t * sc, S["grid"], 1.5, "2 7"); T(x0 - 12, base - t * sc + 6, f"+{t:,}", 18, FB, MUT, "end")
+    for i in range(76):
+        g = B[i] - X_[i]; x = x0 + (i - .4) * w
+        R(x, base - g * sc, w * .8, g * sc, CB) if g >= 0 else R(x, base, w * .8, max(-g * sc, 3), CD)
+    ln(x0, base, x1, base, INK, 2.5); T(x1 + 18, base - 20, "2025:", 22, FN, MUT); T(x1 + 18, base + 6, "level", 24, FN, CD)
+def rng(y0, y1):
+    """one floating bar a year, from deaths up to births"""
+    a = S["asize"]; x0 = L + 104; x1 = Rr - 132; top = y0 + 34; base = y1 - 46; X, Y = axes(x0, x1, top, base); w = (x1 - x0) / 75
+    R(x0, base, x1 - x0, 3, INK)
+    for i, y in enumerate(YEARS):
+        u, v = Y(B[i]), Y(X_[i]); x = X(y) - w * .36; R(x, min(u, v), w * .72, max(abs(u - v), 4), CB if B[i] >= X_[i] else CD)
+        if B[i] >= X_[i]: R(x, v - 2, w * .72, 5, CD)
+    T(X(1970), Y(b[1964]) + 2, "Top of bar: births", a, FN, CB); T(X(1970), Y(b[1964]) + 2 + a * 1.2, "1,015,000 in 1964", a, FN, CB); T(X(1985), Y(545000), "Bottom of bar: deaths", a, FN, CD, "middle"); T(X(2012), Y(b[2012]) - 14, "813,000", a, FN, CB, "middle"); T(X(1985), Y(545000) + a * 1.25, "Purple dashes: more deaths than births", a * .9, FB, MUT, "middle")
+    endlab(x1 + 18, Y(650000))
+CH = {"scatter": scatter, "rows": rows, "stripes": stripekey, "decades": decades, "circles": circles, "hero": hero, "combo": combo, "range": rng, "area": area, "step": lambda p, q: area(p, q, "step"), "lines": lambda p, q: area(p, q, "lines"), "gap": lambda p, q: area(p, q, "gap"), "net": net, "mirror": mirror, "cols": cols, "dumbbell": dumbbell, "multiples": multiples, "ratio": ratio}
 R(0, 0, W, H, BG); ft = footer(H - M)
 if S["layout"] == "chart first":
     ty = ft - 50 - header(0, True); header(ty); CH[S["form"]](M - 24, ty - 46)

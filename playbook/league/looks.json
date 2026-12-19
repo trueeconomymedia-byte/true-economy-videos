@@ -611,12 +611,12 @@
    "still_ok": true,
    "main_style": null,
    "last_offer": {
-    "A": "space",
-    "B": "Archivo",
-    "C": "Spectral",
-    "D": "Crimson Text",
-    "E": "anton",
-    "F": "Merriweather"
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
    "shown": [
     "space",
@@ -626,7 +626,7 @@
     "anton",
     "Merriweather"
    ],
-   "asked": 1
+   "asked": 2
   },
   "donut": {
    "name": "Donut",

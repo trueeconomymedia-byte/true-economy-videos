@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "title": [
+  "The UK had 650,000 births",
+  "and 650,000 deaths in 2025"
+ ],
+ "tsize": 60,
+ "bar": "left_thick_34",
+ "form": "gap",
+ "logo": "none",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ }
+}
