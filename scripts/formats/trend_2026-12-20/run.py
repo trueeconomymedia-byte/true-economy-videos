@@ -27,7 +27,7 @@ SP = {
  "X": kit("mint-ledger", "main", form="hbars", W=1080, H=864, B=56, footer="logo_underline", tsize=80, title=ONE, take_on=False, lw=230),
  "Y": kit("sky-paper", form="nested", W=1080, H=1080, B=60, logo="text", tsize=52, take_on=False, shades=["#D94437", "#17458F", "#3A6FC4", "#B5CBE6", "#EFA9A3"], sub="Worldwide sales in US dollars, not adjusted for inflation. Square area = sales"),
  "Z": kit("lavender-note", form="ghost", W=1080, H=864, B=54, logo="none", tsize=56, film="#DD7F2E", take_on=False, sub="Worldwide sales, not adjusted for inflation. Inside: share of GTA VI's first day", val_size=31, name_size=21),
- "J": kit("quiet-broadsheet", "main", form="hbars", labels_above=True, W=1080, H=1350, B=66, footer="divider", tsize=58, gap=34),
+ "J": kit("quiet-broadsheet", "main", bar="top_thin", form="hbars", labels_above=True, W=1080, H=1350, B=66, footer="divider", tsize=58, gap=34),
  "K": kit("butter-ink", "main", form="cols", W=1080, H=1350, B=66, logo="text", tsize=56, bar="top_thick", val_size=31),
  "L": kit("red-rule", form="behind", W=1080, H=1350, B=66, logo="none", tsize=58, film="#3A6FC4"),
  "M": kit("marker-navy", "main", form="ghost", W=1080, H=1350, B=66, footer="logo_underline_bleed", tsize=58, bar="left_thick_34", val_size=31, sub="Worldwide sales, not adjusted for inflation. Inside: share of GTA VI's first day"),

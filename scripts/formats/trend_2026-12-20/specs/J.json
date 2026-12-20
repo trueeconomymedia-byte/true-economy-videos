@@ -22,6 +22,7 @@
  },
  "radius": 0,
  "kit": "Quiet broadsheet",
+ "bar": "top_thin",
  "form": "hbars",
  "labels_above": true,
  "W": 1080,
