@@ -1,0 +1,9 @@
+{"topic":"GTA VI made more in a day than any film has made in cinemas","unit":"US$ bn, worldwide, not adjusted for inflation",
+"rows":[
+ {"name":"GTA VI","v":3.79,"label":"$3.79bn","type":"game","when":"first day, 19 Nov 2026","src":"Take-Two press release 20 Nov 2026 (company estimate to end of 19 Nov); same in SEC 8-K exhibit 99.1; Reuters, Fox Business"},
+ {"name":"Avengers: Endgame","v":2.94,"label":"$2.94bn","type":"film","when":"2019, incl. 2026 re-release","bom":2942767760,"numbers":2942722184},
+ {"name":"Avatar","v":2.92,"label":"$2.92bn","type":"film","when":"2009","bom":2923710708,"numbers":2923706026},
+ {"name":"Spider-Man: Brand New Day","v":2.54,"label":"$2.54bn","type":"film","when":"2026","bom":2540639362,"numbers":2539999217},
+ {"name":"Avatar: The Way of Water","v":2.33,"label":"$2.33bn","type":"film","when":"2022","bom":2334484620,"numbers":2322902023},
+ {"name":"GTA V","v":0.80,"label":"over $0.8bn","type":"game","when":"first day, 17 Sep 2013","src":"Take-Two 8-K exhibit 99.1 Sep 2013: 'more than $800 million worldwide' (excl. Japan, Brazil)"}],
+"sources":["https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records","https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm","https://www.sec.gov/Archives/edgar/data/0000946581/000110465913070819/a13-20938_1ex99d1.htm","https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/","https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/all-time","https://www.foxbusiness.com/media/gta-vis-3-79-billion-debut-signals-stunning-shift-americas-entertainment-industry","https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026"]}
