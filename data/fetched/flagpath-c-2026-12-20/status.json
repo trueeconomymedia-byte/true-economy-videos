@@ -1,0 +1,60 @@
+{
+ "request": "flagpath-c-2026-12-20",
+ "files": [
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=BE&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+   "ok": true,
+   "file": "01-DS-045409",
+   "bytes": 43294,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=NL&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+   "ok": true,
+   "file": "02-DS-045409",
+   "bytes": 45870,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=FR&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+   "ok": true,
+   "file": "03-DS-045409",
+   "bytes": 44587,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.BE..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+   "ok": true,
+   "file": "04-A.BE..8703_3004_3002_2710_2709_2711_8517_8471_8486_8542_8802_9018_TOTAL.2.VALUE_",
+   "bytes": 164074,
+   "content_type": "application/vnd.sdmx.data+csv;version=1.0.0"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.NL..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+   "ok": true,
+   "file": "05-A.NL..8703_3004_3002_2710_2709_2711_8517_8471_8486_8542_8802_9018_TOTAL.2.VALUE_",
+   "bytes": 177859,
+   "content_type": "application/vnd.sdmx.data+csv;version=1.0.0"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.FR..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+   "ok": true,
+   "file": "06-A.FR..8703_3004_3002_2710_2709_2711_8517_8471_8486_8542_8802_9018_TOTAL.2.VALUE_",
+   "bytes": 169638,
+   "content_type": "application/vnd.sdmx.data+csv;version=1.0.0"
+  },
+  {
+   "url": "https://www.centralbank.ae/media/vq4apu2f/balance-of-payments-developments_uae_2024-2025.pdf",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "url": "https://publications.opec.org/ASSETS/assetdb/asb-2026.pdf",
+   "ok": true,
+   "file": "08-asb-2026.pdf",
+   "bytes": 17904890,
+   "content_type": "application/pdf"
+  }
+ ],
+ "fetched_at": "2026-12-20 07:38 UTC"
+}
