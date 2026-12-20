@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Donut 20 Dec 2026: what a Christmas dinner for four costs (Worldpanel). draft.py SPEC.json OUT.svg
-forms: list (main style) | donut | bars | treemap | pennies | receipt | stack | change | circles | cols. All numbers from data.json only;
+forms: list (main style) | donut | bars | treemap | groups | waterfall | pennies | receipt | stack | change | circles | cols. All numbers from data.json only;
 the donut merges parsnips + carrots (10 parts); receipt and change show all 11 items."""
 import sys, json, math, subprocess, html, os
 H0 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H0, "..", ".."))
@@ -169,17 +169,18 @@ elif form == "receipt":
     pw = S.get("pw", 760); px = (W - pw) / 2; R(px, y0, pw, y1 - y0, S.get("paper", "#FFFFFF")); L(px, y0, px + pw, y0, ink, 2, "10 8"); L(px, y1, px + pw, y1, ink, 2, "10 8")
     a, e = px + 36, px + pw - 36; pitch = (y1 - y0 - 150) / 11; T(a, y0 + 40, "Item", FB, 20, muted); T(e, y0 + 40, "Price", FB, 20, muted, "end"); L(a, y0 + 54, e, y0 + 54, ink, 1.6)
     for i, (n, q, v, ch) in enumerate(IT):
-        y = y0 + 62 + (i + 0.66) * pitch; col = S["tint"] if v < 1 or i == 99 else ink; fs = min(28, pitch * 0.52); T(a, y, n, FN, fs); T(a + tw(n, FN, fs) + 12, y, q, FB, fs * 0.8, muted); T(e, y, m(v), FN, fs, anchor="end")
+        y = y0 + 62 + (i + 0.66) * pitch; fs = min(28, pitch * 0.52); T(a, y, n, FN, fs); T(a + tw(n, FN, fs) + 12, y, q, FB, fs * 0.8, muted); T(e, y, m(v), FN, fs, anchor="end")
         ql = a + tw(n, FN, fs) + 24 + tw(q, FB, fs * 0.8); L(ql, y - 5, e - tw(m(v), FN, fs) - 12, y - 5, muted, 1.6, "2 7")
     L(a, y1 - 80, e, y1 - 80, ink, 3); T(a, y1 - 30, "Total for four", FN, 38); T(e, y1 - 30, m(TOT), FN, 46, C[0], "end")
 elif form == "stack":                        # one column = the whole bill, height = price
     bw = S.get("bw", 330); y = y0; k = (y1 - y0) / TOT; lab = 34; pos = []
     for (n, v), c in zip(P, C): R(x0, y, bw, v * k, c); L(x0, y, x0 + bw, y, bg, 2); pos.append(y + v * k / 2); y += v * k
     ly = pos[:]; gap = S.get("gap", 46)
-    for i in range(1, 10): ly[i] = max(ly[i], ly[i - 1] + gap)
+    G = lambda i: gap * (1.3 if i == 2 else 1)
+    for i in range(1, 10): ly[i] = max(ly[i], ly[i - 1] + G(i))
     if ly[-1] > y1 - 14:
         ly[-1] = y1 - 14
-        for i in range(8, -1, -1): ly[i] = min(ly[i], ly[i + 1] - gap)
+        for i in range(8, -1, -1): ly[i] = min(ly[i], ly[i + 1] - G(i + 1))
     for i, ((n, v), c) in enumerate(zip(P, C)):
         o.append(f'<polyline points="{x0 + bw + 6:.1f},{pos[i]:.1f} {x0 + bw + 40:.1f},{ly[i]:.1f} {x0 + bw + 56:.1f},{ly[i]:.1f}" fill="none" stroke="{muted}" stroke-width="1.6"/>')
         z = 36 if i < 2 else 26; zf = fit(n, FN, z, x1 - x0 - bw - 68 - 130); T(x0 + bw + 68, ly[i] + z * 0.35, n, FN, zf); T(x1, ly[i] + z * 0.35, m(v), FN, z, anchor="end")
@@ -189,6 +190,25 @@ elif form == "change":                       # price change on a year earlier, a
         y = y0 + i * pitch + (pitch - bh) / 2; c = S.get("up", "#D94437") if ch > 0 else S.get("down", "#2E8F6C"); w = abs(ch) * k; R(xm if ch > 0 else xm - w, y, w, bh, c, 0)
         T(x0, y + bh / 2 + 9, n, FN, fit(n, FN, 25, lw - 12)); t = f"{ch:+.1f}%".replace("-", "−"); T(xm + w + 10 if ch > 0 else xm - w - 10, y + bh / 2 + 9, t, FN, 25, anchor="start" if ch > 0 else "end")
     L(xm, y0, xm, y1, ink, 2.6)
+elif form == "groups":                       # five courses, vegetables and trimmings stacked from their parts
+    GR = [("Turkey", [0]), ("Wine", [1]), ("Vegetables", [7, 6, 5, 4]), ("Trimmings", [9, 8, 3]), ("Pudding", [2])]; tot_ = [round(sum(P[i][1] for i in q), 2) for _, q in GR]; assert tot_ == [14.34, 6.71, 5.08, 3.92, 3.53] and round(sum(tot_), 2) == TOT
+    pitch = (x1 - x0) / 5; bw = pitch * 0.8; base = y1 - 44; top = y0 + 44; k = (base - top) / 14.34
+    for j, ((n, q), t_) in enumerate(zip(GR, tot_)):
+        cx = x0 + bw / 2 + j * (x1 - x0 - bw) / 4; y = base
+        for i in q[::-1]:
+            h = P[i][1] * k; y -= h; R(cx - bw / 2, y + 1, bw, h - 2, C[i], rad)
+            if len(q) > 1: nm = {"Parsnips and carrots": "Parsnips, carrots"}.get(P[i][0], P[i][0]); z = min(19, h * 0.62); T(cx, y + h / 2 + z * 0.34, nm, FB, fit(nm, FB, z, bw - 10), on(C[i]), "middle")
+        T(cx, y - 12, m(t_), FN, 34, anchor="middle"); T(cx, base + 32, n, FN, fit(n, FN, 26, pitch), anchor="middle")
+    R(x0, base - 1.5, x1 - x0, 3, ink)
+elif form == "waterfall":                    # running total from nothing to the full bill
+    pitch = (y1 - y0) / 11; lw = S.get("lw", 250); k = (x1 - x0 - lw - 90) / TOT; run = 0; bh = pitch * 0.66
+    for i, (n, v) in enumerate(P):
+        y = y0 + i * pitch + (pitch - bh) / 2; T(x0, y + bh / 2 + 9, n, FN, fit(n, FN, 25, lw - 14)); X = x0 + lw + run * k; R(X, y, v * k, bh, C[i], 0); run += v; e = x0 + lw + run * k
+        if i == 0: T(X + v * k - 12, y + bh / 2 + 9, m(v), FN, 25, on(C[i]), "end")
+        elif e + 84 < x1 + 2: T(e + 10, y + bh / 2 + 9, m(v), FN, 25)
+        else: T(X - 10, y + bh / 2 + 9, m(v), FN, 25, anchor="end")
+        L(e, y + bh, e, y + pitch, muted, 1.4, "2 4")
+    y = y0 + 10 * pitch + (pitch - bh) / 2; T(x0, y + bh / 2 + 9, "Total", FN, 27); R(x0 + lw, y, TOT * k, bh, C[1]); T(x0 + lw + TOT * k - 12, y + bh / 2 + 10, m(TOT), FN, 28, bg, "end"); L(x0 + lw, y0, x0 + lw, y1, ink, 2.4)
 elif form == "circles":                      # area carries the price
     rows = [[0, 1], [2, 3, 4, 5], [6, 7, 8, 9]]; lh = 62; gx = 26; d = [math.sqrt(v) for _, v in P]
     k = min((y1 - y0 - 3 * lh) / sum(max(d[i] for i in r) for r in rows), (x1 - x0 - 120) / sum(d[:2])); yy = y0 + max(0, (y1 - y0 - 3 * lh - k * sum(max(d[i] for i in r) for r in rows)) / 2)

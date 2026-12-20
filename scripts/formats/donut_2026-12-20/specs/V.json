@@ -1,0 +1,44 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "cols": [
+  "#DD7F2E",
+  "#1F2F63",
+  "#E8B83A",
+  "#D9CFBF",
+  "#F5E3B5",
+  "#F5E3B5",
+  "#F5E3B5",
+  "#F5E3B5",
+  "#D9CFBF",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "up": "#DD7F2E",
+ "down": "#1F2F63",
+ "form": "cols",
+ "W": 1080,
+ "H": 864,
+ "B": 54,
+ "logo": "text",
+ "tsize": 60,
+ "bar": "top_thin",
+ "take_on": false
+}

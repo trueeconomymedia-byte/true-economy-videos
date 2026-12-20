@@ -1,0 +1,48 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "cols": [
+  "#DD7F2E",
+  "#3A6FC4",
+  "#9C4A8C",
+  "#D9CFBF",
+  "#B5CBE6",
+  "#B5CBE6",
+  "#B5CBE6",
+  "#B5CBE6",
+  "#D9CFBF",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "up": "#DD7F2E",
+ "down": "#3A6FC4",
+ "form": "groups",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "footer": "divider",
+ "title": [
+  "A bottle of wine costs more than",
+  "all the Christmas vegetables"
+ ],
+ "tsize": 56,
+ "bar": "left_thick_44",
+ "take_on": false
+}

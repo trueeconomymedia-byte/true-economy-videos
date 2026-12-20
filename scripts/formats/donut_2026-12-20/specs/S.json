@@ -1,0 +1,46 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cols": [
+  "#9F130E",
+  "#3A6FC4",
+  "#2E8F6C",
+  "#D9CFBF",
+  "#B5D9CB",
+  "#B5D9CB",
+  "#B5D9CB",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 2,
+ "kit": "Open data",
+ "up": "#9F130E",
+ "down": "#3A6FC4",
+ "form": "change",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "logo": "text",
+ "title": [
+  "What got dearer, and cheaper, this Christmas"
+ ],
+ "sub": "Price change on a year earlier, items in a Christmas dinner, 29 November 2026",
+ "take": "The whole dinner costs £33.58 for four, up 3.3%."
+}

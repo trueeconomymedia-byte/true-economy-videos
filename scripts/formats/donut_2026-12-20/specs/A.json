@@ -1,0 +1,22 @@
+{
+ "form": "over",
+ "W": 1080,
+ "H": 1200,
+ "B": 76,
+ "layout": "chart first",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "logo": "none"
+}
