@@ -1,0 +1,34 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "game": "#D94437",
+ "game2": "#EFA9A3",
+ "film": "#C3CFEC",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 3,
+ "kit": "Slab and cream",
+ "form": "units",
+ "W": 1080,
+ "H": 1350,
+ "B": 62,
+ "logo": "none",
+ "tsize": 52,
+ "film_dot": "#1F2F63",
+ "take_on": false,
+ "sub": "Worldwide sales, not adjusted for inflation. One square = $10 million"
+}

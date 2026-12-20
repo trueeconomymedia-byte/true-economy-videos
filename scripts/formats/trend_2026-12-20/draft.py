@@ -69,7 +69,9 @@ def block(y, draw=True):
         if draw: T(W / 2 if ctr else lx, y, sub, FB, z, muted, "middle" if ctr else "start", it_sub)
         y += 8
     return y
-if S.get("nohead"): y0 = B; y1 = ftop - 30
+if S.get("nohead"):
+    y0 = B; y1 = ftop - 30
+    if sub: T(left, B + 22, sub, FB, fit(sub, FB, 27, right - left), muted); y0 = B + 52
 elif chart_first: bh = block(0, False); ty = ftop - 40 - bh; block(ty); y0, y1, take_on = B, ty - 60, False
 else: y0 = block(B) + 34; y1 = ftop - 30
 if take_on:
@@ -79,7 +81,7 @@ small = H < 1000
 def names(cx, y, i, maxw, size=23, when=True):
     ls = TWO[P[i]["name"]]
     for j, l in enumerate(ls): T(cx, y + j * size * 1.18, l, FN, fit(l, FN, size, maxw), ink, "middle")
-    if when: T(cx, y + 2 * size * 1.18 + 2 if S.get("align_when", True) else y + len(ls) * size * 1.18, WHEN[i], FB, fit(WHEN[i], FB, size * 0.9, maxw), muted, "middle")
+    if when: T(cx, y + 2 * size * 1.18 + 2 if S.get("align_when", form in ("cols", "ghost")) else y + len(ls) * size * 1.18, WHEN[i], FB, fit(WHEN[i], FB, size * 0.9, maxw), muted, "middle")
 if form in ("cols", "ghost"):
     ns = S.get("name_size", 23); base = y1 - ns * 4.0; top = y0 + 46; Y = lambda v: base - (base - top) * v / VM
     g = S.get("gapgame", 0); pitch = (x1 - x0) / 6; bw = pitch * S.get("bw", 0.8); vs = S.get("val_size", 34)
@@ -87,15 +89,15 @@ if form in ("cols", "ghost"):
         cx = x0 + bw / 2 + i * (x1 - x0 - bw) / 5; v = r["v"]; lab = r["label"] if i < 5 else ("over $0.8bn" if S.get("over1") else "$0.8bn+")
         if form == "ghost": R(cx - bw / 2 + 1, top, bw - 2, base - top, "none", rad, muted) if i else None
         R(cx - bw / 2, Y(v), bw, base - Y(v), COL[i], rad)
-        T(cx, Y(v) - 13, lab, FN, fit(lab, FN, vs * (1.15 if i == 0 else 1), bw * (1 if i in (0, 5) else 1.12)), ink, "middle")
+        T(cx, Y(v) - 13, lab, FN, fit(lab, FN, vs * (1.15 if i == 0 else 1), bw * (0.86 if form == "ghost" and i else 1 if i in (0, 5) else 1.12)), ink, "middle")
         if i == 0 and S.get("inbar", True):
             for q, w_ in enumerate(("in one", "day")): T(cx, Y(v) + bw * 0.36 + q * bw * 0.27, w_, FN, bw * 0.245, on(COL[0]), "middle")
-        if form == "ghost" and i: T(cx, base - 16, f"{v / VM * 100:.0f}%" , FN, 26, on(COL[i]), "middle")
+        if form == "ghost" and i: T(cx, base - 16, f"{v / VM * 100:.0f}%" + ("+" if i == 5 else ""), FN, 26, on(COL[i]), "middle")
         names(cx, base + ns * 1.4, i, bw + (0 if i in (0, 5) else min(26, (x1 - x0 - bw) / 5 - bw - 8)), ns)
     if form == "cols":
         xa = x0 + bw + 14; L(xa, top, x1, top, G1, 3, "1 9")
         mid = x0 + bw / 2 + 2.5 * (x1 - x0 - bw) / 5; zs = S.get("note_size", 25); gp = Y(P[1]["v"]) - 13 - vs - top
-        T(mid, top + gp * 0.5 - 2, "The four highest-grossing films ever", FN, zs, ink, "middle"); T(mid, top + gp * 0.5 + zs * 1.15, "each one's whole time in cinemas", FB, zs * 0.92, muted, "middle")
+        if S.get("note", True): T(mid, top + gp * 0.5 - 2, "The four highest-grossing films ever", FN, zs, ink, "middle"); T(mid, top + gp * 0.5 + zs * 1.15, "each one's whole time in cinemas", FB, zs * 0.92, muted, "middle")
     R(x0, base - 1.5, x1 - x0, 3, ink)
 elif form == "hbars":
     pitch = (y1 - y0) / 6; inline = S.get("labels_above", False); lw = 0 if inline else S.get("lw", 270); mw = x1 - x0 - lw - tw("$3.79bn", FN, 32) - 16
@@ -104,9 +106,9 @@ elif form == "hbars":
         if inline:
             T(x0, yt + 26, r["name"], FN, 26, ink); T(x0 + tw(r["name"], FN, 26) + 14, yt + 26, LONG[i], FB, 22, muted); by, bh = yt + 40, pitch - 40 - S.get("gap", 22)
         else:
-            by, bh = yt + pitch * 0.15, pitch * 0.7; ls = TWO[r["name"]]; n = len(ls) + 1; yy = by + bh / 2 - (n - 1) * 14 + 8
-            for j, l in enumerate(ls): T(x0, yy + j * 28, l, FN, fit(l, FN, 25, lw - 16), ink)
-            T(x0, yy + len(ls) * 28, WHEN[i], FB, 21, muted)
+            by, bh = yt + pitch * 0.15, pitch * 0.7; ls = TWO[r["name"]]; n = len(ls) + 1; q = 24 if pitch < 105 else 28; yy = by + bh / 2 - (n - 1) * q / 2 + 7
+            for j, l in enumerate(ls): T(x0, yy + j * q, l, FN, fit(l, FN, 25 if q > 24 else 22, lw - 16), ink)
+            T(x0, yy + len(ls) * q, WHEN[i], FB, 21 if q > 24 else 19, muted)
         w = mw * r["v"] / VM; R(x0 + lw, by, w, bh, COL[i], rad); T(x0 + lw + w + 14, by + bh / 2 + 11, lab, FN, 32, ink)
 elif form == "table":
     hy = y0 + 18; cols_ = [x0 + 12, x0 + 400, x0 + 640]; pitch = (y1 - hy - 14) / 6; mw = x1 - cols_[2] - 130
@@ -122,7 +124,7 @@ elif form == "table":
         w = mw * r["v"] / VM; R(cols_[2], cy - pitch * 0.2, w, pitch * 0.4, COL[i], rad); T(cols_[2] + w + 10, cy + 9, r["label"] if i < 5 else "$0.8bn+", FN, 27, ink)
     L(x0, y1, x1, y1, ink, 2)
 elif form in ("circles", "squares"):              # area carries the value: side / radius by square root
-    sq = form == "squares"; rows = S.get("rows", [[0, 1, 2], [3, 4, 5]]); gx = S.get("gx", 30); lh = 92
+    sq = form == "squares"; rows = S.get("rows", [[0, 1, 2], [3, 4, 5]]); gx = S.get("gx", 30); lh = 112
     k = min(min((x1 - x0 - gx * (len(r) - 1)) / sum(math.sqrt(P[i]["v"]) for i in r) for r in rows), (y1 - y0 - lh * len(rows)) / sum(max(math.sqrt(P[i]["v"]) for i in r) for r in rows))
     tot = sum(max(math.sqrt(P[i]["v"]) for i in r) * k + lh for r in rows); yy = y0 + (y1 - y0 - tot) / 2
     for r in rows:

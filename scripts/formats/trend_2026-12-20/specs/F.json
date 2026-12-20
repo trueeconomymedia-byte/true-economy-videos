@@ -1,0 +1,29 @@
+{
+ "form": "ghost",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "footer": "logo_underline_bleed",
+ "game": "#17458F",
+ "game2": "#B5CBE6",
+ "film": "#DD7F2E",
+ "sub": "Worldwide sales in US dollars, not adjusted for inflation. Inside: share of GTA VI's first day",
+ "take_on": false,
+ "val_size": 31,
+ "name_size": 22
+}

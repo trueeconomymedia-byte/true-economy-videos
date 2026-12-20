@@ -1,0 +1,15 @@
+{
+ "form": "hbars",
+ "W": 1080,
+ "H": 760,
+ "B": 50,
+ "nohead": true,
+ "take_on": false,
+ "logo": "none",
+ "labels_above": false,
+ "lw": 230,
+ "game": "#3A6FC4",
+ "game2": "#B5CBE6",
+ "film": "#E8B83A",
+ "bg": "#FBF9F0"
+}

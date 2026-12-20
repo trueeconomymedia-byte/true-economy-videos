@@ -1,0 +1,28 @@
+{
+ "form": "hbars",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "labels_above": true,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 54,
+ "bar": "top_thick",
+ "footer": "logo_underline",
+ "game": "#2E8F6C",
+ "game2": "#B5D9CB",
+ "film": "#1F2F63",
+ "bg": "#FFFFFF"
+}
