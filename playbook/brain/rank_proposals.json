@@ -6,11 +6,25 @@
   "pool": "animated",
   "big": true,
   "evidence": {
-   "live_series": 17,
+   "live_series": 20,
    "room_for": 7,
-   "score": 83.1,
+   "score": 102.3,
+   "videos": 7
+  },
+  "recommendation": "The animated schedule has 20 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (Funnel) to make room"
+ },
+ {
+  "id": "rank:rest:how_company",
+  "kind": "rank_rest",
+  "series": "how_company",
+  "pool": "daily",
+  "big": true,
+  "evidence": {
+   "live_series": 12,
+   "room_for": 7,
+   "score": 9.9,
    "videos": 6
   },
-  "recommendation": "The animated schedule has 17 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (Funnel) to make room"
+  "recommendation": "The daily schedule has 12 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (How (company) makes money?) to make room"
  }
 ]

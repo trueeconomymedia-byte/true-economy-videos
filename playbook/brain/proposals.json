@@ -1,59 +1,17 @@
 [
  {
-  "id": "anim_funnel_earnings:facebook:strong",
-  "kind": "series_platform_strong",
-  "series": "anim_funnel_earnings",
-  "platform": "facebook",
-  "big": true,
-  "evidence": {
-   "n": 5,
-   "median_index": 72.0,
-   "same_side_share": 0.8,
-   "watch_index": null
-  },
-  "recommendation": "Keep/expand anim_funnel_earnings on facebook"
- },
- {
   "id": "anim_funnel_earnings:instagram:strong",
   "kind": "series_platform_strong",
   "series": "anim_funnel_earnings",
   "platform": "instagram",
   "big": true,
   "evidence": {
-   "n": 5,
-   "median_index": 2.72,
-   "same_side_share": 0.8,
-   "watch_index": 2.16962962962963
+   "n": 6,
+   "median_index": 2.89,
+   "same_side_share": 0.83,
+   "watch_index": 1.772857142857143
   },
   "recommendation": "Keep/expand anim_funnel_earnings on instagram"
- },
- {
-  "id": "anim_funnel_earnings:tiktok:strong",
-  "kind": "series_platform_strong",
-  "series": "anim_funnel_earnings",
-  "platform": "tiktok",
-  "big": true,
-  "evidence": {
-   "n": 5,
-   "median_index": 2.51,
-   "same_side_share": 0.8,
-   "watch_index": 1.7466666666666666
-  },
-  "recommendation": "Keep/expand anim_funnel_earnings on tiktok"
- },
- {
-  "id": "country_vs_country:tiktok:strong",
-  "kind": "series_platform_strong",
-  "series": "country_vs_country",
-  "platform": "tiktok",
-  "big": true,
-  "evidence": {
-   "n": 5,
-   "median_index": 13.96,
-   "same_side_share": 0.8,
-   "watch_index": 1.6251851851851853
-  },
-  "recommendation": "Keep/expand country_vs_country on tiktok"
  },
  {
   "id": "explained:facebook:weak",
@@ -63,11 +21,25 @@
   "big": true,
   "evidence": {
    "n": 5,
-   "median_index": 0.45,
+   "median_index": 0.31,
    "same_side_share": 1.0,
    "watch_index": null
   },
   "recommendation": "Consider stopping / replacing explained on facebook"
+ },
+ {
+  "id": "explained:instagram:weak",
+  "kind": "series_platform_weak",
+  "series": "explained",
+  "platform": "instagram",
+  "big": true,
+  "evidence": {
+   "n": 5,
+   "median_index": 0.55,
+   "same_side_share": 0.8,
+   "watch_index": 0.8685714285714285
+  },
+  "recommendation": "Consider stopping / replacing explained on instagram"
  },
  {
   "id": "explained:tiktok:weak",
@@ -77,11 +49,39 @@
   "big": true,
   "evidence": {
    "n": 5,
-   "median_index": 0.41,
+   "median_index": 0.28,
    "same_side_share": 1.0,
-   "watch_index": 0.7570370370370371
+   "watch_index": 0.7300000000000001
   },
   "recommendation": "Consider stopping / replacing explained on tiktok"
+ },
+ {
+  "id": "how_business:facebook:strong",
+  "kind": "series_platform_strong",
+  "series": "how_business",
+  "platform": "facebook",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 7.31,
+   "same_side_share": 0.75,
+   "watch_index": null
+  },
+  "recommendation": "Keep/expand how_business on facebook"
+ },
+ {
+  "id": "how_business:instagram:strong",
+  "kind": "series_platform_strong",
+  "series": "how_business",
+  "platform": "instagram",
+  "big": true,
+  "evidence": {
+   "n": 4,
+   "median_index": 2.58,
+   "same_side_share": 0.75,
+   "watch_index": 1.7899999999999998
+  },
+  "recommendation": "Keep/expand how_business on instagram"
  },
  {
   "id": "how_company:tiktok:weak",
@@ -91,9 +91,9 @@
   "big": true,
   "evidence": {
    "n": 6,
-   "median_index": 0.33,
+   "median_index": 0.23,
    "same_side_share": 0.83,
-   "watch_index": 0.7333333333333334
+   "watch_index": 0.7071428571428572
   },
   "recommendation": "Consider stopping / replacing how_company on tiktok"
  },
@@ -105,7 +105,7 @@
   "big": true,
   "evidence": {
    "n": 9,
-   "median_index": 0.32,
+   "median_index": 0.22,
    "same_side_share": 1.0,
    "watch_index": null
   },
@@ -119,9 +119,9 @@
   "big": true,
   "evidence": {
    "n": 7,
-   "median_index": 0.17,
+   "median_index": 0.15,
    "same_side_share": 1.0,
-   "watch_index": 0.5644444444444445
+   "watch_index": 0.5371428571428571
   },
   "recommendation": "Consider stopping / replacing markets_daily on instagram"
  },
@@ -133,9 +133,9 @@
   "big": true,
   "evidence": {
    "n": 9,
-   "median_index": 0.32,
+   "median_index": 0.23,
    "same_side_share": 0.89,
-   "watch_index": 0.6725925925925926
+   "watch_index": 0.6485714285714286
   },
   "recommendation": "Consider stopping / replacing markets_daily on tiktok"
  },
@@ -147,7 +147,7 @@
   "big": true,
   "evidence": {
    "n": 5,
-   "median_index": 0.37,
+   "median_index": 0.25,
    "same_side_share": 0.8,
    "watch_index": null
   },
@@ -161,9 +161,9 @@
   "big": true,
   "evidence": {
    "n": 5,
-   "median_index": 0.3,
+   "median_index": 0.26,
    "same_side_share": 0.8,
-   "watch_index": 0.7814814814814814
+   "watch_index": 0.7535714285714286
   },
   "recommendation": "Consider stopping / replacing trend on instagram"
  },
@@ -174,10 +174,10 @@
   "platform": "tiktok",
   "big": true,
   "evidence": {
-   "n": 9,
-   "median_index": 3.72,
-   "same_side_share": 0.78,
-   "watch_index": 1.314074074074074
+   "n": 15,
+   "median_index": 2.83,
+   "same_side_share": 0.8,
+   "watch_index": 1.3257142857142856
   },
   "recommendation": "Keep/expand unmapped on tiktok"
  },
@@ -188,9 +188,9 @@
   "platform": "facebook",
   "big": true,
   "evidence": {
-   "n": 5,
-   "median_index": 113.27,
-   "same_side_share": 0.8,
+   "n": 6,
+   "median_index": 44.71,
+   "same_side_share": 0.83,
    "watch_index": null
   },
   "recommendation": "Keep/expand wave on facebook"
@@ -202,10 +202,10 @@
   "platform": "instagram",
   "big": true,
   "evidence": {
-   "n": 5,
-   "median_index": 11.3,
-   "same_side_share": 0.8,
-   "watch_index": 1.76
+   "n": 6,
+   "median_index": 8.6,
+   "same_side_share": 0.83,
+   "watch_index": 1.6400000000000001
   },
   "recommendation": "Keep/expand wave on instagram"
  },
@@ -216,25 +216,25 @@
   "platform": "tiktok",
   "big": true,
   "evidence": {
-   "n": 5,
-   "median_index": 75.77,
-   "same_side_share": 0.8,
-   "watch_index": 1.6607407407407409
+   "n": 6,
+   "median_index": 47.37,
+   "same_side_share": 0.83,
+   "watch_index": 1.5842857142857145
   },
   "recommendation": "Keep/expand wave on tiktok"
  },
  {
-  "id": "caption:tiktok:starts with a number/money",
+  "id": "caption:tiktok:hook is a question",
   "kind": "caption_style",
   "platform": "tiktok",
   "big": false,
   "evidence": {
-   "with_n": 56,
-   "with_median": 1.3,
-   "without_n": 68,
-   "without_median": 0.95
+   "with_n": 10,
+   "with_median": 0.22,
+   "without_n": 135,
+   "without_median": 1.24
   },
-  "recommendation": "tiktok: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
+  "recommendation": "tiktok: captions better without 'hook is a question' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:tiktok:has a call to action",
@@ -242,10 +242,10 @@
   "platform": "tiktok",
   "big": false,
   "evidence": {
-   "with_n": 12,
-   "with_median": 0.3,
-   "without_n": 112,
-   "without_median": 1.13
+   "with_n": 15,
+   "with_median": 0.22,
+   "without_n": 130,
+   "without_median": 1.19
   },
   "recommendation": "tiktok: captions better without 'has a call to action' perform better (soft guidance, within brand limits)"
  },
@@ -256,11 +256,24 @@
   "big": false,
   "evidence": {
    "with_n": 27,
-   "with_median": 0.34,
-   "without_n": 97,
-   "without_median": 1.38
+   "with_median": 0.24,
+   "without_n": 118,
+   "without_median": 1.32
   },
   "recommendation": "tiktok: captions better without 'uses emoji' perform better (soft guidance, within brand limits)"
+ },
+ {
+  "id": "caption:tiktok:posted as a PICTURE (still card) instead of a reel",
+  "kind": "caption_style",
+  "platform": "tiktok",
+  "big": false,
+  "evidence": {
+   "with_n": 36,
+   "with_median": 1.41,
+   "without_n": 109,
+   "without_median": 0.83
+  },
+  "recommendation": "tiktok: captions better with 'posted as a PICTURE (still card) instead of a reel' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:instagram:starts with a number/money",
@@ -268,10 +281,10 @@
   "platform": "instagram",
   "big": false,
   "evidence": {
-   "with_n": 44,
-   "with_median": 1.23,
-   "without_n": 51,
-   "without_median": 0.8
+   "with_n": 52,
+   "with_median": 1.13,
+   "without_n": 64,
+   "without_median": 0.9
   },
   "recommendation": "instagram: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
  },
@@ -281,10 +294,10 @@
   "platform": "instagram",
   "big": false,
   "evidence": {
-   "with_n": 69,
-   "with_median": 1.35,
-   "without_n": 26,
-   "without_median": 0.2
+   "with_n": 80,
+   "with_median": 1.21,
+   "without_n": 36,
+   "without_median": 0.55
   },
   "recommendation": "instagram: captions better with 'has a call to action' perform better (soft guidance, within brand limits)"
  },
@@ -294,10 +307,10 @@
   "platform": "instagram",
   "big": false,
   "evidence": {
-   "with_n": 22,
-   "with_median": 2.1,
-   "without_n": 73,
-   "without_median": 0.95
+   "with_n": 39,
+   "with_median": 1.85,
+   "without_n": 77,
+   "without_median": 0.88
   },
   "recommendation": "instagram: captions better with 'posted as a PICTURE (still card) instead of a reel' perform better (soft guidance, within brand limits)"
  },
@@ -307,12 +320,25 @@
   "platform": "facebook",
   "big": false,
   "evidence": {
-   "with_n": 47,
-   "with_median": 2.25,
-   "without_n": 51,
-   "without_median": 0.61
+   "with_n": 52,
+   "with_median": 1.71,
+   "without_n": 67,
+   "without_median": 0.53
   },
   "recommendation": "facebook: captions better with 'starts with a number/money' perform better (soft guidance, within brand limits)"
+ },
+ {
+  "id": "caption:facebook:hook is a question",
+  "kind": "caption_style",
+  "platform": "facebook",
+  "big": false,
+  "evidence": {
+   "with_n": 11,
+   "with_median": 0.39,
+   "without_n": 108,
+   "without_median": 1.05
+  },
+  "recommendation": "facebook: captions better without 'hook is a question' perform better (soft guidance, within brand limits)"
  },
  {
   "id": "caption:facebook:has a call to action",
@@ -320,10 +346,10 @@
   "platform": "facebook",
   "big": false,
   "evidence": {
-   "with_n": 29,
-   "with_median": 7.5,
-   "without_n": 69,
-   "without_median": 0.63
+   "with_n": 39,
+   "with_median": 3.63,
+   "without_n": 80,
+   "without_median": 0.57
   },
   "recommendation": "facebook: captions better with 'has a call to action' perform better (soft guidance, within brand limits)"
  },
@@ -333,10 +359,10 @@
   "platform": "facebook",
   "big": false,
   "evidence": {
-   "with_n": 22,
-   "with_median": 12.61,
+   "with_n": 43,
+   "with_median": 3.54,
    "without_n": 76,
-   "without_median": 0.61
+   "without_median": 0.42
   },
   "recommendation": "facebook: captions better with 'posted as a PICTURE (still card) instead of a reel' perform better (soft guidance, within brand limits)"
  }
