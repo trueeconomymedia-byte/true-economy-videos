@@ -779,7 +779,16 @@
    "name": "Flag path",
    "chart_type": "same-size flags joined by a dotted arrow path",
    "still_ok": true,
-   "main_style": "sample approved 17 Dec 2026, reference videos/flagpath-sample-2026-12-17.png (make_flagpath.py defaults)"
+   "main_style": "sample approved 17 Dec 2026, reference videos/flagpath-sample-2026-12-17.png (make_flagpath.py defaults)",
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   }
  },
  "facebook_pictures_only": true,

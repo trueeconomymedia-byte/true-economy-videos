@@ -167,3 +167,9 @@
 {"date": "2026-12-19", "series": "crossing", "name": "option D chart first centred", "chosen_by": "run", "option": true}
 {"date": "2026-12-19", "series": "crossing", "name": "option E left bar 5:4 gap fill", "chosen_by": "run", "option": true}
 {"date": "2026-12-19", "series": "crossing", "name": "option F births minus deaths columns", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option A chart first", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option B centred full-width headline", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option C black headline band, seven a row", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option D light article card, UK gold headline", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option E landscape seven a row", "chosen_by": "run", "option": true}
+{"date": "2026-12-20", "series": "flagpath", "name": "option F ranked bars", "chosen_by": "run", "option": true}

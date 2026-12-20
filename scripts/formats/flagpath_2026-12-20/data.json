@@ -12,140 +12,160 @@
    "name": "China",
    "value": 3770.544,
    "label": "$3.77tn",
-   "fact": "Top export: phones, telecoms"
+   "fact": "Top export: phones, telecoms",
+   "prev": 3575.795
   },
   {
    "code": "us",
    "name": "United States",
    "value": 2179.891,
    "label": "$2.18tn",
-   "fact": "Top export: oil"
+   "fact": "Top export: oil",
+   "prev": 2061.691
   },
   {
    "code": "de",
    "name": "Germany",
    "value": 1765.025,
    "label": "$1.77tn",
-   "fact": "Top export: cars"
+   "fact": "Top export: cars",
+   "prev": 1676.408
   },
   {
    "code": "nl",
    "name": "Netherlands",
    "value": 989.1,
    "label": "$989bn",
-   "fact": "Top export: oil"
+   "fact": "Top export: oil",
+   "prev": 920.54
   },
   {
    "code": "hk",
    "name": "Hong Kong",
    "value": 753.582,
    "label": "$754bn",
-   "fact": "Top export: microchips"
+   "fact": "Top export: microchips",
+   "prev": 639.713
   },
   {
    "code": "jp",
    "name": "Japan",
    "value": 738.036,
    "label": "$738bn",
-   "fact": "Top export: cars"
+   "fact": "Top export: cars",
+   "prev": 707.006
   },
   {
    "code": "it",
    "name": "Italy",
    "value": 726.614,
    "label": "$727bn",
-   "fact": "Top export: medicines"
+   "fact": "Top export: medicines",
+   "prev": 673.478
   },
   {
    "code": "ae",
    "name": "UAE",
    "value": 725.201,
    "label": "$725bn",
-   "fact": "Top: oil and gold"
+   "fact": "Top: oil and gold",
+   "prev": 636.836
   },
   {
    "code": "kr",
    "name": "South Korea",
    "value": 709.33,
    "label": "$709bn",
-   "fact": "Top export: microchips"
+   "fact": "Top export: microchips",
+   "prev": 683.609
   },
   {
    "code": "fr",
    "name": "France",
    "value": 684.991,
    "label": "$685bn",
-   "fact": "Top export: aircraft"
+   "fact": "Top export: aircraft",
+   "prev": 640.518
   },
   {
    "code": "mx",
    "name": "Mexico",
    "value": 664.837,
    "label": "$665bn",
-   "fact": "Top export: computers"
+   "fact": "Top export: computers",
+   "prev": 617.677
   },
   {
    "code": "tw",
    "name": "Taiwan",
    "value": 640.75,
    "label": "$641bn",
-   "fact": "Top export: microchips"
+   "fact": "Top export: microchips",
+   "prev": 474.6
   },
   {
    "code": "be",
    "name": "Belgium",
    "value": 568.656,
    "label": "$569bn",
-   "fact": "Top export: cars"
+   "fact": "Top export: cars",
+   "prev": 554.582
   },
   {
    "code": "sg",
    "name": "Singapore",
    "value": 566.872,
    "label": "$567bn",
-   "fact": "Top export: microchips"
+   "fact": "Top export: microchips",
+   "prev": 505.658
   },
   {
    "code": "gb",
    "name": "United Kingdom",
    "value": 554.983,
    "label": "$555bn",
-   "fact": "Top export: gold"
+   "fact": "Top export: gold",
+   "prev": 524.286
   },
   {
    "code": "ca",
    "name": "Canada",
    "value": 554.636,
    "label": "$555bn",
-   "fact": "Top export: oil"
+   "fact": "Top export: oil",
+   "prev": 567.744
   },
   {
    "code": "ch",
    "name": "Switzerland",
    "value": 554.105,
    "label": "$554bn",
-   "fact": "Top export: gold"
+   "fact": "Top export: gold",
+   "prev": 447.308
   },
   {
    "code": "vn",
    "name": "Vietnam",
    "value": 472.929,
    "label": "$473bn",
-   "fact": "Top export: electronics"
+   "fact": "Top export: electronics",
+   "prev": 404.824
   },
   {
    "code": "in",
    "name": "India",
    "value": 445.036,
    "label": "$445bn",
-   "fact": "Top export: oil"
+   "fact": "Top export: oil",
+   "prev": 442.886
   },
   {
    "code": "es",
    "name": "Spain",
    "value": 444.618,
    "label": "$445bn",
-   "fact": "Top export: cars"
+   "fact": "Top export: cars",
+   "prev": 428.505
   }
  ]
 }
