@@ -1,0 +1,186 @@
+{
+ "title": [
+  "Average full-time pay by country"
+ ],
+ "sub": "Yearly pay before tax in 2025, in pounds, adjusted for prices in each country",
+ "source": "Source: OECD, 2025, countries with over 2.5m people; our conversion to pounds",
+ "ask": "Where does your country rank?",
+ "highlight": "United Kingdom",
+ "family": "green",
+ "rows": [
+  {
+   "code": "ch",
+   "name": "Switzerland",
+   "value": 64700.0,
+   "label": "£64,700"
+  },
+  {
+   "code": "us",
+   "name": "United States",
+   "value": 61000.0,
+   "label": "£61,000"
+  },
+  {
+   "code": "nl",
+   "name": "Netherlands",
+   "value": 56200.0,
+   "label": "£56,200"
+  },
+  {
+   "code": "be",
+   "name": "Belgium",
+   "value": 56100.0,
+   "label": "£56,100"
+  },
+  {
+   "code": "at",
+   "name": "Austria",
+   "value": 54900.0,
+   "label": "£54,900"
+  },
+  {
+   "code": "dk",
+   "name": "Denmark",
+   "value": 54800.0,
+   "label": "£54,800"
+  },
+  {
+   "code": "de",
+   "name": "Germany",
+   "value": 53500.0,
+   "label": "£53,500"
+  },
+  {
+   "code": "no",
+   "name": "Norway",
+   "value": 51500.0,
+   "label": "£51,500"
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "value": 50500.0,
+   "label": "£50,500"
+  },
+  {
+   "code": "ie",
+   "name": "Ireland",
+   "value": 49200.0,
+   "label": "£49,200"
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "value": 47600.0,
+   "label": "£47,600"
+  },
+  {
+   "code": "gb",
+   "name": "United Kingdom",
+   "value": 46500.0,
+   "label": "£46,500"
+  },
+  {
+   "code": "fi",
+   "name": "Finland",
+   "value": 44200.0,
+   "label": "£44,200"
+  },
+  {
+   "code": "se",
+   "name": "Sweden",
+   "value": 43100.0,
+   "label": "£43,100"
+  },
+  {
+   "code": "kr",
+   "name": "South Korea",
+   "value": 43000.0,
+   "label": "£43,000"
+  },
+  {
+   "code": "nz",
+   "name": "New Zealand",
+   "value": 42700.0,
+   "label": "£42,700"
+  },
+  {
+   "code": "fr",
+   "name": "France",
+   "value": 42400.0,
+   "label": "£42,400"
+  },
+  {
+   "code": "lt",
+   "name": "Lithuania",
+   "value": 40800.0,
+   "label": "£40,800"
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "value": 40500.0,
+   "label": "£40,500"
+  },
+  {
+   "code": "il",
+   "name": "Israel",
+   "value": 40300.0,
+   "label": "£40,300"
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "value": 37800.0,
+   "label": "£37,800"
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "value": 35200.0,
+   "label": "£35,200"
+  },
+  {
+   "code": "pl",
+   "name": "Poland",
+   "value": 34400.0,
+   "label": "£34,400"
+  },
+  {
+   "code": "pt",
+   "name": "Portugal",
+   "value": 31500.0,
+   "label": "£31,500"
+  },
+  {
+   "code": "cz",
+   "name": "Czech Republic",
+   "value": 30600.0,
+   "label": "£30,600"
+  },
+  {
+   "code": "hu",
+   "name": "Hungary",
+   "value": 27500.0,
+   "label": "£27,500"
+  },
+  {
+   "code": "sk",
+   "name": "Slovakia",
+   "value": 26500.0,
+   "label": "£26,500"
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "value": 22700.0,
+   "label": "£22,700"
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 17200.0,
+   "label": "£17,200"
+  }
+ ]
+}
