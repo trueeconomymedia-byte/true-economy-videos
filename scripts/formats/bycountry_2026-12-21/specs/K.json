@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "cash": "#3A6FC4",
+ "card": "#2E8F6C",
+ "phone": "#D94437",
+ "other": "#D9CFBF",
+ "accent": "#1A1A1A",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Lab clean",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "numlist",
+ "logo": "text",
+ "sub": "Share of households, % \u00b7 2024 or latest year",
+ "title_mode": "full",
+ "title": [
+  "Who owns their home outright?"
+ ]
+}

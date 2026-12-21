@@ -1,0 +1,39 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "cash": "#3A6FC4",
+ "card": "#2E8F6C",
+ "phone": "#D94437",
+ "other": "#D9CFBF",
+ "accent": "#222222",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "rule",
+ "radius": 0,
+ "kit": "Stat sheet",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "minicols",
+ "logo": "none",
+ "sub": "Share of households, % \u00b7 2024 or latest year",
+ "title_mode": "full",
+ "title": [
+  "Who owns their home outright?"
+ ]
+}
