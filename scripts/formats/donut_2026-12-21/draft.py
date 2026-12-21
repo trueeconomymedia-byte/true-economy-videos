@@ -105,6 +105,12 @@ if form == "list":                           # MAIN STYLE: donut left, ranked li
     pt = min(S.get("pitch", 118), (y1 - y0) / N); rowlist(cx + R1 + 42, x1, cy - pt * N / 2, pt, S.get("fs", 28))
 elif form == "over":                         # ring on top, list below
     pt = S.get("pitch", 84); lh = pt * N; R1 = min((y1 - y0 - lh - 26) / 2, 360); ring(W / 2, y0 + R1, R1); rowlist(x0, x1, y1 - lh, pt, S.get("fs", 32))
+elif form == "overline":                     # big ring on top, list below with one line per row (user, 21 Dec)
+    pt = S.get("pitch", 57); lh = pt * N; fs = S.get("fs", 31); R1 = min((y1 - y0 - lh - S.get("mid", 34)) / 2, (x1 - x0) / 2); ring(W / 2, y0 + R1, R1); ly = y1 - lh; wa = tw("£4.38bn", FB, fs * 0.8, it) + 26
+    for i, ((n, s_, v, p), c) in enumerate(zip(P, C)):
+        y = ly + i * pt + pt * 0.66; R(x0, y - fs * 0.8, fs * 0.9, fs * 0.9, c, rad and 3); tx = x0 + fs * 0.9 + 14; T(tx, y, n, FN, fs); q = tx + tw(n, FN, fs) + 16; pe = x1 - wa; T(q, y, s_, FB, fit(s_, FB, fs * 0.74, pe - tw("55p", FN, fs * 1.2) - 16 - q, it), muted, it=it)
+        T(pe, y, f"{p}p", FN, fs * 1.2, anchor="end"); T(x1, y, m(v), FB, fs * 0.8, muted, "end", it)
+        if i < N - 1: L(x0, ly + (i + 1) * pt, x1, ly + (i + 1) * pt, grid, 1.4)
 elif form == "donut":                        # labels outside
     WL = S.get("label_w", 215); R1 = min((y1 - y0) / 2 - 24, (x1 - x0) / 2 - 46 - WL); cx, cy = W / 2, (y0 + y1) / 2 + S.get("dy", 0); mids = ring(cx, cy, R1, S.get("rot", 30)); sides = {1: [], -1: []}; lab = S.get("lab", 96)
     for (n, s_, v, p), a in zip(P, mids):
