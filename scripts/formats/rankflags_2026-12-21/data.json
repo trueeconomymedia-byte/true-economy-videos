@@ -5,8 +5,7 @@
  "sub": "Yearly pay before tax in 2025, in pounds, adjusted for prices in each country",
  "source": "Source: OECD, 2025, countries with over 2.5m people; our conversion to pounds",
  "ask": "Where does your country rank?",
- "highlight": "United Kingdom",
- "family": "green",
+ "family": "blue",
  "rows": [
   {
    "code": "ch",
