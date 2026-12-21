@@ -281,6 +281,4 @@ elif form == "solidwide":   # one solid bar per country, names above, full width
             w = CW * r[j + 1] / 100; R(x, y, w + (.5 if j < 3 else 0), bh, COL[j])
             if j < 3 and w > 34: T(x + w / 2, y + bh / 2 + 9, f"{r[j+1]}%", BB, 26 if w > 60 else 19, on(COL[j]), "middle")
             x += w
-        small = [(j, r[j + 1]) for j in (1, 2) if CW * r[j + 1] / 100 <= 34]
-        if small: T(x1, y - 7, "1% mortgage" if r[0] == "Romania" else "", FB, 19, muted, "end")
 open(OUT, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(x for x in o if x) + "</svg>")
