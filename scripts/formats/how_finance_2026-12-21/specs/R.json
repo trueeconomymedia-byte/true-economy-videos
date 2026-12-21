@@ -1,0 +1,36 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "ci": "#D94437",
+ "cd": "#17458F",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "H": 1080,
+ "B": 64,
+ "form": "coins",
+ "ncol": 7,
+ "cx": 1,
+ "title": [
+  "Where your first \u00a328 goes"
+ ],
+ "tsize": 84,
+ "sub": "Minimum payment on a \u00a31,000 card debt at 21.48%, the UK average",
+ "logo": "full",
+ "footer": "rule_above"
+}

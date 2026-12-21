@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "ci": "#D94437",
+ "cd": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "H": 1350,
+ "B": 66,
+ "form": "coins+dots",
+ "ncol": 14,
+ "split": 0.36,
+ "nc": 29,
+ "title": [
+  "How credit card",
+  "minimum payments work"
+ ],
+ "tsize": 70,
+ "headbar": "top_thick",
+ "logo": "text"
+}

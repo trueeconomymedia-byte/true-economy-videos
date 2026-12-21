@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 96,
+ "H": 1080,
+ "B": 66,
+ "form": "paycols",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "text_align": "centre",
+ "ci": "#D94437",
+ "cd": "#B5CBE6",
+ "takeaway": "The minimum shrinks as the debt does, so it takes 19 years to clear"
+}

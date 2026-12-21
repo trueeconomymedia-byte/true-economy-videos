@@ -1,0 +1,31 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "ci": "#9F130E",
+ "cd": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Open data",
+ "H": 864,
+ "B": 60,
+ "form": "strip+bars",
+ "split": 0.36,
+ "logo": "none",
+ "tsize": 84,
+ "bar_h": 80
+}

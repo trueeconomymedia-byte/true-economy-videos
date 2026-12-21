@@ -1,0 +1,35 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "ci": "#DD7F2E",
+ "cd": "#1F2F63",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "H": 1350,
+ "B": 66,
+ "form": "strip+area",
+ "split": 0.31,
+ "title": [
+  "How credit card",
+  "minimum payments work"
+ ],
+ "tsize": 74,
+ "logo": "none",
+ "takeaway": "The minimum shrinks as the debt does, so it takes 19 years to clear"
+}
