@@ -2,3 +2,4 @@
 {"id": "uk-christmas-dinner-2026", "episode": "people", "topic": "What Christmas dinner for four costs (Worldpanel)", "status": "rejected", "note": "user: no estimates"}
 {"id": "uk-household-spending-fye2025", "episode": "people", "topic": "Where a UK household's £676.60 a week goes (ONS Family Spending FYE 2025, 11 Jun 2026)", "status": "idea"}
 {"id": "bbc-spending-2025-26", "episode": "money", "topic": "What the BBC spends its money on (annual report 2025/26)", "status": "replaced by how_business BBC post 20 Dec"}
+{"id": "uk-lottery-pound-2025-26", "episode": "money", "topic": "Where each £1 of National Lottery sales goes (Gambling Commission)", "status": "used", "used_on": "2026-12-21"}

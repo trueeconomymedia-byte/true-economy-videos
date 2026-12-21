@@ -137,7 +137,7 @@ elif form == "stack":                        # one column = £1
 elif form == "rows":                         # rows of little tickets, one ticket = 1p
     lw = S.get("lw", 0); per = S.get("per", 20); rows_ = [math.ceil(p / per) for *_, p in P]; hd = S.get("hd", 46); gp = S.get("gp", 20); cw = (x1 - x0) / per; ch = min((y1 - y0 - N * hd - (N - 1) * gp) / sum(rows_), cw * 0.72); used = N * hd + (N - 1) * gp + ch * sum(rows_); y = y0 + (y1 - y0 - used) / 2; tot_ = 0
     for (n, s_, v, p), c, rw in zip(P, C, rows_):
-        t = f"{p}p"; T(x0, y + 30, t, FN, 38); T(x0 + tw(t, FN, 38) + 14, y + 30, n, FN, 28); q = x0 + tw(t, FN, 38) + 14 + tw(n, FN, 28) + 14; T(q, y + 30, s_, FB, fit(s_, FB, 21, x1 - q, it), muted, it=it); y += hd
+        t = f"{p}p"; T(x0, y + 30, t, FN, 38); T(x0 + tw(t, FN, 38) + 14, y + 30, n, FN, 28); q = x0 + tw(t, FN, 38) + 14 + tw(n, FN, 28) + 14; T(q, y + 30, s_ + " · " + m(v), FB, fit(s_ + " · " + m(v), FB, 21, x1 - q, it), muted, it=it); y += hd
         for j in range(p):
             X, Y = x0 + (j % per) * cw + 3, y + (j // per) * ch + 3; w_, h_ = cw - 6, ch - 6; r_ = h_ * 0.17; tot_ += 1
             o.append(f'<path d="M{X:.1f},{Y:.1f} h{w_:.1f} v{h_/2-r_:.1f} a{r_:.1f},{r_:.1f} 0 0 0 0,{2*r_:.1f} v{h_/2-r_:.1f} h{-w_:.1f} v{-(h_/2-r_):.1f} a{r_:.1f},{r_:.1f} 0 0 0 0,{-2*r_:.1f} Z" fill="{c}"/>')
@@ -164,19 +164,19 @@ elif form == "bands":                        # a £1 coin cut into level bands, 
     for i in range(N - 2, -1, -1): ly[i] = min(ly[i], ly[i + 1] - gap)
     lx = cx + R1 + 74
     for i, (n, s_, v, p) in enumerate(P):
-        e = cx + math.sqrt(max(0, R1 ** 2 - (pos[i] - cy) ** 2)); o.append(f'<polyline points="{e + 5:.1f},{pos[i]:.1f} {lx - 32:.1f},{ly[i]:.1f} {lx - 12:.1f},{ly[i]:.1f}" fill="none" stroke="{muted}" stroke-width="1.6"/>')
+        e = cx + math.sqrt(max(0, R1 ** 2 - (pos[i] - cy) ** 2)); o.append(f'<polyline points="{e + 5:.1f},{pos[i]:.1f} {cx + R1 + 12:.1f},{pos[i]:.1f} {lx - 24:.1f},{ly[i]:.1f} {lx - 10:.1f},{ly[i]:.1f}" fill="none" stroke="{muted}" stroke-width="1.6"/>')
         z = 50 if i < 2 else 40; pw = 112; T(lx, ly[i] + z * 0.34, f"{p}p", FN, z); T(lx + pw, ly[i] - 3, n, FN, fit(n, FN, 27, x1 - lx - pw)); t = m(v) if not S.get("why") else s_; T(lx + pw, ly[i] + 24, t, FB, fit(t, FB, 20, x1 - lx - pw, it), muted, it=it)
 elif form == "fork":                         # bar 1: back to players vs the rest; bar 2 opens the rest on a bigger scale
     bw = (x1 - x0) * 0.30; gx = (x1 - x0) * 0.16; h = y1 - y0 - 40; ya = y0 + 40; k = h / TOT; hp = P[0][2] * k; X2 = x0 + bw + gx; rest = TOT - P[0][2]; k2 = h / rest
     T(x0, y0 + 14, "Every £1 spent", FN, 25); T(X2, y0 + 14, "The other 45p, enlarged", FN, 25)
     o.append(f'<path d="M{x0 + bw:.1f},{ya + hp:.1f} L{X2:.1f},{ya:.1f} L{X2:.1f},{ya + h:.1f} L{x0 + bw:.1f},{ya + h:.1f} Z" fill="{mix(bg, C[3], .22) if S.get("wedge") is None else S["wedge"]}"/>')
     R(x0, ya, bw, hp - 2, C[0], rad); R(x0, ya + hp + 1, bw, h - hp - 1, S.get("restcol", muted), rad)
-    for yy, hh, a, b, c in ((ya, hp, "55p", "back as prizes", C[0]), (ya + hp, h - hp, "45p", "everything else", S.get("restcol", muted))): T(x0 + bw / 2, yy + hh / 2 + 14, a, FN, 78, on(c), "middle"); T(x0 + bw / 2, yy + hh / 2 + 50, b, FB, fit(b, FB, 26, bw - 24), on(c), "middle")
+    for yy, hh, a, b, c in ((ya, hp, "55p", "back as prizes · £4.38bn", C[0]), (ya + hp, h - hp, "45p", "everything else · £3.56bn", S.get("restcol", muted))): T(x0 + bw / 2, yy + hh / 2 + 14, a, FN, 78, on(c), "middle"); T(x0 + bw / 2, yy + hh / 2 + 50, b, FB, fit(b, FB, 26, bw - 24), on(c), "middle")
     y = ya
     for (n, s_, v, p), c in list(zip(P, C))[1:]:
-        hh = v * k2; R(X2, y + 1, bw * 0.55, hh - 2, c, rad); T(X2 + bw * 0.275, y + hh / 2 + 15, f"{p}p", FN, min(44, hh * 0.7), on(c), "middle"); lx = X2 + bw * 0.55 + 18; big_ = hh > 60
-        if hh > 58: T(lx, y + hh / 2 - 2, n, FN, fit(n, FN, 28, x1 - lx)); T(lx, y + hh / 2 + 25, s_, FB, fit(s_, FB, 21, x1 - lx), muted)
-        else: T(lx, y + hh / 2 + 9, n, FN, 27)
+        hh = v * k2; R(X2, y + 1, bw * 0.55, hh - 2, c, rad); zq = min(44, hh * 0.62); T(X2 + bw * 0.275, y + hh / 2 + zq * 0.31, f"{p}p", FN, zq, on(c), "middle"); lx = X2 + bw * 0.55 + 18; big_ = hh > 60
+        if hh > 58: T(lx, y + hh / 2 - 2, n, FN, fit(n, FN, 28, x1 - lx)); hh > 90 and T(lx, y + hh / 2 + 52, m(v), FB, 21, muted); T(lx, y + hh / 2 + 25, s_, FB, fit(s_, FB, 21, x1 - lx), muted)
+        else: T(lx, y + hh / 2 + 9, n + " · " + m(v), FN, fit(n + " · " + m(v), FN, 27, x1 - lx))
         y += hh
 elif form == "left":                         # what is left of £1 after each slice
     pitch = (x1 - x0) / N; bwid = pitch * 0.84; base = y1 - 86; top = y0 + 52; k = (base - top) / TOT; run = TOT; rp = 100
@@ -224,9 +224,9 @@ elif form == "ledger":                       # a ticket: perforated card listing
     while q < y1 - 20:
         for X in (x0, x1): o.append(f'<circle cx="{X}" cy="{q:.1f}" r="{r_}" fill="{bg}"/>')
         q += 46
-    a, e = x0 + 54, x1 - 54; T(a, y0 + 66, "One £1 spent on tickets", FN, 34); T(e, y0 + 66, "100p", FN, 40, anchor="end"); L(a, y0 + 92, e, y0 + 92, ink, 2.6); pt = (y1 - y0 - 92 - 96) / N; bx = a
+    a, e = x0 + 54, x1 - 54; T(a, y0 + 66, "Every £1 spent on tickets", FN, 34); T(e, y0 + 66, "100p", FN, 40, anchor="end"); L(a, y0 + 92, e, y0 + 92, ink, 2.6); pt = (y1 - y0 - 92 - 96) / N; bx = a
     for i, ((n, s_, v, p), c) in enumerate(zip(P, C)):
-        y = y0 + 92 + i * pt; T(a, y + pt * 0.42, n, FN, 36); T(a, y + pt * 0.42 + 31, s_, FB, fit(s_, FB, 23, e - a - 130, it), muted, it=it); T(e, y + pt * 0.5, f"{p}p", FN, 60, anchor="end"); R(a, y + pt * 0.72, (e - a) * v / P[0][2], pt * 0.13, c)
+        y = y0 + 92 + i * pt; T(a, y + pt * 0.42, n, FN, 36); T(a, y + pt * 0.42 + 31, s_ + " · " + m(v), FB, fit(s_ + " · " + m(v), FB, 23, e - a - 130, it), muted, it=it); T(e, y + pt * 0.5, f"{p}p", FN, 60, anchor="end"); R(a, y + pt * 0.72, (e - a) * v / P[0][2], pt * 0.13, c)
     L(a, y1 - 88, e, y1 - 88, ink, 2.6); T(a, y1 - 36, "Total ticket sales, 12 months", FN, 28); T(e, y1 - 36, "£7.93bn", FN, 36, anchor="end")
 else: raise SystemExit("unknown form " + form)
 open(sys.argv[2], "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(o) + "</svg>")

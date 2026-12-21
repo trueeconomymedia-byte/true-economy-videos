@@ -1,0 +1,32 @@
+{
+ "form": "donut",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "title": [
+  "Lottery players get back",
+  "55p of every £1 they spend"
+ ],
+ "tsize": 60,
+ "bar": "left_thick_34",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "bg": "#FBF9F0",
+ "take_on": false,
+ "footer": "logo_underline",
+ "rot": 62,
+ "label_w": 205,
+ "lab": 106
+}
