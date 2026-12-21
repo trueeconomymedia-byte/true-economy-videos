@@ -1,0 +1,188 @@
+{
+ "type": "bars100",
+ "title": [
+  "Who owns their",
+  "home outright?",
+  ""
+ ],
+ "subtitle": "Each line is 1 in every 100 households \u00b7 2024 or latest year",
+ "footer": "Owned outright: from 5% of households in Switzerland to 92% in Romania",
+ "source": "Source: OECD, October 2025; UK: Family Resources Survey 2024-25",
+ "sources": [
+  "https://webfs.oecd.org/els-com/Affordable_Housing_Database/HM1-3-Housing-tenures.xlsx",
+  "https://www.gov.uk/government/statistics/family-resources-survey-financial-year-2024-to-2025",
+  "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho02",
+  "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9996?nult=3",
+  "https://www.istat.it/wp-content/uploads/2026/02/Abitazioni-occupate-Anni-2021-2023.pdf",
+  "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-eigentumsquote.html",
+  "https://eyeonhousing.org/2024/10/mortgage-free-homeowners-by-congressional-districts/",
+  "https://lenews.ch/2023/02/24/swiss-homeownership-rates-remains-static/"
+ ],
+ "period": "OECD Affordable Housing Database HM1.3 (updated 6 Oct 2025): EU countries 2024, US and Switzerland 2023. Rented = private + subsidised rent. UK = DWP FRS 2024/25 (all owners 65%, rented = 35% by subtraction) because the OECD's UK row (39.5/28.9/30.7, 2022, Understanding Society) undercounts renters. Other = rent-free or not known = 100 minus the printed shares.",
+ "categories": [
+  {
+   "name": "Owned outright"
+  },
+  {
+   "name": "With a mortgage"
+  },
+  {
+   "name": "Rented"
+  },
+  {
+   "name": "Other"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Romania",
+   "values": [
+    92,
+    1,
+    4,
+    3
+   ],
+   "exact": [
+    91.65,
+    1.12,
+    4.28,
+    2.95
+   ]
+  },
+  {
+   "name": "Poland",
+   "values": [
+    74,
+    11,
+    6,
+    9
+   ],
+   "exact": [
+    74.09,
+    10.66,
+    6.34,
+    8.91
+   ]
+  },
+  {
+   "name": "Italy",
+   "values": [
+    65,
+    10,
+    18,
+    7
+   ],
+   "exact": [
+    65.17,
+    10.03,
+    18.36,
+    6.44
+   ]
+  },
+  {
+   "name": "Greece",
+   "values": [
+    62,
+    6,
+    25,
+    7
+   ],
+   "exact": [
+    61.74,
+    6.43,
+    24.55,
+    7.28
+   ]
+  },
+  {
+   "name": "Spain",
+   "values": [
+    49,
+    25,
+    20,
+    6
+   ],
+   "exact": [
+    49.14,
+    24.5,
+    20.23,
+    6.12
+   ]
+  },
+  {
+   "name": "UK",
+   "values": [
+    37,
+    28,
+    35,
+    0
+   ],
+   "exact": [
+    37,
+    28,
+    35,
+    0
+   ]
+  },
+  {
+   "name": "US",
+   "values": [
+    26,
+    39,
+    33,
+    2
+   ],
+   "exact": [
+    25.98,
+    39.32,
+    33.07,
+    1.63
+   ]
+  },
+  {
+   "name": "Germany",
+   "values": [
+    24,
+    17,
+    55,
+    4
+   ],
+   "exact": [
+    24.25,
+    16.71,
+    55.42,
+    3.62
+   ]
+  },
+  {
+   "name": "Netherlands",
+   "values": [
+    11,
+    47,
+    41,
+    1
+   ],
+   "exact": [
+    10.95,
+    46.97,
+    41.2,
+    0.88
+   ]
+  },
+  {
+   "name": "Switzerland",
+   "values": [
+    5,
+    34,
+    61,
+    0
+   ],
+   "exact": [
+    4.69,
+    33.51,
+    61.17,
+    0.63
+   ]
+  }
+ ]
+}
