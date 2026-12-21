@@ -1,0 +1,26 @@
+{
+ "form": "list",
+ "W": 1080,
+ "H": 1350,
+ "italic_sub": true,
+ "foot_lift": 22,
+ "rule_gap": 16,
+ "stackamt": true,
+ "fs": 36,
+ "rk": 0.22,
+ "pitch": 158,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ }
+}
