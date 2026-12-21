@@ -753,7 +753,8 @@
     "E": "Frank Ruhl Libre",
     "F": "Libre Caslon Text"
    },
-   "asked": 1
+   "asked": 1,
+   "bar_colour_rule": "One approved palette family per post, dark at the top fading to light, chosen by topic, never the previous post's family; no highlighted country by default (user 21 Dec 2026, feedback.md)."
   },
   "flagscale": {
    "name": "Flags to scale",

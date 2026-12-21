@@ -147,8 +147,8 @@ Data: two sources for every figure as always (e.g. Eurostat table + national sta
 ranks on unrounded values. Headline asks or states who is top in plain words.
 
 ### 13. rankflags - Ranked flags (user 17 Dec 2026 23:52; idea from a long "time to relax" country ranking: "great for getting comments")
-15-30 COUNTRIES RANKED by one everyday measure: rank, flag, name, bar, value on every row; bars run light -> dark in ONE palette
-family; ONE country highlighted in red with a bold name; a bold question above the footer ("Where does your country rank?") and the
+15-30 COUNTRIES RANKED by one everyday measure: rank, flag, name, bar, value on every row; bars fade dark (top) -> light (bottom) in ONE palette
+family chosen by the topic and different from the last post (blue, green, red, gold, navy, plum, orange); NO country highlighted (user 21 Dec 2026); a bold question above the footer ("Where does your country rank?") and the
 same question ends every caption. Script: scripts/make_rankflags.py. Reference: videos/rankflags-sample-2026-12-17.png.
 TOPIC = THE COMMENT TEST (proposed by Claude 17 Dec, NOT yet tuned on our own comment data - the weekly brain review should track
 comments per post and reweight): score each candidate 0-2 on (1) PERSONAL - about the viewer's own life (time, pay, rent, holidays,
@@ -157,7 +157,7 @@ audience countries; (3) A SURPRISE in the order; (4) ARGUABLE - people can say "
 days, pounds, %). Post the highest scorer (7+ of 10) that verifies. "GDP growth" fails 1 and 4; "paid holiday days" passes all five.
 Fits when: one comparable measure, one period, ONE official source for all rows (OECD, Eurostat, World Bank, ILO) + a second source
 check. Not when: under 15 countries (use bars), mixed years, or a measure that needs explaining.
-Highlight: the country the story is about; if none, leave "highlight" out. Ties share a rank. Flags: ISO two-letter "code".
+Highlight: leave "highlight" out unless the user asks (21 Dec 2026). Ties share a rank. Flags: ISO two-letter "code".
 
 ### 14. flagscale - Flags to scale (user 17 Dec 2026 23:52: "the flag visual bit all slightly touching ... a key underneath")
 10-25 countries as ONE block of touching flags: each flag's AREA is its share of the total, a rank number on each flag, and a
