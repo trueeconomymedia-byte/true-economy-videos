@@ -267,4 +267,20 @@ elif form == "bighouse":    # each country is a house, floors = shares
         for j in range(4):
             h = bh * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j]); (T(x + w / 2, y + h / 2 + min(30, h * .8) * .35, f"{r[j+1]}%", BB, min(30, h * .8), on(COL[j]), "middle") if j < 3 and h > 14 else None)
         T(x + w / 2, t + rh + bh + 32, r[0], BB, 25, ink, "middle")
+elif form == "splitwide":   # user 21 Dec: split bars, names above, chart from margin to margin
+    g = 84; k = (CW - 3 * g + 14) / (92 + 47 + 61); xs = [x0, x0 + 92 * k + g, x0 + 139 * k + 2 * g]; a = y0 + 34; p = (y1 - a) / N; bh = p * .54
+    for j in range(3): T(xs[j], y0 + 18, LAB[j], BB, 25 if j != 1 else 24)
+    for i, r in enumerate(ROW):
+        y = a + i * p; T(x0, y + p * .30, r[0], nf(r[0]), 24); y += p * .38
+        for j in range(3): w = r[j + 1] * k; R(xs[j], y, w, bh, COL[j]); T(xs[j] + w + 8, y + bh / 2 + 9, f"{r[j+1]}%", BB, 26)
+elif form == "solidwide":   # one solid bar per country, names above, full width
+    key(y0 + 16, x0, x1); a = y0 + 30; p = (y1 - a) / N; bh = p * .58
+    for i, r in enumerate(ROW):
+        y = a + i * p; T(x0, y + p * .30, r[0], nf(r[0]), 24); y += p * .38; x = x0
+        for j in range(4):
+            w = CW * r[j + 1] / 100; R(x, y, w + (.5 if j < 3 else 0), bh, COL[j])
+            if j < 3 and w > 34: T(x + w / 2, y + bh / 2 + 9, f"{r[j+1]}%", BB, 26 if w > 60 else 19, on(COL[j]), "middle")
+            x += w
+        small = [(j, r[j + 1]) for j in (1, 2) if CW * r[j + 1] / 100 <= 34]
+        if small: T(x1, y - 7, "1% mortgage" if r[0] == "Romania" else "", FB, 19, muted, "end")
 open(OUT, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(x for x in o if x) + "</svg>")
