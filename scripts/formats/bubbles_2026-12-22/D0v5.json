@@ -1,0 +1,13 @@
+{
+ "W": 1080,
+ "H": 700,
+ "B": 48,
+ "show_title": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "squares",
+ "header": "plain",
+ "show_sub": false,
+ "note_sq": "Square area = size of the economy (GDP, US dollars) \u00b7 one scale"
+}

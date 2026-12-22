@@ -80,7 +80,7 @@ else:
 KX = XT; KLH = 34   # logo styles 9 Dec 02:26 samples: kicker = TE before the kicker; kicker_right = TE level with the kicker, right margin; tag = red bookmark tab
 if a.logo_style == "kicker": KX = L + KLH * 1.09 + 22
 fk, fh, fs = font("Libre Franklin", 650), font(a.hfont, a.hwt), font(a.sfont, 400, True)
-ks, hs, ss = 30, int(os.environ.get("HS", "62")), 36   # 22 Dec copy: HS env = chart-title size (this post only)
+ks, hs, ss = 30, int(os.environ.get("HS", "62")), int(os.environ.get("SS", "36"))   # 22 Dec copy: HS env = chart-title size (this post only)
 hl = wrap(a.title, fh, hs, tw_max)
 while len(hl) > 3: hs -= 2; hl = wrap(a.title, fh, hs, tw_max)
 sl = wrap(a.stand, fs, ss, sw_max) if a.stand else []
@@ -92,7 +92,9 @@ else:
 TOPPAD = 84 if LIGHT else 78
 y = TOPPAD; o = []
 e = lambda t: html.escape(t, quote=False)
-if a.kicker:
+if os.environ.get("DASH"):   # 22 Dec copy: short True Economy red dash instead of the kicker words (user)
+    o.append(f'<rect x="{KX:.1f}" y="{y:.1f}" width="96" height="9" fill="{a.kicker_col}"/>'); y += 9 + 34
+elif a.kicker:
     o.append(f'<text x="{KX:.1f}" y="{y + ks * 0.72:.1f}" font-family="Libre Franklin" font-weight="650" font-size="{ks}" fill="{a.kicker_col}">{e(a.kicker)}</text>')
     y += ks * 0.72 + 34
 for i, ln in enumerate(hl):

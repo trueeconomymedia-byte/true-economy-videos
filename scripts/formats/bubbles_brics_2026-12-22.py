@@ -207,7 +207,7 @@ def chart_squares(y0, y1):
         if i == 0: label_in(x + a / 2, base - a / 2, a / 2, 0)
         else: T(x + a / 2, base - a - 12, money(v), 21, FN, INK, "middle"); T(x + a / 2, base + 28, short, 18, FB, MUT, "middle", italic=IT)
         x += a + gap
-    LN(L, base, Rr, base, INK, 2); T((L + Rr) / 2, y1 - 6, "Square area = size of the economy", 16, FB, MUT, "middle", italic=IT)
+    LN(L, base, Rr, base, INK, 2); T((L + Rr) / 2, y1 - 6, S.get("note_sq", "Square area = size of the economy"), 16, FB, MUT, "middle", italic=IT)
     assert max(chk) / min(chk) < 1.01
 
 def chart_tiles(y0, y1):
