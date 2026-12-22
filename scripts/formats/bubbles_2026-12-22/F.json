@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 46,
+ "italic_sub": false,
+ "take_pos": "none",
+ "logo": "text",
+ "form": "tiles",
+ "bg": "#FBF6EA",
+ "footer": "source",
+ "header": "vbar"
+}

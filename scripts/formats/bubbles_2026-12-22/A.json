@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 76,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "China outweighs the other four original BRICS, twice over"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "bg": "#FFFFFF",
+ "header": "plain",
+ "start": 0.75
+}

@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "c_us": "#DD7F2E",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#3A6FC4",
+ "accent": "#17181C",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 40,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "form": "hbars",
+ "logo": "text",
+ "take_pos": "none"
+}

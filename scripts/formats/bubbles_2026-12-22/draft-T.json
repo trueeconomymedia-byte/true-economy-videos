@@ -1,0 +1,36 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "c_us": "#D94437",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#3A6FC4",
+ "accent": "#222222",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 38,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 810,
+ "B": 54,
+ "form": "tiles",
+ "logo": "none",
+ "footer": "source",
+ "take_pos": "none"
+}

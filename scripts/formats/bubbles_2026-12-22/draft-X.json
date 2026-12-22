@@ -1,0 +1,39 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "c_us": "#9C4A8C",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#2E8F6C",
+ "accent": "#1C1C1C",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "bubbles",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "China outweighs the other four original BRICS, twice over"
+ ]
+}

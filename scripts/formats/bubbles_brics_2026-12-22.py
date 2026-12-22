@@ -214,7 +214,7 @@ def chart_tiles(y0, y1):
     """treemap: the G7 total as one rectangle, the US block on the left, the other six stacked on the right; AREA-true"""
     tot = DATA[0][2] + REST; x0 = L; x1 = Rr; ya = y0 + 8; yb = y1 - 40; Wd = x1 - x0; Hd = yb - ya; gap = 4
     wu = Wd * DATA[0][2] / tot; R(x0, ya, wu - gap / 2, Hd, S["c_us"], S["radius"]); label_in(x0 + wu / 2, ya + Hd / 2, min(wu, Hd) / 2, 0)
-    T(x0 + wu / 2, ya + Hd / 2 + 110, f"{DATA[0][2] / tot * 100:.0f}% of all BRICS GDP", 22, FB, on(S["c_us"]), "middle", italic=IT)
+    T(x0 + wu / 2, ya + Hd / 2 + 110, f"{DATA[0][2] / tot * 100:.0f}% of the five economies combined", 22, FB, on(S["c_us"]), "middle", italic=IT)
     y = ya; chk = [(wu * Hd) / DATA[0][2]]; xr = x0 + wu + gap / 2; wr = x1 - xr
     for i, (name, short, v) in enumerate(DATA[1:], 1):
         h = Hd * v / REST; R(xr, y, wr, h - gap, S["c_rest"], S["radius"]); chk.append(((wr + gap / 2) * h) / v)

@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 80,
+ "title_mode": "full",
+ "title": [
+  "China outweighs the other four original BRICS, twice over"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "header": "bar",
+ "accent": "#111111",
+ "footer": "rule_above",
+ "take_pos": "title",
+ "start": 0.75
+}

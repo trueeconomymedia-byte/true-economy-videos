@@ -1,0 +1,35 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "c_us": "#D94437",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#1F2F63",
+ "accent": "#1B1B1B",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 40,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "form": "strip",
+ "logo": "text",
+ "take_pos": "none"
+}

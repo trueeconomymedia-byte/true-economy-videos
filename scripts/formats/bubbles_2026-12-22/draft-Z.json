@@ -1,0 +1,35 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "c_us": "#D94437",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#2E8F6C",
+ "accent": "#1C2923",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "tiles",
+ "logo": "none",
+ "footer": "source"
+}

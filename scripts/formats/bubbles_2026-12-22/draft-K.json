@@ -1,0 +1,35 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "c_us": "#17458F",
+ "c_rest": "#EFC9AB",
+ "c_sum": "#DD7F2E",
+ "accent": "#1E1633",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "strip",
+ "logo": "text",
+ "take_pos": "title"
+}

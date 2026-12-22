@@ -1,0 +1,13 @@
+{
+ "W": 1080,
+ "H": 630,
+ "B": 56,
+ "show_title": false,
+ "show_sub": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "bubbles",
+ "header": "plain",
+ "start": 0.62
+}

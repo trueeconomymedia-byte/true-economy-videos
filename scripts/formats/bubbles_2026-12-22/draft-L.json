@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "c_us": "#D94437",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#3A6FC4",
+ "accent": "#121212",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "squares",
+ "logo": "none",
+ "footer": "source"
+}
