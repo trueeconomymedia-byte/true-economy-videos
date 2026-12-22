@@ -1,6 +1,0 @@
-{"why": "League One long view 13 Dec 2026: share of world GDP by country (World Bank current US$) with IMF WEO and UN national accounts as second-source checks", "urls": [
-"https://api.worldbank.org/v2/country/USA;CHN;JPN;DEU;GBR;FRA;IND;EUU;WLD/indicator/NY.GDP.MKTP.CD?format=json&per_page=2000&date=1960:2025",
-"https://www.imf.org/external/datamapper/api/v1/NGDPD/USA/CHN/JPN/DEU/GBR/FRA/IND/WEOWORLD",
-"https://unstats.un.org/unsd/amaapi/api/file/2",
-"https://raw.githubusercontent.com/owid/etl/master/README.md"
-]}

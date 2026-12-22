@@ -1,7 +1,0 @@
-{"title":"Which country makes the most vehicles?","unit":"million motor vehicles built a year",
-"veh":{"2000":{"China":2.069069,"United States":12.799857,"Japan":10.140796,"India":0.801360,"Germany":5.131918,"South Korea":3.114998,"Mexico":1.935527,"Brazil":1.681517,"Spain":3.032874,"UK":1.813894},
-"2025":{"China":34.530738,"United States":10.243844,"Japan":8.410232,"India":6.490810,"Germany":4.148836,"South Korea":4.102200,"Mexico":4.092448,"Brazil":2.644054,"Spain":2.274026,"UK":0.764715}},
-"world":{"2000":58.374162,"2025":96.383650},
-"notes":"Germany is cars only in BOTH years (OICA's 2025 table reports Germany as cars only; 2000 all vehicles was 5,526,615)",
-"sources":["https://www.afia.pt/wp-content/uploads/2026/04/prod-total-2025.pdf (OICA 2025)","https://oica.net/auto-industry-growth-shifted-east-in-2025-amid-global-repositioning/","https://www.oica.net/category/production-statistics/2000-statistics"],
-"checks":{"2000":"US BTS table 1-22 (Ward's), thousands: US 12,774, Japan 10,145, China 2,009, India 796, S Korea 3,115, Mexico 1,923, Brazil 1,671, Spain 3,033, UK 1,817","China 2025":"CAAM 34.531m","US 2025":"Federal Reserve G.17 10.16m","Japan 2025":"JAMA 8,410,334","India 2025":"SIAM calendar 2025 sales + exports 4.490+1.028+0.863+0.092 = 6.47m","Germany 2025":"VDA 4.15m cars","South Korea 2025":"trade ministry about 4.1m","Mexico 2025":"INEGI 3.95m light + 138,954 heavy","Brazil 2025":"Anfavea 2.64m","Spain 2025":"Anfac 2,274,026","UK 2025":"SMMT 764,715"}}

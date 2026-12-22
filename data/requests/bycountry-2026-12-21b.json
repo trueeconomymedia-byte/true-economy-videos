@@ -1,5 +1,0 @@
-{"why": "Eurostat ilc_lvho02 tenure status, corrected query (second source for OECD tenure data)", "urls": [
-"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?format=JSON&lang=EN&incgrp=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2022",
-"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?format=JSON&lang=EN&sinceTimePeriod=2024",
-"https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_lvho02?format=TSV&compressed=false&startPeriod=2022"
-]}

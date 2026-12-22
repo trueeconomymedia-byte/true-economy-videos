@@ -1,9 +1,0 @@
-[
- {"name": "Revenue table", "title": "two lines", "title scale": 0.92, "takeaway": "under chart", "logo": "bottom right", "chart scale": 1.0, "align": "left", "vertical": "balanced", "background": "white", "colours": "keep", "inset": 0.95},
- {"name": "Bars first", "layout": "chart first", "title": "full width", "logo": "auto top", "vertical": "high", "chart scale": 1.0, "align": "left", "background": "light cream", "colours": "keep", "size": "1080x1350"},
- {"name": "Centred headline", "title": "full width", "text align": "centre", "takeaway": "under title", "logo": "bottom right", "chart scale": 0.95, "align": "centre", "vertical": "balanced", "background": "white", "colours": "keep", "size": "1080x1200", "logo style": "text"},
- {"name": "Deep blue ledger", "title": "smaller", "title scale": 0.84, "takeaway": "under chart", "logo": "top right", "chart scale": 0.94, "align": "centre", "vertical": "balanced", "background": "cream", "colours": {"kind": "deep"}, "inset": 0.92, "logo style": "none"},
- {"name": "Low and wide", "title": "two lines", "title scale": 1.0, "takeaway": "under title", "logo": "bottom right", "chart scale": 0.98, "align": "left", "vertical": "low", "background": [253, 252, 246], "colours": "keep", "size": "1080x1350"},
- {"name": "Stacked header", "title": "stacked", "title scale": 0.9, "takeaway": "under chart", "logo": "top right", "chart scale": 0.9, "align": "right", "vertical": "low", "background": "white", "colours": "keep", "inset": 0.94},
- {"name": "Slim table", "title": "smaller", "title scale": 0.86, "takeaway": "under title", "logo": "bottom right", "chart scale": 0.9, "align": "left", "vertical": "high", "background": "light cream", "colours": "keep", "inset": 0.9}
-]
