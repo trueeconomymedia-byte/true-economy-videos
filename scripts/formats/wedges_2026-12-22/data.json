@@ -1,0 +1,12 @@
+{"title": ["Poland now spends more of its", "economy on defence than the US"],
+ "sub": "Core defence spending, % of GDP, 2014 vs 2026 (NATO estimate)",
+ "source": "Source: NATO, Defence Investment of NATO Countries (2014-2026), 7 Jul 2026",
+ "date": "2026-12-22",
+ "take": "Poland's share has more than doubled since 2014; the US share has fallen.",
+ "rows": [
+  {"code": "pl", "name": "Poland", "then": 1.86, "now": 4.68, "fam": "red"},
+  {"code": "us", "name": "United States", "then": 3.71, "now": 3.17, "fam": "blue"},
+  {"code": "de", "name": "Germany", "then": 1.16, "now": 2.69, "fam": "gold"},
+  {"code": "gb", "name": "United Kingdom", "then": 2.13, "now": 2.56, "fam": "navy"},
+  {"code": "fr", "name": "France", "then": 1.82, "now": 2.22, "fam": "bluelight"}
+ ]}
