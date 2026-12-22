@@ -1,0 +1,27 @@
+{
+ "request": "bubbles-2026-12-22b",
+ "files": [
+  {
+   "url": "https://api.db.nomics.world/v22/series?observations=1&series_ids=IMF/WEO:2026-10/CHN.NGDPD.us_dollars,IMF/WEO:2026-10/IND.NGDPD.us_dollars,IMF/WEO:2026-10/BRA.NGDPD.us_dollars,IMF/WEO:2026-10/RUS.NGDPD.us_dollars,IMF/WEO:2026-10/IDN.NGDPD.us_dollars,IMF/WEO:2026-10/ZAF.NGDPD.us_dollars,IMF/WEO:2026-10/EGY.NGDPD.us_dollars,IMF/WEO:2026-10/ARE.NGDPD.us_dollars,IMF/WEO:2026-10/IRN.NGDPD.us_dollars,IMF/WEO:2026-10/ETH.NGDPD.us_dollars,IMF/WEO:2026-10/SAU.NGDPD.us_dollars",
+   "ok": true,
+   "file": "01-series",
+   "bytes": 1160,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://api.db.nomics.world/v22/datasets/IMF/WEO:2026-10",
+   "ok": true,
+   "file": "02-WEO_2026-10",
+   "bytes": 121,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:latest/CHN.NGDPD.us_dollars?observations=1",
+   "ok": true,
+   "file": "03-CHN.NGDPD.us_dollars",
+   "bytes": 9397,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-22 09:01 UTC"
+}
