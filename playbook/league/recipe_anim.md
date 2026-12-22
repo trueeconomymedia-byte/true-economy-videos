@@ -1,3 +1,4 @@
+> 22 Dec 2026 (user, feedback.md 12:38): NO automatic TikTok PHOTO posts any more - TikTok is posted automatically ONLY when the post is a VIDEO. For a still post make NO TikTok create_post; instead send the user the TikTok picture and the TikTok caption (copy-ready) so they upload it by hand with a recommended sound. Wins over 4k and every 'TikTok photo post (automatic)' line below.
 > 11 Dec 2026 (user, feedback.md 19:40): NO TikTok copy any more - skip every TT_RIGHT / tt_flow.py / -tt step below; TikTok and Instagram both get the one full-width video.
 # Recipe: ANIMATED Shorts (funnel, thennow, h2h, hundred) and STILL chart series (onevsrest, bycountry, worldshares, longview).
 Used by any league slot. HOW to make them is unchanged from the old 5pm Daily Post. The series is GIVEN by the league plan

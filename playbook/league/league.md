@@ -29,6 +29,9 @@ series slots, brain ranking.json slots) is REPLACED by this file; everything abo
   offset (GMT +00:00, BST +01:00). The same dueAt on every channel. Never addToQueue, never shareNow.
 - LATE RUN: if the slot time is less than 20 minutes away or already past (e.g. the user fired the task by hand), use dueAt = now
   + 20 minutes instead, unless that lands within 75 minutes of another league slot time or after 22:00 UK: then post nothing.
+- TIKTOK = VIDEO POSTS ONLY (user 22 Dec 2026 12:38): a STILL post is NOT sent to TikTok through Buffer. The run sends the user the
+  TikTok picture (SendUserFile) and, in the final message, the TikTok caption in one copy-ready block (title hook line, caption, hashtags),
+  labelled "TikTok - upload by hand"; log "tiktok": "manual". Video posts go to TikTok automatically as before.
 - Channels: the connected TikTok, Instagram and Facebook channels (list_channels, live; minus any platform
   playbook/brain/routing.json excludes for the series). Never YouTube: the user posts only long-form clips there. Send the user the Facebook version (moving post) or the TikTok version (still post) instead - feedback.md 5 Dec 13:55.
 - INSTAGRAM REELS (user 10 Dec 2026 20:25): a post WITH MOVEMENT (motion check exit 2) goes to Instagram as a REEL - the FULL-WIDTH
@@ -94,9 +97,9 @@ Every post that has a card or chart gets THREE sheets, not one. A run that sends
 
 ## 4. Final message (SendUserMessage, short, phone-friendly)
 BEFORE it, SEND the scheduled pictures with SendUserFile (user 9 Dec 2026: "can we also see the Instagram render as well as the Facebook"):
-the Facebook picture AND the Instagram picture (the same file goes to TikTok as a photo post), named e.g. "<topic> Facebook.png" and
+the Facebook picture AND the Instagram picture (the same file goes to TikTok as a photo post) [22 Dec 2026 12:38: NOT posted to TikTok automatically any more - the user gets the picture + TikTok caption to upload by hand; league.md 'TIKTOK = VIDEO POSTS ONLY'], named e.g. "<topic> Facebook.png" and
 "<topic> Instagram.png"; for a video post send the TikTok video plus the Facebook picture as before. Say "Facebook and Instagram pictures sent".
 League and slot time, series and topic with the headline number, the series' place in its league table, "QA passed", channels
 scheduled and the time (and failures), which series was first choice if it was replaced and why, then the three sheet lines:
 "Six Facebook looks: reply A-F", "Nine style experiments: reply R-Z", "Four remixes: reply J-M" (each before <slot time>), any TikTok
-photo posts that need a sound, then "Sources:". If a sheet is missing or short, say so and why: never leave it out silently.
+photo posts that need a sound, then "Sources:". [22 Dec 2026 12:38: NOT posted to TikTok automatically any more - the user gets the picture + TikTok caption to upload by hand; league.md 'TIKTOK = VIDEO POSTS ONLY'] If a sheet is missing or short, say so and why: never leave it out silently.
