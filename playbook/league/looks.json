@@ -678,7 +678,16 @@
    "name": "Joined bubbles",
    "chart_type": "packed area-true circles",
    "still_ok": true,
-   "main_style": null
+   "main_style": null,
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
+   "asked": 1
   },
   "spread": {
    "name": "Highlighted spread",
