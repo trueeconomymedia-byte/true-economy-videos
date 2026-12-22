@@ -1,0 +1,43 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cc": {
+  "US": "#286BBB",
+  "CN": "#B13507",
+  "SA": "#2C8465"
+ },
+ "accent": "#1D3D63",
+ "fonts": {
+  "title": [
+   "Playfair Display",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "radius": 2,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "form": "hbars",
+ "layout": "chart first",
+ "logo": "none",
+ "title_mode": "full",
+ "title": [
+  "Amazon is now the world's biggest company"
+ ],
+ "take_pos": "none",
+ "bar_frac": 0.5
+}

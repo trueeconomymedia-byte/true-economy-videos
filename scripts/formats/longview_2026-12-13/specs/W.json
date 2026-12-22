@@ -1,0 +1,46 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "fonts": {
+  "title": [
+   "Domine",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "accent": "#C4501B",
+ "italic_sub": false,
+ "header": "plain",
+ "tsize": 58,
+ "cols": {
+  "China": "#C4501B",
+  "Japan": "#5C83A8",
+  "United States": "#A9BDD0",
+  "EU": "#D4DEE8",
+  "UK": "#AEC1D4",
+  "India": "#E2A88D",
+  "Rest of world": "#D5DBE1"
+ },
+ "W": 1080,
+ "H": 1080,
+ "form": "multiples",
+ "grid_cols": 3,
+ "title": [
+  "China up, Japan down, US the same"
+ ],
+ "title_mode": "full",
+ "logo": "none",
+ "panel_note": [
+  "Same scale in every panel:",
+  "0 to 35% of world GDP."
+ ]
+}

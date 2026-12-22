@@ -1,0 +1,38 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "c_main": "#E8702A",
+ "c_rest": "#C9C5BA",
+ "accent": "#E8702A",
+ "fonts": {
+  "title": [
+   "Libre Baskerville",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "bar",
+ "italic_sub": false,
+ "kit": "Teal and mustard",
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "area",
+ "title_mode": "full",
+ "title": [
+  "China now emits almost a third of the world's CO2"
+ ],
+ "take_pos": "none",
+ "logo": "full",
+ "footer": "rule_above"
+}

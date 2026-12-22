@@ -1,0 +1,40 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "c_main": "#FF2700",
+ "c_rest": "#BDBDBD",
+ "accent": "#FF2700",
+ "fonts": {
+  "title": [
+   "Manrope",
+   800
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Stat sheet",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "stack",
+ "axis": false,
+ "logo": "full",
+ "footer": "logo_underline",
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ],
+ "layout": "chart first",
+ "logo_top": true
+}

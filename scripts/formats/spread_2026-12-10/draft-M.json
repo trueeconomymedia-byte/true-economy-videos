@@ -1,0 +1,46 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "c_story": "#E0492F",
+ "c_rest": "#CFC8B8",
+ "accent": "#E0492F",
+ "fonts": {
+  "title": [
+   "Bitter",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "radius": 3,
+ "italic_sub": false,
+ "heat": [
+  "#88C5B8",
+  "#CFC8B8",
+  "#F2BBAA",
+  "#E9826D",
+  "#E0492F",
+  "#743024"
+ ],
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "dots",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The UK's 14 highest inflation months"
+ ],
+ "sub": "since 1989 all came in 2022-23 \u00b7 every month by its annual CPI rate"
+}

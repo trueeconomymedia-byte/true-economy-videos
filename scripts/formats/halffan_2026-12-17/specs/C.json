@@ -1,0 +1,20 @@
+{
+"W": 1080,
+"H": 760,
+"B": 56,
+"bare": true,
+"bar": null,
+"form": "bar100",
+"sub": "Share of gold demand, a year apart",
+"gap": 20,
+"gapb": 4,
+"logo": "none",
+"foot": "x",
+"col": {
+"jew": "#E8B83A",
+"cb": "#6C2360",
+"bar": "#3A6FC4",
+"etf": "#B5CBE6",
+"tech": "#A3978A"
+}
+}

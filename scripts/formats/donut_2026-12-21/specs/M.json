@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "cols": [
+  "#D94437",
+  "#3A6FC4",
+  "#2E8F6C",
+  "#A65A0A",
+  "#B5CBE6"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "form": "bands",
+ "W": 1080,
+ "H": 1350,
+ "B": 62,
+ "footer": "divider",
+ "take_on": true,
+ "rk": 0.29,
+ "gap": 132
+}

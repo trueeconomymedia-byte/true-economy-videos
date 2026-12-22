@@ -1,0 +1,32 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "c_lost": "#F2664A",
+ "c_keep": "#5B2EBD",
+ "accent": "#5B2EBD",
+ "fonts": {
+  "title": [
+   "Sora",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 46,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Lavender note",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "bars2",
+ "logo": "none"
+}

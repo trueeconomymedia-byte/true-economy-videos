@@ -1,0 +1,47 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "cols": [
+  "#E8702A",
+  "#254251",
+  "#E0AB26",
+  "#EFAC82",
+  "#849398",
+  "#EBCC80",
+  "#F3CDB3",
+  "#B9BFBF",
+  "#F1DFB2",
+  "#C9C5BA"
+ ],
+ "accent": "#E8702A",
+ "fonts": {
+  "title": [
+   "Libre Baskerville",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "treemap",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "Where a US household's $81,905 goes"
+ ],
+ "take_pos": "none"
+}

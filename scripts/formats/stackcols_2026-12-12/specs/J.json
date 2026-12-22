@@ -1,0 +1,37 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "c_main": "#E0492F",
+ "c_rest": "#CFC8B8",
+ "accent": "#E0492F",
+ "fonts": {
+  "title": [
+   "Bitter",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Slab and cream",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "stack",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ]
+}

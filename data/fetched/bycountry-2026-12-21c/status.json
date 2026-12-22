@@ -1,0 +1,55 @@
+{
+ "request": "bycountry-2026-12-21c",
+ "files": [
+  {
+   "url": "https://assets.publishing.service.gov.uk/media/69b976ca6736ec37c8a4666a/ch3_tenure.ods",
+   "ok": true,
+   "file": "01-ch3_tenure.ods",
+   "bytes": 93886,
+   "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+  },
+  {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9996?nult=3",
+   "ok": true,
+   "file": "02-9996",
+   "bytes": 22029,
+   "content_type": "application/json;charset=UTF-8"
+  },
+  {
+   "url": "https://www.insee.fr/fr/statistiques/2415555",
+   "ok": true,
+   "file": "03-2415555",
+   "bytes": 63965,
+   "content_type": "text/html;charset=UTF-8"
+  },
+  {
+   "url": "https://www.insee.fr/fr/statistiques/7941429",
+   "ok": true,
+   "file": "04-7941429",
+   "bytes": 93368,
+   "content_type": "text/html;charset=UTF-8"
+  },
+  {
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-eigentumsquote.html",
+   "ok": true,
+   "file": "05-tabelle-eigentumsquote.html",
+   "bytes": 78540,
+   "content_type": "text/html;charset=utf-8"
+  },
+  {
+   "url": "https://www.istat.it/wp-content/uploads/2026/02/Abitazioni-occupate-Anni-2021-2023.pdf",
+   "ok": true,
+   "file": "06-Abitazioni-occupate-Anni-2021-2023.pdf",
+   "bytes": 555760,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://www.bfs.admin.ch/asset/en/30885463",
+   "ok": true,
+   "file": "07-30885463",
+   "bytes": 173092,
+   "content_type": "text/html; charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-21 08:33 UTC"
+}

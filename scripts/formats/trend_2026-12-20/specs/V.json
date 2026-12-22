@@ -1,0 +1,37 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "game": "#9C4A8C",
+ "game2": "#E8C3E0",
+ "film": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "note": false,
+ "sub": "First-day sales for games, whole cinema run for films. US dollars, not adjusted for inflation",
+ "form": "cols",
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "logo": "text",
+ "tsize": 52,
+ "take_on": false,
+ "note_size": 22,
+ "name_size": 21,
+ "val_size": 31
+}

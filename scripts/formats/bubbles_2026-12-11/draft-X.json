@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c_us": "#2251FF",
+ "c_rest": "#C5CED6",
+ "c_sum": "#051C2C",
+ "accent": "#2251FF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "bubbles",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The US outspends the rest of the G7, twice over"
+ ],
+ "ghost": true
+}

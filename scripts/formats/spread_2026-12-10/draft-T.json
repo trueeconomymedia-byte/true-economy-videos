@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "c_story": "#C4501B",
+ "c_rest": "#D5DBE1",
+ "accent": "#C4501B",
+ "fonts": {
+  "title": [
+   "Domine",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 44,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "heat": [
+  "#D0DBE5",
+  "#D5DBE1",
+  "#EBC4B1",
+  "#D78A66",
+  "#C4501B",
+  "#622E16"
+ ],
+ "W": 1080,
+ "H": 810,
+ "B": 60,
+ "form": "line",
+ "logo": "none",
+ "take_pos": "none",
+ "sub": "UK consumer price inflation (CPI annual rate), every month from January 1989 to October 2026"
+}

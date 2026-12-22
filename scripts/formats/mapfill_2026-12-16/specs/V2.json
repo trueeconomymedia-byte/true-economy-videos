@@ -1,0 +1,32 @@
+{
+ "uk": "#2E8F6C",
+ "eu": "#3A6FC4",
+ "aas": "#E8B83A",
+ "els": "#A3978A",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FAF7F0",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapbar8",
+ "logo": "full",
+ "footer": "divider",
+ "headbar": "left_thick_44",
+ "tsize": 88,
+ "sub_size": 28,
+ "gap_top": 56,
+ "gap_bot": 62
+}

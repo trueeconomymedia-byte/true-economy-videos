@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 82,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "America's new top supplier"
+ ],
+ "fonts": {
+  "title": [
+   "DM Sans",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "form": "lines",
+ "lw": 7
+}

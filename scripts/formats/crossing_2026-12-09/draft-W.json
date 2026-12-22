@@ -1,0 +1,40 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "accent": "#E0492F",
+ "c_cn": "#E0492F",
+ "c_mx": "#23395B",
+ "c_ca": "#CFC8B8",
+ "fonts": {
+  "title": [
+   "Bitter",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 52,
+ "header": "plain",
+ "radius": 3,
+ "italic_sub": false,
+ "form": "step",
+ "logo": "none",
+ "footer": "divider",
+ "fill": 0.14,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "America's top supplier is now Mexico"
+ ]
+}

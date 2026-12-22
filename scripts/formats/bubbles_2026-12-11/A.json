@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "title_mode": "full",
+ "title": [
+  "The US outspends the rest of the G7, twice over"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "footer": "divider",
+ "take_pos": "none"
+}

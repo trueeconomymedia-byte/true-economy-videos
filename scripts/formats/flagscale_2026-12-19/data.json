@@ -1,0 +1,82 @@
+{
+ "title": [
+  "Who grows the world’s coffee?"
+ ],
+ "sub": "Top 10 growers, million 60 kg bags, 2026/27 forecast. Flag area = crop size.",
+ "source": "Source: USDA, Coffee: World Markets and Trade, December 2026",
+ "ask": "Where do your coffee beans come from?",
+ "fact_head": "World share",
+ "date": "2026-12-19",
+ "rows": [
+  {
+   "code": "br",
+   "name": "Brazil",
+   "value": 72.5,
+   "label": "72.5m",
+   "fact": "38%"
+  },
+  {
+   "code": "vn",
+   "name": "Vietnam",
+   "value": 33.2,
+   "label": "33.2m",
+   "fact": "17%"
+  },
+  {
+   "code": "co",
+   "name": "Colombia",
+   "value": 13.4,
+   "label": "13.4m",
+   "fact": "7%"
+  },
+  {
+   "code": "et",
+   "name": "Ethiopia",
+   "value": 12.1,
+   "label": "12.1m",
+   "fact": "6%"
+  },
+  {
+   "code": "id",
+   "name": "Indonesia",
+   "value": 11.35,
+   "label": "11.4m",
+   "fact": "6%"
+  },
+  {
+   "code": "ug",
+   "name": "Uganda",
+   "value": 7.16,
+   "label": "7.2m",
+   "fact": "4%"
+  },
+  {
+   "code": "in",
+   "name": "India",
+   "value": 6.17,
+   "label": "6.2m",
+   "fact": "3%"
+  },
+  {
+   "code": "hn",
+   "name": "Honduras",
+   "value": 6.03,
+   "label": "6.0m",
+   "fact": "3%"
+  },
+  {
+   "code": "pe",
+   "name": "Peru",
+   "value": 4.78,
+   "label": "4.8m",
+   "fact": "2%"
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 4.135,
+   "label": "4.1m",
+   "fact": "2%"
+  }
+ ]
+}

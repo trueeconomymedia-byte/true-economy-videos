@@ -1,0 +1,13 @@
+{
+ "why": "Flag path 20 Dec: top product of Belgium / Netherlands / France on Eurostat community basis (the basis of the WTO totals); UAE oil exports 2025",
+ "urls": [
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=BE&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=NL&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&time=2025&flow=2&indicators=VALUE_IN_EUROS&reporter=FR&product=8703&product=3004&product=3002&product=2710&product=2709&product=2711&product=8517&product=8471&product=8486&product=8542&product=8802&product=9018&product=TOTAL",
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.BE..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.NL..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+  "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.FR..8703+3004+3002+2710+2709+2711+8517+8471+8486+8542+8802+9018+TOTAL.2.VALUE_IN_EUROS?startPeriod=2025&endPeriod=2025&format=SDMX-CSV",
+  "https://www.centralbank.ae/media/vq4apu2f/balance-of-payments-developments_uae_2024-2025.pdf",
+  "https://publications.opec.org/ASSETS/assetdb/asb-2026.pdf"
+ ]
+}

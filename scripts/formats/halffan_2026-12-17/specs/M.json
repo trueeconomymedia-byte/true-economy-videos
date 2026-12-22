@@ -1,0 +1,30 @@
+{
+"bg": "#E9F2EA",
+"ink": "#1C2923",
+"muted": "#56665D",
+"grid": "#CFDDD1",
+"tfont": "DM Serif Display",
+"tw": 400,
+"body": "DM Sans",
+"col": {
+"cb": "#D94437",
+"bar": "#2E8F6C",
+"jew": "#17458F",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#D94437",
+"bar": "top_thin",
+"form": "waffle",
+"wc": [
+10,
+10
+],
+"wf": 0.6,
+"title": [
+"Where the world’s gold goes"
+],
+"sub": "Each gold bar is 1% of demand, July to September 2026",
+"foot": "logo_underline"
+}

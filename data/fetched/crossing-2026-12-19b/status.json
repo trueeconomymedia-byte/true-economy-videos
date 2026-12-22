@@ -1,0 +1,41 @@
+{
+ "request": "crossing-2026-12-19b",
+ "files": [
+  {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/tablea11principalprojectionuksummary/2024based/ukpppsummary.xlsx",
+   "ok": true,
+   "file": "01-file",
+   "bytes": 189189,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+  },
+  {
+   "url": "https://www.nrscotland.gov.uk/media/ic5pj3zt/statistical-tables-of-vital-events-25-all-chapters.xlsx",
+   "ok": true,
+   "file": "02-statistical-tables-of-vital-events-25-all-chapters.xlsx",
+   "bytes": 1622823,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.nrscotland.gov.uk/media/t2pnvj2q/vital-events-reference-tables-chapter-1.xlsx",
+   "ok": true,
+   "file": "03-vital-events-reference-tables-chapter-1.xlsx",
+   "bytes": 90193,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.nisra.gov.uk/files/nisra/documents/2026-11/Section%205%20-%20Death_Tables_2024.xlsx",
+   "ok": true,
+   "file": "04-Section_205_20-_20Death_Tables_2024.xlsx",
+   "bytes": 824888,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.nisra.gov.uk/system/files/statistics/2026-02/Section%203%20-%20Births_Tables_2024-Final.xlsx",
+   "ok": true,
+   "file": "05-Section_203_20-_20Births_Tables_2024-Final.xlsx",
+   "bytes": 453088,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  }
+ ],
+ "fetched_at": "2026-12-19 09:02 UTC"
+}

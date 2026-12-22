@@ -1,0 +1,185 @@
+{
+"title": [
+"The world's 25 biggest exporters"
+],
+"source": "Source: World Bank; OEC. SAMPLE - figures to be verified",
+"ask": "Is your country on the list?",
+"sub": "Exports of goods and services, 2025. Follow the arrows from 1 to 25.",
+"rows": [
+{
+"code": "cn",
+"name": "China",
+"value": 4.14,
+"label": "$4.14tn",
+"fact": "Top export: electronics"
+},
+{
+"code": "us",
+"name": "United States",
+"value": 3.43,
+"label": "$3.43tn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "de",
+"name": "Germany",
+"value": 2.05,
+"label": "$2.05tn",
+"fact": "Top export: cars"
+},
+{
+"code": "gb",
+"name": "United Kingdom",
+"value": 1.23,
+"label": "$1.23tn",
+"fact": "Top export: gold"
+},
+{
+"code": "fr",
+"name": "France",
+"value": 1.14,
+"label": "$1.14tn",
+"fact": "Top export: medicines"
+},
+{
+"code": "nl",
+"name": "Netherlands",
+"value": 1.08,
+"label": "$1.08tn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "sg",
+"name": "Singapore",
+"value": 1.07,
+"label": "$1.07tn",
+"fact": "Top export: microchips"
+},
+{
+"code": "jp",
+"name": "Japan",
+"value": 0.971,
+"label": "$971bn",
+"fact": "Top export: cars"
+},
+{
+"code": "ie",
+"name": "Ireland",
+"value": 0.962,
+"label": "$962bn",
+"fact": "Top export: vaccines"
+},
+{
+"code": "kr",
+"name": "South Korea",
+"value": 0.869,
+"label": "$869bn",
+"fact": "Top export: microchips"
+},
+{
+"code": "in",
+"name": "India",
+"value": 0.863,
+"label": "$863bn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "it",
+"name": "Italy",
+"value": 0.824,
+"label": "$824bn",
+"fact": "Top export: medicines"
+},
+{
+"code": "ch",
+"name": "Switzerland",
+"value": 0.817,
+"label": "$817bn",
+"fact": "Top export: gold"
+},
+{
+"code": "ae",
+"name": "UAE",
+"value": 0.752,
+"label": "$752bn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "mx",
+"name": "Mexico",
+"value": 0.731,
+"label": "$731bn",
+"fact": "Top export: cars"
+},
+{
+"code": "ca",
+"name": "Canada",
+"value": 0.727,
+"label": "$727bn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "es",
+"name": "Spain",
+"value": 0.699,
+"label": "$699bn",
+"fact": "Top export: cars"
+},
+{
+"code": "be",
+"name": "Belgium",
+"value": 0.55,
+"label": "$550bn",
+"fact": "Top export: vaccines"
+},
+{
+"code": "pl",
+"name": "Poland",
+"value": 0.521,
+"label": "$521bn",
+"fact": "Top export: car parts"
+},
+{
+"code": "vn",
+"name": "Vietnam",
+"value": 0.505,
+"label": "$505bn",
+"fact": "Top export: electronics"
+},
+{
+"code": "ru",
+"name": "Russia",
+"value": 0.466,
+"label": "$466bn",
+"fact": "Top export: petroleum"
+},
+{
+"code": "au",
+"name": "Australia",
+"value": 0.429,
+"label": "$429bn",
+"fact": "Top export: iron ore"
+},
+{
+"code": "th",
+"name": "Thailand",
+"value": 0.412,
+"label": "$412bn",
+"fact": "Top export: computers"
+},
+{
+"code": "br",
+"name": "Brazil",
+"value": 0.405,
+"label": "$405bn",
+"fact": "Top export: iron ore"
+},
+{
+"code": "tr",
+"name": "Türkiye",
+"value": 0.393,
+"label": "$393bn",
+"fact": "Top export: cars"
+}
+]
+}

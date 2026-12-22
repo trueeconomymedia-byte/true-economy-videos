@@ -1,0 +1,29 @@
+{
+"bg": "#FFF1E5",
+"ink": "#33302E",
+"muted": "#66605C",
+"grid": "#E6D5C3",
+"tfont": "PT Serif",
+"tw": 700,
+"body": "Libre Franklin",
+"col": {
+"cb": "#9F130E",
+"bar": "#17458F",
+"jew": "#2E8F6C",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#9F130E",
+"bar": "top_thick",
+"W": 1080,
+"H": 864,
+"form": "change",
+"title": [
+"Who bought more gold, and who bought less"
+],
+"sub": "Change in tonnes, July to September 2026 on a year earlier",
+"upc": "#17458F",
+"dnc": "#9F130E",
+"foot": "rule_above"
+}

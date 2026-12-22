@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "title": [],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 905,
+ "B": 56,
+ "form": "hbars",
+ "logo": "none",
+ "litre": false,
+ "mid": "#C3CFEC",
+ "lo": "#1F2F63"
+}

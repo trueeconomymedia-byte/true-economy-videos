@@ -1,0 +1,43 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "cc": {
+  "US": "#3AA6B5",
+  "CN": "#E3A63B",
+  "SA": "#A62B62"
+ },
+ "accent": "#A62B62",
+ "fonts": {
+  "title": [
+   "Spectral",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "radius": 0,
+ "kit": "Puce and teal",
+ "W": 1080,
+ "H": 810,
+ "B": 52,
+ "form": "cols",
+ "logo": "full",
+ "footer": "logo_underline",
+ "title_mode": "full",
+ "title": [
+  "Amazon is now the world's biggest company"
+ ],
+ "take_pos": "none",
+ "sub": "Revenue in each company's latest financial year (Fortune Global 500, 2026)"
+}

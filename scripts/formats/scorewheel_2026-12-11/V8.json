@@ -1,0 +1,46 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "rankstrip",
+ "take_pos": "none",
+ "show_sub": false,
+ "logo": "full",
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "italic_sub": false,
+ "title": [
+  "The UK's tax system ranks 30th",
+  "of 38 countries. Here is why"
+ ],
+ "tsize": 60,
+ "desc": [
+  "The Tax Foundation, a US think tank, ranks the 38 OECD countries on how low and simple",
+  "their taxes are. 1st is best, 38th is worst."
+ ],
+ "footer": "logo_underline_bleed",
+ "notes": {
+  "Cross-border rules": "tax on money moving between countries",
+  "Personal taxes": "income tax, capital gains, dividends",
+  "Company taxes": "tax on company profits",
+  "Spending taxes": "VAT",
+  "Property taxes": "property, wealth and inheritance taxes"
+ },
+ "notes_brackets": true
+}

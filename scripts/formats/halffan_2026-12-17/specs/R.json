@@ -1,0 +1,33 @@
+{
+"bg": "#FFFFFF",
+"ink": "#1A1A1A",
+"muted": "#606468",
+"grid": "#D9DCDF",
+"tfont": "Libre Caslon Text",
+"tw": 700,
+"body": "Inter",
+"col": {
+"cb": "#D94437",
+"bar": "#3A6FC4",
+"jew": "#2E8F6C",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#D94437",
+"bar": null,
+"W": 1080,
+"H": 1080,
+"form": "waffle",
+"side": true,
+"wc": [
+5,
+20
+],
+"title": [
+"Every bar is 1% of the gold"
+],
+"tsize": 78,
+"sub": "Where the world’s gold went, July to September 2026",
+"foot": "divider"
+}

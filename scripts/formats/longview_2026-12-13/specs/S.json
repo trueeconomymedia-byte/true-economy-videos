@@ -1,0 +1,42 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "accent": "#D9512C",
+ "italic_sub": false,
+ "header": "shortbar",
+ "tsize": 60,
+ "cols": {
+  "China": "#D9512C",
+  "Japan": "#58B08A",
+  "United States": "#24427A",
+  "EU": "#869AB2",
+  "UK": "#A0D1BA",
+  "India": "#E1A28B",
+  "Rest of world": "#B9C9BC"
+ },
+ "W": 1080,
+ "H": 864,
+ "form": "change",
+ "title": [
+  "Whose slice of the world economy grew?"
+ ],
+ "title_mode": "full",
+ "logo": "text",
+ "sub": "Change in each economy's share of world GDP in US dollars, 1990 to 2025, percentage points"
+}

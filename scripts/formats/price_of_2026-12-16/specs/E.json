@@ -1,0 +1,31 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "title": [
+  "A tank of petrol costs $116 in",
+  "the Netherlands, $46 in the US"
+ ],
+ "sub": "50 litres (13.2 US gallons), in US dollars, 7 December 2026",
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "form": "cols",
+ "logo": "none",
+ "headbar": "left_thin_34",
+ "mid": "#B5D9CB",
+ "lo": "#0B6348",
+ "bg": "#FDFBF6",
+ "tsize": 50
+}

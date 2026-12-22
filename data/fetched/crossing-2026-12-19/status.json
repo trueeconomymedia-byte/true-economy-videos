@@ -1,0 +1,67 @@
+{
+ "request": "crossing-2026-12-19",
+ "files": [
+  {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2025/mye25tablesuk.xlsx",
+   "ok": true,
+   "file": "01-file",
+   "bytes": 1026940,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/vitalstatisticspopulationandhealthreferencetables/current/annualreferencetables2021.xlsx",
+   "ok": true,
+   "file": "02-file",
+   "bytes": 357998,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2011tomid2025/myebtablesuk20112025.xlsx",
+   "ok": true,
+   "file": "03-file",
+   "bytes": 50208665,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?uri=/peoplepopulationandcommunity/populationandmigration/populationprojections/bulletins/nationalpopulationprojections/2024based/7cec6a14&format=csv",
+   "ok": true,
+   "file": "04-generator",
+   "bytes": 1198,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/visualisations/dvc3645/fig03/data.csv",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "url": "https://www.ons.gov.uk/visualisations/dvc3645/fig03/index.html",
+   "ok": true,
+   "file": "06-index.html",
+   "bytes": 6152,
+   "content_type": "text/html;charset=utf-8"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/number-of-births-per-year.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "07-number-of-births-per-year.csv",
+   "bytes": 1081395,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/number-of-deaths-per-year.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "08-number-of-deaths-per-year.csv",
+   "bytes": 1064357,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/2014basednationalpopulationprojectionstableofcontents/2024basednationalpopulationprojectionstableofcontents/2024basednationalpopulationprojectionstableofcontents.xlsx",
+   "ok": true,
+   "file": "09-file",
+   "bytes": 32934,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-19 08:54 UTC"
+}

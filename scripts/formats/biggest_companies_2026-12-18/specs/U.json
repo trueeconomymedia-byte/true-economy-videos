@@ -1,0 +1,38 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "hi": "#9C4A8C",
+ "lo": "#2E8F6C",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#2E8F6C",
+  "#E8B83A"
+ ],
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "notecol": "#1C1C1C",
+ "tsize": 72,
+ "H": 810,
+ "B": 52,
+ "form": "tins",
+ "takeaway": "Highlighted: the two biggest gains in share over a year",
+ "logo": "full",
+ "footer": "divider"
+}

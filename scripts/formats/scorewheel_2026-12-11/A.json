@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "title_mode": "full",
+ "title": [
+  "The UK's tax system ranks 30th of 38"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "footer": "divider",
+ "take_pos": "none"
+}

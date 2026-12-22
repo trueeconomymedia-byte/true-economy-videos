@@ -1,0 +1,33 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0D1A45",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "uk": "#D94437",
+ "eu": "#17458F",
+ "aas": "#E8B83A",
+ "els": "#A3978A",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Sky paper",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapall",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "tsize": 66
+}

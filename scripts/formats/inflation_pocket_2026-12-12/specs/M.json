@@ -1,0 +1,39 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "c_lost": "#FF2700",
+ "c_keep": "#008FD5",
+ "accent": "#FF2700",
+ "fonts": {
+  "title": [
+   "Manrope",
+   800
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Stat sheet",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "cols",
+ "logo": "full",
+ "layout": "chart first",
+ "logo_top": true,
+ "title_mode": "full",
+ "title": [
+  "$7.25 an hour buys 36% less than in 2009"
+ ],
+ "take_pos": "none"
+}

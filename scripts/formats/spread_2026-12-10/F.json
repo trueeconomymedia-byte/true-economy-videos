@@ -1,0 +1,25 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "tsize": 50,
+ "take_pos": "title",
+ "logo": "none",
+ "form": "hbars",
+ "bg": "#FDFCF7",
+ "footer": "rule_above"
+}

@@ -1,0 +1,48 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "cols": [
+  "#D9512C",
+  "#58B08A",
+  "#24427A",
+  "#E09982",
+  "#99CEB5",
+  "#7D91AC",
+  "#E4C2B1",
+  "#BEDECD",
+  "#AEBDC8",
+  "#B9C9BC"
+ ],
+ "accent": "#D9512C",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "list",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Half goes on housing and transport"
+ ],
+ "ring": 0.62
+}

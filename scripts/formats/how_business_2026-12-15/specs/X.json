@@ -1,0 +1,40 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "keep": "#006BA2",
+ "cost": "#B8BAAA",
+ "second": "#DB444B",
+ "third": "#3EBCD2",
+ "accent": "#E3120B",
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   800
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 43,
+ "header": "rule",
+ "italic_sub": false,
+ "radius": 0,
+ "kit": "Red rule",
+ "W": 1080,
+ "H": 810,
+ "B": 52,
+ "form": "hstack",
+ "logo": "none",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "Cinemark keeps more from snacks than tickets"
+ ]
+}

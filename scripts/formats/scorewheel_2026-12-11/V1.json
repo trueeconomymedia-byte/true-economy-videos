@@ -1,0 +1,38 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "rankstrip",
+ "take_pos": "none",
+ "show_sub": false,
+ "logo": "full",
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "italic_sub": false,
+ "title": [
+  "How the UK's tax system ranks",
+  "against 37 other countries"
+ ],
+ "tsize": 54,
+ "desc": [
+  "The Tax Foundation, a US think tank, ranks the 38 OECD countries on how low and simple",
+  "their taxes are. 1st is best. The UK is top for cross-border rules, near the bottom on two others."
+ ],
+ "footer": "logo_underline_bleed"
+}

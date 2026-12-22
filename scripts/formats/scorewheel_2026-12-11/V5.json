@@ -1,0 +1,34 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "rankstrip",
+ "take_pos": "none",
+ "show_sub": false,
+ "logo": "text",
+ "bg": "#FDFCF7",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Is the UK's tax system any good? 30th of 38"
+ ],
+ "desc": [
+  "A US think tank, the Tax Foundation, ranks 38 OECD countries on tax design: low rates",
+  "and simple rules place higher. 1st is the best place, 38th the worst."
+ ]
+}

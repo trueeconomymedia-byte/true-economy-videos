@@ -1,0 +1,35 @@
+{
+ "note": false,
+ "sub": "First-day sales for games, whole cinema run for films. US dollars, not adjusted for inflation",
+ "form": "cols",
+ "W": 1080,
+ "H": 864,
+ "B": 68,
+ "title": [
+  "GTA VI made more in a day than any film"
+ ],
+ "tsize": 80,
+ "bar": "top_thin",
+ "logo": "text",
+ "take_on": false,
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "game": "#1F2F63",
+ "game2": "#C3CFEC",
+ "film": "#F5E3B5",
+ "val_size": 31,
+ "name_size": 21,
+ "sub_size": 24
+}

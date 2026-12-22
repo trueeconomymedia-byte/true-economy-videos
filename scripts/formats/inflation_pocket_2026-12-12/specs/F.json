@@ -1,0 +1,24 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "tsize": 52,
+ "form": "hbars",
+ "logo": "none",
+ "take_pos": "title",
+ "bg": "#FDFCF7"
+}

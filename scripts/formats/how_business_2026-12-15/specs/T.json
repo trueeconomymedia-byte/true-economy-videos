@@ -1,0 +1,40 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "keep": "#24427A",
+ "cost": "#B9C9BC",
+ "second": "#58B08A",
+ "third": "#24427A",
+ "accent": "#D9512C",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "bar",
+ "italic_sub": false,
+ "radius": 0,
+ "kit": "Mint ledger",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "dots",
+ "logo": "text",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "Cinemark keeps more from snacks than tickets"
+ ]
+}

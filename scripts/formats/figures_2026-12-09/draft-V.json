@@ -1,0 +1,40 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "main": "#C70000",
+ "rest": "#BDBDBD",
+ "second": "#052962",
+ "third": "#4D8FD6",
+ "accent": "#FFE500",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 66,
+ "header": "plain",
+ "highlight": "marker",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "form": "dots",
+ "per_line": 13,
+ "title": [
+  "By 2050, one in four",
+  "people will be African"
+ ],
+ "logo": "text",
+ "take_pos": "none"
+}

@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "China now emits almost a third of the world's CO2"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "logo": "text",
+ "logo_top": true,
+ "take_pos": "none",
+ "form": "five",
+ "key": "top"
+}

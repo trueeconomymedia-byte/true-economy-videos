@@ -1,0 +1,29 @@
+{
+ "form": "donut",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "title": [
+  "Turkey is 43% of the cost",
+  "of Christmas dinner"
+ ],
+ "tsize": 58,
+ "bar": "left_thick_34",
+ "logo": "text",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "bg": "#FBF9F0",
+ "take_on": false
+}

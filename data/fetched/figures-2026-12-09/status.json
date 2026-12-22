@@ -1,0 +1,20 @@
+{
+ "request": "figures-2026-12-09",
+ "files": [
+  {
+   "url": "https://ourworldindata.org/grapher/population-regions-with-projections.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "01-population-regions-with-projections.csv",
+   "bytes": 2149665,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/world-population-by-region-with-projections.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "02-world-population-by-region-with-projections.csv",
+   "bytes": 2149665,
+   "content_type": "text/csv"
+  }
+ ],
+ "fetched_at": "2026-12-09 07:32 UTC"
+}

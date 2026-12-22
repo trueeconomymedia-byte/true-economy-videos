@@ -1,0 +1,39 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "cash": "#0B6348",
+ "card": "#DD7F2E",
+ "phone": "#D94437",
+ "other": "#D9CFBF",
+ "accent": "#2F2A25",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "rule",
+ "radius": 4,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "steps",
+ "logo": "none",
+ "sub": "Share of households, % \u00b7 2024 or latest year",
+ "title_mode": "full",
+ "title": [
+  "Who owns their home outright?"
+ ]
+}

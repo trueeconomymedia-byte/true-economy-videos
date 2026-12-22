@@ -1,0 +1,42 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#1F2F63",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "notecol": "#222222",
+ "tsize": 66,
+ "H": 1200,
+ "B": 64,
+ "form": "cols2",
+ "logo": "none",
+ "title": [
+  "What the UK takes in",
+  "and what it spends"
+ ],
+ "sub": "Pence per \u00a31 raised, 2027-28 forecast",
+ "source": "Source: HM Treasury, Budget 2026; OBR \u00b7 pence rounded"
+}

@@ -1,0 +1,13 @@
+{"country": "United Kingdom",
+ "title": ["The UK produces 58%", "of the food it eats"],
+ "sub": "Share of food eaten in the UK by origin, 2025, by farm-gate value",
+ "source": "Source: Defra, Agriculture in the United Kingdom 2025",
+ "parts": [
+  {"name": "The UK", "pct": 58, "col": "#2E8F6C"},
+  {"name": "The EU", "pct": 23, "col": "#3A6FC4"},
+  {"name": "Africa, Asia, S. America", "pct": 13, "col": "#E8B83A"},
+  {"name": "Everywhere else", "pct": 6, "col": "#A3978A"}
+ ],
+ "published": {"UK": 58, "EU": 23, "Rest of Europe": 3, "Africa": 5, "Asia": 4, "Australasia": 1, "North America": 2, "South America": 4},
+ "grouping": "Africa 5 + Asia 4 + South America 4 = 13; Rest of Europe 3 + North America 2 + Australasia 1 = 6",
+ "sources": ["https://www.gov.uk/government/statistics/agriculture-in-the-united-kingdom-2025/chapter-14-the-food-chain", "https://www.gov.uk/government/statistics/food-statistics-pocketbook/food-statistics-in-your-pocket", "https://www.farminguk.com/news/farmers-warn-over-cheap-imports-as-uk-food-trade-gap-hits-42bn_69387.html"]}

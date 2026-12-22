@@ -1,0 +1,37 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "c_main": "#A62B62",
+ "c_rest": "#C8C8C4",
+ "accent": "#A62B62",
+ "fonts": {
+  "title": [
+   "Spectral",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Puce and teal",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "share",
+ "logo": "none",
+ "sub": "China's share of yearly CO2 from fossil fuels and cement, 1990-2025",
+ "title": [
+  "China now emits almost",
+  "a third of the world's CO2"
+ ]
+}

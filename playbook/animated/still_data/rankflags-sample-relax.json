@@ -1,0 +1,163 @@
+{
+"title": [
+"Who has the most time to relax?"
+],
+"sub": "Leisure hours a day, people aged 15 to 64",
+"source": "Source: OECD time use. SAMPLE - figures to be verified",
+"ask": "Where does your country rank?",
+"highlight": "United Kingdom",
+"family": "green",
+"decimals": 1,
+"rows": [
+{
+"code": "no",
+"name": "Norway",
+"value": 5.9
+},
+{
+"code": "de",
+"name": "Germany",
+"value": 5.7
+},
+{
+"code": "be",
+"name": "Belgium",
+"value": 5.7
+},
+{
+"code": "gr",
+"name": "Greece",
+"value": 5.6
+},
+{
+"code": "fi",
+"name": "Finland",
+"value": 5.5
+},
+{
+"code": "dk",
+"name": "Denmark",
+"value": 5.5
+},
+{
+"code": "it",
+"name": "Italy",
+"value": 5.4
+},
+{
+"code": "se",
+"name": "Sweden",
+"value": 5.4
+},
+{
+"code": "es",
+"name": "Spain",
+"value": 5.3
+},
+{
+"code": "nl",
+"name": "Netherlands",
+"value": 5.2
+},
+{
+"code": "ie",
+"name": "Ireland",
+"value": 5.2
+},
+{
+"code": "si",
+"name": "Slovenia",
+"value": 5.2
+},
+{
+"code": "us",
+"name": "United States",
+"value": 5.2
+},
+{
+"code": "at",
+"name": "Austria",
+"value": 5.1
+},
+{
+"code": "za",
+"name": "South Africa",
+"value": 5.1
+},
+{
+"code": "gb",
+"name": "United Kingdom",
+"value": 5.1
+},
+{
+"code": "ee",
+"name": "Estonia",
+"value": 5.0
+},
+{
+"code": "nz",
+"name": "New Zealand",
+"value": 5.0
+},
+{
+"code": "fr",
+"name": "France",
+"value": 4.9
+},
+{
+"code": "tr",
+"name": "Türkiye",
+"value": 4.8
+},
+{
+"code": "hu",
+"name": "Hungary",
+"value": 4.7
+},
+{
+"code": "au",
+"name": "Australia",
+"value": 4.7
+},
+{
+"code": "lu",
+"name": "Luxembourg",
+"value": 4.6
+},
+{
+"code": "jp",
+"name": "Japan",
+"value": 4.5
+},
+{
+"code": "lv",
+"name": "Latvia",
+"value": 4.5
+},
+{
+"code": "pl",
+"name": "Poland",
+"value": 4.4
+},
+{
+"code": "kr",
+"name": "South Korea",
+"value": 4.3
+},
+{
+"code": "in",
+"name": "India",
+"value": 4.2
+},
+{
+"code": "hr",
+"name": "Croatia",
+"value": 4.2
+},
+{
+"code": "lt",
+"name": "Lithuania",
+"value": 4.1
+}
+]
+}

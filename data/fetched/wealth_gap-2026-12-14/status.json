@@ -1,0 +1,27 @@
+{
+ "request": "wealth_gap-2026-12-14",
+ "files": [
+  {
+   "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip",
+   "ok": true,
+   "file": "01-dfa.zip",
+   "bytes": 895897,
+   "content_type": "application/x-zip-compressed"
+  },
+  {
+   "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/dfa-generation-shares.csv",
+   "ok": true,
+   "file": "02-dfa-generation-shares.csv",
+   "bytes": 42816,
+   "content_type": "application/octet-stream"
+  },
+  {
+   "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/dfa-generation-levels.csv",
+   "ok": true,
+   "file": "03-dfa-generation-levels.csv",
+   "bytes": 64735,
+   "content_type": "application/octet-stream"
+  }
+ ],
+ "fetched_at": "2026-12-14 07:27 UTC"
+}

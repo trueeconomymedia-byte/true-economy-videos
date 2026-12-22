@@ -1,0 +1,223 @@
+{
+ "request": "flagpath-2026-12-20",
+ "files": [
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.MRCH.CD.WT?format=json&date=2023:2025&per_page=900",
+   "ok": true,
+   "file": "01-TX.VAL.MRCH.CD.WT",
+   "bytes": 180796,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=156,842,276,528,344,392,380,410&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "02-HS",
+   "bytes": 307576,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=784,251,484,124,56,702,490,704&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "03-HS",
+   "bytes": 192491,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=826,757,616,724,699,36,458,764&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "04-HS",
+   "bytes": 309856,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=76,203,682,792,372,360&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "05-HS",
+   "bytes": 229309,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=156,842,276,528,344,392,380,410&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "06-HS",
+   "bytes": 306041,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=784,251,484,124,56,702,490,704&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "07-HS",
+   "bytes": 227792,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=826,757,616,724,699,36,458,764&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "08-HS",
+   "bytes": 309747,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&includeDesc=false&reporterCode=76,203,682,792,372,360&cmdCode=2709,2710,2711,2716,2601,2603,7403,7108,7102,7112,7110,7113,8703,8708,8704,8701,8517,8542,8471,8473,8524,8529,8486,8541,8507,8504,8536,8544,8411,8802,8807,8803,3004,3002,2933,2934,3304,9018,9021,9102,8901,8443,8525,TOTAL",
+   "ok": true,
+   "file": "09-HS",
+   "bytes": 228559,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+   "ok": true,
+   "file": "10-ch.json",
+   "bytes": 63408,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+   "ok": true,
+   "file": "11-us.json",
+   "bytes": 64410,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+   "ok": true,
+   "file": "12-gm.json",
+   "bytes": 57161,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+   "ok": true,
+   "file": "13-nl.json",
+   "bytes": 51243,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/hk.json",
+   "ok": true,
+   "file": "14-hk.json",
+   "bytes": 36239,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
+   "ok": true,
+   "file": "15-ja.json",
+   "bytes": 52297,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/it.json",
+   "ok": true,
+   "file": "16-it.json",
+   "bytes": 54440,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json",
+   "ok": true,
+   "file": "17-ks.json",
+   "bytes": 49974,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ae.json",
+   "ok": true,
+   "file": "18-ae.json",
+   "bytes": 44624,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fr.json",
+   "ok": true,
+   "file": "19-fr.json",
+   "bytes": 62845,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+   "ok": true,
+   "file": "20-mx.json",
+   "bytes": 53964,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+   "ok": true,
+   "file": "21-ca.json",
+   "bytes": 52357,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/be.json",
+   "ok": true,
+   "file": "22-be.json",
+   "bytes": 46683,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/sn.json",
+   "ok": true,
+   "file": "23-sn.json",
+   "bytes": 41038,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/tw.json",
+   "ok": true,
+   "file": "24-tw.json",
+   "bytes": 38461,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+   "ok": true,
+   "file": "25-vm.json",
+   "bytes": 50475,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+   "ok": true,
+   "file": "26-uk.json",
+   "bytes": 58599,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sz.json",
+   "ok": true,
+   "file": "27-sz.json",
+   "bytes": 46691,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/pl.json",
+   "ok": true,
+   "file": "28-pl.json",
+   "bytes": 50564,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json",
+   "ok": true,
+   "file": "29-sp.json",
+   "bytes": 55454,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+   "ok": true,
+   "file": "30-in.json",
+   "bytes": 57400,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+   "ok": true,
+   "file": "31-rs.json",
+   "bytes": 65876,
+   "content_type": "text/plain; charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-20 07:29 UTC"
+}

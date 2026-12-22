@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "c_low": "#C4501B",
+ "c_top": "#5C83A8",
+ "c_mid": "#A9BDD0",
+ "c_rest": "#D5DBE1",
+ "accent": "#C4501B",
+ "fonts": {
+  "title": [
+   "Domine",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 42,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "cols",
+ "logo": "none",
+ "take_pos": "none",
+ "median": false
+}

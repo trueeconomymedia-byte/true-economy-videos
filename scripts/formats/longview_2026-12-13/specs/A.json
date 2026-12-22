@@ -1,0 +1,12 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 70,
+ "form": "area",
+ "title": [
+  "China up, Japan down, US the same"
+ ],
+ "title_mode": "full",
+ "footer": "rule_above",
+ "bg": "#FFFFFF"
+}

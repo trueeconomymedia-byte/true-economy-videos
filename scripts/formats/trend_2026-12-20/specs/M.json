@@ -1,0 +1,34 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "game": "#D94437",
+ "game2": "#EFA9A3",
+ "film": "#1F2F63",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "form": "ghost",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "footer": "logo_underline_bleed",
+ "tsize": 58,
+ "bar": "left_thick_34",
+ "val_size": 31,
+ "sub": "Worldwide sales, not adjusted for inflation. Inside: share of GTA VI's first day"
+}

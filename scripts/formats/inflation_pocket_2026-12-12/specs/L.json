@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "c_lost": "#FDBF11",
+ "c_keep": "#1696D2",
+ "accent": "#1696D2",
+ "fonts": {
+  "title": [
+   "Lato",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Civic bright",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "need",
+ "logo": "none",
+ "title": [
+  "America's $7.25 minimum wage",
+  "would need to be $11.31 today"
+ ],
+ "sub": "Hourly wage needed to buy what $7.25 bought in July 2009 \u00b7 July 2009 to November 2026"
+}

@@ -1,0 +1,54 @@
+{
+ "twh": {
+  "2015": {
+   "China": 39.48,
+   "United States": 39.03,
+   "India": 7.09,
+   "Japan": 34.54,
+   "Germany": 38.08,
+   "Brazil": 0.06,
+   "Spain": 13.86,
+   "Australia": 6.2,
+   "Italy": 22.94,
+   "South Korea": 4.23
+  },
+  "2025": {
+   "China": 1174.96,
+   "United States": 388.82,
+   "India": 195.99,
+   "Japan": 101.06,
+   "Germany": 89.62,
+   "Brazil": 88.64,
+   "Spain": 62.9,
+   "Australia": 56.09,
+   "Italy": 44.63,
+   "South Korea": 37.8
+  }
+ },
+ "top10_2025_check": [
+  "China",
+  "United States",
+  "India",
+  "Japan",
+  "Germany",
+  "Brazil",
+  "Spain",
+  "Australia",
+  "Italy",
+  "South Korea",
+  "Turkey"
+ ],
+ "ratios": {
+  "China": 29.76,
+  "United States": 9.96
+ },
+ "sources": {
+  "main": "Our World in Data energy-data (github.com/owid/energy-data, solar_electricity TWh; Ember yearly + Energy Institute)",
+  "check": [
+   "China 2025: NEA 2025 grid-connected renewables report, 12 Feb 2026: 1.17 trillion kWh (lc-solar.com report of NEA release)",
+   "China 2015: IEA PVPS National Survey Report China 2015: 39.2 TWh",
+   "US 2025: EIA Today in Energy 20 Mar 2026: utility 296,000 GWh + small-scale 93,000 GWh = 389 TWh; PV Tech/EIA EPM 'exceeded 388,000 GWh'",
+   "US 2015: EIA Electric Power Annual table 3.1.A: estimated total solar 39,032 thousand MWh"
+  ]
+ }
+}

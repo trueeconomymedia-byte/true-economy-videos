@@ -1,0 +1,31 @@
+{
+"bg": "#FFFFFF",
+"ink": "#051C2C",
+"muted": "#5A6A76",
+"grid": "#D8DEE3",
+"tfont": "PT Serif",
+"tw": 700,
+"body": "Inter",
+"col": {
+"cb": "#3A6FC4",
+"bar": "#0D1A45",
+"jew": "#2E8F6C",
+"etf": "#D9CFBF",
+"tech": "#A3978A"
+},
+"radius": 0,
+"accent": "#3A6FC4",
+"bar": null,
+"W": 1080,
+"H": 810,
+"form": "bar100",
+"title": [
+"Central banks take more of the gold"
+],
+"tsize": 62,
+"sub": "Share of gold demand, a year apart",
+"logo": "none",
+"foot": "x",
+"gap": 20,
+"gapb": 0
+}

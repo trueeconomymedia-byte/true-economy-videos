@@ -1,0 +1,9 @@
+[
+ {"name": "Club ledger", "title": "two lines", "title scale": 0.92, "takeaway": "under chart", "logo": "bottom right", "chart scale": 1.0, "align": "left", "vertical": "balanced", "background": "light cream", "colours": "keep", "inset": 0.96},
+ {"name": "Pitch first", "layout": "chart first", "title": "full width", "logo": "auto top", "vertical": "high", "chart scale": 1.0, "align": "left", "background": "white", "colours": "keep", "size": "1080x1350"},
+ {"name": "Wide headline", "title": "full width", "takeaway": "under title", "logo": "bottom right", "chart scale": 0.95, "align": "centre", "vertical": "balanced", "background": "cream", "colours": "keep", "size": "1080x1350", "logo style": "text"},
+ {"name": "Quiet table", "title": "smaller", "title scale": 0.82, "takeaway": "under chart", "logo": "top right", "chart scale": 0.94, "align": "centre", "vertical": "balanced", "background": [253, 252, 246], "colours": "keep", "inset": 0.92, "logo style": "none"},
+ {"name": "Centred stand", "layout": "chart first", "title": "full width", "text align": "centre", "logo": "auto top", "vertical": "high", "chart scale": 1.0, "align": "centre", "background": "light cream", "colours": "keep", "size": "1080x1350"},
+ {"name": "Navy league", "title": "two lines", "title scale": 1.0, "takeaway": "under chart", "logo": "bottom right", "chart scale": 0.98, "align": "left", "vertical": "low", "background": "white", "colours": "keep", "size": "1080x1350"},
+ {"name": "Slim table", "title": "smaller", "title scale": 0.88, "takeaway": "under title", "logo": "bottom right", "chart scale": 0.9, "align": "left", "vertical": "high", "background": "cream", "colours": "keep", "inset": 0.9}
+]

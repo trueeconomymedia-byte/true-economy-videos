@@ -1,0 +1,34 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "c_lost": "#D9512C",
+ "c_keep": "#24427A",
+ "accent": "#D9512C",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "bar",
+ "italic_sub": false,
+ "kit": "Mint ledger",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "coins",
+ "coin_cols": 10,
+ "logo": "full",
+ "footer": "divider"
+}

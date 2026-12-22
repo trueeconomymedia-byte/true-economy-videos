@@ -1,0 +1,40 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "hi": "#17458F",
+ "second": "#DD7F2E",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Lavender note",
+ "notecol": "#1E1633",
+ "tsize": 72,
+ "H": 1350,
+ "B": 66,
+ "form": "arrows",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Twenty-five years of",
+  "making vehicles"
+ ],
+ "up": "#2E8F6C",
+ "down": "#DD7F2E",
+ "headbar": "left_thin_34"
+}

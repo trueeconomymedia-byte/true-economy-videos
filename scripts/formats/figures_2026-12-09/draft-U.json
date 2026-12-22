@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "main": "#DB444B",
+ "rest": "#B8BAAA",
+ "second": "#006BA2",
+ "third": "#3EBCD2",
+ "accent": "#E3120B",
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   800
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "redrule",
+ "highlight": "none",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 810,
+ "form": "rows",
+ "per_line": 39,
+ "title_mode": "full",
+ "logo": "full",
+ "footer": "logo_underline",
+ "take_pos": "none",
+ "sub": "The world's people in 1950, today and 2050, one row per year"
+}

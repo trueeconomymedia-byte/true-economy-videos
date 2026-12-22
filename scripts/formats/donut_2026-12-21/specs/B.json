@@ -1,0 +1,28 @@
+{
+ "form": "list",
+ "W": 1080,
+ "H": 800,
+ "B": 46,
+ "nohead": true,
+ "take_on": false,
+ "footer": "divider",
+ "stackamt": true,
+ "fs": 34,
+ "pitch": 122,
+ "rk": 0.225,
+ "bg": "#FBF9F0",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ }
+}

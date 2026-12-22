@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "keep": "#009E73",
+ "cost": "#BFC3C7",
+ "second": "#0072B2",
+ "third": "#009E73",
+ "accent": "#D55E00",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "radius": 0,
+ "kit": "Lab clean",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "lines",
+ "logo": "text"
+}

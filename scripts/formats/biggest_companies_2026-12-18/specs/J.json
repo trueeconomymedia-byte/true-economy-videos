@@ -1,0 +1,33 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "hi": "#D94437",
+ "lo": "#0B6348",
+ "mid": "#D9CFBF",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Terracotta and pine",
+ "notecol": "#2F2A25",
+ "tsize": 90,
+ "H": 1350,
+ "B": 66,
+ "form": "inside",
+ "logo": "full",
+ "footer": "rule_above"
+}

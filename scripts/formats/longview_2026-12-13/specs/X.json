@@ -1,0 +1,42 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "accent": "#FFCA05",
+ "italic_sub": false,
+ "header": "plain",
+ "tsize": 60,
+ "cols": {
+  "China": "#E0432B",
+  "Japan": "#0B1736",
+  "United States": "#5C82D9",
+  "EU": "#AEBDDC",
+  "UK": "#85888A",
+  "India": "#F09E85",
+  "Rest of world": "#D9CFA8"
+ },
+ "W": 1080,
+ "H": 1350,
+ "form": "paired",
+ "title": [
+  "China up, Japan down,",
+  "US the same"
+ ],
+ "footer": "logo_underline",
+ "sub": "Each economy's share of world GDP in US dollars, 1990 and 2025"
+}

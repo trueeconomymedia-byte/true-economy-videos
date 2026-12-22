@@ -1,0 +1,39 @@
+{
+ "W": 1080,
+ "H": 810,
+ "B": 60,
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "accent": "#FF2700",
+ "c_cn": "#FF2700",
+ "c_mx": "#008FD5",
+ "c_ca": "#BDBDBD",
+ "fonts": {
+  "title": [
+   "Manrope",
+   800
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 52,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "area",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "fill": 0.14,
+ "title_mode": "full",
+ "title": [
+  "Mexico passes China"
+ ]
+}

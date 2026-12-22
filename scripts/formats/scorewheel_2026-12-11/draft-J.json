@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#22262B",
+ "muted": "#646B73",
+ "grid": "#DADDE0",
+ "c_low": "#7A2E3B",
+ "c_top": "#436983",
+ "c_mid": "#C9A227",
+ "c_rest": "#C4C8CC",
+ "accent": "#7A2E3B",
+ "fonts": {
+  "title": [
+   "Merriweather",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "wheel",
+ "logo": "full",
+ "footer": "rule_above"
+}

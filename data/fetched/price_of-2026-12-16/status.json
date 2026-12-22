@@ -1,0 +1,41 @@
+{
+ "request": "price_of-2026-12-16",
+ "files": [
+  {
+   "url": "https://assets.publishing.service.gov.uk/media/6b20196b06c5a490a9c7309f/CSV__2018_-__.csv",
+   "ok": true,
+   "file": "01-CSV__2018_-__.csv",
+   "bytes": 20853,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+   "ok": true,
+   "file": "02-906e60ca-8b6a-44e7-8589-652854d2fd3f_en",
+   "bytes": 4523248,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+   "ok": true,
+   "file": "03-eurofxref-hist-90d.xml",
+   "bytes": 69489,
+   "content_type": "text/xml"
+  },
+  {
+   "url": "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm",
+   "ok": true,
+   "file": "04-pet_pri_gnd_dcus_nus_w.htm",
+   "bytes": 22527,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://www.globalpetrolprices.com/gasoline_prices/",
+   "ok": true,
+   "file": "05-file",
+   "bytes": 256887,
+   "content_type": "text/html; charset=UTF-8"
+  }
+ ],
+ "fetched_at": "2026-12-16 07:27 UTC"
+}

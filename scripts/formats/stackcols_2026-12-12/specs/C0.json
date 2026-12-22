@@ -1,0 +1,23 @@
+{
+ "W": 1080,
+ "H": 760,
+ "B": 56,
+ "show_title": false,
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "footer": "rule_above",
+ "take_pos": "chart",
+ "form": "stack"
+}

@@ -1,0 +1,1298 @@
+{
+ "_about": "The MENU for the Animated Shorts task. Each entry under `series` is one animation style (a series). Add a new style by adding an entry here plus its renderer folder and its rules file; the task needs no other change. status: active | trial | paused. From 29 Nov 2026 this is the menu of the \"5pm Daily Post\": entries with \"kind\": \"still\" are still chart cards (playbook/animated/stills.md), the others are animations.",
+ "limits": {
+  "max_posts_per_day": 1,
+  "per_series_max_in_7_days": 3,
+  "per_series_no_consecutive_days": true,
+  "window_days": 7,
+  "post_time_uk": "17:00",
+  "min_score_to_post": 60,
+  "trial_weeks": 4
+ },
+ "series": {
+  "funnel": {
+   "name": "Funnel: where the money goes",
+   "status": "active",
+   "since": "2026-11-11",
+   "rules": "playbook/animated/funnel.md",
+   "title_zone": "FLOW LOOP (user 10 Dec 2026): logo centred above the centred 2-line title, chart, subtitle + source under the chart - all inside the 4:5 centre crop (y 285-1635) of the 1080x1920 frame, logo included; see scripts/funnel_video.py",
+   "render": "python3 scripts/funnel_video.py {data} {outdir} {slug}",
+   "outputs": {
+    "buffer": "{slug}-auto.mp4",
+    "youtube": "{slug}-auto.mp4",
+    "thumb": "{slug}-thumb.png",
+    "thumb_answer": "{slug}-thumb.png",
+    "qa": [
+     "{slug}-thumb.png"
+    ],
+    "thumbnail_offset_ms": 500
+   },
+   "unsupported_exit": 3,
+   "episodes": {
+    "earnings": {
+     "name": "How much did [Company] keep?",
+     "gap_days": 3,
+     "max_in_7_days": 2,
+     "repeat_key": "company + quarter (never twice)",
+     "priority": 55
+    },
+    "salary": {
+     "name": "Where your salary goes",
+     "gap_days": 14,
+     "max_in_7_days": 1,
+     "repeat_key": "country + salary level",
+     "priority": 50
+    },
+    "government": {
+     "name": "Where the government's money went",
+     "gap_days": 21,
+     "max_in_7_days": 1,
+     "repeat_key": "country + month",
+     "priority": 50
+    },
+    "price": {
+     "name": "What's really in the price",
+     "gap_days": 14,
+     "max_in_7_days": 1,
+     "repeat_key": "item + country + date of data",
+     "priority": 45
+    },
+    "household": {
+     "name": "Where the average household's money goes",
+     "gap_days": 21,
+     "max_in_7_days": 1,
+     "repeat_key": "country + income group + survey year",
+     "priority": 45
+    },
+    "news": {
+     "name": "Bonus: a money story in today's news",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "story",
+     "priority": 40,
+     "min_score": 75
+    }
+   },
+   "render_old_countdown": "python3 scripts/funnel_short/funnel_short.py {data} {outdir} {slug}  (retired 10 Dec 2026 - only if the user asks)"
+  },
+  "howbig": {
+   "name": "How big is it really? (1 square = 1 hour)",
+   "status": "paused",
+   "since": "2026-11-11",
+   "rules": "playbook/animated/howbig.md",
+   "idea_bank": "playbook/animated/howbig_bank.jsonl",
+   "title_zone": "same SAFE title zone as funnel: 2 centred lines, Lora Bold 86 px (auto-shrinks), baselines y=395 and y=490; simple key (one square = per-hour amount) at y=525; progress bar at y=1482 with the hour/money count under it (no black pill, user 12 Nov 2026); key above the source line; all content inside x 60-1020",
+   "render": "python3 scripts/howbig_short/howbig_short.py {data} {outdir} {slug}",
+   "outputs": {
+    "buffer": "{slug}-auto.mp4",
+    "youtube": "{slug}-youtube.mp4",
+    "thumb": "{slug}-thumb-tease.png",
+    "thumb_answer": "{slug}-thumb-answer.png",
+    "qa": [
+     "{slug}-qa-youtube.jpg"
+    ],
+    "thumbnail_offset_ms": "thumb_ms in {slug}-build.json (the finished grid with the total hidden, near the end); no cold open in this series"
+   },
+   "unsupported_exit": 3,
+   "episodes": {
+    "public_cost": {
+     "name": "What a public cost or problem costs every hour",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 55
+    },
+    "public_budget": {
+     "name": "What a public service costs every hour",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "company": {
+     "name": "What [Company] makes every hour",
+     "gap_days": 4,
+     "max_in_7_days": 2,
+     "repeat_key": "company + measure + period",
+     "priority": 50
+    },
+    "pay": {
+     "name": "What [famous person] earns every hour",
+     "gap_days": 10,
+     "max_in_7_days": 1,
+     "repeat_key": "person + period",
+     "priority": 50
+    },
+    "news": {
+     "name": "Bonus: a money total in today's news",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "story",
+     "priority": 40,
+     "min_score": 75
+    }
+   },
+   "paused_note": "Rested 29 Nov 2026 at the user's request (worst-performing animated series: lowest ranking score 41, lowest Instagram views and shortest watch time). Design, renderer, rules and idea bank are kept; set status back to \"trial\" to bring it back."
+  },
+  "thennow": {
+   "name": "Then vs now (the line rides through time)",
+   "status": "paused",
+   "since": "2026-11-11",
+   "rules": "playbook/animated/thennow.md",
+   "idea_bank": "playbook/animated/thennow_bank.jsonl",
+   "data_library": "playbook/animated/data/",
+   "events": "playbook/animated/events.json",
+   "title_zone": "same SAFE title zone as funnel/howbig: 2 centred lines, Lora Bold 86 px (auto-shrinks), baselines y=395 and y=490; year counter at y=525; all content inside x 60-1020",
+   "render": "python3 scripts/thennow_short/thennow_short.py {data} {outdir} {slug}",
+   "outputs": {
+    "buffer": "{slug}-auto.mp4",
+    "youtube": "{slug}-youtube.mp4",
+    "thumb": "{slug}-thumb-tease.png",
+    "thumb_answer": "{slug}-thumb-answer.png",
+    "qa": [
+     "{slug}-qa-youtube.jpg"
+    ],
+    "thumbnail_offset_ms": "thumb_ms in {slug}-build.json (33 = the first frame; straight-in opening, no rewind: user rule 11 Nov 2026)"
+   },
+   "unsupported_exit": 3,
+   "episodes": {
+    "housing": {
+     "name": "Homes or rent then vs now",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "series id + years",
+     "priority": 55
+    },
+    "cost_of_living": {
+     "name": "An everyday price then vs now",
+     "gap_days": 5,
+     "max_in_7_days": 1,
+     "repeat_key": "series id + years",
+     "priority": 50
+    },
+    "pay_jobs": {
+     "name": "Pay, pensions or jobs then vs now",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "series id + years",
+     "priority": 45
+    },
+    "money_markets": {
+     "name": "Rates, inflation, currencies, markets or debt then vs now",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "series id + years",
+     "priority": 45
+    },
+    "company": {
+     "name": "A company then vs now",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "company + measure",
+     "priority": 45
+    },
+    "news": {
+     "name": "Bonus: the long-term series behind today's headline",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "story",
+     "priority": 40,
+     "min_score": 75
+    }
+   },
+   "paused_note": "Rested 6 Dec 2026 to make room for the chart-format series (user approved; League One rating 0.57)."
+  },
+  "h2h": {
+   "name": "Head to head (two rivals, rounds and a scoreboard)",
+   "status": "paused",
+   "since": "2026-11-11",
+   "rules": "playbook/animated/h2h.md",
+   "idea_bank": "playbook/animated/h2h_bank.jsonl",
+   "library": "playbook/animated/h2h_rivalries.json",
+   "title_zone": "same SAFE title zone as the other series: 2 centred lines, Lora Bold 86 px (auto-shrinks), baselines y=395 and y=490; scoreboard at y=525; all content inside x 60-1020",
+   "render": "python3 scripts/h2h_short/h2h_short.py {data} {outdir} {slug}",
+   "outputs": {
+    "buffer": "{slug}-auto.mp4",
+    "youtube": "{slug}-youtube.mp4",
+    "thumb": "{slug}-thumb-tease.png",
+    "thumb_answer": "{slug}-thumb-answer.png",
+    "qa": [
+     "{slug}-qa-youtube.jpg"
+    ],
+    "thumbnail_offset_ms": "thumb_ms in {slug}-build.json (the table with the decider hidden); no cold open"
+   },
+   "unsupported_exit": 3,
+   "episodes": {
+    "countries": {
+     "name": "Country vs country economy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "pair (90 days unless all data newer)",
+     "priority": 55
+    },
+    "companies": {
+     "name": "Company vs company",
+     "gap_days": 5,
+     "max_in_7_days": 1,
+     "repeat_key": "pair + fiscal year",
+     "priority": 50
+    },
+    "places": {
+     "name": "City or region vs city or region",
+     "gap_days": 10,
+     "max_in_7_days": 1,
+     "repeat_key": "pair + data year",
+     "priority": 45
+    },
+    "then_now": {
+     "name": "One economy then vs now",
+     "gap_days": 14,
+     "max_in_7_days": 1,
+     "repeat_key": "economy + years",
+     "priority": 40
+    },
+    "news": {
+     "name": "Bonus: the matchup behind today's headline",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "story",
+     "priority": 40,
+     "min_score": 75
+    }
+   },
+   "paused_note": "Rested 6 Dec 2026 to make room for the chart-format series (user approved; League One rating 0.59)."
+  },
+  "hundred": {
+   "name": "Who gets what (a share-out as a left-to-right flow)",
+   "status": "trial",
+   "since": "2026-11-23",
+   "rules": "playbook/animated/hundred.md",
+   "idea_bank": "playbook/animated/hundred_bank.jsonl",
+   "title_zone": "same SAFE title zone as the other series: 2 centred lines, Lora Bold 86 px (auto-shrinks), baselines y=395 and y=490; chart x 60-1020, y 570-1500",
+   "render": "python3 scripts/hundred_short/hundred_short.py {data} {outdir} {slug}",
+   "outputs": {
+    "buffer": "{slug}-auto.mp4",
+    "youtube": "{slug}-youtube.mp4",
+    "thumb": "{slug}-thumb-tease.png",
+    "thumb_answer": "{slug}-thumb-answer.png",
+    "qa": [
+     "{slug}-qa-youtube.jpg"
+    ],
+    "thumbnail_offset_ms": "thumb_ms in {slug}-build.json (33 = the first frame: the finished chart with the last share hidden as ?%)"
+   },
+   "unsupported_exit": 3,
+   "episodes": {
+    "wealth": {
+     "name": "Who owns the wealth",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + country + data release",
+     "priority": 55
+    },
+    "tax": {
+     "name": "Who pays a tax",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "tax + country + year",
+     "priority": 55
+    },
+    "income": {
+     "name": "Who earns the income",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + country + year",
+     "priority": 50
+    },
+    "assets": {
+     "name": "Who owns one kind of asset",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "asset + country + release",
+     "priority": 45
+    },
+    "world": {
+     "name": "The world shared out",
+     "gap_days": 10,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + report",
+     "priority": 45
+    },
+    "news": {
+     "name": "Bonus: the split behind today's headline",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "story",
+     "priority": 40,
+     "min_score": 75
+    }
+   }
+  },
+  "onevsrest": {
+   "name": "One vs the rest (one country or company against everyone else, over time)",
+   "kind": "still",
+   "status": "paused",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "one_vs_rest",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "industry": {
+     "name": "Industry and goods",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "markets": {
+     "name": "Markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "government": {
+     "name": "Government",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/onevsrest_bank.jsonl",
+   "paused_note": "Merged into longview 6 Dec 2026 (user approved); its stories now run as longview (highlighted stack / highlighted lines)."
+  },
+  "bycountry": {
+   "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "bars100",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "government": {
+     "name": "Tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "households": {
+     "name": "Households",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "work": {
+     "name": "Work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/bycountry_bank.jsonl"
+  },
+  "worldshares": {
+   "name": "Shares of the world (how a world total splits between the big players over decades)",
+   "kind": "still",
+   "status": "paused",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "shares",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "industry": {
+     "name": "Industry",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "economy": {
+     "name": "Economy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "markets": {
+     "name": "Markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/worldshares_bank.jsonl",
+   "paused_note": "Merged into longview 6 Dec 2026 (user approved: three look-alike area series become one); its stories now run as longview."
+  },
+  "longview": {
+   "name": "The long view (shares and totals over time: who grew, who shrank, one against the rest)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-11-30",
+   "rules": "playbook/animated/stills.md",
+   "chart_type": "landscape 100% stacked area, labels inside the bands",
+   "title_zone": "card template headline: two lines, Lora Bold with the gold marker, 30 characters a line at most (still_chart.py checks it)",
+   "render": "STILL CARD: python3 -I still_chart.py {data} {slug}.svg, then video_card.py with a 10-12 s music loop (stills.md sections 2-3). Not an animation renderer.",
+   "outputs": {
+    "buffer": "{slug}-4k-loop.mp4",
+    "youtube": "{slug}-4k-loop.mp4 (same file)",
+    "thumb": "{slug}-thumb.png (first frame)",
+    "thumbnail_offset_ms": 0,
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "unsupported_exit": 4,
+   "episodes": {
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "economy": {
+     "name": "Economy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "trade": {
+     "name": "Trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "industry": {
+     "name": "Industry",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    },
+    "government": {
+     "name": "Government",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + source + period",
+     "priority": 50
+    }
+   },
+   "idea_bank": "playbook/animated/longview_bank.jsonl",
+   "look_2026_12_07": "SAVED DEFAULT (user approved 7 Dec 22:25): make_longview_area.py, 1080x720 landscape 100% stacked area; MONTHLY data where it exists (Ember weekly file data/ember/monthly_generation.csv for electricity; any other topic: request the file through GitHub, feedback.md 2026-12-07 22:20), yearly only when no monthly/quarterly series exists; big clear names (18-24 px) inside bands that fit, small one-row key bottom right for thin bands; no italic note; title/subtitle aligned with the chart's left edge; logo top right 75% opacity; thin neutral 'Other' bands use clear mid grey #A3A3A3. Reference sample: still_data/longview-sample-uk-electricity-monthly.json"
+  },
+  "mapfill": {
+   "name": "Country in colour (a country's map filled with straight bands, one per percentage)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/stills.md section 5 (Country in colour)",
+   "chart_type": "map_fill",
+   "title_zone": "big two-line title, sized to fit the width; simple one-line subheading; series font on the checklist (sample used DM Sans)",
+   "render": "STILL PICTURE (main style 'map + 100% bar', user 7 Dec 2026): python3 make_mapfill_bar.py {data}.json {slug} -> {slug}.png (1080x1350). Facebook, Instagram and TikTok (same picture). make_mapfill.py (bands only) is the old look.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "episodes": {
+    "energy": {
+     "name": "Energy",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Money and tax",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    },
+    "homes": {
+     "name": "Homes and living",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "country + subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "halffan": {
+   "name": "Half fan (one total split into 2-5 parts as a half ring)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 1 (halffan)",
+   "chart_type": "half ring, angle = share",
+   "title_zone": "one-line full-width headline under a thin dash in the largest part's colour (main style saved 17 Dec 2026, looks.json)",
+   "render": "python3 /tmp/tev/scripts/make_halffan.py DATA.json /mnt/user-data/outputs/{slug}  -> {slug}-fb.png (2048 long, Facebook), {slug}-ig.png (1080x1350, Instagram + TikTok photo)",
+   "outputs": {
+    "buffer": "{slug}-fb.png (Facebook), {slug}-ig.png (Instagram)",
+    "tiktok": "{slug}-ig.png as a TikTok photo post (automatic; user adds a sound in the app after it goes live)"
+   },
+   "idea_bank": "playbook/animated/halffan_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "wedges": {
+   "name": "Layered wedges (3-5 rivals, two numbers each)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 2 (wedges)",
+   "chart_type": "equal-angle wedges, inner and outer area-true",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 2); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/wedges_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "sizedpie": {
+   "name": "Sized pie (parts of a total as wedges of different length)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 3 (sizedpie)",
+   "chart_type": "equal-angle wedges, length area-true",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 3); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/sizedpie_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "scorewheel": {
+   "name": "Score wheel (one subject rated on 5-8 measures)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 4 (scorewheel)",
+   "chart_type": "polar wedges on a 0-100 scale",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 4); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/scorewheel_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "crossing": {
+   "name": "Crossing waves (one thing overtaking another over time)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 5 (crossing)",
+   "chart_type": "two overlapping filled lines with the crossover marked",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 5); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/crossing_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "donut": {
+   "name": "Donut (a total in the middle and what it is made of)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 6 (donut)",
+   "chart_type": "ring with 5-10 parts, total in the centre",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 6); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/donut_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "figures": {
+   "name": "Rows of figures (people counted with simple symbols)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 7 (figures)",
+   "chart_type": "Isotype pictogram rows",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 7); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/figures_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "bubbles": {
+   "name": "Joined bubbles (sizes compared as area-true circles)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 8 (bubbles)",
+   "chart_type": "packed area-true circles",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 8); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/bubbles_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "spread": {
+   "name": "Highlighted spread (how something is distributed, one part in colour)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 9 (spread)",
+   "chart_type": "histogram with a highlighted part",
+   "title_zone": "two-line Lora headline sized to fit, one-line subheading; main style not saved yet - first runs are the user's samples",
+   "render": "HAND-BUILT STILL PICTURE: follow playbook/animated/formats.md ('How a run handles a chart-format series' + section 9); SVG -> rsvg-convert -> {slug}.png 1080x1350. Facebook, Instagram and TikTok (same picture).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/spread_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "stackcols": {
+   "name": "Stacked columns (a total and its mix, column by column)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-06",
+   "rules": "playbook/animated/formats.md section 10 (stackcols)",
+   "chart_type": "stacked columns, one coloured story layer + grey rest, landscape 3:2",
+   "title_zone": "one-line Lora headline (shrinks to fit, never under the logo) that says the story number; one-line italic subheading with the unit",
+   "render": "scripts/make_stackcols.py DATA.json OUT [--long 2048] - SAVED DEFAULT (user 8 Dec 2026, from a Steve Rattner reference): landscape 3:2 (1080x720, the one other 3:2 exception besides the Long view), 24-40 thin columns (monthly where it exists - request files through GitHub), ONE story layer at the bottom in a colour that matches its meaning (red = a problem/cost, green = good, energy colours for energy, else blue), everything else in grey above it, key top left inside the chart, value labels at the right end (story layer with its share), total above the last column, one short italic note for any odd spike, source under it, logo = small mid-grey TE lettering only (#89847C) tucked into the bottom-right corner. Instagram/TikTok: ig_fit.py 4:5 refit. Sample: still_data/stackcols-sample-uk-gas.json",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/stackcols_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "mirror": {
+   "name": "Mirror totals (two running totals, one up and one down, on one scale)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-08",
+   "rules": "playbook/animated/formats.md section 11 (mirror)",
+   "chart_type": "mirrored cumulative columns: one running total up from a middle axis, the other down, same scale, top pile may be stacked",
+   "title_zone": "Lora headline (max 2 lines, no orphan word), one/two-line subheading, side labels above the top pile and under the bottom pile; main style not saved yet - first run is the user's sample",
+   "render": "scripts/make_mirror_totals.py DATA.json OUT [--long 2048] (sample: still_data/mirror-sample-us-china.json). Facebook at 2048 long side, Instagram/TikTok 1080 wide (feedback.md 8 Dec 09:45).",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/crossing_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Money, tax and debt",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "companies": {
+     "name": "Companies and markets",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People, pay and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Countries and trade",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "subject + period",
+     "priority": 50
+    }
+   }
+  },
+  "rankmap": {
+   "name": "Ranked map (ranked bars + heat map of the same countries, rank numbers on the map)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-10",
+   "rules": "playbook/animated/formats.md section 12 (rankmap)",
+   "chart_type": "ranked horizontal bars (10-30 countries, rank circles) + choropleth heat map of the same countries with rank numbers, one heat scale",
+   "title_zone": "approved headline font (te_headline.py), 2 lines left, one-line subheading; bars fill the left, map bottom-right behind the short bars; MAIN STYLE APPROVED 11 Dec 2026 (make_rankmap.py defaults)",
+   "render": "scripts/make_rankmap.py DATA.json OUT (sample: still_data/rankmap-sample-europe-debt.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/rankmap_bank.jsonl",
+   "episodes": {
+    "money": {
+     "name": "Debt, tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 55
+    },
+    "people": {
+     "name": "Pay, prices and living costs",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 50
+    },
+    "world": {
+     "name": "Energy, trade and growth",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + region + period",
+     "priority": 50
+    }
+   }
+  },
+  "rankflags": {
+   "name": "Ranked flags (15-30 countries ranked, flag + bar, one country highlighted - the comments series)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-18",
+   "rules": "playbook/animated/formats.md section 13 (rankflags)",
+   "chart_type": "long ranked horizontal bars with a flag and rank per row, one palette family light->dark, one highlighted country in red",
+   "title_zone": "approved headline font (te_headline.py) + approved headline bar (te_headbar.py), ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/rankflags-sample-2026-12-17.png)",
+   "render": "scripts/make_rankflags.py DATA.json OUT (sample: still_data/rankflags-sample-relax.json). 1080x1350; Facebook at 2048 long side via feed_image.py as for other stills.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/rankflags_bank.jsonl",
+   "episodes": {
+    "time": {
+     "name": "Time, work and holidays",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 55
+    },
+    "money": {
+     "name": "Pay, tax and living costs",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 55
+    },
+    "life": {
+     "name": "Homes, age and everyday life",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   },
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
+  },
+  "flagscale": {
+   "name": "Flags to scale (touching flags sized by each country's total, numbered, key underneath)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-18",
+   "rules": "playbook/animated/formats.md section 14 (flagscale)",
+   "chart_type": "treemap of flags: each flag's area = its share of the total, rank number on each flag, three-column key (bold country name, lighter % of the world total beside it, small grey amount)",
+   "title_zone": "approved headline font + headline bar, ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading that says the area shows the total, bold question above the fixed footer; look approved 17 Dec 2026 (videos/flagscale-sample-2026-12-17.png)",
+   "render": "scripts/make_flagscale.py DATA.json OUT (sample: still_data/flagscale-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/flagscale_bank.jsonl",
+   "episodes": {
+    "trade": {
+     "name": "Trade and production",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Economies, debt and reserves",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and resources",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   },
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
+  },
+  "flagpath": {
+   "name": "Flag path (top 15-25 as same-size flags joined by a dotted arrow path, one fact each)",
+   "kind": "still",
+   "status": "trial",
+   "since": "2026-12-18",
+   "rules": "playbook/animated/formats.md section 15 (flagpath)",
+   "chart_type": "grid of same-size flags in rows of five, joined in rank order by a dotted arrow line; rank, country, figure and one fact under each",
+   "title_zone": "approved headline font + headline bar, ONE line by default (two only if really needed, user 18 Dec 2026), one-line subheading, bold question above the fixed footer; look approved as a sample 17 Dec 2026 (videos/flagpath-sample-2026-12-17.png)",
+   "render": "scripts/make_flagpath.py DATA.json OUT (sample: still_data/flagpath-sample-exporters.json). 1080x1350; Facebook at 2048 long side via feed_image.py.",
+   "outputs": {
+    "buffer": "{slug}.png (Facebook and Instagram picture)",
+    "tiktok": "the SAME Facebook picture as a TikTok photo post (automatic; user adds a sound in the app after it goes live) - feedback.md 7 Dec 2026 00:50"
+   },
+   "idea_bank": "playbook/animated/flagpath_bank.jsonl",
+   "episodes": {
+    "trade": {
+     "name": "Trade and companies",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "money": {
+     "name": "Wealth, tax and spending",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    },
+    "people": {
+     "name": "People and work",
+     "gap_days": 7,
+     "max_in_7_days": 1,
+     "repeat_key": "measure + country set + period",
+     "priority": 50
+    }
+   },
+   "start_league": "league_one",
+   "fast_track": {
+    "posts": 3,
+    "every_days": 7,
+    "since": "2026-12-18",
+    "by": "user"
+   }
+  }
+ }
+}

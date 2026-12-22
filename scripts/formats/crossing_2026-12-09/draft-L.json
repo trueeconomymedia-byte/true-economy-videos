@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "accent": "#D9512C",
+ "c_cn": "#D9512C",
+ "c_mx": "#24427A",
+ "c_ca": "#B9C9BC",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 64,
+ "header": "shortbar",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "multiples",
+ "logo": "none",
+ "footer": "logo_underline_bleed",
+ "fill": 0.14
+}

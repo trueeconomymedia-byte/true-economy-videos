@@ -1,0 +1,50 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "cols": [
+  "#2251FF",
+  "#051C2C",
+  "#00A9F4",
+  "#859FFF",
+  "#76828B",
+  "#73D0F9",
+  "#BDCBFF",
+  "#B4BBC0",
+  "#B2E5FC",
+  "#C5CED6"
+ ],
+ "accent": "#2251FF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1080,
+ "B": 70,
+ "form": "donut",
+ "ring": 0.5,
+ "logo": "none",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Where a US household's money goes"
+ ],
+ "label_w": 182,
+ "dollars": false
+}

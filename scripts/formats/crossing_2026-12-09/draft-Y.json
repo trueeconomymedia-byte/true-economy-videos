@@ -1,0 +1,39 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 66,
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "accent": "#990F3D",
+ "c_cn": "#990F3D",
+ "c_mx": "#0F5499",
+ "c_ca": "#C2B5A7",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   600
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 80,
+ "header": "shortbar",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "lines",
+ "logo": "text",
+ "footer": "logo_underline_bleed",
+ "fill": 0.14,
+ "title_mode": "lines",
+ "title": [
+  "Mexico overtakes China"
+ ]
+}

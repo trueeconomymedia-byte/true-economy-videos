@@ -1,0 +1,11 @@
+{
+ "form": "stack",
+ "W": 1080,
+ "H": 860,
+ "B": 46,
+ "nohead": true,
+ "take_on": false,
+ "logo": "none",
+ "gap": 43,
+ "bg": "#FBF9F0"
+}

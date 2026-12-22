@@ -1,0 +1,24 @@
+{
+ "W": 1080,
+ "H": 760,
+ "B": 56,
+ "show_title": false,
+ "logo": "none",
+ "sub": "China's share of yearly CO2 from fossil fuels and cement, 1990-2025",
+ "take_pos": "none",
+ "form": "share",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ }
+}

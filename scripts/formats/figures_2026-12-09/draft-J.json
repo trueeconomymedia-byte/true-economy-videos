@@ -1,0 +1,35 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "main": "#FF2700",
+ "rest": "#BDBDBD",
+ "second": "#008FD5",
+ "third": "#5E9732",
+ "accent": "#FF2700",
+ "fonts": {
+  "title": [
+   "Manrope",
+   800
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "highlight": "none",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "bars",
+ "layout": "chart first",
+ "title_mode": "full",
+ "logo": "full",
+ "footer": "logo_underline_bleed"
+}

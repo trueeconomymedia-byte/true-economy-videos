@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c_low": "#2251FF",
+ "c_top": "#051C2C",
+ "c_mid": "#00A9F4",
+ "c_rest": "#C5CED6",
+ "accent": "#2251FF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "strip",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The UK's tax system ranks 30th of 38"
+ ]
+}

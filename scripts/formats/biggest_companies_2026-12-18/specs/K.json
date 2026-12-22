@@ -1,0 +1,32 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "notecol": "#121212",
+ "tsize": 90,
+ "H": 1350,
+ "B": 66,
+ "form": "table",
+ "logo": "text"
+}

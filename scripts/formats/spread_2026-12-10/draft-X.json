@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "c_story": "#D55E00",
+ "c_rest": "#BFC3C7",
+ "accent": "#D55E00",
+ "fonts": {
+  "title": [
+   "Inter",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "heat": [
+  "#73CAB2",
+  "#BFC3C7",
+  "#F1C8A8",
+  "#E39354",
+  "#D55E00",
+  "#6E390E"
+ ],
+ "W": 1080,
+ "H": 1200,
+ "B": 64,
+ "form": "hbars",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "take_pos": "title"
+}

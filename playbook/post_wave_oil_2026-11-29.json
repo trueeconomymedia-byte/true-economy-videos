@@ -1,0 +1,13 @@
+{"series":"wave","topic":"Which country pumps the most oil? Top-10 oil producers 2014 vs 2024 (Energy Institute Statistical Review 2025)",
+"unit":"thousand barrels daily, total oil incl. crude, shale, oil sands, condensates and NGLs",
+"kbd":{"2014":{"United States":11796,"Saudi Arabia":11519,"Russia":10927,"Canada":4271,"China":4246,"Iran":3714,"UAE":3592,"Iraq":3239,"Kuwait":3106,"Mexico":2784},
+"2024":{"United States":20135,"Saudi Arabia":10856,"Russia":10752,"Canada":5888,"Iran":5062,"Iraq":4398,"China":4264,"UAE":4006,"Brazil":3466,"Kuwait":2719}},
+"world":{"2014":88697,"2024":96890},
+"crosscheck":{"2024 Rigzone (EI)":{"United States":20135,"Saudi Arabia":10856,"Russia":10752,"World":96890},"2024 rrapier (EI)":{"United States":20100,"World":96900},
+"2014 Business Today/PTI (BP Statistical Review 2015)":{"United States":11600,"Saudi Arabia":11500,"Russia":10800}},
+"note":"2014 values from the EI 2025 edition (revised); BP 2015 edition gave 11.6/11.5/10.8m, within 1.5%",
+"sources":["https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf (Energy Institute Statistical Review of World Energy 2025, Oil Production table, p21)",
+"https://www.rigzone.com/news/who_is_the_worlds_top_oil_producer-03-jul-2025-181030-article/",
+"https://www.rrapier.com/2025/07/the-u-s-still-leads-in-oil-key-findings-from-the-2025-statistical-review/",
+"https://www.businesstoday.in/industry/energy/story/us-becomes-biggest-oil-producer-2014-surpasses-saudi-arabia-48455-2015-06-11",
+"https://www.ogj.com/general-interest/economics-markets/article/17245742/bp-us-surpassing-saudis-in-oil-output-among-worlds-tectonic-energy-shifts-in-2014"]}

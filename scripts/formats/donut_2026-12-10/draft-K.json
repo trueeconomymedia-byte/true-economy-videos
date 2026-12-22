@@ -1,0 +1,43 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "cols": [
+  "#FF6A1A",
+  "#2E5BE6",
+  "#B48CF2",
+  "#FFAD81",
+  "#8CA5F1",
+  "#D6C0F8",
+  "#FFD2BA",
+  "#C0CEF8",
+  "#E8DCFB",
+  "#C9CCD4"
+ ],
+ "accent": "#FF6A1A",
+ "fonts": {
+  "title": [
+   "DM Sans",
+   800
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 54,
+ "header": "plain",
+ "radius": 4,
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "bars",
+ "logo": "text",
+ "take_pos": "title"
+}

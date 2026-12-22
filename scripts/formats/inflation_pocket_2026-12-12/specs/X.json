@@ -1,0 +1,34 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "c_lost": "#DB444B",
+ "c_keep": "#006BA2",
+ "accent": "#E3120B",
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   800
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 44,
+ "header": "rule",
+ "italic_sub": false,
+ "kit": "Red rule",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "hbars",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "take_pos": "none"
+}

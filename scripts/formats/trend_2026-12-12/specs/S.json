@@ -1,0 +1,32 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "c_lost": "#990F3D",
+ "c_keep": "#0F5499",
+ "accent": "#990F3D",
+ "fonts": {
+  "title": [
+   "Newsreader",
+   600
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 60,
+ "header": "bar",
+ "italic_sub": false,
+ "kit": "Salmon ledger",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "dots",
+ "logo": "text"
+}

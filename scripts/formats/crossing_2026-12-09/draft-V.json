@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "accent": "#2251FF",
+ "c_cn": "#051C2C",
+ "c_mx": "#00A9F4",
+ "c_ca": "#C5CED6",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 66,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "form": "multiples",
+ "logo": "text",
+ "footer": "rule_above",
+ "fill": 0.14
+}

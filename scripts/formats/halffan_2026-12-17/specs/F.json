@@ -1,0 +1,17 @@
+{
+"W": 1080,
+"H": 864,
+"tfont": "PT Serif",
+"bar": "top_thick",
+"form": "bars",
+"logo": "none",
+"foot": "x",
+"table": false,
+"col": {
+"jew": "#B5CBE6",
+"cb": "#1F2F63",
+"bar": "#B5CBE6",
+"etf": "#B5CBE6",
+"tech": "#B5CBE6"
+}
+}

@@ -1,0 +1,34 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "game": "#DD7F2E",
+ "game2": "#EFC9AB",
+ "film": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "form": "squares",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "logo": "none",
+ "tsize": 50,
+ "bar": "left_thin_34",
+ "take_on": false,
+ "sub": "Worldwide sales in US dollars, not adjusted for inflation. Square area = sales"
+}

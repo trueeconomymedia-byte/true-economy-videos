@@ -1,0 +1,41 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c_story": "#2251FF",
+ "c_rest": "#C5CED6",
+ "accent": "#2251FF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "heat": [
+  "#73D0F9",
+  "#C5CED6",
+  "#B4C4FF",
+  "#6B8AFF",
+  "#2251FF",
+  "#12348B"
+ ],
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "heat",
+ "logo": "none",
+ "sub": "UK inflation (CPI annual rate) in every month, January 1989 to October 2026"
+}

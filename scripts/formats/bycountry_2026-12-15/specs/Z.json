@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "cash": "#FF6A1A",
+ "card": "#2E5BE6",
+ "phone": "#B48CF2",
+ "other": "#C9CCD4",
+ "accent": "#FF6A1A",
+ "fonts": {
+  "title": [
+   "DM Sans",
+   800
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "plain",
+ "radius": 4,
+ "kit": "Vivid brief",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "scatter",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "takeaway": "",
+ "sub": "Cash and card shares of in-person payments, % \u00b7 2026"
+}

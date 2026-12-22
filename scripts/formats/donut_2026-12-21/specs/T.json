@@ -1,0 +1,40 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "cols": [
+  "#D94437",
+  "#2E8F6C",
+  "#17458F",
+  "#D9CFBF",
+  "#B5D9CB"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "form": "rows",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "logo": "none",
+ "sub": "100 tickets, each one 1p of every £1 spent. National Lottery, year to March 2026",
+ "take_on": false,
+ "bar": "top_thin",
+ "per": 14,
+ "hd": 44,
+ "gp": 16
+}

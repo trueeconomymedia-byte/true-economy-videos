@@ -1,0 +1,40 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "accent": "#1D3D63",
+ "c_cn": "#B13507",
+ "c_mx": "#286BBB",
+ "c_ca": "#B9C0C7",
+ "fonts": {
+  "title": [
+   "Playfair Display",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 2,
+ "italic_sub": false,
+ "form": "lines",
+ "logo": "text",
+ "footer": "logo_underline",
+ "fill": 0.14,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Mexico is America's top supplier"
+ ]
+}

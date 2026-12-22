@@ -1,0 +1,37 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "hi": "#3A6FC4",
+ "lo": "#0D1A45",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#0D1A45",
+  "#D94437"
+ ],
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Apricot page",
+ "notecol": "#141414",
+ "tsize": 90,
+ "H": 1080,
+ "B": 62,
+ "form": "treemap",
+ "takeaway": "Highlighted: the two biggest gains in share over a year",
+ "logo": "none"
+}

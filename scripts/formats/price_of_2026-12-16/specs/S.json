@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "dot": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "title": [
+  "How much petrol does $50 buy?"
+ ],
+ "sub": "Litres at the pump price in each country, 7 December 2026",
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "form": "tanks",
+ "logo": "text",
+ "tsize": 66
+}

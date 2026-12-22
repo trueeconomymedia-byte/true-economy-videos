@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "c_main": "#FF6A1A",
+ "c_rest": "#C9CCD4",
+ "accent": "#FF6A1A",
+ "fonts": {
+  "title": [
+   "DM Sans",
+   800
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Vivid brief",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "area",
+ "logo": "full",
+ "layout": "chart first",
+ "logo_top": true,
+ "title_mode": "full",
+ "title": [
+  "China now emits almost a third of the world's CO2"
+ ],
+ "take_pos": "none"
+}

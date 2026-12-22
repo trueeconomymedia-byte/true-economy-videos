@@ -1,0 +1,11 @@
+{
+ "W": 1080,
+ "H": 800,
+ "B": 40,
+ "show_title": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "hbars",
+ "sub": "The UK's tax system, scored out of 100 on five measures \u00b7 100 = the best of the 38 OECD countries \u00b7 2026"
+}

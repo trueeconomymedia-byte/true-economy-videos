@@ -1,0 +1,81 @@
+{
+ "title": [
+  "Who grows the world’s coffee?"
+ ],
+ "sub": "Share of the world crop, 2026/27 forecast. Flag area = crop size. Bags are 60 kg.",
+ "source": "Source: USDA, Coffee: World Markets and Trade, December 2026",
+ "ask": "Where do your coffee beans come from?",
+ "date": "2026-12-19",
+ "rows": [
+  {
+   "code": "br",
+   "name": "Brazil",
+   "value": 72.5,
+   "label": "38%",
+   "fact": "72.5m bags"
+  },
+  {
+   "code": "vn",
+   "name": "Vietnam",
+   "value": 33.2,
+   "label": "17%",
+   "fact": "33.2m bags"
+  },
+  {
+   "code": "co",
+   "name": "Colombia",
+   "value": 13.4,
+   "label": "7%",
+   "fact": "13.4m bags"
+  },
+  {
+   "code": "et",
+   "name": "Ethiopia",
+   "value": 12.1,
+   "label": "6%",
+   "fact": "12.1m bags"
+  },
+  {
+   "code": "id",
+   "name": "Indonesia",
+   "value": 11.35,
+   "label": "6%",
+   "fact": "11.4m bags"
+  },
+  {
+   "code": "ug",
+   "name": "Uganda",
+   "value": 7.16,
+   "label": "4%",
+   "fact": "7.2m bags"
+  },
+  {
+   "code": "in",
+   "name": "India",
+   "value": 6.17,
+   "label": "3%",
+   "fact": "6.2m bags"
+  },
+  {
+   "code": "hn",
+   "name": "Honduras",
+   "value": 6.03,
+   "label": "3%",
+   "fact": "6.0m bags"
+  },
+  {
+   "code": "pe",
+   "name": "Peru",
+   "value": 4.78,
+   "label": "2%",
+   "fact": "4.8m bags"
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 4.135,
+   "label": "2%",
+   "fact": "4.1m bags"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810"><rect x="0.0" y="0.0" width="1080.0" height="810.0" fill="#FFFFFF" rx="0"/>
+<text x="54.0" y="752.0" font-family="DM Sans" font-weight="500" font-size="16.0" fill="#646873" text-anchor="start">Source: OICA, 2000 and 2025 · Germany is cars only</text>
+<text x="54.0" y="86.6" font-family="PT Serif" font-weight="700" font-size="41.8" fill="#17181C" text-anchor="start">China’s share of the world’s vehicles: 4% to 36%</text>
+<text x="54.0" y="125.8" font-family="DM Sans" font-weight="500" font-size="24.0" fill="#646873" text-anchor="start">Share of all cars, vans, trucks and buses built in the world</text>
+<path d="M292.14,208.93 A208.98,208.98 0 0 1 338.30,214.09 L318.91,299.70 A121.21,121.21 0 0 0 292.14,296.70 Z" fill="#DD7F2E" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="316.3" y="202.3" font-family="DM Sans" font-weight="700" font-size="24.0" fill="#17181C" text-anchor="start">3.5%</text>
+<path d="M338.30,214.09 A208.98,208.98 0 0 1 501.03,424.11 L413.30,421.50 A121.21,121.21 0 0 0 318.91,299.70 Z" fill="#3A6FC4" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="422.6" y="325.8" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#FFFFFF" text-anchor="middle">21.9%</text>
+<path d="M501.03,424.11 A208.98,208.98 0 0 1 382.97,606.12 L344.82,527.07 A121.21,121.21 0 0 0 413.30,421.50 Z" fill="#9C4A8C" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="430.6" y="516.8" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#FFFFFF" text-anchor="middle">17.4%</text>
+<path d="M382.97,606.12 A208.98,208.98 0 1 1 292.14,208.93 L292.14,296.70 A121.21,121.21 0 1 0 344.82,527.07 Z" fill="#D9CFBF" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="131.2" y="463.7" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#17181C" text-anchor="middle">57.2%</text>
+<text x="292.1" y="415.9" font-family="DM Sans" font-weight="700" font-size="38.0" fill="#17181C" text-anchor="middle">2000</text>
+<text x="292.1" y="447.9" font-family="DM Sans" font-weight="500" font-size="21.0" fill="#646873" text-anchor="middle">58 million</text>
+<path d="M787.86,208.93 A208.98,208.98 0 0 1 950.33,549.36 L882.09,494.15 A121.21,121.21 0 0 0 787.86,296.70 Z" fill="#DD7F2E" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="936.9" y="355.8" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#FFFFFF" text-anchor="middle">35.8%</text>
+<path d="M950.33,549.36 A208.98,208.98 0 0 1 834.03,621.73 L814.64,536.13 A121.21,121.21 0 0 0 882.09,494.15 Z" fill="#3A6FC4" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="875.1" y="567.1" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#FFFFFF" text-anchor="middle">10.6%</text>
+<path d="M834.03,621.73 A208.98,208.98 0 0 1 721.03,615.92 L749.10,532.76 A121.21,121.21 0 0 0 814.64,536.13 Z" fill="#9C4A8C" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="779.4" y="591.8" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#FFFFFF" text-anchor="middle">8.7%</text>
+<path d="M721.03,615.92 A208.98,208.98 0 0 1 787.86,208.93 L787.86,296.70 A121.21,121.21 0 0 0 749.10,532.76 Z" fill="#D9CFBF" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="624.9" y="400.2" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#17181C" text-anchor="middle">44.9%</text>
+<text x="787.9" y="415.9" font-family="DM Sans" font-weight="700" font-size="38.0" fill="#17181C" text-anchor="middle">2025</text>
+<text x="787.9" y="447.9" font-family="DM Sans" font-weight="500" font-size="21.0" fill="#646873" text-anchor="middle">96 million</text>
+<rect x="285.4" y="682.0" width="20.0" height="20.0" fill="#DD7F2E" rx="0"/>
+<text x="313.4" y="700.0" font-family="DM Sans" font-weight="500" font-size="22.0" fill="#17181C" text-anchor="start">China</text>
+<rect x="407.3" y="682.0" width="20.0" height="20.0" fill="#3A6FC4" rx="0"/>
+<text x="435.3" y="700.0" font-family="DM Sans" font-weight="500" font-size="22.0" fill="#17181C" text-anchor="start">US</text>
+<rect x="497.0" y="682.0" width="20.0" height="20.0" fill="#9C4A8C" rx="0"/>
+<text x="525.0" y="700.0" font-family="DM Sans" font-weight="500" font-size="22.0" fill="#17181C" text-anchor="start">Japan</text>
+<rect x="622.3" y="682.0" width="20.0" height="20.0" fill="#D9CFBF" rx="0"/>
+<text x="650.3" y="700.0" font-family="DM Sans" font-weight="500" font-size="22.0" fill="#17181C" text-anchor="start">Everyone else</text></svg>
