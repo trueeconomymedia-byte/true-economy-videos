@@ -544,12 +544,12 @@
    "still_ok": true,
    "main_style": null,
    "last_offer": {
-    "A": "IBM Plex Serif",
-    "B": "Neuton",
-    "C": "Archivo",
-    "D": "Domine",
-    "E": "Newsreader",
-    "F": "Libre Baskerville"
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
    "shown": [
     "IBM Plex Serif",
@@ -559,7 +559,7 @@
     "Newsreader",
     "Libre Baskerville"
    ],
-   "asked": 1
+   "asked": 2
   },
   "sizedpie": {
    "name": "Sized pie",

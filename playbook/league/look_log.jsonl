@@ -211,3 +211,9 @@
 {"date": "2026-12-21", "series": "donut", "name": "v3: Z's colours on white, thin dash above a two-line headline, 4:5 on Facebook too", "chosen_by": "user"}
 {"date": "2026-12-21", "series": "donut", "name": "v4: big donut above, one-line list underneath, white, thin dash, two-line headline, 4:5 everywhere", "chosen_by": "user"}
 {"date": "2026-12-21", "series": "bycountry", "name": "solid full-width bars, country names above (user edit)", "chosen_by": "user", "option": false}
+{"date": "2026-12-22", "series": "wedges", "letter": "A", "idea": "Headline band (dark, round corners) \u00b7 1080x1337 \u00b7 Libre Franklin", "size": "1080x1337"}
+{"date": "2026-12-22", "series": "wedges", "letter": "B", "idea": "Article card, dark \u00b7 shorter headline + standfirst \u00b7 1080x1342", "size": "1080x1342"}
+{"date": "2026-12-22", "series": "wedges", "letter": "C", "idea": "Light article card, text on top \u00b7 white section \u00b7 1080x1268", "size": "1080x1268"}
+{"date": "2026-12-22", "series": "wedges", "letter": "D", "idea": "Chart first, one-line headline at the bottom, logo top right, white \u00b7 1080x1200", "size": "1080x1200"}
+{"date": "2026-12-22", "series": "wedges", "letter": "E", "idea": "Full-width one-line headline, thin dash, white, words-only logo \u00b7 DM Serif Display", "size": "1080x1350"}
+{"date": "2026-12-22", "series": "wedges", "letter": "F", "idea": "Two-line 'both overtakes' headline, thin bar, warm cream, no logo \u00b7 Gloock", "size": "1080x1350"}

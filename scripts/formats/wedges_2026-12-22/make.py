@@ -8,14 +8,35 @@ sys.path.insert(0, "/tmp/tev/scripts")
 import te_flags as TF
 from te_flags import T, flag, W, H, INK, GREY
 D = json.load(open(sys.argv[1])); OUT = sys.argv[2]
-L = {"cx": 540, "rmax": 400, "cy": None, "bg": TF.BG}
+L = {"cx": 540, "rmax": 400, "cy": None, "bg": TF.BG, "H": 1350, "notitle": False, "chart_first": False, "logo": "full", "take": True, "colors": {}}
 if len(sys.argv) > 3: L.update(json.load(open(sys.argv[3])))
-TF.BG = L["bg"]
+TF.BG = L["bg"]; TF.H = H = L["H"]
+for k in ("title", "sub", "bar"):
+    if k in L: D[k] = L[k]
+for r in D["rows"]:
+    if r["code"] in L["colors"]: r["fam"] = L["colors"][r["code"]]
+from te_logo import logo as TELOGO, lockup
 FAM = {"red": ("#D94437", "#FFFFFF"), "blue": ("#3A6FC4", "#FFFFFF"), "gold": ("#E8B83A", INK), "navy": ("#1F2F63", "#FFFFFF"),
        "bluelight": ("#B5CBE6", INK), "green": ("#2E8F6C", "#FFFFFF"), "plum": ("#9C4A8C", "#FFFFFF"), "orange": ("#DD7F2E", INK)}
 M = 60
-hsvg, ysub = TF.head("wedges", D, M)
-fsvg, ftop = TF.foot("wedges", D, M)
+if L["notitle"] or L["chart_first"]: hsvg, ysub = "", 20
+else: hsvg, ysub = TF.head("wedges", D, M)
+if L["chart_first"]:
+    # bottom block: one-line headline, subheading, source; logo top right
+    import te_headline as THL
+    from PIL import ImageFont
+    hp, hf = THL.pick("wedges"); t1 = " ".join(D["title"]) if isinstance(D["title"], list) else D["title"]
+    hs = 60; fnt = ImageFont.truetype(hp, 100)
+    while fnt.getlength(t1) * hs / 100 > W - 2 * M: hs -= 1
+    yS = H - 72; yB = yS - 64; yH = yB - 46
+    fsvg = (T(M, yH, t1, hs, INK, 700 if hf != "DM Serif Display" and hf != "Gloock" else 400, hf) + T(M, yB, D["sub"], 24, GREY)
+            + T(M, yS, D["source"], 15, GREY, 500, "DM Sans"))
+    if L["logo"] != "none": fsvg += TELOGO(W - M, 40, 62, mark=(L["logo"] == "full"))
+    ftop = yH - hs - 20; L["take"] = False
+elif L["logo"] == "full": fsvg, ftop = TF.foot("wedges", D, M)
+else:
+    fsvg = T(M, H - 50, D["source"], 15, GREY, 500, "DM Sans"); ftop = H - 80
+    if L["logo"] == "text": fsvg += TELOGO(W - M, H - 92, 60, mark=False)
 o = [hsvg, fsvg]
 # key line under the subheading
 ky = ysub + 48
@@ -27,10 +48,11 @@ o.append(T(kx + 44, ky, "Dashed line = 2014", 21, INK, 600))
 kx2 = kx + 44 + TF.tw("Dashed line = 2014", 21, 600) + 34
 o.append(T(kx2, ky, "· area drawn to scale", 21, GREY, 400))
 # takeaway above footer
-o.append(T(M, ftop - 30, D["take"], 25, INK, 700)); cbot = ftop - 80
+if L["take"]: o.append(T(M, ftop - 30, D["take"], 25, INK, 700)); cbot = ftop - 80
+else: cbot = ftop - 30
 rows = D["rows"]; vmax = max(max(r["then"], r["now"]) for r in rows)
 RM = L["rmax"]; k = RM / math.sqrt(vmax); TH = 360 / len(rows)
-ctop = ky + 40
+ctop = ky + 40 if not L["chart_first"] else ky + 10
 # vertical: top extent = RM + label (~70), bottom extent = max over wedges of R*sin(angle) + label
 def rad(v): return k * math.sqrt(v)
 ext_dn = 0
