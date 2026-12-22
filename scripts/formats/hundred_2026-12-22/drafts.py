@@ -221,3 +221,23 @@ def M(): # flow reversed: bottom 75% on top, labels carry dollars
     c.flow(64,y,952,c.bot-y-40,node=26,gap=10,ns=40,rl=140)
     c.add(T(64,c.bot-6,"Dollars: top 1% "+money(DOL[0])+", upper 9% "+money(DOL[1])+", middle 15% "+money(DOL[2])+", bottom 75% "+money(DOL[3]),17,c.bf,c.mu,500))
     G=G0; c.save()
+def B2(W=1080,H=864,out="B2"):  # user 22 Dec: B, better balanced and spaced, thick dash above the headline
+    c=house(out,W,H,"#FFFFFF",CH,("DM Serif Display",400),"Libre Franklin",None,B=72)
+    B=72; sp=hb.spec("top_thick"); c.add(hb.svg("top_thick",B,B,ink=c.ink))
+    t="Who pays America's income tax?"; z=78
+    while fw(t,z,"DM Serif Display",400)>W-2*B: z-=1
+    y=B+sp["t"]+sp["gap"]+z*.74; c.add(T(B,y,t,z,"DM Serif Display",c.ink,400))
+    y+=46; c.add(T(B,y,SUB,24,c.bf,c.mu,500))
+    # footer: rule, source left, words-only logo right, source baseline level with the logo's last line
+    fb=H-B; lh=44; ry=fb-lh-22
+    c.add(R(B,ry,W-2*B,2.4,c.ink),logo(W-B,fb-lh,lh,mark=False),T(B,fb-6,SRC,15,c.bf,c.mu))
+    top=y+60; bot=ry-40; lab=150; x0=B+lab; x1=W-B-lab
+    c.add(T(x0,top,"US tax returns",19,c.bf,c.mu,600),T(x1,top,"Income tax paid",19,c.bf,c.mu,600,"end"))
+    y0=top+20; h=bot-y0; gap=7; node=20; u=(h-gap*3)/100; yl=yr=y0
+    for (n,a,b),k in zip(G,c.c):
+        la,lb=a*u,b*u; xa,xb=x0+node,x1-node; m=(xa+xb)/2; lt=LIGHT.get(k,k)
+        c.add(f'<path d="M{xa},{yl:.1f}C{m},{yl:.1f} {m},{yr:.1f} {xb},{yr:.1f}V{yr+lb:.1f}C{m},{yr+lb:.1f} {m},{yl+la:.1f} {xa},{yl+la:.1f}Z" fill="{lt}"/>',R(x0,yl,node,la,k),R(x1-node,yr,node,lb,k))
+        t2=tc(k,c.ink); ly=yl+la/2+8+(-4 if a==1 else 4 if a==9 else 0)
+        c.add(T(x0-14,ly,n,22,c.bf,t2,700,"end"),T(x1+14,yr+lb/2+15,f"{b}%",42,c.bf,t2,700))
+        yl+=la+gap; yr+=lb+gap
+    c.save()
