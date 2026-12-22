@@ -1,0 +1,52 @@
+{
+ "headline_q": [
+  "Who pays America's",
+  "income tax?",
+  "income tax"
+ ],
+ "headline_a": [
+  "The top 1% pay more",
+  "than the bottom 90%",
+  "top 1%"
+ ],
+ "left_label": "100 tax returns",
+ "right_label": "Share of income tax",
+ "groups": [
+  {
+   "name": "Bottom 75%",
+   "n": 75,
+   "share": 14,
+   "colour": "red"
+  },
+  {
+   "name": "Middle 15%",
+   "n": 15,
+   "share": 16
+  },
+  {
+   "name": "Top 10%",
+   "n": 10,
+   "share": 70,
+   "split": [
+    {
+     "name": "Upper 9%",
+     "n": 9,
+     "share": 32,
+     "colour": "teal"
+    },
+    {
+     "name": "Top 1%",
+     "n": 1,
+     "share": 38
+    }
+   ]
+  }
+ ],
+ "source": "Source: IRS Statistics of Income, tax year 2023 · federal income tax, returns excl. dependents",
+ "sources": [
+  "https://www.irs.gov/statistics/soi-tax-stats-individual-statistical-tables-by-tax-rate-and-income-percentile",
+  "https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/",
+  "https://www.ntu.org/library/doclib/2026/04/Who-pays-tax-year2023.pdf"
+ ],
+ "period": "United States, tax year 2023 (returns filed in 2024)"
+}
