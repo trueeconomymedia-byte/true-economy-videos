@@ -574,12 +574,12 @@
     "colours": "by what each part IS: US dollar green (user 8 Dec: 'usd should have been coloured as green'), euro gold, yen plum, pound navy, renminbi red, rest taupe"
    },
    "last_offer": {
-    "A": "Newsreader",
-    "B": "Cardo",
-    "C": "caveat",
-    "D": "Source Serif",
-    "E": "Neuton",
-    "F": "Gloock"
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
    "shown": [
     "Newsreader",
@@ -589,7 +589,7 @@
     "Neuton",
     "Gloock"
    ],
-   "asked": 1
+   "asked": 2
   },
   "scorewheel": {
    "name": "Score wheel",

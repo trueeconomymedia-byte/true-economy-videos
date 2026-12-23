@@ -1,0 +1,15 @@
+{
+ "R": "treemap: each block's area = its share of sales (Economist-style block chart) \u00b7 kit: Red rule",
+ "S": "plain ranked bars from zero, value and share at the bar end \u00b7 kit: Marker and navy",
+ "T": "100-square waffle, 1 square = 1% of sales, ranked list beside it \u00b7 kit: Salmon ledger",
+ "U": "area-true circles in a row, biggest first \u00b7 kit: Open data",
+ "V": "five columns on one scale: the iPhone towers over the rest \u00b7 kit: Terracotta and pine",
+ "W": "one 100% bar split by product, ranked list underneath \u00b7 kit: Lab clean",
+ "X": "sized pie with labels round the edge, no list (chart is the hero) \u00b7 kit: Teal and mustard",
+ "Y": "tall treemap, 4:5 \u00b7 kit: Research report",
+ "Z": "landscape bars, 5:4 \u00b7 kit: Civic bright",
+ "J": "remix: pie on top, list underneath \u00b7 kit: Stat sheet",
+ "K": "remix: pie beside the list, tall 4:5 \u00b7 kit: Consultant blue",
+ "L": "remix: two-line headline with a side bar, pie over list \u00b7 kit: Slab and cream",
+ "M": "remix: thin dash, pie beside list on a warm page \u00b7 kit: Apricot page"
+}

@@ -623,3 +623,16 @@
 {"date": "2026-12-22", "series": "bubbles", "letter": "K", "idea": "two bars: China vs the other four together (kit: Lavender note)", "size": "1080x1350"}
 {"date": "2026-12-22", "series": "bubbles", "letter": "L", "idea": "squares on a baseline, hairline style (kit: Quiet broadsheet)", "size": "1080x1350"}
 {"date": "2026-12-22", "series": "bubbles", "letter": "M", "idea": "chart first, bubbles on butter (kit: Butter and ink)", "size": "1080x1350"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "R", "idea": "treemap: each block's area = its share of sales (Economist-style block chart) \u00b7 kit: Red rule", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "S", "idea": "plain ranked bars from zero, value and share at the bar end \u00b7 kit: Marker and navy", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "T", "idea": "100-square waffle, 1 square = 1% of sales, ranked list beside it \u00b7 kit: Salmon ledger", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "U", "idea": "area-true circles in a row, biggest first \u00b7 kit: Open data", "size": "1080x864"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "V", "idea": "five columns on one scale: the iPhone towers over the rest \u00b7 kit: Terracotta and pine", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "W", "idea": "one 100% bar split by product, ranked list underneath \u00b7 kit: Lab clean", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "X", "idea": "sized pie with labels round the edge, no list (chart is the hero) \u00b7 kit: Teal and mustard", "size": "1080x1080"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "Y", "idea": "tall treemap, 4:5 \u00b7 kit: Research report", "size": "1080x1350"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "Z", "idea": "landscape bars, 5:4 \u00b7 kit: Civic bright", "size": "1080x864"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "J", "idea": "remix: pie on top, list underneath \u00b7 kit: Stat sheet", "size": "1080x1350"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "K", "idea": "remix: pie beside the list, tall 4:5 \u00b7 kit: Consultant blue", "size": "1080x1350"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "L", "idea": "remix: two-line headline with a side bar, pie over list \u00b7 kit: Slab and cream", "size": "1080x1350"}
+{"date": "2026-12-23", "series": "sizedpie", "letter": "M", "idea": "remix: thin dash, pie beside list on a warm page \u00b7 kit: Apricot page", "size": "1080x1350"}
