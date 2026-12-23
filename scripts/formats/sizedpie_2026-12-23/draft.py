@@ -205,7 +205,7 @@ def waffle(x0, y0, x1, y1):
     for i in sorted(range(5), key=lambda i: raw[i] - fl[i], reverse=True)[:100 - sum(fl)]: fl[i] += 1
     V = S.get("waffle_v")
     if S.get("waffle_full"):   # user 23 Dec: grid edge to edge of the border, key as two compact lines underneath
-        ns = 21 * sc; rh = 36 * sc; keyh = 2 * rh + 22 * sc + (34 * sc if S.get("key_logo") else 0)
+        ns = S.get("key_ns", 21) * sc; rh = S.get("key_rh", 36) * sc; keyh = 2 * rh + 22 * sc + S.get("key_pad", 0) * sc + (34 * sc if S.get("key_logo") else 0)
         cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.1; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
         seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
         for i, key in enumerate(seq):
@@ -215,12 +215,12 @@ def waffle(x0, y0, x1, y1):
         for ri, row in enumerate(rows):
             items = []
             for name, v, key in row:
-                w = ns * 0.9 + 9 * sc + tw(name, ns, S["bfont"], 600) + 8 * sc + tw(bn(v), ns, NF, 700) + 6 * sc + tw(pc(v), ns, S["bfont"], 500); items.append((name, v, key, w))
+                w = ns * S.get("key_sq", 0.9) + 10 * sc + tw(name, ns, S["bfont"], S.get("key_w", 600)) + 8 * sc + tw(bn(v), ns, NF, 700) + 6 * sc + tw(pc(v), ns, S["bfont"], 500); items.append((name, v, key, w))
             gap = (cs * 10 - sum(i[3] for i in items)) / max(len(items) - 1, 1) if len(items) > 1 else 0
             gap = min(gap, 60 * sc); x = ox; yb = ky + ri * rh
             for name, v, key, w in items:
-                sq = ns * 0.9; out.append(f'<rect x="{x:.1f}" y="{yb - sq + 2:.1f}" width="{sq:.1f}" height="{sq:.1f}" fill="{COL[key]}"/>'); xx = x + sq + 9 * sc
-                T(xx, yb, name, ns, 600, INK); xx += tw(name, ns, S["bfont"], 600) + 8 * sc
+                sq = ns * S.get("key_sq", 0.9); out.append(f'<rect x="{x:.1f}" y="{yb - ns * 0.78 - (sq - ns * 0.78) / 2:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="{sq * 0.18 if S.get("key_sq") else 0:.1f}" fill="{COL[key]}"/>'); xx = x + sq + 10 * sc
+                T(xx, yb, name, ns, S.get("key_w", 600), INK); xx += tw(name, ns, S["bfont"], S.get("key_w", 600)) + 8 * sc
                 T(xx, yb, bn(v), ns, 700, INK, fam=NF); xx += tw(bn(v), ns, NF, 700) + 6 * sc
                 T(xx, yb, pc(v), ns, 500, MUT); x += w + gap
         if S.get("key_logo"):   # user 23 Dec: no footer line; logo bottom right beside the key, source under the key, margin only under the logo
