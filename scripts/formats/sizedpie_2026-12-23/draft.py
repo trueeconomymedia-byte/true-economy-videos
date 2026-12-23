@@ -92,7 +92,7 @@ def foot(bottom):
 # ---------- layout ----------
 y = B
 if S["layout"] == "normal": y = header(y) + 30 * sc
-bot = foot(H - B)
+bot = foot(H - S.get("Bb", B))
 if S["take"]:
     tks = fit(S["take"], 27 * sc, CW, S["bfont"], 700); ty = bot - 24 * sc; T(B, ty, S["take"], tks, 700, INK); bot = ty - tks - 24 * sc
 if S["layout"] == "chartfirst":   # one-line headline + subheading at the bottom, chart on top
