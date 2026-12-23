@@ -1,0 +1,78 @@
+{
+ "headline_q": [
+  "Nike made $11.0B.",
+  "How much did it keep?",
+  "$11.0B"
+ ],
+ "headline_a": [
+  "Nike kept 5¢",
+  "of every $1 it made",
+  "5¢"
+ ],
+ "fb_sub": "Sales to profit, the quarter to 30 Nov 2026",
+ "fmt": {
+  "prefix": "$",
+  "suffix": "B",
+  "decimals": 1
+ },
+ "start": {
+  "value": 11.023,
+  "label": "Revenue"
+ },
+ "segments": [
+  {
+   "lines": [
+    "Shoes"
+   ],
+   "value": 6.738
+  },
+  {
+   "lines": [
+    "Clothing and other"
+   ],
+   "value": 4.285
+  }
+ ],
+ "steps": [
+  {
+   "kind": "cost",
+   "amt": 6.524,
+   "name": "Making and shipping",
+   "stage": "Gross profit",
+   "val": 4.499
+  },
+  {
+   "kind": "cost",
+   "amt": 1.1500001,
+   "name": "Marketing",
+   "stage": "After marketing",
+   "val": 3.349
+  },
+  {
+   "kind": "cost",
+   "amt": 2.529,
+   "name": "Staff, shops and offices",
+   "stage": "Operating profit",
+   "val": 0.82
+  },
+  {
+   "kind": "cost",
+   "amt": 0.277,
+   "name": "Tax, interest and other",
+   "stage": "Profit kept",
+   "val": 0.543
+  }
+ ],
+ "share": {
+  "style": "per",
+  "sym": "¢",
+  "of": "$1"
+ },
+ "final": {
+  "text": "$543M kept",
+  "sub": "5¢ of every $1 became profit",
+  "tease": "$?? kept",
+  "tease_sub": "How much of every $1 became profit?"
+ },
+ "source": "Source: Nike Q2 FY2027 results, 17 Dec 2026 (quarter to 30 Nov 2026) · GAAP"
+}
