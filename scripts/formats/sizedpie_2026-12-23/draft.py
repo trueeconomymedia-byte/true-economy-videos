@@ -203,13 +203,22 @@ def treemap(x0, y0, x1, y1):
 def waffle(x0, y0, x1, y1):
     raw = [100 * d[1] / TOTAL for d in D]; fl = [int(r) for r in raw]
     for i in sorted(range(5), key=lambda i: raw[i] - fl[i], reverse=True)[:100 - sum(fl)]: fl[i] += 1
-    gx1 = x0 + (x1 - x0) * 0.56; cs = min((gx1 - x0) / 10, (y1 - y0) / 10); g = cs * 0.14
-    oy = y0 + (y1 - y0 - cs * 10) / 2; seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
+    V = S.get("waffle_v")
+    if V:   # tall post: grid on top across the width, key line, ranked list underneath (user 23 Dec: T taller)
+        cs = min((x1 - x0) * 0.78 / 10, (y1 - y0) * 0.56 / 10); g = cs * 0.14; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0 + 6 * sc
+    else:
+        gx1 = x0 + (x1 - x0) * 0.56; cs = min((gx1 - x0) / 10, (y1 - y0) / 10); g = cs * 0.14; ox = x0
+        oy = y0 + (y1 - y0 - cs * 10) / 2
+    seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
     for i, key in enumerate(seq):
         r, c = i // 10, i % 10
-        out.append(f'<rect x="{x0 + c * cs + g / 2:.1f}" y="{oy + r * cs + g / 2:.1f}" width="{cs - g:.1f}" height="{cs - g:.1f}" rx="{cs * 0.12:.1f}" fill="{COL[key]}"/>')
-    legend(x0 + cs * 10 + 34 * sc, oy, x1, oy + cs * 10)
-    T(x0, oy + cs * 10 + 34 * sc, "Each square = 1% of sales ($4.8bn)", 19 * sc, 500, MUT)
+        out.append(f'<rect x="{ox + c * cs + g / 2:.1f}" y="{oy + r * cs + g / 2:.1f}" width="{cs - g:.1f}" height="{cs - g:.1f}" rx="{cs * 0.12:.1f}" fill="{COL[key]}"/>')
+    if V:
+        T(ox, oy + cs * 10 + 30 * sc, "Each square = 1% of sales ($4.8bn)", 19 * sc, 500, MUT)
+        legend(ox, oy + cs * 10 + 62 * sc, ox + cs * 10, y1)
+    else:
+        legend(x0 + cs * 10 + 34 * sc, oy, x1, oy + cs * 10)
+        T(x0, oy + cs * 10 + 34 * sc, "Each square = 1% of sales ($4.8bn)", 19 * sc, 500, MUT)
     print("waffle", dict(zip([d[0] for d in D], fl)), sum(fl))
 
 def stackbar(x0, y0, x1, y1):
