@@ -204,6 +204,21 @@ def waffle(x0, y0, x1, y1):
     raw = [100 * d[1] / TOTAL for d in D]; fl = [int(r) for r in raw]
     for i in sorted(range(5), key=lambda i: raw[i] - fl[i], reverse=True)[:100 - sum(fl)]: fl[i] += 1
     V = S.get("waffle_v")
+    if S.get("waffle_big"):   # chart is the hero (user 23 Dec): biggest grid that leaves room for a compact one-line key
+        keyh = 5 * 40 * sc + 24 * sc + 34 * sc; cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.12
+        ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
+        seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
+        for i, key in enumerate(seq):
+            r, c = i // 10, i % 10
+            out.append(f'<rect x="{ox + c * cs + g / 2:.1f}" y="{oy + r * cs + g / 2:.1f}" width="{cs - g:.1f}" height="{cs - g:.1f}" rx="{cs * 0.12:.1f}" fill="{COL[key]}"/>')
+        ky = oy + cs * 10 + 24 * sc; rh = 40 * sc; ns = 23 * sc
+        for i, (name, v, key) in enumerate(D):
+            yb = ky + rh * (i + 0.72); sq = ns * 0.9
+            out.append(f'<rect x="{ox:.1f}" y="{yb - sq + 2:.1f}" width="{sq:.1f}" height="{sq:.1f}" fill="{COL[key]}"/>')
+            T(ox + sq + 12 * sc, yb, name, ns, 600, INK)
+            T(ox + cs * 10 - 90 * sc, yb, bn(v), ns, 700, INK, "end", fam=NF)
+            T(ox + cs * 10, yb, pc(v), ns, 500, MUT, "end")
+        print("waffle big", dict(zip([d[0] for d in D], fl)), sum(fl), "cell", round(cs, 1)); return
     if V:   # tall post: grid on top across the width, key line, ranked list underneath (user 23 Dec: T taller)
         cs = min((x1 - x0) * 0.78 / 10, (y1 - y0) * 0.56 / 10); g = cs * 0.14; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0 + 6 * sc
     else:
