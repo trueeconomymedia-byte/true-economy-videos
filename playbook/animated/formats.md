@@ -49,6 +49,8 @@ wedges and beside small ones. Fits when: parts differ a lot in size (the biggest
 Starters: where UK tax comes from; biggest holders of US Treasuries; world's reserve currencies; where Apple's revenue comes from;
 UK government spending by department; global arms exporters.
 
+MAIN STYLE (user, 23 Dec 2026): the FULL-WIDTH WAFFLE - 10x10 equal cells (1% each) across the full width, two-line headline with a thick dash, bold two-line key, footer logo_underline; scripts/formats/sizedpie_2026-12-23/draft.py + drafts/T10.json. Replaces the 8 Dec pie + ranked list. looks.json sizedpie.main_style.
+
 ### 4. scorewheel - Score wheel (ref: football player polar chart)
 ONE subject rated on 5-8 measures, each a wedge whose length is its percentile or score against a named peer group (0-100, rings
 at 25/50/75/100, value printed on each wedge). Fits when: every measure can be put on the same 0-100 scale from one source or
