@@ -92,7 +92,7 @@ def foot(bottom):
 # ---------- layout ----------
 y = B
 if S["layout"] == "normal": y = header(y) + 30 * sc
-bot = foot(H - S.get("Bb", B))
+bot = (H - S.get("Bb", B)) if S.get("key_logo") else foot(H - S.get("Bb", B))
 if S["take"]:
     tks = fit(S["take"], 27 * sc, CW, S["bfont"], 700); ty = bot - 24 * sc; T(B, ty, S["take"], tks, 700, INK); bot = ty - tks - 24 * sc
 if S["layout"] == "chartfirst":   # one-line headline + subheading at the bottom, chart on top
@@ -205,7 +205,7 @@ def waffle(x0, y0, x1, y1):
     for i in sorted(range(5), key=lambda i: raw[i] - fl[i], reverse=True)[:100 - sum(fl)]: fl[i] += 1
     V = S.get("waffle_v")
     if S.get("waffle_full"):   # user 23 Dec: grid edge to edge of the border, key as two compact lines underneath
-        ns = 21 * sc; rh = 36 * sc; keyh = 2 * rh + 22 * sc
+        ns = 21 * sc; rh = 36 * sc; keyh = 2 * rh + 22 * sc + (34 * sc if S.get("key_logo") else 0)
         cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.1; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
         seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
         for i, key in enumerate(seq):
@@ -223,6 +223,10 @@ def waffle(x0, y0, x1, y1):
                 T(xx, yb, name, ns, 600, INK); xx += tw(name, ns, S["bfont"], 600) + 8 * sc
                 T(xx, yb, bn(v), ns, 700, INK, fam=NF); xx += tw(bn(v), ns, NF, 700) + 6 * sc
                 T(xx, yb, pc(v), ns, 500, MUT); x += w + gap
+        if S.get("key_logo"):   # user 23 Dec: no footer line; logo bottom right beside the key, source under the key, margin only under the logo
+            import te_logo as tl
+            lh = 46 * sc; out.append(tl.lockup(ox + cs * 10, y1 - lh, lh, S["dark"]))
+            T(ox, y1 - 4 * sc, S["src"], fit(S["src"], 15 * sc, cs * 10 - tl.lockup_width(lh) - 40 * sc, S["bfont"], 500), 500, MUT)
         print("waffle full", dict(zip([d[0] for d in D], fl)), sum(fl), "cell", round(cs, 1)); return
     if S.get("waffle_big"):   # chart is the hero (user 23 Dec): biggest grid that leaves room for a compact one-line key
         keyh = 5 * 40 * sc + 24 * sc + 34 * sc; cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.12
