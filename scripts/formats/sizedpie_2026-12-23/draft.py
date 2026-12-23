@@ -206,12 +206,14 @@ def waffle(x0, y0, x1, y1):
     V = S.get("waffle_v")
     if S.get("waffle_full"):   # user 23 Dec: grid edge to edge of the border, key as two compact lines underneath
         ns = S.get("key_ns", 21) * sc; rh = S.get("key_rh", 36) * sc; keyh = 2 * rh + 22 * sc + S.get("key_pad", 0) * sc + (34 * sc if S.get("key_logo") else 0)
-        cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.1; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
+        cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); ch = cs; g = cs * 0.1; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
+        if S.get("cell_rect"):   # equal cells (each still exactly 1%), as wide as the border allows, height from the room left
+            ch = cs; cs = (x1 - x0) / 10; ox = x0; g = min(cs, ch) * 0.1
         seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
         for i, key in enumerate(seq):
             r, c = i // 10, i % 10
-            out.append(f'<rect x="{ox + c * cs + g / 2:.1f}" y="{oy + r * cs + g / 2:.1f}" width="{cs - g:.1f}" height="{cs - g:.1f}" rx="{cs * 0.12:.1f}" fill="{COL[key]}"/>')
-        rows = [D[:3], D[3:]]; ky = oy + cs * 10 + 20 * sc + ns
+            out.append(f'<rect x="{ox + c * cs + g / 2:.1f}" y="{oy + r * ch + g / 2:.1f}" width="{cs - g:.1f}" height="{ch - g:.1f}" rx="{min(cs, ch) * 0.12:.1f}" fill="{COL[key]}"/>')
+        rows = [D[:3], D[3:]]; ky = oy + ch * 10 + 20 * sc + ns
         for ri, row in enumerate(rows):
             items = []
             for name, v, key in row:
