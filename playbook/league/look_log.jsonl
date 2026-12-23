@@ -228,3 +228,4 @@
 {"date": "2026-12-23", "series": "funnel", "name": "option E", "sig": "no logo, Frank Ruhl Libre \u00b7 1080x1350", "chosen_by": "run", "option": true}
 {"date": "2026-12-23", "series": "funnel", "name": "option F", "sig": "DM Serif, thin dash \u00b7 1080x1080", "chosen_by": "run", "option": true}
 {"date": "2026-12-23", "series": "stackcols", "name": "option D (user pick)", "sig": "light article card bottom, monthly share columns", "chosen_by": "user"}
+{"date": "2026-12-23", "series": "stackcols", "name": "D with text section on top (user edit of D)", "sig": "light article card top, monthly share columns", "chosen_by": "user"}
