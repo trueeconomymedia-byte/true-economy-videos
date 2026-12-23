@@ -204,6 +204,26 @@ def waffle(x0, y0, x1, y1):
     raw = [100 * d[1] / TOTAL for d in D]; fl = [int(r) for r in raw]
     for i in sorted(range(5), key=lambda i: raw[i] - fl[i], reverse=True)[:100 - sum(fl)]: fl[i] += 1
     V = S.get("waffle_v")
+    if S.get("waffle_full"):   # user 23 Dec: grid edge to edge of the border, key as two compact lines underneath
+        ns = 21 * sc; rh = 36 * sc; keyh = 2 * rh + 22 * sc
+        cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.1; ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
+        seq = [d[2] for d, c in zip(D, fl) for _ in range(c)]
+        for i, key in enumerate(seq):
+            r, c = i // 10, i % 10
+            out.append(f'<rect x="{ox + c * cs + g / 2:.1f}" y="{oy + r * cs + g / 2:.1f}" width="{cs - g:.1f}" height="{cs - g:.1f}" rx="{cs * 0.12:.1f}" fill="{COL[key]}"/>')
+        rows = [D[:3], D[3:]]; ky = oy + cs * 10 + 20 * sc + ns
+        for ri, row in enumerate(rows):
+            items = []
+            for name, v, key in row:
+                w = ns * 0.9 + 9 * sc + tw(name, ns, S["bfont"], 600) + 8 * sc + tw(bn(v), ns, NF, 700) + 6 * sc + tw(pc(v), ns, S["bfont"], 500); items.append((name, v, key, w))
+            gap = (cs * 10 - sum(i[3] for i in items)) / max(len(items) - 1, 1) if len(items) > 1 else 0
+            gap = min(gap, 60 * sc); x = ox; yb = ky + ri * rh
+            for name, v, key, w in items:
+                sq = ns * 0.9; out.append(f'<rect x="{x:.1f}" y="{yb - sq + 2:.1f}" width="{sq:.1f}" height="{sq:.1f}" fill="{COL[key]}"/>'); xx = x + sq + 9 * sc
+                T(xx, yb, name, ns, 600, INK); xx += tw(name, ns, S["bfont"], 600) + 8 * sc
+                T(xx, yb, bn(v), ns, 700, INK, fam=NF); xx += tw(bn(v), ns, NF, 700) + 6 * sc
+                T(xx, yb, pc(v), ns, 500, MUT); x += w + gap
+        print("waffle full", dict(zip([d[0] for d in D], fl)), sum(fl), "cell", round(cs, 1)); return
     if S.get("waffle_big"):   # chart is the hero (user 23 Dec): biggest grid that leaves room for a compact one-line key
         keyh = 5 * 40 * sc + 24 * sc + 34 * sc; cs = min((x1 - x0) / 10, (y1 - y0 - keyh) / 10); g = cs * 0.12
         ox = x0 + (x1 - x0 - cs * 10) / 2; oy = y0
