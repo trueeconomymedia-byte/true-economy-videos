@@ -1,0 +1,38 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c_main": "#D94437",
+ "c_rest": "#D9CFBF",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 810,
+ "B": 56,
+ "form": "stack",
+ "title_mode": "full",
+ "title": [
+  "Solar's share of world power nearly doubled"
+ ],
+ "take_pos": "none",
+ "logo": "none",
+ "bar_w": 0.6
+}

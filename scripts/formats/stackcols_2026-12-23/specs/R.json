@@ -1,0 +1,39 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "c_main": "#D94437",
+ "c_rest": "#D9CFBF",
+ "accent": "#E8B83A",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Butter and ink",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "sept",
+ "sub": "World electricity generation each September, terawatt-hours, 2023-2026",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "Solar's share of the world's",
+  "power has nearly doubled"
+ ],
+ "headbar": "top_thick"
+}

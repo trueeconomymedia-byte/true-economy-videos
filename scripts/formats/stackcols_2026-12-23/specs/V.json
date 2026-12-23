@@ -1,0 +1,38 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "c_main": "#9F130E",
+ "c_rest": "#D9CFBF",
+ "accent": "#1F2F63",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 1200,
+ "B": 66,
+ "form": "share100",
+ "sub": "Share of world electricity each month, Sep. 2023 to Sep. 2026",
+ "title": [
+  "Solar's share of the world's",
+  "power has nearly doubled"
+ ],
+ "logo": "text",
+ "headbar": "left_thick"
+}

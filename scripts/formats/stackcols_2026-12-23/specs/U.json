@@ -1,0 +1,38 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "c_main": "#9F130E",
+ "c_rest": "#D9CFBF",
+ "accent": "#9F130E",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 58,
+ "header": "bar",
+ "italic_sub": false,
+ "kit": "Salmon ledger",
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "area",
+ "title_mode": "full",
+ "title": [
+  "Solar's share of world power nearly doubled"
+ ],
+ "take_pos": "none",
+ "logo": "full",
+ "footer": "rule_above"
+}

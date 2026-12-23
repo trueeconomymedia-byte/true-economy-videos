@@ -1,0 +1,31 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "title": [
+  "Solar's share of the world's",
+  "power has nearly doubled"
+ ],
+ "tsize": 60,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lora",
+   400
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "logo": "none",
+ "sub": "World electricity generation each September, terawatt-hours, 2023-2026",
+ "takeaway": "Solar made 6.3% of the world's power in Sep. 2023 and 11.5% in Sep. 2026.",
+ "take_pos": "title",
+ "form": "sept",
+ "headbar": "left_thin",
+ "key": "top"
+}

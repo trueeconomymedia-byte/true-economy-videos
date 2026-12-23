@@ -1,0 +1,38 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "c_main": "#D94437",
+ "c_rest": "#D9CFBF",
+ "accent": "#E8B83A",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "italic_sub": false,
+ "kit": "Marker and navy",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "solar",
+ "sub": "Solar electricity generation in the world each month, terawatt-hours",
+ "logo": "none",
+ "title": [
+  "Solar's monthly output has",
+  "doubled in three years"
+ ],
+ "takeaway": "310 TWh in Sep. 2026, up from 155 TWh in Sep. 2023."
+}
