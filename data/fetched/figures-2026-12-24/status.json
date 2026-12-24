@@ -1,0 +1,160 @@
+{
+ "request": "figures-2026-12-24",
+ "files": [
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/dydc/lms",
+   "ok": true,
+   "file": "01-generator",
+   "bytes": 6074,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwr5/lms",
+   "ok": true,
+   "file": "02-generator",
+   "bytes": 3963,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwr6/lms",
+   "ok": true,
+   "file": "03-generator",
+   "bytes": 3782,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwr7/lms",
+   "ok": true,
+   "file": "04-generator",
+   "bytes": 4188,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwr8/lms",
+   "ok": true,
+   "file": "05-generator",
+   "bytes": 3933,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwr9/lms",
+   "ok": true,
+   "file": "06-generator",
+   "bytes": 3975,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws2/lms",
+   "ok": true,
+   "file": "07-generator",
+   "bytes": 4187,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws3/lms",
+   "ok": true,
+   "file": "08-generator",
+   "bytes": 4216,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws4/lms",
+   "ok": true,
+   "file": "09-generator",
+   "bytes": 4194,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws5/lms",
+   "ok": true,
+   "file": "10-generator",
+   "bytes": 4214,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws6/lms",
+   "ok": true,
+   "file": "11-generator",
+   "bytes": 4099,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws7/lms",
+   "ok": true,
+   "file": "12-generator",
+   "bytes": 4165,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws8/lms",
+   "ok": true,
+   "file": "13-generator",
+   "bytes": 3954,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jws9/lms",
+   "ok": true,
+   "file": "14-generator",
+   "bytes": 4207,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt2/lms",
+   "ok": true,
+   "file": "15-generator",
+   "bytes": 4218,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt3/lms",
+   "ok": true,
+   "file": "16-generator",
+   "bytes": 4216,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt4/lms",
+   "ok": true,
+   "file": "17-generator",
+   "bytes": 4184,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt5/lms",
+   "ok": true,
+   "file": "18-generator",
+   "bytes": 4212,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt6/lms",
+   "ok": true,
+   "file": "19-generator",
+   "bytes": 4003,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt7/lms",
+   "ok": true,
+   "file": "20-generator",
+   "bytes": 3956,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt8/lms",
+   "ok": true,
+   "file": "21-generator",
+   "bytes": 4434,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jwt9/lms",
+   "ok": true,
+   "file": "22-generator",
+   "bytes": 2721,
+   "content_type": "application/octet-stream;charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-24 07:38 UTC"
+}
