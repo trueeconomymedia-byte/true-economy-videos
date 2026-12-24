@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D9DCDF",
+ "main": "#D94437",
+ "rest": "#D9CFBF",
+ "second": "#3A6FC4",
+ "third": "#2E8F6C",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 66,
+ "header": "dash",
+ "radius": 0,
+ "highlight": "none",
+ "italic_sub": false,
+ "form": "rows",
+ "title_mode": "full",
+ "title": [
+  "UK factory jobs, 1978 vs 2026"
+ ],
+ "bar_t": 9,
+ "take_pos": "chart",
+ "logo": "full",
+ "footer": "rule_above"
+}

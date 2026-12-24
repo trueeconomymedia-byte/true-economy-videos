@@ -1,0 +1,12 @@
+{
+ "bg": "#FFFFFF",
+ "title_mode": "full",
+ "title": [
+  "UK factory jobs, 1978 vs 2026"
+ ],
+ "header": "dash",
+ "bar_t": 9,
+ "footer": "divider",
+ "take_pos": "chart",
+ "B": 72
+}

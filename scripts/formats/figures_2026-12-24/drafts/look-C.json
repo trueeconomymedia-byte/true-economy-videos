@@ -1,0 +1,8 @@
+{
+ "show_title": false,
+ "H": 1000,
+ "take_pos": "chart",
+ "header": "plain",
+ "footer": "rule_above",
+ "B": 56
+}

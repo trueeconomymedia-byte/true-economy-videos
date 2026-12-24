@@ -1,0 +1,37 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DDD6EE",
+ "main": "#17458F",
+ "rest": "#D9CFBF",
+ "second": "#DD7F2E",
+ "third": "#2E8F6C",
+ "accent": "#17458F",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 60,
+ "header": "bar_left",
+ "radius": 6,
+ "highlight": "color",
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "form": "dots",
+ "take_pos": "title",
+ "bar_t": 5,
+ "bar_gap": 34,
+ "hl": "1978 vs 2026"
+}

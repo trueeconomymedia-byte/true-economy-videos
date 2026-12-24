@@ -1,0 +1,35 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D0D0D0",
+ "main": "#D94437",
+ "rest": "#D9CFBF",
+ "second": "#3A6FC4",
+ "third": "#2E8F6C",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 68,
+ "header": "dash",
+ "radius": 0,
+ "highlight": "none",
+ "italic_sub": false,
+ "form": "bars",
+ "H": 1000,
+ "take_pos": "title",
+ "footer": "divider",
+ "bar_t": 4
+}

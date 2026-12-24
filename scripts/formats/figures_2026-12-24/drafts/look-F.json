@@ -1,0 +1,16 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "main": "#1F2F63",
+ "rest": "#C3CFEC",
+ "header": "dash",
+ "bar_t": 9,
+ "title_mode": "full",
+ "title": [
+  "UK factory jobs, 1978 vs 2026"
+ ],
+ "take_pos": "none",
+ "footer": "logo_underline",
+ "B": 60,
+ "bg": "#FFFFFF"
+}

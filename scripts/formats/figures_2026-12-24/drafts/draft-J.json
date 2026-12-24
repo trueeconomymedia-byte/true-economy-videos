@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#E1E3E8",
+ "main": "#DD7F2E",
+ "rest": "#D9CFBF",
+ "second": "#3A6FC4",
+ "third": "#9C4A8C",
+ "accent": "#DD7F2E",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 70,
+ "header": "plain",
+ "radius": 4,
+ "highlight": "color",
+ "italic_sub": false,
+ "W": 1080,
+ "H": 1350,
+ "form": "rows",
+ "take_pos": "title",
+ "hl": "1978 vs 2026"
+}

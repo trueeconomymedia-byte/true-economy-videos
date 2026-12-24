@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D8DEE3",
+ "main": "#3A6FC4",
+ "rest": "#D9CFBF",
+ "second": "#0D1A45",
+ "third": "#2E8F6C",
+ "accent": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 74,
+ "header": "goldrule",
+ "radius": 0,
+ "highlight": "color",
+ "italic_sub": false,
+ "form": "cols",
+ "H": 1200,
+ "take_pos": "title",
+ "footer": "logo_underline_bleed",
+ "hl": "1978 vs 2026"
+}

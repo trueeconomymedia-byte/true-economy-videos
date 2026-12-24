@@ -229,3 +229,9 @@
 {"date": "2026-12-23", "series": "funnel", "name": "option F", "sig": "DM Serif, thin dash \u00b7 1080x1080", "chosen_by": "run", "option": true}
 {"date": "2026-12-23", "series": "stackcols", "name": "option D (user pick)", "sig": "light article card bottom, monthly share columns", "chosen_by": "user"}
 {"date": "2026-12-23", "series": "stackcols", "name": "D with text section on top (user edit of D)", "sig": "light article card top, monthly share columns", "chosen_by": "user"}
+{"date": "2026-12-24", "series": "figures", "letter": "A", "idea": "full-width one-line headline, thick dash, white", "size": "1080x1350"}
+{"date": "2026-12-24", "series": "figures", "letter": "B", "idea": "chart first, headline at the bottom, words-only logo", "size": "1080x1200"}
+{"date": "2026-12-24", "series": "figures", "letter": "C", "idea": "headline band, black, top, round corners", "size": "1080x1211"}
+{"date": "2026-12-24", "series": "figures", "letter": "D", "idea": "dark article card, green figures", "size": "1080x1323"}
+{"date": "2026-12-24", "series": "figures", "letter": "E", "idea": "light article card on top, navy figures", "size": "1080x1324"}
+{"date": "2026-12-24", "series": "figures", "letter": "F", "idea": "square, navy on pale navy, logo underline footer", "size": "1080x1080"}

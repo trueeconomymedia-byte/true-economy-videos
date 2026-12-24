@@ -1,0 +1,40 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D2D2D2",
+ "main": "#3A6FC4",
+ "rest": "#D9CFBF",
+ "second": "#0D1A45",
+ "third": "#E8B83A",
+ "accent": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 70,
+ "header": "plain",
+ "radius": 0,
+ "highlight": "color",
+ "italic_sub": false,
+ "form": "ratio",
+ "H": 810,
+ "sub": "Manufacturing jobs as a share of all UK jobs, June 1978 and September 2026",
+ "title": [
+  "One UK job in four was in a",
+  "factory in 1978. Now: one in 15"
+ ],
+ "take_pos": "none",
+ "footer": "rule_above",
+ "hl": "15"
+}

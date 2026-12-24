@@ -1,0 +1,11 @@
+{
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "Factory jobs, 1978 vs 2026"
+ ],
+ "H": 1200,
+ "logo": "text",
+ "B": 80,
+ "header": "plain"
+}

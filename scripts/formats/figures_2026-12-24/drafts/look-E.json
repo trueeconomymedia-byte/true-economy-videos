@@ -1,0 +1,11 @@
+{
+ "show_title": false,
+ "H": 930,
+ "take_pos": "none",
+ "header": "plain",
+ "logo": "none",
+ "footer": "rule_above",
+ "B": 56,
+ "bg": "#F6F2EA",
+ "main": "#17458F"
+}

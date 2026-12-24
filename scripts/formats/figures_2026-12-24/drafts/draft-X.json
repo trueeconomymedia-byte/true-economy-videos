@@ -1,0 +1,36 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#E5DECD",
+ "main": "#D94437",
+ "rest": "#D9CFBF",
+ "second": "#1F2F63",
+ "third": "#2E8F6C",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 68,
+ "header": "plain",
+ "radius": 3,
+ "highlight": "color",
+ "italic_sub": false,
+ "form": "pies",
+ "H": 960,
+ "take_pos": "none",
+ "footer": "rule_above",
+ "logo": "text",
+ "hl": "1978 vs 2026"
+}

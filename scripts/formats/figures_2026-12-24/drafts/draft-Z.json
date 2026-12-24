@@ -1,0 +1,38 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DEDEDA",
+ "main": "#9C4A8C",
+ "rest": "#D9CFBF",
+ "second": "#2E8F6C",
+ "third": "#E8B83A",
+ "accent": "#9C4A8C",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 72,
+ "header": "plain",
+ "radius": 0,
+ "highlight": "none",
+ "italic_sub": false,
+ "form": "line",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "One in four to one in 15"
+ ],
+ "H": 1080,
+ "footer": "rule_above"
+}
