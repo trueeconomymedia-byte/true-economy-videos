@@ -1,0 +1,31 @@
+{
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "tsize": 74,
+ "H": 1350,
+ "B": 70,
+ "form": "inside",
+ "logo": "none",
+ "headbar": "left_thick_44",
+ "brand": true,
+ "notes": false,
+ "title": [
+  "Lego sells more than",
+  "Mattel and Hasbro combined"
+ ],
+ "sub": "Sales in 2025, US dollars \u00b7 each company in its own colour"
+}

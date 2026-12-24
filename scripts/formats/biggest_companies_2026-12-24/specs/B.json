@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#E8B83A",
+ "lo": "#1F2F63",
+ "tsize": 92,
+ "H": 1200,
+ "B": 78,
+ "form": "lolli",
+ "text_align": "centre",
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "headbar": "top_thin"
+}

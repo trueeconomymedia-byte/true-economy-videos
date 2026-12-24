@@ -1,0 +1,41 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "hi": "#D94437",
+ "lo": "#1F2F63",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#1F2F63",
+  "#3A6FC4"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "notecol": "#D94437",
+ "tsize": 66,
+ "H": 1080,
+ "B": 62,
+ "form": "growth",
+ "title": [
+  "Pop Mart\u2019s sales grew 185%",
+  "in a year"
+ ],
+ "sub": "The world\u2019s six biggest toy makers, change in 2025 sales",
+ "logo": "full",
+ "footer": "divider"
+}

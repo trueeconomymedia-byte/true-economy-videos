@@ -1,0 +1,25 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#2E8F6C",
+ "lo": "#3A6FC4",
+ "tsize": 92,
+ "H": 860,
+ "B": 56,
+ "form": "table",
+ "logo": "none",
+ "title": [],
+ "bg": "#FBF8F1"
+}

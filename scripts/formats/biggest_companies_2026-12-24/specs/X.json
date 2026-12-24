@@ -1,0 +1,38 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "hi": "#D94437",
+ "lo": "#0B6348",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#0B6348",
+  "#DD7F2E"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Terracotta and pine",
+ "notecol": "#D94437",
+ "tsize": 76,
+ "H": 1000,
+ "B": 56,
+ "form": "cols",
+ "takeaway": "Labubu maker Pop Mart nearly tripled its sales and passed Hasbro",
+ "logo": "full",
+ "footer": "logo_underline",
+ "val_size": 28
+}

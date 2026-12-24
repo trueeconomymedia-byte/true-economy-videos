@@ -1,0 +1,35 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#3A6FC4",
+  "#2E8F6C"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "notecol": "#D94437",
+ "tsize": 86,
+ "H": 1350,
+ "B": 66,
+ "form": "tiles",
+ "logo": "none"
+}

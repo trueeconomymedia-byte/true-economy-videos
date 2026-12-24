@@ -1,0 +1,36 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "hi": "#DD7F2E",
+ "lo": "#1F2F63",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#1F2F63",
+  "#E8B83A"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "notecol": "#DD7F2E",
+ "tsize": 86,
+ "H": 1080,
+ "B": 72,
+ "form": "inside",
+ "layout": "chart first",
+ "logo": "none"
+}

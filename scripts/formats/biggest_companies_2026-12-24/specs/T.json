@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#3A6FC4",
+  "#2E8F6C"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "notecol": "#D94437",
+ "tsize": 86,
+ "H": 1080,
+ "B": 62,
+ "form": "treemap",
+ "takeaway": "Box size = sales. Labubu maker Pop Mart nearly tripled its sales and passed Hasbro",
+ "logo": "none"
+}

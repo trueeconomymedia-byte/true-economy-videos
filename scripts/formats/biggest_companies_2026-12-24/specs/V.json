@@ -1,0 +1,37 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "hi": "#9F130E",
+ "lo": "#17458F",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#17458F",
+  "#2E8F6C"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "notecol": "#9F130E",
+ "tsize": 86,
+ "H": 1200,
+ "B": 64,
+ "form": "blocks",
+ "takeaway": "Labubu maker Pop Mart nearly tripled its sales and passed Hasbro",
+ "logo": "text",
+ "headbar": "top_thin"
+}

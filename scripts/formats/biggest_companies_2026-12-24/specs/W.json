@@ -1,0 +1,41 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1F2F63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "hi": "#9F130E",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#3A6FC4",
+  "#2E8F6C"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 2,
+ "kit": "Open data",
+ "notecol": "#9F130E",
+ "tsize": 66,
+ "H": 1080,
+ "B": 64,
+ "form": "strip",
+ "title": [
+  "Lego makes 41% of the",
+  "big six\u2019s toy sales"
+ ],
+ "sub": "Sales in 2025, US dollars",
+ "logo": "none",
+ "headbar": "left_thin_34"
+}

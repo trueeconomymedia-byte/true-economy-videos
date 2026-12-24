@@ -1,0 +1,27 @@
+{
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "tsize": 92,
+ "H": 1080,
+ "B": 72,
+ "form": "hbars",
+ "layout": "chart first",
+ "logo": "full",
+ "bg": "#FFFFFF",
+ "name_size": 26,
+ "val_size": 30
+}
