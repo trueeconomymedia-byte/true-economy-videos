@@ -1,0 +1,8 @@
+{"title":"Which country makes the most steel?","unit":"million tonnes of crude steel a year",
+"steel":{"2000":{"China":127.236,"India":26.924,"United States":101.803,"Japan":106.444,"Russia":59.136,"South Korea":43.107,"Turkey":14.325,"Germany":46.376,"Brazil":27.865,"UK":15.155},
+"2025":{"China":960.8,"India":164.9,"United States":81.9,"Japan":80.7,"Russia":67.9,"South Korea":62.2,"Turkey":38.1,"Germany":34.1,"Brazil":33.4,"UK":2.6}},
+"world":{"2000":847.671,"2025":1848.9},
+"notes":"Today's 9 biggest steel makers plus the UK. 2025 = worldsteel World Steel in Figures 2026 (Russia estimated); 2000 = worldsteel Steel Statistical Yearbook 2005 table 4 (thousand tonnes).",
+"sources":["https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf","https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2005.pdf","https://worldsteel.org/media/press-releases/2026/december-2025-crude-steel-production-2025-global-crude-steel-production/"],
+"checks":{"2000":"USGS Minerals Yearbook 2000 iron and steel table 11, thousand t: China 127,240, Japan 106,444, US 102,000, Russia 59,098, Germany 46,376, S Korea 43,107, Brazil 27,752, India 26,924, Turkey 14,325, UK 15,022, world 846,000",
+"2025":"worldsteel 23 Jan 2026 release (China 960.8, India 164.9, US 82.0, Japan 80.7, Russia 67.8, Korea 61.9, Turkiye 38.1, Germany 34.1, Brazil 33.3); China NBS 960.81 (SMM/Mysteel); Germany WV Stahl 34.1 (ZDF 21 Jan 2026); Brazil Aco Brasil 33.3 (Diario do Comercio 20 Jan 2026); UK 2.6 (S&P Global 22 Jun 2026); India about 165 (Finance Minister, NewsBytes 12 Oct 2026); USGS MCS 2026 estimates US 82, Japan 81, Korea 60, Russia 65, Turkey 37 (within 4%)"}}
