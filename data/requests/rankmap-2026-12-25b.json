@@ -1,0 +1,4 @@
+{"why": "Ranked map 25 Dec: second source for HICP Nov 2026 by country - Eurostat database prc_hicp_minr (the release table's source dataset)", "urls": [
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&coicop18=TOTAL&unit=RCH_A&sinceTimePeriod=2026-10",
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&sinceTimePeriod=2026-11"
+]}
