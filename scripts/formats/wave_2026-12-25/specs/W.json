@@ -1,0 +1,36 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "hi": "#9F130E",
+ "second": "#17458F",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "notecol": "#33302E",
+ "tsize": 90,
+ "H": 810,
+ "B": 54,
+ "form": "donuts",
+ "logo": "none",
+ "title": [
+  "China\u2019s share of the world\u2019s steel: 15% to 52%"
+ ],
+ "sub": "Share of all crude steel made in the world"
+}

@@ -1,0 +1,32 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 96,
+ "flagcol": true,
+ "H": 800,
+ "B": 56,
+ "form": "balance",
+ "logo": "none",
+ "title": [],
+ "sub": "Crude steel made in 2025, million tonnes",
+ "hi": "#D94437",
+ "five": [
+  "#B5CBE6",
+  "#1F2F63",
+  "#EFA9A3",
+  "#3A6FC4",
+  "#DD7F2E"
+ ]
+}

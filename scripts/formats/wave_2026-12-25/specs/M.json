@@ -1,0 +1,38 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "hi": "#D94437",
+ "second": "#0D1A45",
+ "third": "#3A6FC4",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "notecol": "#222222",
+ "tsize": 70,
+ "H": 1350,
+ "B": 60,
+ "form": "squares",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "title": [
+  "China\u2019s steel industry",
+  "dwarfs the rest"
+ ],
+ "sub": "Area = steel made a year. Dashed outline: 2000. Solid: 2025"
+}

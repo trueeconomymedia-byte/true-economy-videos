@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#22262B",
+ "muted": "#646B73",
+ "grid": "#DADDE0",
+ "hi": "#6C2360",
+ "second": "#3A6FC4",
+ "third": "#B48A0E",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Research report",
+ "notecol": "#22262B",
+ "tsize": 90,
+ "H": 1350,
+ "B": 62,
+ "form": "panels",
+ "logo": "text",
+ "title": [
+  "Ten steel-making countries, one scale"
+ ],
+ "plain": "#0B6348"
+}

@@ -1,0 +1,38 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "hi": "#17458F",
+ "second": "#DD7F2E",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Lavender note",
+ "notecol": "#1E1633",
+ "tsize": 90,
+ "H": 1200,
+ "B": 60,
+ "form": "rank",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "China stays first, the UK drops to last"
+ ],
+ "headbar": "top_thick",
+ "sub": "Crude steel made a year, rank among these ten countries"
+}

@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "hi": "#D94437",
+ "second": "#3A6FC4",
+ "third": "#17458F",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "notecol": "#1A1A1A",
+ "tsize": 74,
+ "H": 1080,
+ "B": 64,
+ "form": "lists",
+ "logo": "none",
+ "title": [
+  "The steel league, 2000 and 2025"
+ ],
+ "sub": "Crude steel made a year, million tonnes \u00b7 rank among these ten"
+}

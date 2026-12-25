@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810"><rect x="0.0" y="0.0" width="1080.0" height="810.0" fill="#FFF1E5" rx="0"/>
+<text x="54.0" y="752.0" font-family="Libre Franklin" font-weight="500" font-size="16.0" fill="#66605C" text-anchor="start">Source: World Steel Association, 2000 and 2025 · Russia 2025 estimated</text>
+<text x="54.0" y="86.2" font-family="Libre Caslon Text" font-weight="700" font-size="41.3" fill="#33302E" text-anchor="start">China’s share of the world’s steel: 15% to 52%</text>
+<text x="54.0" y="125.3" font-family="Libre Franklin" font-weight="500" font-size="24.0" fill="#66605C" text-anchor="start">Share of all crude steel made in the world</text>
+<path d="M292.14,208.66 A208.98,208.98 0 0 1 461.29,294.92 L390.24,346.46 A121.21,121.21 0 0 0 292.14,296.44 Z" fill="#9F130E" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="367.1" y="279.6" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#FFFFFF" text-anchor="middle">15.0%</text>
+<path d="M461.29,294.92 A208.98,208.98 0 0 1 499.44,444.09 L412.37,432.99 A121.21,121.21 0 0 0 390.24,346.46 Z" fill="#17458F" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="452.1" y="385.7" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#FFFFFF" text-anchor="middle">12.0%</text>
+<path d="M499.44,444.09 A208.98,208.98 0 0 1 419.42,583.39 L365.97,513.78 A121.21,121.21 0 0 0 412.37,432.99 Z" fill="#2E8F6C" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="435.3" y="508.9" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#FFFFFF" text-anchor="middle">12.6%</text>
+<path d="M419.42,583.39 A208.98,208.98 0 1 1 292.14,208.66 L292.14,296.44 A121.21,121.21 0 1 0 365.97,513.78 Z" fill="#D9CFBF" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="135.8" y="479.7" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#33302E" text-anchor="middle">60.4%</text>
+<text x="292.1" y="415.6" font-family="Libre Franklin" font-weight="600" font-size="38.0" fill="#33302E" text-anchor="middle">2000</text>
+<text x="292.1" y="447.6" font-family="Libre Franklin" font-weight="500" font-size="21.0" fill="#66605C" text-anchor="middle">848 million</text>
+<path d="M787.86,208.66 A208.98,208.98 0 1 1 762.11,625.03 L772.93,537.93 A121.21,121.21 0 1 0 787.86,296.44 Z" fill="#9F130E" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="952.6" y="436.8" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#FFFFFF" text-anchor="middle">52.0%</text>
+<path d="M762.11,625.03 A208.98,208.98 0 0 1 706.12,609.98 L740.45,529.20 A121.21,121.21 0 0 0 772.93,537.93 Z" fill="#17458F" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="731.5" y="627.2" font-family="Libre Franklin" font-weight="600" font-size="24.0" fill="#33302E" text-anchor="start">4.4%</text>
+<path d="M706.12,609.98 A208.98,208.98 0 0 1 657.09,580.65 L712.01,512.19 A121.21,121.21 0 0 0 740.45,529.20 Z" fill="#2E8F6C" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="676.5" y="603.9" font-family="Libre Franklin" font-weight="600" font-size="24.0" fill="#33302E" text-anchor="start">4.4%</text>
+<path d="M657.09,580.65 A208.98,208.98 0 0 1 787.86,208.66 L787.86,296.44 A121.21,121.21 0 0 0 712.01,512.19 Z" fill="#D9CFBF" stroke="#FFF1E5" stroke-width="2.5"/>
+<text x="632.1" y="371.9" font-family="Libre Franklin" font-weight="600" font-size="23.0" fill="#33302E" text-anchor="middle">39.2%</text>
+<text x="787.9" y="415.6" font-family="Libre Franklin" font-weight="600" font-size="38.0" fill="#33302E" text-anchor="middle">2025</text>
+<text x="787.9" y="447.6" font-family="Libre Franklin" font-weight="500" font-size="21.0" fill="#66605C" text-anchor="middle">1849 million</text>
+<rect x="287.0" y="682.0" width="20.0" height="20.0" fill="#9F130E" rx="0"/>
+<text x="315.0" y="700.0" font-family="Libre Franklin" font-weight="500" font-size="22.0" fill="#33302E" text-anchor="start">China</text>
+<rect x="408.1" y="682.0" width="20.0" height="20.0" fill="#17458F" rx="0"/>
+<text x="436.1" y="700.0" font-family="Libre Franklin" font-weight="500" font-size="22.0" fill="#33302E" text-anchor="start">US</text>
+<rect x="500.1" y="682.0" width="20.0" height="20.0" fill="#2E8F6C" rx="0"/>
+<text x="528.1" y="700.0" font-family="Libre Franklin" font-weight="500" font-size="22.0" fill="#33302E" text-anchor="start">Japan</text>
+<rect x="622.0" y="682.0" width="20.0" height="20.0" fill="#D9CFBF" rx="0"/>
+<text x="650.0" y="700.0" font-family="Libre Franklin" font-weight="500" font-size="22.0" fill="#33302E" text-anchor="start">Everyone else</text></svg>

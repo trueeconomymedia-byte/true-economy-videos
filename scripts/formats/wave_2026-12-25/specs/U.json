@@ -1,0 +1,38 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "hi": "#D94437",
+ "second": "#3A6FC4",
+ "third": "#0D1A45",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "notecol": "#121212",
+ "tsize": 70,
+ "H": 1080,
+ "B": 62,
+ "form": "rank",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "China climbs past them all"
+ ],
+ "sub": "Crude steel made a year, ranked among these ten countries",
+ "headbar": "top_thin"
+}

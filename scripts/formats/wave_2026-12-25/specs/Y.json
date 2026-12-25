@@ -1,0 +1,39 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "hi": "#D94437",
+ "second": "#0B6348",
+ "third": "#17458F",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Terracotta and pine",
+ "notecol": "#2F2A25",
+ "tsize": 66,
+ "H": 1200,
+ "B": 64,
+ "form": "tornado",
+ "logo": "text",
+ "title": [
+  "Ten steel makers,",
+  "then and now"
+ ],
+ "headbar": "left_thin_34",
+ "ghost": "#B5D9CB",
+ "plain": "#2E8F6C"
+}

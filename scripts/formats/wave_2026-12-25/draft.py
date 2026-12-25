@@ -65,6 +65,7 @@ if take: T(left, ft - 20, take, FN, fit(take, FN, g("take_size", 22), cw), g("no
 x0, x1, form = left, right, g("form")
 rest = g("rest", "#D9CFBF"); SEC, THD = g("second", "#1F2F63"), g("third", "#2E8F6C"); f1 = lambda v: f"{v:,.0f}" if v >= 100 else f"{v:.1f}"; hh = y1 - y0
 col = (lambda n: FC[n]) if g("flagcol") else (lambda n: HI if n == "China" else SEC if n == "US" else THD if n == g("third_on", "UK") else rest)
+MX = max(max(B25.values()), max(A.values())) * 1.01; MX2 = max(max(B25[n], A[n]) for n in ORD[5:]) * 1.05
 pale = lambda c: mix(c, bg, .62); ns = g("name_size", 22); vs = g("val_size", 22); nw = max(tw(n, FB, ns) for n in ORD) + 14
 def key2(x, y, c0, t0, c1, t1, s=19):
     R(x, y - 15, 18, 18, c0); T(x + 26, y, t0, FB, s, muted); x += 26 + tw(t0, FB, s) + 34; R(x, y - 15, 18, 18, c1); T(x + 26, y, t1, FB, s, muted)
@@ -98,7 +99,7 @@ elif form == "cars":                              # pictogram, 1 car = 1 million
         if i: L(x0, yy - 3, x1, yy - 3, grid, 1.2)
     T(x0, y1, "One car = 1 million vehicles. Top line of each pair: 2000. Bottom line: 2025.", FB, 19, muted)
 elif form == "change":
-    rows = sorted(ORD, key=lambda n: -(B25[n] - A[n])); rh = hh / 10; X0 = x0 + nw + 100; k = (x1 - 90 - X0) / 32.5; up, dn = g("up", THD), g("down", HI)
+    rows = sorted(ORD, key=lambda n: -(B25[n] - A[n])); rh = hh / 10; _mu = max(B25[n] - A[n] for n in ORD); _md = max(A[n] - B25[n] for n in ORD); k = (x1 - 90 - (x0 + nw + 80)) / (_mu + _md); X0 = x0 + nw + 80 + _md * k; up, dn = g("up", THD), g("down", HI)
     for i, n in enumerate(rows):
         d = B25[n] - A[n]; yy = y0 + i * rh; bh = rh * .56; w = abs(d) * k; c = up if d > 0 else dn
         T(x0, yy + rh * .5 + ns * .34, n, FB, ns); R(X0 if d > 0 else X0 - w, yy + rh * .22, w, bh, c, rad); t = ("+" if d > 0 else "−") + f1(abs(d))
@@ -120,7 +121,8 @@ elif form == "rank":
         for X, yy, i, V, an, s in ((X0, a, ORD0.index(n), A, "end", -1), (X1, b, ORD.index(n), B25, "start", 1)):
             C(X, yy, r, c); T(X, yy + 7, str(i + 1), FN, 20, on(c), "middle"); hot = n in ("China", "US", "UK"); T(X + s * (r + 10), yy + 8, f"{n} {f1(V[n])}", FN if hot else FB, ns, a=an)
 elif form == "squares":
-    U = min((cw - 2 * 60 - 40) / sum(math.sqrt(max(B25[n], A[n])) for n in ORD[:3]), (hh - 140) / (math.sqrt(34.53) + math.sqrt(6.5))); yb1 = y0 + math.sqrt(34.53) * U; yb2 = y1 - 50
+    RW1 = max(max(B25[n], A[n]) for n in ORD[:3]); RW2 = max(max(B25[n], A[n]) for n in ORD[3:])
+    U = min((cw - 2 * 60 - 40) / sum(math.sqrt(max(B25[n], A[n])) for n in ORD[:3]), (hh - 140) / (math.sqrt(RW1) + math.sqrt(RW2))); yb1 = y0 + math.sqrt(RW1) * U; yb2 = y1 - 50
     for row, yb in ((ORD[:3], yb1), (ORD[3:], yb2)):
         ws = [max(math.sqrt(max(B25[n], A[n])) * U, tw(n, FB, 18)) for n in row]; gap = (cw - sum(ws)) / (len(row) - 1 if len(row) > 3 else 2.0); gap = min(gap, 90); x = x0 + (cw - sum(ws) - gap * (len(row) - 1)) / 2
         for n, w in zip(row, ws):
@@ -141,13 +143,13 @@ elif form == "donuts":
     xx = x0 + (cw - sum(tw(n, FB, 22) + 62 for n, _ in parts) + 34) / 2
     for n, c in parts: R(xx, y1 - 18, 20, 20, c); T(xx + 28, y1, n, FB, 22); xx += tw(n, FB, 22) + 62
 elif form == "ghostcols":
-    gw = cw / 10; yb = y1 - 34; k = (yb - y0 - 34) / 34.6; L(x0, yb, x1, yb, ink, 2.4); bw = gw * .56
+    gw = cw / 10; yb = y1 - 34; k = (yb - y0 - 34) / MX; L(x0, yb, x1, yb, ink, 2.4); bw = gw * .56
     for i, n in enumerate(ORD):
         cx = x0 + gw * (i + .5); h, h0_ = B25[n] * k, A[n] * k; c = col(n); R(cx - bw / 2, yb - h, bw, h, c); o.append(f'<rect x="{cx - bw/2 - 5:.1f}" y="{yb - h0_:.1f}" width="{bw + 10:.1f}" height="{h0_:.1f}" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="3 4"/>')
         T(cx, yb - max(h, h0_) - 10, f1(B25[n]), FN, 24, a="middle"); T(cx, yb + 25, n.replace("South Korea", "S. Korea"), FB, fit(n.replace("South Korea", "S. Korea"), FB, 20, gw - 4), a="middle")
     kx = x0 + cw * .34; R(kx, y0 + 20, 24, 24, g("keycol", mix(ink, bg, .55))); T(kx + 36, y0 + 40, "2025", FN, 22); o.append(f'<rect x="{kx}" y="{y0 + 62}" width="24" height="24" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="3 4"/>'); T(kx + 36, y0 + 82, "2000", FB, 22)
 elif form == "tornado":
-    rh = (hh - 44) / 10; mid = x0 + cw * g("mid_at", .37); nw2 = nw / 2 + 12; k = (x1 - mid - nw2 - 76) / 34.6; c0 = g("ghost", mix(SEC, bg, .55))
+    rh = (hh - 44) / 10; mid = x0 + cw * g("mid_at", .37); nw2 = nw / 2 + 12; k = (x1 - mid - nw2 - 76) / MX; c0 = g("ghost", mix(SEC, bg, .55))
     T(mid - nw2, y0 + 20, "2000", FN, 27, a="end"); T(mid + nw2, y0 + 20, "2025", FN, 27)
     for i, n in enumerate(ORD):
         yy = y0 + 44 + i * rh; bh = rh * .62; T(mid, yy + rh / 2 + ns * .34, n, FB, ns, a="middle"); R(mid - nw2 - A[n] * k, yy + rh * .19, A[n] * k, bh, c0, rad); R(mid + nw2, yy + rh * .19, B25[n] * k, bh, col(n) if col(n) != rest else g("plain", SEC), rad)
@@ -157,8 +159,8 @@ elif form == "minute":
     for i, n in enumerate(ORD):
         v = B25[n] * 1e6 / 525600; yy = y0 + i * rh; R(X0, yy + rh * .18, v * k, rh * .64, col(n), rad); T(x0, yy + rh / 2 + ns * .34, n, FB, ns); T(X0 + v * k + 10, yy + rh / 2 + 9, f1(v) if v < 10 else f"{v:.0f}", FN, 25)
 elif form == "arrows":
-    rh = (hh - 40) / 10; X0 = x0 + nw + 10; k = (x1 - X0 - 64) / 35; X = lambda v: X0 + v * k
-    for v in (0, 10, 20, 30): L(X(v), y0 + 30, X(v), y1, grid, 1.6); T(X(v), y0 + 18, f"{v}m" if v else "0", FB, 19, muted, "middle")
+    rh = (hh - 40) / 10; X0 = x0 + nw + 10; k = (x1 - X0 - 64) / MX; X = lambda v: X0 + v * k
+    for v in (0, 250, 500, 750): L(X(v), y0 + 30, X(v), y1, grid, 1.6); T(X(v), y0 + 18, f"{v}m t" if v else "0", FB, 19, muted, "middle")
     for i, n in enumerate(ORD):
         yy = y0 + 40 + (i + .5) * rh; a, b = X(A[n]), X(B25[n]); s = 1 if b > a else -1; c = g("up", THD) if s > 0 else g("down", HI); T(x0, yy + ns * .34, n, FB, ns)
         hd = min(17, abs(b - a) * .75); R(min(a, b - s * hd * .8), yy - 4, abs(b - s * hd * .8 - a), 8, c); o.append(f'<path d="M{b:.1f},{yy:.1f} L{b - s*hd:.1f},{yy - 12:.1f} L{b - s*hd:.1f},{yy + 12:.1f} Z" fill="{c}"/>')
@@ -166,16 +168,16 @@ elif form == "arrows":
     ky = y1 - rh * 1.5 ; kx = x0 + cw * .58
     for t, c, dy in (("Makes more than in 2000", g("up", THD), 0), ("Makes fewer than in 2000", g("down", HI), 34)): R(kx, ky + dy - 16, 20, 20, c); T(kx + 30, ky + dy + 1, t, FB, 22)
 elif form == "panels":
-    pw_ = cw / 5; k = (hh - 250) / (34.6 + 4.2); phs = [34.6 * k + 125, 4.2 * k + 125]
+    pw_ = cw / 5; k = (hh - 250) / (MX + MX2); phs = [MX * k + 125, MX2 * k + 125]
     for i, n in enumerate(ORD):
         px, yb = x0 + (i % 5) * pw_, (y0 + phs[0] if i < 5 else y0 + sum(phs)) - 72; bw = pw_ * .33; c = col(n) if col(n) != rest else g("plain", SEC); L(px + 6, yb, px + pw_ - 6, yb, ink, 2)
         for V, dx, cc, yr in ((A, .14, g("ghost", rest), "2000"), (B25, .53, c, "2025")): R(px + pw_ * dx, yb - V[n] * k, bw, V[n] * k, cc); T(px + pw_ * dx + bw / 2, yb - V[n] * k - 9, f1(V[n]), FN, 23, a="middle"); T(px + pw_ * dx + bw / 2, yb + 22, yr, FB, 17, muted, "middle")
         T(px + pw_ / 2, yb + 50, n, FN, 23, a="middle")
 elif form == "lists":                              # two ranked lists with bars on one scale, joined by lines
-    rh = (hh - 46) / 10; Lw = cw * .36; k = (cw * .42) / 34.6; XR = x1 - cw * .42 - 4
+    rh = (hh - 46) / 10; Lw = cw * .36; k = (cw * .42) / MX; XR = x1 - cw * .42 - 4
     T(x0, y0 + 22, "2000", FN, 30); T(XR, y0 + 22, "2025", FN, 30)
     for n in ORD:
         a, b = y0 + 46 + (ORD0.index(n) + .5) * rh, y0 + 46 + (ORD.index(n) + .5) * rh; c = col(n); cc = c if c != rest else mix(rest, ink, .25); hot = c != rest
         o.append(f'<path d="M{x0 + Lw:.1f},{a:.1f} C{(x0+Lw+XR)/2:.1f},{a:.1f} {(x0+Lw+XR)/2:.1f},{b:.1f} {XR - 10:.1f},{b:.1f}" fill="none" stroke="{cc}" stroke-width="{5 if hot else 2.2}"/>')
-        for X, yy, V, i in ((x0, a, A, ORD0.index(n)), (XR, b, B25, ORD.index(n))): T(X, yy - 5, f"{i + 1}  {n}", FN if hot else FB, 23); R(X, yy + 5, V[n] * k, rh * .24, cc); T(X + V[n] * k + 8 if V[n] < 30 else X + V[n] * k, (yy + 5 + rh * .21) if V[n] < 30 else yy - 5, f1(V[n]), FN, 21, a="start" if V[n] < 30 else "end")
+        for X, yy, V, i in ((x0, a, A, ORD0.index(n)), (XR, b, B25, ORD.index(n))): T(X, yy - 5, f"{i + 1}  {n}", FN if hot else FB, 23); R(X, yy + 5, V[n] * k, rh * .24, cc); T(X + V[n] * k + 8 if V[n] < MX * .8 else X + V[n] * k, (yy + 5 + rh * .21) if V[n] < MX * .8 else yy - 5, f1(V[n]), FN, 21, a="start" if V[n] < MX * .8 else "end")
 open(OUT, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(o) + "</svg>")

@@ -1,0 +1,40 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "hi": "#DD7F2E",
+ "second": "#1F2F63",
+ "third": "#E8B83A",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "notecol": "#1D2A30",
+ "tsize": 72,
+ "H": 1350,
+ "B": 66,
+ "form": "arrows",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Twenty-five years of",
+  "making steel"
+ ],
+ "up": "#2E8F6C",
+ "down": "#DD7F2E",
+ "headbar": "left_thin_34"
+}

@@ -1,0 +1,24 @@
+{
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 96,
+ "flagcol": true,
+ "H": 1200,
+ "B": 80,
+ "form": "ribbon",
+ "layout": "chart first",
+ "logo": "none",
+ "bg": "#FFFFFF"
+}
