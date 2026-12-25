@@ -1,0 +1,31 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "c_story": "#DD7F2E",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 56,
+ "radius": 3,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "split",
+ "logo": "text"
+}

@@ -1,0 +1,31 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 80,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "US stocks fell in 26 of 98 years"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "sub": "S&P 500 return in each year, 1928 to 2025, dividends included",
+ "italic_sub": false,
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "form": "split",
+ "headbar": "none",
+ "labels": false
+}

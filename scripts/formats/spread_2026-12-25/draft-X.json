@@ -1,0 +1,34 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#0D1A45",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c_story": "#3A6FC4",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 46,
+ "radius": 0,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "blocks",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "take_pos": "none",
+ "annot": false
+}

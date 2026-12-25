@@ -1,0 +1,33 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "c_story": "#DD7F2E",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 44,
+ "radius": 0,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "sorted",
+ "logo": "none",
+ "take_pos": "none",
+ "footer": "source"
+}

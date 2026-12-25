@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 72,
+ "title_mode": "full",
+ "title": [
+  "US stocks fell in 26 of 98 years"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "sub": "S&P 500 return in each year, 1928 to 2025, dividends included",
+ "form": "cols",
+ "footer": "divider",
+ "headbar": "none",
+ "annot": false,
+ "takeaway": "Most falls were small: 14 of the 26 were under 10%."
+}

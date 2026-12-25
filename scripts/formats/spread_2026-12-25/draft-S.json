@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "c_story": "#D94437",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "tsize": 58,
+ "radius": 0,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 810,
+ "B": 58,
+ "form": "timeline",
+ "logo": "text",
+ "title_mode": "full",
+ "title": [
+  "US stocks fell in 26 of 98 years"
+ ],
+ "sub": "S&P 500 return in each year, 1928 to 2025, dividends included",
+ "take_pos": "none"
+}

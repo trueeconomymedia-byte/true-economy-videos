@@ -1,0 +1,32 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c_story": "#D94437",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 3,
+ "italic_sub": false,
+ "headbar": "top_thin",
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "split",
+ "logo": "full",
+ "footer": "divider"
+}

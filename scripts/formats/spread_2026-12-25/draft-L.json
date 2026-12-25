@@ -1,0 +1,33 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "c_story": "#D94437",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 56,
+ "radius": 0,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "hbars",
+ "logo": "none",
+ "footer": "source",
+ "take_pos": "title"
+}

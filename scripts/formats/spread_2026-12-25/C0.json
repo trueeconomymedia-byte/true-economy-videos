@@ -1,0 +1,11 @@
+{
+ "W": 1080,
+ "H": 900,
+ "B": 44,
+ "show_title": false,
+ "take_pos": "none",
+ "footer": "logo_underline",
+ "bg": "#FBF9F0",
+ "form": "blocks",
+ "annot": true
+}

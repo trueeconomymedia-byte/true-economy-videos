@@ -35,7 +35,9 @@ def tw(s, fam, wt, size, italic=False):
     if k not in _fc:
         p = subprocess.run(["fc-match", "-f", "%{file}", f"{fam}:weight={200 if wt >= 600 else 80}" + (":slant=100" if italic else "")], capture_output=True, text=True).stdout
         f = ImageFont.truetype(p, 200)
-        try: f.set_variation_by_axes([wt])
+        try:
+            ax = f.get_variation_axes()
+            f.set_variation_by_axes([max(a["minimum"], min(a["maximum"], wt)) if "eight" in str(a.get("name", "")) else a["default"] for a in ax])
         except Exception: pass
         _fc[k] = f
     return _fc[k].getlength(s) * size / 200
@@ -164,7 +166,7 @@ def chart_timeline(y0, y1):
         j = yy - 1928; T(x0 + j * bw + bw / 2, base + 30, str(yy), 19, FN, INK, "middle")
     if S["annot"]:
         for yy in (1931, 2008):
-            j = yy - 1928; v = dict(Y)[yy]; T(x0 + j * bw + bw / 2 + 8, yz - v * k + 24, f"{yy}: {pct(v)}", 17, FN, CS)
+            j = yy - 1928; v = dict(Y)[yy]; T(x0 + j * bw + bw + 6, yz - v * k + 6, str(yy), 17, FN, CS)
 
 def chart_sorted(y0, y1):
     """all 98 years sorted worst to best, a staircase; the falls are the red left end"""
@@ -178,10 +180,9 @@ def chart_sorted(y0, y1):
         h = v * k; R(x0 + j * bw + 0.8, yz - max(h, 0), bw - 1.6, abs(h), CS if v < 0 else CR)
     LN(x0, yz, x1, yz, INK, 2.2)
     xs = x0 + 26 * bw; LN(xs, yz - 30 * k, xs, yz + 46 * k, INK, 1.4, "3 5")
-    T(xs - 8, yz + 44 * k, "26 falls", 20, FN, CS, "end"); T(xs + 8, yz - 34 * k, "72 rises", 20, FN, INK)
+    T(xs - 8, yz + 44 * k, "26 falls", 20, FN, CS, "end"); T(xs + 8, yz - 22 * k, "72 rises", 20, FN, INK)
     if S["annot"]:
-        T(x0 + 4, yz + 52 * k, "Worst: 1931, " + pct(srt[0][1]), 16.5, FB, MUT, italic=S["italic_sub"])
-        T(x1, yz - 50 * k, "Best: " + str(srt[-1][0]) + ", " + pct(srt[-1][1]), 16.5, FB, MUT, "end", italic=S["italic_sub"])
+        T(x0 + 4, yz + 52 * k, "Worst year: 1931", 16.5, FB, MUT, italic=S["italic_sub"])
 
 def chart_decades(y0, y1):
     """one row per decade, each year a dot placed at its return (strip plot)"""
@@ -205,17 +206,18 @@ def chart_split(y0, y1):
     """histogram with the rises growing up and the falls hanging down from one baseline"""
     if S["key"]: key(L, y0 + 22, extra="one block = one year"); y0 += 46
     x0, x1 = L, Rr; bw = (x1 - x0) / NB; gx = max(3.0, bw * 0.10); cw = bw - gx
-    up = max(CNT[9:]); dn = max(CNT[:9]); pitch = (y1 - y0 - 110) / (up + dn); mid = y0 + 20 + up * pitch; gap = min(3, pitch * 0.07)
+    up = max(CNT[9:]); dn = max(CNT[:9]); LS = 40; pitch = (y1 - y0 - 60 - LS) / (up + dn); mid = y0 + 20 + up * pitch; gap = min(3, pitch * 0.07)
     lsz = min(cw * 0.33, pitch * 0.42, 15.5)
     for i in range(NB):
         cx = x0 + i * bw + gx / 2; lo = LO + 5 * i; col = CS if lo < 0 else CR
         for k, (yy, v) in enumerate(sorted(BANDS[i], reverse=lo < 0)):
-            yb = mid - (k + 1) * pitch if lo >= 0 else mid + k * pitch + 4
+            yb = mid - (k + 1) * pitch if lo >= 0 else mid + LS + k * pitch
             R(cx, yb + gap / 2, cw, pitch - gap, col, S["radius"] and 2)
-            if S["labels"]: T(cx + cw / 2, yb + pitch / 2 + lsz * 0.36, str(yy), lsz, FN, on(col), "middle")
+            if S["labels"] and pitch >= 24: T(cx + cw / 2, yb + pitch / 2 + lsz * 0.36, str(yy), lsz, FN, on(col), "middle")
     LN(x0, mid + 2, x1, mid + 2, INK, 2.6)
     X = lambda r: x0 + (r - LO) / 5 * bw
-    for r in range(-40, 60, 20): T(X(r), mid + 30 if r >= 0 else mid - 14, "0%" if r == 0 else pct(r), 19, FN, INK, "middle")
+    for r in range(-40, 60, 20): LN(X(r), mid + 2, X(r), mid + 10, INK, 2); T(X(r), mid + 31, "0%" if r == 0 else pct(r), 19, FN, INK, "middle")
+    LN(X(0), mid - up * pitch, X(0), mid, INK, 1.4, "3 5")
     T(X(30), y1 - 10, "Rises stack up, falls hang down · 5-point columns", 15.5, FB, MUT, "middle", italic=S["italic_sub"])
 
 CH = {"blocks": chart_blocks, "cols": lambda a, b: chart_blocks(a, b, solid=True), "hbars": chart_hbars, "timeline": chart_timeline,

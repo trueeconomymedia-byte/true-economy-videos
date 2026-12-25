@@ -703,13 +703,14 @@
    "still_ok": true,
    "main_style": null,
    "last_offer": {
-    "A": "Times-style",
-    "B": "DM Serif Display",
-    "C": "Gloock",
-    "D": "Frank Ruhl Libre",
-    "E": "Libre Caslon Text"
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
    },
-   "asked": 1
+   "asked": 2
   },
   "stackcols": {
    "name": "Stacked columns",

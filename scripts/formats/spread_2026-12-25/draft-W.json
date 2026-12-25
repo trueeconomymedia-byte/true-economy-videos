@@ -1,0 +1,33 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "c_story": "#D94437",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "tsize": 54,
+ "radius": 0,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "hbars",
+ "logo": "none",
+ "footer": "source",
+ "take_pos": "title"
+}

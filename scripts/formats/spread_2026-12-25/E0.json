@@ -1,0 +1,11 @@
+{
+ "W": 1080,
+ "H": 820,
+ "B": 44,
+ "show_title": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "sorted",
+ "bg": "#FFFFFF"
+}

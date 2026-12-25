@@ -1,0 +1,37 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0D1A45",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "c_story": "#D94437",
+ "c_rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "radius": 3,
+ "italic_sub": false,
+ "headbar": "none",
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "form": "blocks",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "US stocks fell in 26 of 98 years"
+ ],
+ "sub": "S&P 500 return in each year, 1928 to 2025, dividends included"
+}
