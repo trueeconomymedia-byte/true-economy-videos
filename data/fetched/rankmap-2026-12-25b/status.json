@@ -1,0 +1,20 @@
+{
+ "request": "rankmap-2026-12-25b",
+ "files": [
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&coicop18=TOTAL&unit=RCH_A&sinceTimePeriod=2026-10",
+   "ok": true,
+   "file": "01-prc_hicp_minr",
+   "bytes": 6758,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&sinceTimePeriod=2026-11",
+   "ok": true,
+   "file": "02-prc_hicp_minr",
+   "bytes": 266246,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-25 08:58 UTC"
+}
