@@ -1,6 +1,6 @@
 {"idea": "World's biggest exporters (goods and services)", "status": "new"}
 {"idea": "Biggest economies by GDP", "status": "new"}
-{"idea": "Who holds the most gold reserves (tonnes)", "status": "new"}
+{"idea": "Who holds the most gold reserves (tonnes)", "status": "new", "note": "tried 2026-12-26: WGC file 403 to fetch job, IMF via DBnomics stale; needs a verifiable single-date table"}
 {"idea": "Biggest holders of US government debt", "status": "new"}
 {"idea": "Biggest oil producers (barrels a day)", "status": "new"}
 {"idea": "Military spending by country (SIPRI)", "status": "new"}
@@ -11,3 +11,4 @@
 {"idea": "Biggest importers", "status": "new"}
 {"idea": "Wheat / rice production by country", "status": "new"}
 {"idea": "Coffee production by country (USDA)", "status": "used", "used_on": "2026-12-19"}
+{"idea": "Copper mine production by country (USGS MCS)", "status": "used", "used_on": "2026-12-26"}
