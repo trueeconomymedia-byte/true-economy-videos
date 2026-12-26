@@ -1,0 +1,28 @@
+{
+ "request": "flagscale-2026-12-26",
+ "files": [
+  {
+   "url": "https://www.gold.org/download/file/7739/World_official_gold_holdings_as_of_Nov2026_IFS.xlsx",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://www.gold.org/download/file/7741/Changes_latest_as_of_Nov2026_IFS.xlsx",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://www.gold.org/download/file/8052/Quarterly_gold_and_FX_Reserves_Q3_2026.xlsx",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://api.db.nomics.world/v22/series/IMF/IFS?dimensions=%7B%22INDICATOR%22%3A%5B%22RAFAGOLDV_OZT%22%5D%2C%22FREQ%22%3A%5B%22M%22%5D%7D&observations=1&limit=1000",
+   "ok": true,
+   "file": "04-IFS",
+   "bytes": 3861507,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-26 07:34 UTC"
+}
