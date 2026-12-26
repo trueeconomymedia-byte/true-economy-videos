@@ -1,0 +1,185 @@
+{
+ "type": "bars100",
+ "title": [
+  "Where Europe's",
+  "household money goes",
+  ""
+ ],
+ "subtitle": "Share of household spending, % \u00b7 2025",
+ "footer": "Housing: 21% of spending in Spain, Romania and Poland, 32% in Czechia",
+ "source": "Source: Eurostat, household spending by purpose (COICOP 2018), Dec 2026",
+ "sources": [
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_cp18?format=JSON&lang=EN&sinceTimePeriod=2025&unit=PC_TOT",
+  "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_cp18?format=TSV&compressed=false&startPeriod=2024",
+  "https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/lrvgr01.html",
+  "https://www.eunews.it/en/2026/11/13/housing-food-and-transport-make-up-half-of-european-households-spending/"
+ ],
+ "period": "Eurostat nama_10_cp18 (household final consumption expenditure by purpose, COICOP 2018, domestic concept), 2025, updated 18 Dec 2026; shares computed from current-price million euro (CP_MEUR), equal to Eurostat's own PC_TOT to 0.1; France, Germany, Netherlands, Romania provisional. Housing = CP04 housing, water, electricity, gas and other fuels, incl. imputed rent of owner-occupiers; Food = CP01 food and non-alcoholic drinks; Transport = CP07; Everything else = 100 minus the three. EU average = EU27 aggregate.",
+ "checks": "Germany: Destatis VGR table (30 Sep 2026) 2025 private consumption 2,326.10bn, housing 567.25bn (24.39%), food 266.10bn (11.44%), transport 307.39bn (13.21%) = Eurostat CP_MEUR exactly. EU27 2025: eunews 13 Nov 2026 (Eurostat) housing 23.8, food 13.2, transport 12.5, restaurants 9.5, recreation 7.7 = file exactly.",
+ "categories": [
+  {
+   "name": "Housing and energy"
+  },
+  {
+   "name": "Food"
+  },
+  {
+   "name": "Transport"
+  },
+  {
+   "name": "Everything else"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Czechia",
+   "values": [
+    32,
+    14,
+    8,
+    46
+   ],
+   "exact": [
+    32.25,
+    13.9,
+    8.08,
+    45.77
+   ]
+  },
+  {
+   "name": "Finland",
+   "values": [
+    29,
+    13,
+    11,
+    47
+   ],
+   "exact": [
+    29.23,
+    12.85,
+    10.98,
+    46.94
+   ]
+  },
+  {
+   "name": "France",
+   "values": [
+    28,
+    12,
+    12,
+    48
+   ],
+   "exact": [
+    27.65,
+    12.31,
+    12.45,
+    47.59
+   ]
+  },
+  {
+   "name": "Germany",
+   "values": [
+    24,
+    11,
+    13,
+    52
+   ],
+   "exact": [
+    24.39,
+    11.44,
+    13.21,
+    50.96
+   ]
+  },
+  {
+   "name": "EU average",
+   "values": [
+    24,
+    13,
+    12,
+    51
+   ],
+   "exact": [
+    23.81,
+    13.16,
+    12.46,
+    50.57
+   ]
+  },
+  {
+   "name": "Italy",
+   "values": [
+    23,
+    15,
+    13,
+    49
+   ],
+   "exact": [
+    23.0,
+    14.68,
+    13.02,
+    49.3
+   ]
+  },
+  {
+   "name": "Netherlands",
+   "values": [
+    22,
+    12,
+    13,
+    53
+   ],
+   "exact": [
+    22.25,
+    11.88,
+    12.53,
+    53.34
+   ]
+  },
+  {
+   "name": "Spain",
+   "values": [
+    21,
+    12,
+    12,
+    55
+   ],
+   "exact": [
+    20.91,
+    12.14,
+    11.52,
+    55.43
+   ]
+  },
+  {
+   "name": "Romania",
+   "values": [
+    21,
+    19,
+    16,
+    44
+   ],
+   "exact": [
+    20.8,
+    18.65,
+    15.9,
+    44.65
+   ]
+  },
+  {
+   "name": "Poland",
+   "values": [
+    21,
+    18,
+    14,
+    47
+   ],
+   "exact": [
+    20.55,
+    17.77,
+    13.61,
+    48.07
+   ]
+  }
+ ]
+}
