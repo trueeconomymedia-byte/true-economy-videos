@@ -1,0 +1,5 @@
+{"why": "Country by country 26 Dec: household consumption by purpose (COICOP) by EU country, 2024-2025, Eurostat national accounts nama_10_co3_p3 (current prices, million euro) to compute shares of total household spending; second check = Eurostat Key figures / eunews EU 2025 shares", "urls": [
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&unit=CP_MEUR&sinceTimePeriod=2024",
+"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&unit=PC_TOT&sinceTimePeriod=2024",
+"https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_co3_p3?format=TSV&compressed=false&startPeriod=2024"
+]}
