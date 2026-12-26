@@ -1,0 +1,40 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D6D8CC",
+ "cash": "#D94437",
+ "card": "#3A6FC4",
+ "phone": "#2E8F6C",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Red rule",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "minicols",
+ "logo": "text",
+ "takeaway": "",
+ "sub": "Share of household spending, % \u00b7 2025 \u00b7 everything else not shown",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

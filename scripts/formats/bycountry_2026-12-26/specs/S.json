@@ -1,0 +1,40 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "cash": "#3A6FC4",
+ "card": "#E8B83A",
+ "phone": "#D94437",
+ "other": "#D9CFBF",
+ "accent": "#121212",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "table",
+ "logo": "none",
+ "takeaway": "",
+ "sub": "Share of household spending, % \u00b7 2025 \u00b7 darker = bigger share",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

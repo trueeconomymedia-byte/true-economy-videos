@@ -1,0 +1,40 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DCDCDC",
+ "cash": "#1F2F63",
+ "card": "#D94437",
+ "phone": "#3A6FC4",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "rule",
+ "radius": 0,
+ "kit": "Marker and navy",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "numlist",
+ "logo": "none",
+ "sub": "Share of household spending, % \u00b7 2025",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

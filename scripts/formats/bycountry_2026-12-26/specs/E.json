@@ -1,0 +1,32 @@
+{
+ "bg": "#FBF9F0",
+ "italic_sub": true,
+ "sub": "Share of household spending, % \u00b7 2025",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "ticks",
+ "logo": "none",
+ "title": [
+  "Where Europe's",
+  "household money goes"
+ ],
+ "left_bar": 1,
+ "cash": "#9C4A8C",
+ "card": "#2E8F6C",
+ "phone": "#E8B83A"
+}

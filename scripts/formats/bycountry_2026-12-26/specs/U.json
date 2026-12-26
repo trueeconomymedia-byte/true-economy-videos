@@ -1,0 +1,42 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#EADFB8",
+ "cash": "#D94437",
+ "card": "#0D1A45",
+ "phone": "#3A6FC4",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Butter and ink",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "waffle",
+ "vals": 0,
+ "logo": "full",
+ "footer": "logo_underline",
+ "sub": "Each dot = 1% of household spending \u00b7 2025",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

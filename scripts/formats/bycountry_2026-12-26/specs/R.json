@@ -1,0 +1,40 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#C6D5DD",
+ "cash": "#D94437",
+ "card": "#17458F",
+ "phone": "#E8B83A",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "radius": 0,
+ "kit": "Sky paper",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "form": "ticks",
+ "logo": "full",
+ "footer": "divider",
+ "sub": "Each line = 1% of spending \u00b7 2025",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

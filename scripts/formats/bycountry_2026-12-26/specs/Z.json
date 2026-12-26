@@ -1,0 +1,39 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "cash": "#D94437",
+ "card": "#0B6348",
+ "phone": "#DD7F2E",
+ "other": "#D9CFBF",
+ "accent": "#2F2A25",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 4,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "hbars",
+ "layout": "chart first",
+ "logo": "none",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

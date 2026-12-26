@@ -1,0 +1,40 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DDD6EE",
+ "cash": "#17458F",
+ "card": "#DD7F2E",
+ "phone": "#2E8F6C",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 52,
+ "header": "plain",
+ "radius": 4,
+ "kit": "Lavender note",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "halfs",
+ "logo": "text",
+ "title": [
+  "How much goes on housing?"
+ ],
+ "title_mode": "full",
+ "sub": "Housing and energy share in the middle \u00b7 2025",
+ "takeaway": ""
+}

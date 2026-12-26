@@ -1,0 +1,40 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D8DDE2",
+ "cash": "#3A6FC4",
+ "card": "#2E8F6C",
+ "phone": "#9F130E",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 2,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 864,
+ "B": 52,
+ "form": "vcols",
+ "logo": "text",
+ "takeaway": "",
+ "sub": "Share of household spending, % \u00b7 2025",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

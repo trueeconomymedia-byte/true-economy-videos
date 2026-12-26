@@ -1,0 +1,41 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#E6D5C3",
+ "cash": "#17458F",
+ "card": "#2E8F6C",
+ "phone": "#9F130E",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 62,
+ "header": "plain",
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "form": "splitwide",
+ "logo": "full",
+ "footer": "rule_above",
+ "takeaway": "",
+ "sub": "Share of household spending, % \u00b7 2025 \u00b7 each part on one scale",
+ "title_mode": "full",
+ "title": [
+  "Where Europe's household money goes"
+ ]
+}

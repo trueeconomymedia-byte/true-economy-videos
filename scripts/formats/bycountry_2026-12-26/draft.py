@@ -198,7 +198,7 @@ elif form == "halfs":       # half rings
         for j in range(4): v = r[j + 1]; o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{ro:.1f}" fill="none" stroke="{COL[j]}" stroke-width="{sw:.1f}" stroke-dasharray="{hc*v/100:.2f} {hc*4:.1f}" transform="rotate({180 + 1.8 * cum:.2f} {cx:.1f} {cy:.1f})"/>') if v else None; cum += v
         T(cx, cy - 3, f"{r[1]}%", BB, rr * .36, ink, "middle"); T(cx, cy + 32, r[0], BB if S.get("bn", 1) else FB, 25, ink, "middle")
 elif form == "minicols":    # three columns per country
-    key(y0 + 16, x0, x1, (0, 1, 2)); a = y0 + 40; ph = (y1 - a) / 2; pw = CW / 5; k = (ph - 74) / 92
+    key(y0 + 16, x0, x1, (0, 1, 2)); a = y0 + 40; ph = (y1 - a) / 2; pw = CW / 5; k = (ph - 74) / max(max(r[1:4]) for r in ROW)
     for i, r in enumerate(ROW):
         px = x0 + (i % 5) * pw; b = a + (i // 5) * ph + ph - 40; w = pw * .27; L(px + 4, b, px + pw - 14, b, ink, 2)
         for j in range(3): x = px + 8 + j * (w + 3); h = r[j + 1] * k; R(x, b - h, w, h, COL[j], 0); T(x + w / 2, b - h - 7, str(r[j + 1]), BB, 22, ink, "middle")
@@ -268,7 +268,7 @@ elif form == "bighouse":    # each country is a house, floors = shares
             h = bh * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j]); (T(x + w / 2, y + h / 2 + min(30, h * .8) * .35, f"{r[j+1]}%", BB, min(30, h * .8), on(COL[j]), "middle") if j < 3 and h > 14 else None)
         T(x + w / 2, t + rh + bh + 32, r[0], BB, 25, ink, "middle")
 elif form == "splitwide":   # user 21 Dec: split bars, names above, chart from margin to margin
-    g = 84; k = (CW - 3 * g + 14) / (92 + 47 + 61); xs = [x0, x0 + 92 * k + g, x0 + 139 * k + 2 * g]; a = y0 + 34; p = (y1 - a) / N; bh = p * .54
+    g = 84; MX = [max(r[j + 1] for r in ROW) for j in range(3)]; k = (CW - 3 * g + 14) / sum(MX); xs = [x0, x0 + MX[0] * k + g, x0 + (MX[0] + MX[1]) * k + 2 * g]; a = y0 + 34; p = (y1 - a) / N; bh = p * .54
     for j in range(3): T(xs[j], y0 + 18, LAB[j], BB, 25 if j != 1 else 24)
     for i, r in enumerate(ROW):
         y = a + i * p; T(x0, y + p * .30, r[0], nf(r[0]), 24); y += p * .38
