@@ -1,0 +1,85 @@
+{
+ "title": [
+  "Who mines the world’s copper?"
+ ],
+ "sub": "Top 12, 2025 estimates. Flag area = copper mined; % = share of world output.",
+ "source": "Source: USGS, Mineral Commodity Summaries 2026 (copper)",
+ "ask": "Which country on here surprised you?",
+ "date": "2026-12-26",
+ "world": 23000,
+ "amount_unit": " tonnes",
+ "rows": [
+  {
+   "code": "cl",
+   "name": "Chile",
+   "value": 5300,
+   "label": "5.3m"
+  },
+  {
+   "code": "cd",
+   "name": "DR Congo",
+   "value": 3200,
+   "label": "3.2m"
+  },
+  {
+   "code": "pe",
+   "name": "Peru",
+   "value": 2700,
+   "label": "2.7m"
+  },
+  {
+   "code": "cn",
+   "name": "China",
+   "value": 1800,
+   "label": "1.8m"
+  },
+  {
+   "code": "ru",
+   "name": "Russia",
+   "value": 1300,
+   "label": "1.3m"
+  },
+  {
+   "code": "us",
+   "name": "United States",
+   "value": 1000,
+   "label": "1.0m"
+  },
+  {
+   "code": "zm",
+   "name": "Zambia",
+   "value": 940,
+   "label": "940k"
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "value": 730,
+   "label": "730k"
+  },
+  {
+   "code": "id",
+   "name": "Indonesia",
+   "value": 710,
+   "label": "710k"
+  },
+  {
+   "code": "kz",
+   "name": "Kazakhstan",
+   "value": 710,
+   "label": "710k"
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 690,
+   "label": "690k"
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "value": 500,
+   "label": "500k"
+  }
+ ]
+}
