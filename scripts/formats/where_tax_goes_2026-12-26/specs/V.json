@@ -1,0 +1,40 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "pal": [
+  "#9C4A8C",
+  "#E8C3E0",
+  "#E8B83A",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "notecol": "#1C1C1C",
+ "tsize": 60,
+ "H": 864,
+ "B": 60,
+ "form": "rowsfall",
+ "logo": "text",
+ "headbar": "top_thin",
+ "title": [
+  "How Canada\u2019s $1 ran out"
+ ]
+}

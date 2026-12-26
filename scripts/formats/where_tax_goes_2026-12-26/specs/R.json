@@ -1,0 +1,42 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#1F2F63",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "notecol": "#222222",
+ "tsize": 64,
+ "H": 1080,
+ "B": 60,
+ "form": "receipt",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Canada\u2019s bill for",
+  "every $1 it raised"
+ ],
+ "headbar": "top_thick"
+}

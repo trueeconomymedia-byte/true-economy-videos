@@ -1,0 +1,47 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#1F2F63",
+  "#F5E3B5",
+  "#E8B83A",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "notecol": "#121212",
+ "tsize": 60,
+ "H": 1350,
+ "B": 66,
+ "form": "sankey",
+ "ins": true,
+ "gp": 16,
+ "val_size": 30,
+ "rw": 330,
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "For every $1 Canada\u2019s government",
+  "raised, it spent $1.07"
+ ],
+ "sub": "Where the money went, in cents per C$1 raised, 2025-26",
+ "source": "Source: Government of Canada, Annual Financial Report 2025-26"
+}

@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#1F2F63",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "notecol": "#121212",
+ "tsize": 84,
+ "H": 1350,
+ "B": 66,
+ "form": "waterfall",
+ "logo": "none",
+ "title": [
+  "How Canada\u2019s $1 ran out"
+ ]
+}

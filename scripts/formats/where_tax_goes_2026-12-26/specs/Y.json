@@ -1,0 +1,42 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "pal": [
+  "#17458F",
+  "#B5CBE6",
+  "#3A6FC4",
+  "#F5E3B5",
+  "#E8B83A",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Sky paper",
+ "notecol": "#0F1E2B",
+ "tsize": 58,
+ "H": 1080,
+ "B": 64,
+ "form": "coins",
+ "logo": "text",
+ "title": [
+  "For every $1 Canada\u2019s government",
+  "raised, it spent $1.07"
+ ],
+ "headbar": "left_thick_34",
+ "takeaway": "The extra 7\u00a2 on every $1 was borrowed"
+}

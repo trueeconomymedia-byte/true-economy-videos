@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "pal": [
+  "#DD7F2E",
+  "#EFC9AB",
+  "#9C4A8C",
+  "#B5CBE6",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "notecol": "#17181C",
+ "tsize": 66,
+ "H": 1200,
+ "B": 64,
+ "form": "cols2",
+ "logo": "none",
+ "title": [
+  "What Canada took in",
+  "and what it spent"
+ ],
+ "sub": "Where the money went, in cents per C$1 raised, 2025-26",
+ "source": "Source: Government of Canada, Annual Financial Report 2025-26"
+}

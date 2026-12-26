@@ -1,0 +1,37 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "pal": [
+  "#17458F",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#EFC9AB",
+  "#DD7F2E",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "notecol": "#1E1633",
+ "tsize": 90,
+ "H": 1080,
+ "B": 72,
+ "form": "hbars",
+ "layout": "chart first",
+ "logo": "none"
+}

@@ -1,0 +1,28 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 60,
+ "H": 1200,
+ "B": 78,
+ "form": "cols2",
+ "logo": "full",
+ "footer": "rule_above",
+ "headbar": "left_thin_34",
+ "title": [
+  "Money in and money out:",
+  "Canada\u2019s $1 explained"
+ ],
+ "bg": "#FAF8F0"
+}

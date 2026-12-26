@@ -1,0 +1,44 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "pal": [
+  "#1F2F63",
+  "#C3CFEC",
+  "#E8B83A",
+  "#F5E3B5",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "notecol": "#121212",
+ "tsize": 62,
+ "H": 1350,
+ "B": 66,
+ "form": "cols2",
+ "colw": 0.26,
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "title": [
+  "Money in and money out:",
+  "Canada\u2019s $1 explained"
+ ],
+ "sub": "Where the money went, in cents per C$1 raised, 2025-26",
+ "source": "Source: Government of Canada, Annual Financial Report 2025-26"
+}

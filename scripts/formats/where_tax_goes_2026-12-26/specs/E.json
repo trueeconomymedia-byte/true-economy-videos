@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 72,
+ "H": 864,
+ "B": 60,
+ "form": "waterfall",
+ "text_align": "centre",
+ "logo": "none",
+ "title": [
+  "How Canada\u2019s $1 ran out"
+ ],
+ "headbar": "top_thick"
+}

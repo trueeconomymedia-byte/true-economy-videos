@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 96,
+ "H": 1080,
+ "B": 72,
+ "form": "hbars",
+ "layout": "chart first",
+ "logo": "text",
+ "bg": "#FFFFFF",
+ "title": [
+  "Canada spent $1.07 for every $1 raised"
+ ]
+}

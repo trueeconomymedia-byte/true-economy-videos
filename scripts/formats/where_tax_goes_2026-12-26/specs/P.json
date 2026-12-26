@@ -1,0 +1,37 @@
+{
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 70,
+ "H": 1350,
+ "B": 70,
+ "form": "jelly",
+ "logo": "full",
+ "headbar": "top_thin",
+ "title": [
+  "For every $1 Canada\u2019s government",
+  "raised, it spent $1.07"
+ ],
+ "pal": [
+  "#1F2F63",
+  "#3A6FC4",
+  "#E8B83A",
+  "#B5CBE6",
+  "#0B6348",
+  "#A3978A"
+ ],
+ "takeaway": "The extra 7\u00a2 on every $1 was borrowed",
+ "bg": "#FFFFFF",
+ "footer": "logo_underline"
+}
