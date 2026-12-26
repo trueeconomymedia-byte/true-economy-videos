@@ -1,0 +1,27 @@
+{
+ "request": "bycountry-2026-12-26",
+ "files": [
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&unit=CP_MEUR&sinceTimePeriod=2024",
+   "ok": true,
+   "file": "01-nama_10_co3_p3",
+   "bytes": 12980,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&unit=PC_TOT&sinceTimePeriod=2024",
+   "ok": true,
+   "file": "02-nama_10_co3_p3",
+   "bytes": 12223,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_co3_p3?format=TSV&compressed=false&startPeriod=2024",
+   "ok": true,
+   "file": "03-nama_10_co3_p3",
+   "bytes": 282254,
+   "content_type": "text/tab-separated-values"
+  }
+ ],
+ "fetched_at": "2026-12-26 08:28 UTC"
+}
