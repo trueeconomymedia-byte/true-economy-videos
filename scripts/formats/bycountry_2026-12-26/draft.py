@@ -7,7 +7,7 @@ D = json.load(open("/tmp/tev/playbook/animated/still_data/bycountry-household-sp
 for r in ROW: assert sum(r[1:]) == 100, r
 if S.get("no_ea"): ROW = [r for r in ROW if r[0] != "EU average"]
 R(0, 0, W, H, bg); left, right = B, W - B; CW = right - left; ctr = S.get("text_align") == "centre"
-COL = [S.get("cash", "#3A6FC4"), S.get("card", "#2E8F6C"), S.get("phone", "#E8B83A")] + S.get("extra", ["#9C4A8C", "#1F2F63"])[:len(D["categories"]) - 4] + [S.get("other", "#D9CFBF")]; NC = len(COL); LAB = [c["name"] for c in D["categories"]]
+COL = [S.get("cash", "#3A6FC4"), S.get("card", "#2E8F6C"), S.get("phone", "#E8B83A")] + S.get("extra", ["#9C4A8C", "#1F2F63", "#DD7F2E", "#EFA9A3"])[:len(D["categories"]) - 4] + [S.get("other", "#D9CFBF")]; NC = len(COL); LAB = [c["name"] for c in D["categories"]]
 form, rad = S["form"], S.get("radius", 0); BB = [FN[0], 700]
 title = S.get("title", ["Where Europe's", "household money goes"]); full = S.get("title_mode") == "full"; it = S.get("italic_sub", False)
 sub = S.get("sub", D["subtitle"]); take = S.get("takeaway", D["footer"])
@@ -275,11 +275,17 @@ elif form == "splitwide":   # user 21 Dec: split bars, names above, chart from m
         y = a + i * p; T(x0, y + p * .30, r[0], nf(r[0]), 24); y += p * .38
         for j in range(3): w = r[j + 1] * k; R(xs[j], y, w, bh, COL[j]); T(xs[j] + w + 8, y + bh / 2 + 9, f"{r[j+1]}%", BB, 26)
 elif form == "solidwide":   # one solid bar per country, names above, full width
-    key(y0 + 16, x0, x1); a = y0 + 30; p = (y1 - a) / N; bh = p * .58
+    if NC > 6:   # two-row key in aligned columns (v3, eight parts)
+        cwk = CW / 4; kz = min(fit(l, BB, 22, cwk - 44) for l in LAB)
+        for i in range(NC):
+            kx = x0 + (i % 4) * cwk; ky = y0 + 16 + (i // 4) * 34; R(kx, ky - 15, 24, 15, COL[i]); T(kx + 34, ky, LAB[i], BB, kz)
+        y0 += 34
+    else: key(y0 + 16, x0, x1)
+    a = y0 + 30; p = (y1 - a) / N; bh = p * .58
     for i, r in enumerate(ROW):
         y = a + i * p; T(x0, y + p * .30, r[0], nf(r[0]), 24); y += p * .38; x = x0
         for j in range(NC):
             w = CW * r[j + 1] / 100; R(x, y, w + (.5 if j < NC - 1 else 0), bh, COL[j])
-            if w > 34: T(x + w / 2, y + bh / 2 + 9, f"{r[j+1]}%", BB, 26 if w > 60 else 19, on(COL[j]), "middle")
+            if w > 26: z_ = 26 if w > 60 else (19 if w > 36 else 15); T(x + w / 2, y + bh / 2 + z_ * .35, f"{r[j+1]}%", BB, z_, on(COL[j]), "middle")
             x += w
 open(OUT, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(x for x in o if x) + "</svg>")
