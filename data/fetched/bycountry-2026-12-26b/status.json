@@ -1,0 +1,20 @@
+{
+ "request": "bycountry-2026-12-26b",
+ "files": [
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&sinceTimePeriod=2023&unit=PC_TOT&geo=EU27_2020&geo=EA20&geo=DE&geo=FR&geo=IT&geo=ES&geo=NL&geo=PL&geo=SE&geo=IE&geo=RO&geo=EL&geo=PT&geo=BE&geo=AT&geo=DK&geo=CZ&geo=HU&geo=BG&geo=HR&geo=LT&geo=LV&geo=EE&geo=SI&geo=CY&geo=MT&coicop=TOTAL&coicop=CP01&coicop=CP04&coicop=CP07&coicop=CP11&coicop=CP02&coicop=CP03&coicop=CP05&coicop=CP06&coicop=CP08&coicop=CP09&coicop=CP10&coicop=CP12",
+   "ok": true,
+   "file": "01-nama_10_co3_p3",
+   "bytes": 5171,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?format=JSON&lang=EN&sinceTimePeriod=2023&unit=CP_MEUR&geo=EU27_2020&geo=EA20&geo=DE&geo=FR&geo=IT&geo=ES&geo=NL&geo=PL&geo=SE&geo=IE&geo=RO&geo=EL&geo=PT&geo=BE&geo=AT&geo=DK&geo=CZ&geo=HU&geo=BG&geo=HR&geo=LT&geo=LV&geo=EE&geo=SI&geo=CY&geo=MT&coicop=TOTAL&coicop=CP01&coicop=CP04&coicop=CP07&coicop=CP11&coicop=CP02&coicop=CP03&coicop=CP05&coicop=CP06&coicop=CP08&coicop=CP09&coicop=CP10&coicop=CP12",
+   "ok": true,
+   "file": "02-nama_10_co3_p3",
+   "bytes": 5450,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-26 08:32 UTC"
+}
