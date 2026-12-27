@@ -503,7 +503,9 @@
     "by": "user (\"Perfect\", \"Nice all done\")",
     "description": "map + 100% bar: the country's map filled with area-true horizontal bands, a 100% bar to its right split by the same shares, a dotted arrow from each band's area-middle to the middle of its own bar section, labels (big % + name; long names stacked on two lines) beside each bar section; map+bar+labels block at 90%, horizontally centred then nudged 22 px right and 32 px up (visual centre); title, subtitle, source bottom left, logo bottom right as make_mapfill.py; DM Sans until a font is approved",
     "builder": "scripts/make_mapfill_bar.py (same data JSON as make_mapfill.py)",
-    "file": "videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png"
+    "file": "videos/anim_mapfill_money-who-owns-uk-shares-2026-12-07-v2-fb.png",
+    "headline": "user 27 Dec 2026 ('Save this', on Japan's population by age v3): ONE-line CHART TITLE naming what the chart shows (e.g. \"Japan's population by age\"), not the finding; thin black dash above it (te_headbar top_thin, 96 x 4); grey subheading says what is measured and the date ('Share of people in each age group, September 2026'); the finding goes in the captions; chart block moved up so the space under the subheading and above the footer is balanced",
+    "headline_file": "videos/anim_mapfill_people-japan-more-over-75-than-under-15-2026-12-27-v3-fb.png"
    }
   },
   "halffan": {
