@@ -243,3 +243,8 @@ def B2(W=1080,H=864,out="B2"):  # user 22 Dec: B, better balanced and spaced, th
         c.add(T(x0-14,ly,n,22,c.bf,t2,700,"end"),T(x1+14,yr+lb/2+15,f"{b}%",42,c.bf,t2,700))
         yl+=la+gap; yr+=lb+gap
     c.save()
+def M2(): # user 27 Dec: M, but top 1% at the top and bottom 50% at the bottom
+    c=kit(12,"M2",1080,1350,"rule_above");y=c.head(["Who gets the world's","income?"],SUB,60,"top_thick")
+    c.c=c.c[:3]+["#A3978A"]
+    c.flow(64,y,952,c.bot-y-40,node=26,gap=10,ns=40,rl=140)
+    c.save()
