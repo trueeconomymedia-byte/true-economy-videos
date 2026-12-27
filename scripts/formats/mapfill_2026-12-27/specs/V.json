@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "c1": "#D94437",
+ "c2": "#EFA9A3",
+ "c3": "#D9CFBF",
+ "c4": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "W": 1080,
+ "H": 1200,
+ "B": 64,
+ "form": "stack",
+ "logo": "text",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 64
+}

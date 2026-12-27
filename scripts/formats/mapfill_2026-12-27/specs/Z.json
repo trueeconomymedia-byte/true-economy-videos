@@ -1,0 +1,36 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "c1": "#D94437",
+ "c2": "#EFA9A3",
+ "c3": "#D9CFBF",
+ "c4": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "mapstrip",
+ "logo": "none",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 64
+}

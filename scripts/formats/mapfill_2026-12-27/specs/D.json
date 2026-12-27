@@ -1,0 +1,25 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FAF7F0",
+ "W": 1080,
+ "H": 900,
+ "B": 50,
+ "form": "mapbar",
+ "logo": "none",
+ "title": [],
+ "big": 40,
+ "sm": 23
+}

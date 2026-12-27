@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "c1": "#3A6FC4",
+ "c2": "#B5CBE6",
+ "c3": "#D9CFBF",
+ "c4": "#E8B83A",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Civic bright",
+ "W": 1080,
+ "H": 1200,
+ "B": 66,
+ "form": "compare",
+ "logo": "text",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 64,
+ "sub": "People in Japan, September 2026"
+}

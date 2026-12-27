@@ -1,0 +1,36 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "c1": "#3A6FC4",
+ "c2": "#B5CBE6",
+ "c3": "#D9CFBF",
+ "c4": "#D94437",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Apricot page",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapstrip",
+ "logo": "none",
+ "title": [
+  "Japan has more over-75s than children"
+ ],
+ "tsize": 60,
+ "headbar": "top_thick"
+}

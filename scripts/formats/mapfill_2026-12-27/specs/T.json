@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "c1": "#9F130E",
+ "c2": "#EFA9A3",
+ "c3": "#D9CFBF",
+ "c4": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 2,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 864,
+ "B": 56,
+ "form": "barcode",
+ "logo": "none",
+ "title": [
+  "Japan has more over-75s than children"
+ ],
+ "tsize": 60,
+ "headbar": "left_thin_34"
+}

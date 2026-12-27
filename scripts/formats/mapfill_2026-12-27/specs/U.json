@@ -1,0 +1,36 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c1": "#D94437",
+ "c2": "#EFA9A3",
+ "c3": "#D9CFBF",
+ "c4": "#DD7F2E",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 864,
+ "B": 58,
+ "form": "cols",
+ "logo": "full",
+ "footer": "divider",
+ "title": [
+  "Japan has more over-75s than children"
+ ],
+ "tsize": 58
+}

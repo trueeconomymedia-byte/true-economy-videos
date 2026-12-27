@@ -1,0 +1,27 @@
+{
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FAF7F0",
+ "W": 1080,
+ "H": 1080,
+ "B": 76,
+ "form": "mapbar",
+ "layout": "chart first",
+ "logo": "full",
+ "title": [
+  "Japan has more over-75s than children"
+ ],
+ "tsize": 66
+}

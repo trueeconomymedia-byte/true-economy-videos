@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "c1": "#3A6FC4",
+ "c2": "#B5CBE6",
+ "c3": "#D9CFBF",
+ "c4": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Consultant blue",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "mapbar",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 66
+}

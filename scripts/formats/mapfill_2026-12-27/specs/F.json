@@ -1,0 +1,32 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FDFBF6",
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "form": "bars",
+ "logo": "none",
+ "headbar": "left_thick_34",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 70,
+ "c1": "#9F130E",
+ "c2": "#E2988F",
+ "c3": "#C3CFEC",
+ "c4": "#B48A0E"
+}

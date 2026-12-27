@@ -1,0 +1,37 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "c1": "#9C4A8C",
+ "c2": "#E8C3E0",
+ "c3": "#D9CFBF",
+ "c4": "#E8B83A",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "stack",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "title": [
+  "Japan has more people",
+  "over 75 than under 15"
+ ],
+ "tsize": 64
+}

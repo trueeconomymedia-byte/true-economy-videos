@@ -1,0 +1,35 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "c1": "#9F130E",
+ "c2": "#EFA9A3",
+ "c3": "#D9CFBF",
+ "c4": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "table",
+ "logo": "text",
+ "title": [
+  "Japan's 122.6 million people, by age"
+ ],
+ "tsize": 56
+}

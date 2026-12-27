@@ -1,0 +1,28 @@
+{
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "bg": "#FFFFFF",
+ "W": 1080,
+ "H": 1200,
+ "B": 76,
+ "form": "mapbar",
+ "text_align": "centre",
+ "logo": "text",
+ "title": [
+  "Japan has more over-75s than children"
+ ],
+ "tsize": 66,
+ "headbar": "top_thin"
+}
