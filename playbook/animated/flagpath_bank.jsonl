@@ -8,3 +8,5 @@
 {"idea": "Countries with the most billionaires with the richest person's industry", "status": "new"}
 {"idea": "Top 15 gold holders with share of reserves", "status": "new"}
 {"idea": "Biggest stock markets with the largest listed company", "status": "new"}
+{"idea": "Richest person in each country (Forbes), with the source of each fortune", "status": "used", "used_on": "2026-12-27"}
+{"idea": "World's 20 biggest economies with each one's 2026 growth (IMF WEO) - not before 22 Jan 2027 (GDP used 22 Dec)", "status": "new"}
