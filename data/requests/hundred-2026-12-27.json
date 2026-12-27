@@ -1,0 +1,4 @@
+{"why": "Premier 27 Dec: Who gets what - world/US income shares by group (WID via OWID), decimals to make groups add to 100",
+ "urls": ["https://ourworldindata.org/grapher/income-share-distribution-before-tax-wid.csv?v=1&csvType=full&useColumnShortNames=true",
+          "https://ourworldindata.org/grapher/incomes-of-the-richest.csv?v=1&csvType=full&useColumnShortNames=false&quantile=_10_40_50&welfare_type=before_tax",
+          "https://ourworldindata.org/grapher/income-share-distribution-before-tax-wid.metadata.json?v=1&csvType=full&useColumnShortNames=true"]}
