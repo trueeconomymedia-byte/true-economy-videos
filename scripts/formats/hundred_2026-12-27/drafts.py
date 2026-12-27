@@ -162,9 +162,9 @@ def Xx(): # two 100% bars: the adults, then the income (stacked-bar comparison)
         yy=y+30+row*((c.bot-y-30)/2); c.add(T(64,yy+20,lab,24,c.bf,c.mu,600)); x=64
         for g,k in zip(reversed(G),reversed(cols)):
             w=bw*g[idx]/100; c.add(R(x,yy+40,max(w-3,2),bh,k))
-            if w>60: c.add(T(x+10,yy+40+bh+34,g[0],19,c.bf,c.ink,700),T(x+10,yy+40+bh+62,f"{g[idx]}%",24,c.bf,c.ink,700))
+            if w>=150: c.add(T(x+10,yy+40+bh+34,g[0],19,c.bf,c.ink,700),T(x+10,yy+40+bh+62,f"{g[idx]}%",24,c.bf,c.ink,700))
             x+=w
-        if row==0: c.add(T(1016,yy+40+bh+34,"Top 1% + upper 9% = 10%",19,c.bf,c.ink,700,"end"))
+        c.add(T(64,yy+40+bh+100,"  ·  ".join(f"{g[0]} {g[idx]}%" for g in reversed(G)),19,c.bf,c.mu,500))
     c.save()
 def Yy(): # big number hero (Lemonly: one key number large)
     c=kit(7,"Y",1080,1080,"divider",ls="text");y=c.head(["One adult in a hundred"],"Richest 1% of the world's adults, share of income before tax, 2024",56)
