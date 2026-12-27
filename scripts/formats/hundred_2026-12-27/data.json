@@ -1,0 +1,20 @@
+{
+ "headline_q": ["Who earns the", "world's income?", "world's income"],
+ "headline_a": ["The top 1% earn more than", "twice the bottom 50%", "top 1%"],
+ "left_label": "100 adults",
+ "right_label": "Share of world income",
+ "groups": [
+  {"name": "Bottom 50%", "n": 50, "share": 8, "colour": "red"},
+  {"name": "Middle 40%", "n": 40, "share": 38},
+  {"name": "Top 10%", "n": 10, "share": 54, "split": [
+    {"name": "Upper 9%", "n": 9, "share": 33, "colour": "teal"},
+    {"name": "Top 1%", "n": 1, "share": 21}]}
+ ],
+ "source": "Source: World Inequality Database via Our World in Data · 2024, income before tax, all adults",
+ "sources": [
+  "https://ourworldindata.org/grapher/income-share-distribution-before-tax-wid.csv?v=1&csvType=full&useColumnShortNames=true",
+  "https://prod.wid.world/www-site/uploads/2025/12/World_Inequality_Report_2026.pdf",
+  "https://www.storyboard18.com/how-it-works/worlds-richest-10-take-over-half-of-global-income-says-world-inequality-report-87155.htm"
+ ],
+ "period": "World, 2024: all adults, pre-tax national income (WID, 2026 data update)"
+}
