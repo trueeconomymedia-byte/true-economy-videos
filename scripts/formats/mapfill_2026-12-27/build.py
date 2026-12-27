@@ -10,8 +10,8 @@ from PIL import ImageFont
 s = open(O + ".svg").read(); fam = os.environ["TE_TITLE_FAMILY"]; f = os.environ["TE_TITLE_FONT"]; T = json.load(open(D))["title"]
 sp = te_headbar.spec(BAR); x = 66 + (sp["t"] + sp["gap"] if sp["kind"] == "left" else 0); top = 66 + (sp["t"] + sp["gap"] if sp["kind"] == "top" else 0)
 sz = 92
-while max(ImageFont.truetype(f, sz).getlength(t) for t in T) > 1014 - x: sz -= 1
-cap = -ImageFont.truetype(f, sz).getbbox("T", anchor="ls")[1]; y1 = top + cap; y2 = y1 + sz * 1.06
+while max(ImageFont.truetype(f, sz).getlength(t) for t in T if t) > 1014 - x: sz -= 1
+cap = -ImageFont.truetype(f, sz).getbbox("T", anchor="ls")[1]; y1 = top + cap; y2 = y1 + sz * 1.06 if T[1] else y1
 tx = re.findall(r'<text x="66" y="[^"]+" font-family="DM Sans" font-weight="700"[^>]*>.*?</text>', s); assert len(tx) == 2, tx
 for old, t, y in zip(tx, T, (y1, y2)): s = s.replace(old, f'<text x="{x:.0f}" y="{y:.1f}" font-family="{fam}" font-weight="700" font-size="{sz}" fill="#111111">{t}</text>')
 s, n = re.subn(r'<text x="66" y="262"', f'<text x="{x:.0f}" y="{y2 + 50:.0f}"', s); assert n == 1

@@ -1,0 +1,63 @@
+{
+ "country": "Japan",
+ "box": [
+  128.5,
+  146.5,
+  30.9,
+  46
+ ],
+ "title": [
+  "Japan\u2019s population by age",
+  ""
+ ],
+ "sub": "Share of people in each age group, September 2026",
+ "source": "Source: Statistics Bureau of Japan, estimates for 15 Sep 2026",
+ "parts": [
+  {
+   "name": "Aged 75 and over",
+   "pct": 17.7,
+   "col": "#D94437"
+  },
+  {
+   "name": "Aged 65 to 74",
+   "pct": 11.9,
+   "col": "#EFA9A3"
+  },
+  {
+   "name": "Aged 15 to 64",
+   "pct": 59.7,
+   "col": "#B5CBE6"
+  },
+  {
+   "name": "Under 15",
+   "pct": 10.7,
+   "col": "#E8B83A"
+  }
+ ],
+ "published_10k": {
+  "total": 12262,
+  "under15": 1313,
+  "15to64": 7324,
+  "65plus": 3624,
+  "75plus": 2168,
+  "65to74_by_subtraction": 1456
+ },
+ "published_pct": {
+  "under15": 10.7,
+  "15to64": 59.7,
+  "65plus": 29.6,
+  "75plus": 17.7
+ },
+ "sources": [
+  "https://www.stat.go.jp/data/topics/pdf/topics149.pdf",
+  "https://www.nippon.com/en/japan-data/h02909/",
+  "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/20/japan039s-elderly-population-hits-a-record-296-per-cent-highest-among-major-nations",
+  "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/04/japan039s-child-population-falls-for-45th-straight-year-to-a-new-low-of-1329-million"
+ ],
+ "mw": 580,
+ "mh": 945,
+ "bar_gap": 56,
+ "chart_scale": 1.0,
+ "chart_dy": -50,
+ "chart_dx": 0
+}
