@@ -144,5 +144,26 @@
   "hour_to": 13,
   "match": "world GDP|China up|Share of world",
   "series": "anim_longview_economy"
+ },
+ {
+  "date": "2026-12-22",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "Who pays US income tax",
+  "series": "anim_hundred_tax"
+ },
+ {
+  "date": "2026-12-23",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "Nike earnings",
+  "series": "anim_funnel_earnings"
+ },
+ {
+  "date": "2026-12-27",
+  "hour_from": 19,
+  "hour_to": 20,
+  "match": "income inequality|Who earns the world",
+  "series": "anim_hundred_world"
  }
 ]

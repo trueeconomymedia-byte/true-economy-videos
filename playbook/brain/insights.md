@@ -1,37 +1,38 @@
-# Weekly insights, 20 Dec 2026 (week 2026-W51)
-_Source: Buffer metrics, posts sent 5 Nov to 20 Dec 2026 (458 posts pulled, 418 in the store). Only posts older than 4 days count. Buffer data check: fresh and complete (163 of 174 expected post numbers found)._
+# Weekly insights, 27 Dec 2026 (week 2026-W52)
+_Source: Buffer metrics, posts sent 12 Nov to 27 Dec 2026 (374 posts pulled this week, 477 in the store). Only posts older than 4 days count. Buffer data check: fresh and complete (172 of 184 expected post numbers found)._
 
 ## (a) Data coverage
-- 380 of 415 measured posts have matured: TikTok 145, Instagram 116, Facebook 119.
-- Platform medians (index 1.00): TikTok 2,093 views (7.0 s watch), Instagram 5,548 views, Facebook 1,228 impressions (all up on last week's 1,453 / 4,820 / 843).
-- A verdict needs 3 matured posts on one platform (4 for a big change), a rank needs 6 videos. Most animated styles still have 0 to 2 videos, so most scores are provisional.
-- No new unmapped posts in the 17:00 or 19:30 slots, so no new overrides. The animated schedule now has 20 live series (25 incl. rested), far more than it can test.
+- 442 of 474 measured posts have matured: TikTok 165, Instagram 137, Facebook 140.
+- Platform medians (index 1.00): TikTok 2,979 views (7.6 s watch), Instagram 7,307 views, Facebook 1,887 impressions (all up on last week's 2,093 / 5,548 / 1,228).
+- A verdict needs 3 matured posts on one platform (4 for a big change); a rank needs 6 videos. Most animated styles still have 0 to 2 videos, so most scores are provisional.
+- Three Daily Post 19:30 posts (22 Dec Who pays US income tax, 23 Dec Nike earnings, 27 Dec world income) were unmapped; added overrides to anim_hundred_tax, anim_funnel_earnings, anim_hundred_world.
 
 ## (b) What works and what does not (index vs platform median; small samples, read as direction)
-- STRONG: Funnel (earnings) on Instagram 2.89x (n=6, 83% above median, watch 1.77x); its TikTok 14.1x and Facebook 25.6x are "mixed" (67% above). Wave visual: TikTok 47x, Instagram 8.6x, Facebook 45x (n=6 each, 83%). How (business) makes money: Facebook 7.3x and Instagram 2.6x (n=4, 75%).
-- WEAK: Markets Daily on all three (TikTok 0.23x n=9, Facebook 0.22x n=9, Instagram 0.15x n=7). Explained: TikTok 0.28x, Facebook 0.31x, Instagram 0.55x (n=5). How (company) makes money on TikTok 0.23x (n=6). Trending now: Facebook 0.25x, Instagram 0.26x (n=5). How big is it really?: Instagram 0.66x and TikTok 0.39x (n=3).
-- Hits (a real signal that a format can break out): Funnel 156x on Instagram (21 Nov, now fading, 89%); Wave visual 169x on Instagram (24 Nov); Country by country 107x on Instagram (30 Nov); Who gets what 71x on TikTok (26 Nov); Where does the tax go 52x on Instagram (26 Nov); How (business) 58x on Instagram (5 Dec). New small hit: Price of... 19x on Instagram (16 Dec).
-- Typical video (separate from hits): Funnel 2.8x, Who gets what 3.6x, Country by country 3.3x, Wave visual 4.3x, Where does the tax go 35x (one video). In the 7:30pm slot most series sit below typical: Trending now 0.10x, Explained 0.10x, How (company) 0.03x.
-- Unmapped TikToks (clips and hand posts) show STRONG on TikTok (2.8x, n=15): the older hand-posted/clip baseline is not weak.
+- STRONG: Wave visual on all three: TikTok 35x (n=8, 88% above median, watch 1.55x), Facebook 11x (n=7), Instagram 7.5x (n=7). Funnel (earnings) on Instagram 3.1x (n=7, 86%, watch 1.76x); its TikTok 18.6x and Facebook 10.7x are "mixed" (71% above). How (business) makes money: Facebook 4.8x, Instagram 2.0x (n=4, 75%). Biggest companies on TikTok 3.0x (n=4, 75%). Price of...: TikTok 2.4x (n=3).
+- WEAK: Markets Daily on all three (TikTok 0.16x n=9, Facebook 0.14x n=9, Instagram 0.11x n=7). Explained: 0.20x TikTok/Facebook, 0.42x Instagram (n=5). How (company) makes money: TikTok 0.16x, Instagram 0.37x (n=6), Facebook 0.15x (mixed). Stock market today: all three below 0.7x (n=5). Trending now and Inflation in your pocket are low on Facebook.
+- Hits (a real signal that a format can break out): Wave visual 111x on Instagram (19 Dec); Where does the tax go 40x on Instagram (26 Nov, fading 74%); Country by country 76x on Instagram (30 Nov); Who gets what 49x on TikTok (26 Nov, fading 73%); Funnel 64x on Instagram (23 Dec); How (business) 46x on Instagram (5 Dec); Ranked flags 41x on TikTok (18 Dec); Flag path 26x on Instagram (20 Dec); Price of... 21x on Instagram (16 Dec).
+- Typical video (separate from hits): Who gets what 6.5x, Wave visual 4.1x, Funnel 1.9x, Country by country 1.7x, Biggest companies 1.6x. Ranked flags (16x) and Flag path (15x) and Where does the tax go (26x) are one video each: not enough data. In the 7:30pm slot most series sit below typical: How (company) 0.03x, Trending now 0.09x, US vs UK 0.09x, How (finance) 0.19x, Country vs country 0.38x.
+- Unmapped TikToks (clips and hand posts) are STRONG on TikTok (2.8x, n=15); the earlier hand-posted baseline (25 TikToks before 26 Oct, 0.15x) is far lower than today's automated typical.
 
 ## (c) Series ranking (from ranking.md)
-5pm animated/still (28 slots per 28 days): 1 Funnel top 102, 7 videos, 12 slots (hit fading 89%). 2 Who gets what new 89, 3 slots. 3 Country by country new 81, 2 slots. 4 The long view new 64, 1. 5 Ranked map new 61, 1. Rows of figures 59, Layered wedges 59, Half fan 58: 1 slot each. Donut, Joined bubbles, Mirror totals, Ranked flags, Flags to scale, Flag path: 0 videos, 1 slot each. Waiting for a testing turn: Sized pie, Country in colour, Crossing waves, Stacked columns, Score wheel, Highlighted spread. Rested: One vs the rest 60, Shares of the world 53, Head to head 26, Then vs now 24, How big is it really? 20.
-7:30pm Daily Post (21 slots per 21 days): 1 Wave visual top 110, 9 slots (moved up from new). 2 How (business) new 66, 3. 3 Where does the tax go new 66, 3. 4 Price of... 52, 1. How (finance) 37, US vs UK 34, Country vs country 33, Biggest companies 32, Wealth and inequality 31: 1 slot each. 0 slots: What 100 bought then vs now 30, Trending now 26, How (company) bottom 10 (hit 11-17 fading 61%). Rested: Who owns 31, Explained 9.
-- Moves vs last week: Wave visual became "top". Three new flag styles joined the animated table (Ranked flags, Flags to scale, Flag path, 0 videos each). Funnel rose 83 to 102 and became the leader; Country by country 75 to 81; Who gets what 84 to 89. Most others did not change group.
-- Still new: nearly every animated style (need 6 videos to be ranked; most have 0 to 3) and 11 of 14 daily series (3 to 5 videos each).
-- Slots changed automatically this week (data check passed): Who gets what 2 to 3, dropped Sized pie, Score wheel, Highlighted spread, Stacked columns to 0; Wave visual 8 to 9, How (business) 2 to 3, Where does the tax go 2 to 3, dropped How (company), What 100 bought, Trending now to 0.
-- Flagged for the user: the script suggests resting "Funnel" (animated) and "How (company) makes money?" (daily) because each pool has more live series than it can test. Funnel is the TOP-scoring series, so resting it looks wrong; the real problem is too many one-video styles. How (company) is the weakest daily series (score 10, 6 videos, 0.03x).
+5pm animated/still (28 slots per 28 days): 1 Who gets what new 95, 5 videos, 4 slots (hit fading 73%). 2 Funnel top 87, 9 videos, 12 slots. 3 Country by country new 73, 1 slot. 4 Ranked flags new 66 (1 video), 5 Flag path new 66 (1 video), 1 slot each. Ranked map 58, Donut 58, Joined bubbles 58, Mirror totals 58 (0 videos), Rows of figures 58, Flags to scale 57, The long view 56, Half fan 56, Country in colour 54: 1 slot each. 0 slots, waiting for a testing turn: Crossing waves 52, Stacked columns 51, Score wheel 49, Highlighted spread 49, Sized pie 45, Layered wedges 40. Rested: One vs the rest 57, Shares of the world 51, Head to head 25, Then vs now 24, How big is it really? 20.
+7:30pm Daily Post (21 slots per 21 days): 1 Wave visual top 110, 7 videos, 9 slots. 2 Biggest companies new 66, 3 slots (up from 32). 3 Where does the tax go new 65, 3 slots (1 video). 4 How (business) new 60, 2 slots. 5 Price of... 49, 1. What 100 bought then vs now 30, US vs UK 29, Wealth and inequality 26: 1 slot each. 0 slots: How (finance) 23, Country vs country (now bottom) 20, Trending now 18, How (company) bottom 6. Rested: Who owns 31, Explained 10.
+- Moves vs last week: Biggest companies up (32 to 66) after an 11.8x Facebook hit; Who gets what up (89 to 95), Ranked flags and Flag path up (58 to 66) on single big videos; Funnel down (102 to 87) but still top; Layered wedges down (59 to 40) and Sized pie down (56 to 45), both now on 0 slots; Country vs country fell from new to bottom (33 to 20); How (finance) fell (37 to 23); How (company) is bottom for 3 weeks running (6).
+- Still new (under 6 videos): nearly every animated style and 10 of 14 daily series; they are pulled toward 58 until they reach 6 matured videos.
 
-## (d) Caption findings (soft guidance only; hits drive some of these)
-- TikTok: no question hooks (0.22x vs 1.24x), no call to action (0.22x vs 1.19x), no emoji (0.24x vs 1.32x); still-picture cards beat reels (1.41x vs 0.83x).
-- Instagram: number/money first (1.13x vs 0.90x, weak), call to action helps (1.21x vs 0.55x), still pictures beat reels (1.85x vs 0.88x).
-- Facebook: number/money first (1.71x vs 0.53x), no question hook (0.39x vs 1.05x), call to action (3.63x vs 0.57x) and pictures (3.54x vs 0.42x) are driven by a few viral posts.
+## (d) Caption findings (a feature needs 6+ posts each side)
+- TikTok: starting with a number/money is better (77 at 1.38 vs 88 at 0.88); a question hook (12 at 0.20) and emoji (27 at 0.17) are worse; still picture cards beat reels (49 at 1.38 vs 116 at 0.70, confounded with series).
+- Instagram: number/money start better (67 at 1.34 vs 70 at 0.86); call to action better (87 at 1.12 vs 50 at 0.81, timing-confounded); emoji worse (12 at 0.08); picture cards beat reels (53 at 1.75 vs 84 at 0.79).
+- Facebook: number/money start better (64 at 1.42 vs 76 at 0.49); question hook worse (14 at 0.31); call to action (49 at 3.39 vs 91 at 0.56) and picture cards (64 at 3.38 vs 76 at 0.27) both driven by a few viral posts.
+- Hashtag count: not enough variation to judge.
 
 ## (e) What changed since last week
-- Platform medians rose on all three. Wave visual reached "top" and now has the daily table's 9 slots. Funnel's 21 Nov hit is fading. Instagram call-to-action gap narrowed (1.35 vs 0.20 became 1.21 vs 0.55), so the rule is weaker than before.
-- Hand-posted and clip TikToks (unmapped) now show STRONG (2.8x, n=15), which they did not last week.
+- Platform medians rose again (TikTok +42%, Instagram +32%, Facebook +54%), so indices are against a higher bar.
+- Instagram emoji and Facebook question hooks are now confirmed negatives; Instagram and TikTok "number first" are now clear positives (were small or suggestive last week). TikTok call-to-action no longer a negative (no clear difference).
+- Wave visual had a new 111x Instagram hit; Funnel had a 64x Instagram hit; the older hits (Who gets what, Where does the tax go) are fading.
+- Biggest companies moved up; Country vs country moved down to bottom.
 
-## (f) Top 3 next
-1. Keep Wave visual (7:30pm) and Funnel (5pm) at high slots; both have repeat results, not just one hit.
-2. Cut the animated test list: with 20 live styles and 28 slots, most never reach 6 videos. Decide which one-video styles to rest (needs your yes). Do not rest Funnel.
-3. Decide on the weak series: Markets Daily (all platforms), Explained, How (company) makes money, Trending now (all need your yes). Trial Price of... (19x Instagram hit on 16 Dec) and the new flag styles for their first videos.
+## (f) Top 3 things to do next
+1. Keep giving Wave visual and Funnel their slots; they are the only series strong on all three platforms with enough videos. Ask the user about resting the lowest of the 20 live animated series: the schedule can only test about 7 at a time.
+2. Decide on How (company) makes money: bottom for 3 weeks with 6 videos at 0.03x typical. Second chance first: relaunch with one fix (new opening or shorter length) and judge on 3 new videos.
+3. Trial the new styles that have 1 video and a big first result (Ranked flags, Flag path, Where does the tax go) for a second and third video before judging; lead captions with a number or money figure and avoid emoji and question hooks.

@@ -8,10 +8,39 @@
   "evidence": {
    "live_series": 20,
    "room_for": 7,
-   "score": 102.3,
-   "videos": 7
+   "score": 86.8,
+   "videos": 9
   },
   "recommendation": "The animated schedule has 20 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (Funnel) to make room"
+ },
+ {
+  "id": "rank:relaunch:how_company",
+  "kind": "rank_relaunch",
+  "series": "how_company",
+  "pool": "daily",
+  "big": true,
+  "evidence": {
+   "score": 6.2,
+   "videos": 6,
+   "typical_index": 0.03,
+   "watch_index": 0.68,
+   "bottom_weeks": 3,
+   "by_platform": {
+    "instagram": {
+     "index": 0.04,
+     "n": 6
+    },
+    "facebook": {
+     "index": 0.01,
+     "n": 6
+    },
+    "tiktok": {
+     "index": 0.02,
+     "n": 6
+    }
+   }
+  },
+  "recommendation": "Consider scrapping: How (company) makes money? has been in the bottom group 3 weeks running. Second chance first: relaunch it with one fix (new opening or shorter length) and judge it on 3 new videos"
  },
  {
   "id": "rank:rest:how_company",
@@ -22,7 +51,7 @@
   "evidence": {
    "live_series": 12,
    "room_for": 7,
-   "score": 9.9,
+   "score": 6.2,
    "videos": 6
   },
   "recommendation": "The daily schedule has 12 live series but room for about 7 before each waits over 3 weeks. Rest the lowest-ranked one (How (company) makes money?) to make room"
