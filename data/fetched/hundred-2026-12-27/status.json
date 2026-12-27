@@ -1,0 +1,27 @@
+{
+ "request": "hundred-2026-12-27",
+ "files": [
+  {
+   "url": "https://ourworldindata.org/grapher/income-share-distribution-before-tax-wid.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "01-income-share-distribution-before-tax-wid.csv",
+   "bytes": 170699,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/incomes-of-the-richest.csv?v=1&csvType=full&useColumnShortNames=false&quantile=_10_40_50&welfare_type=before_tax",
+   "ok": true,
+   "file": "02-incomes-of-the-richest.csv",
+   "bytes": 170513,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/income-share-distribution-before-tax-wid.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "03-income-share-distribution-before-tax-wid.metadata.json",
+   "bytes": 15244,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-27 08:27 UTC"
+}
