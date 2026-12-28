@@ -1,0 +1,37 @@
+{
+ "request": "mirror-2026-12-28",
+ "files": [
+  {
+   "url": "https://www.census.gov/foreign-trade/balance/c5700.html",
+   "ok": true,
+   "file": "01-c5700.html",
+   "bytes": 217945,
+   "content_type": "text/html; charset=utf-8"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/imports/hs?get=CTY_CODE,CTY_NAME,GEN_VAL_MO&time=from+2024-01&CTY_CODE=5700",
+   "ok": true,
+   "file": "02-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_MO&time=from+2024-01&CTY_CODE=5700",
+   "ok": true,
+   "file": "03-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXPCH",
+   "ok": false,
+   "error": "The read operation timed out"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IMPCH",
+   "ok": false,
+   "error": "The read operation timed out"
+  }
+ ],
+ "fetched_at": "2026-12-28 08:48 UTC"
+}
