@@ -81,13 +81,16 @@ def f_avgline(s, y0, y1):   # ranked bars with the OECD average marked as a dott
         cy = yt + (i + .5) * rh; c = s.hi if r["v"] > OECD else s.q["lo"]; s.t(s.L + fs * 1.35, cy + fs * .35, str(r["rk"]), fs * .92, s.mu, 600, "end"); s.fl(r["c"], s.L + fs * 1.6 + 6, cy - fw * .375, fw); s.t(s.L + fs * 1.6 + fw + 18, cy + fs * .35, r["n"], fs, wt=500)
         s.r(X, cy - rh * .33, sx(r["v"]) - X, rh * .66, c); s.t(sx(r["v"]) + 8, cy + fs * .36, f'{r["v"]:,}', fs, wt=700)
     xa = sx(OECD); s.l(xa, yt - 6, xa, y1, s.ink, 2, "2 6"); s.t(xa, y0 + 16, "OECD average 1,736", 17, wt=700, a="middle")
+import inspect
+_src = inspect.getsource(D0.hbars).replace('"24.3"', '"2,205"')
+exec(_src, D0.__dict__)
 for n, f in list(globals().items()):
     if n.startswith("f_"): D0.F[n[2:]] = f
 K, A = D0.K, D0.A
 T2 = ["Mexico works 2,205 hours a year,", "Germany 1,332"]
 SP = {
  "A": A("tiles", 1080, 1200, 64, ["DM Serif Display", 400], lo="#DD7F2E", cf=150, bg="#FFFFFF"),
- "B": A("hbars", 1080, 1350, 66, ["Gloock", 400], "DM Sans", lo="#1F2F63", logo="text", centre=True, bar="top_thin", bg="#FFFFFF", frac=.62),
+ "B": A("hbars", 1080, 1350, 66, ["Gloock", 400], "DM Sans", lo="#1F2F63", centre=True, footer="rule_above", bar="top_thin", bg="#FFFFFF", frac=.62),
  "C": A("two", 1080, 800, 46, ["PT Serif", 700], "Libre Franklin", lo="#2E8F6C", title=[], sub=SS, footer="divider", fs=17, z=2),
  "D": A("diff", 1080, 900, 44, ["Frank Ruhl Libre", 700], "Libre Franklin", lo="#3A6FC4", hi="#DD7F2E", title=[], sub="Hours a worker actually worked in 2025, compared with the OECD average of 1,736", logo="none", z=2),
  "E": A("cols", 1080, 864, 48, ["Libre Caslon Text", 700], "DM Sans", lo="#9C4A8C", title=[], sub=SS, logo="none", z=2),
