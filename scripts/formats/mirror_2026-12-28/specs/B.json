@@ -1,0 +1,15 @@
+{
+ "tfont": "PT Serif",
+ "tw": 700,
+ "bfont": "Libre Franklin",
+ "bg": "#FAF7F0",
+ "size": [
+  1080,
+  1000
+ ],
+ "notitle": true,
+ "sub": "Goods bought from and sold to China, running totals, January 2025 to October 2026",
+ "note": false,
+ "form": "overlay",
+ "logo": "full"
+}

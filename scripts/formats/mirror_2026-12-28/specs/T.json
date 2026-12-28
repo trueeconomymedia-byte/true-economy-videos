@@ -1,0 +1,26 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#D9CFBF",
+ "cin": "#9F130E",
+ "cout": "#17458F",
+ "tfont": "PT Serif",
+ "tw": 700,
+ "bfont": "Libre Franklin",
+ "numfont": "Libre Franklin",
+ "header": "shortbar",
+ "accent": "#9F130E",
+ "kit": "Salmon ledger",
+ "size": [
+  1080,
+  864
+ ],
+ "form": "dual",
+ "title": "US trade with China since 2025",
+ "tsize": 52,
+ "logo": "none",
+ "bar": "top_thick",
+ "sub": "Goods bought from and sold to China in each month, January 2025 to October 2026",
+ "subchars": 90
+}

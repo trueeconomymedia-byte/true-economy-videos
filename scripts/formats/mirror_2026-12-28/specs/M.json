@@ -1,0 +1,27 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "cin": "#D94437",
+ "cout": "#0D1A45",
+ "tfont": "Liberation Serif",
+ "tw": 700,
+ "bfont": "Work Sans",
+ "numfont": "Work Sans",
+ "header": "redrule",
+ "accent": "#3A6FC4",
+ "kit": "Apricot page",
+ "size": [
+  1080,
+  1350
+ ],
+ "form": "hbars",
+ "title": "$2.76 bought for every $1 sold",
+ "tsize": 58,
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "sub": "Goods bought from and sold to China, each month added to the running total, January 2025 to October 2026",
+ "lpad": 40,
+ "rpad": 40
+}

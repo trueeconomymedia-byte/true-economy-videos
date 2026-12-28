@@ -1,0 +1,24 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "cin": "#3A6FC4",
+ "cout": "#0D1A45",
+ "tfont": "Frank Ruhl Libre",
+ "tw": 700,
+ "bfont": "Lato",
+ "numfont": "Lato",
+ "header": "plain",
+ "accent": "#3A6FC4",
+ "kit": "Civic bright",
+ "size": [
+  1080,
+  1350
+ ],
+ "form": "gap",
+ "title": "The US-China gap each month",
+ "tsize": 60,
+ "logo": "none",
+ "sub": "Goods bought from China minus goods sold to China, each month, January 2025 to October 2026"
+}

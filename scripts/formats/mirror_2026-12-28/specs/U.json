@@ -1,0 +1,28 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1F2F63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cin": "#9F130E",
+ "cout": "#3A6FC4",
+ "tfont": "PT Serif",
+ "tw": 700,
+ "bfont": "Lato",
+ "numfont": "Lato",
+ "header": "plain",
+ "accent": "#1F2F63",
+ "kit": "Open data",
+ "size": [
+  1080,
+  1080
+ ],
+ "form": "hbars",
+ "title": "America bought $556bn from China and sold it $202bn",
+ "tsize": 50,
+ "logo": "full",
+ "footer": "divider",
+ "sub": "Goods bought from and sold to China, each month added to the running total, January 2025 to October 2026",
+ "subchars": 80,
+ "lpad": 40,
+ "rpad": 40
+}

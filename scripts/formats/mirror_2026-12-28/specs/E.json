@@ -1,0 +1,20 @@
+{
+ "tfont": "Libre Caslon Text",
+ "tw": 700,
+ "bfont": "Libre Franklin",
+ "bg": "#FDFBF6",
+ "size": [
+  1080,
+  864
+ ],
+ "form": "lines",
+ "title": "US trade with China since 2025",
+ "tsize": 50,
+ "logo": "none",
+ "bar": "none",
+ "sub": "Goods bought from and sold to China, each month added to the running total, January 2025 to October 2026",
+ "subchars": 90,
+ "cin": "#9F130E",
+ "cout": "#17458F",
+ "gapfill": "#EFA9A3"
+}

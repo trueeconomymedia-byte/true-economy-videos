@@ -1,0 +1,25 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "cin": "#D94437",
+ "cout": "#1F2F63",
+ "tfont": "Frank Ruhl Libre",
+ "tw": 700,
+ "bfont": "Work Sans",
+ "numfont": "Work Sans",
+ "header": "plain",
+ "accent": "#E8B83A",
+ "kit": "Marker and navy",
+ "size": [
+  1080,
+  1080
+ ],
+ "form": "gap",
+ "title": "The monthly US trade gap with China",
+ "tsize": 48,
+ "logo": "text",
+ "sub": "Goods bought from China minus goods sold to China, each month, Jan 2025 to Oct 2026",
+ "subchars": 80
+}

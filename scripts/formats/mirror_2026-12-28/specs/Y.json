@@ -1,0 +1,27 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#22262B",
+ "muted": "#646B73",
+ "grid": "#DADDE0",
+ "cin": "#6C2360",
+ "cout": "#3A6FC4",
+ "tfont": "Frank Ruhl Libre",
+ "tw": 700,
+ "bfont": "Inter",
+ "numfont": "Inter",
+ "header": "plain",
+ "accent": "#6C2360",
+ "kit": "Research report",
+ "size": [
+  1080,
+  1200
+ ],
+ "form": "mirror",
+ "title": "US trade with China since 2025",
+ "tsize": 58,
+ "logo": "text",
+ "sub": "Goods bought from and sold to China, each month added to the running total, January 2025 to October 2026",
+ "colnum": true,
+ "note": false,
+ "gaplab": true
+}

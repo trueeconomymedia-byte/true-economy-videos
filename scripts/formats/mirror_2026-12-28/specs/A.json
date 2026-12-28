@@ -1,0 +1,19 @@
+{
+ "tfont": "DM Serif Display",
+ "tw": 400,
+ "bfont": "Libre Franklin",
+ "bg": "#FAF7F0",
+ "size": [
+  1080,
+  1080
+ ],
+ "layout": "chart_first",
+ "logo_pos": "tr",
+ "logo": "full",
+ "tsize": 54,
+ "sub": "Goods bought from and sold to China, running totals, Jan 2025 to Oct 2026",
+ "subchars": 80,
+ "note": false,
+ "toppad": 70,
+ "margin": 72
+}

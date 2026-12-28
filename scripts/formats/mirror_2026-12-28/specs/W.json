@@ -1,0 +1,26 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "cin": "#D94437",
+ "cout": "#3A6FC4",
+ "tfont": "Frank Ruhl Libre",
+ "tw": 700,
+ "bfont": "Inter",
+ "numfont": "Inter",
+ "header": "plain",
+ "accent": "#D94437",
+ "kit": "Lab clean",
+ "size": [
+  1080,
+  864
+ ],
+ "form": "monthly",
+ "title": "US trade with China, month by month",
+ "tsize": 50,
+ "logo": "none",
+ "bar": "top_thin",
+ "sub": "Goods bought from and sold to China in each month, January 2025 to October 2026",
+ "subchars": 90
+}
