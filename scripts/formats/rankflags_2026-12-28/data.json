@@ -1,0 +1,192 @@
+{
+ "title": [
+  "Who works the longest hours?"
+ ],
+ "sub": "Average hours a worker actually worked in 2025, full- and part-time jobs",
+ "source": "Source: OECD, average annual hours actually worked per worker, 2025 \u00b7 30 largest countries with data",
+ "ask": "Where does your country rank?",
+ "family": "orange",
+ "decimals": 0,
+ "rows": [
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "value": 2205,
+   "label": "2,205"
+  },
+  {
+   "code": "cl",
+   "name": "Chile",
+   "value": 1912,
+   "label": "1,912"
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "value": 1874,
+   "label": "1,874"
+  },
+  {
+   "code": "il",
+   "name": "Israel",
+   "value": 1870,
+   "label": "1,870"
+  },
+  {
+   "code": "ro",
+   "name": "Romania",
+   "value": 1836,
+   "label": "1,836"
+  },
+  {
+   "code": "kr",
+   "name": "South Korea",
+   "value": 1833,
+   "label": "1,833"
+  },
+  {
+   "code": "cz",
+   "name": "Czechia",
+   "value": 1824,
+   "label": "1,824"
+  },
+  {
+   "code": "us",
+   "name": "United States",
+   "value": 1800,
+   "label": "1,800"
+  },
+  {
+   "code": "pl",
+   "name": "Poland",
+   "value": 1776,
+   "label": "1,776"
+  },
+  {
+   "code": "pt",
+   "name": "Portugal",
+   "value": 1764,
+   "label": "1,764"
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "value": 1716,
+   "label": "1,716"
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "value": 1687,
+   "label": "1,687"
+  },
+  {
+   "code": "hu",
+   "name": "Hungary",
+   "value": 1671,
+   "label": "1,671"
+  },
+  {
+   "code": "bg",
+   "name": "Bulgaria",
+   "value": 1641,
+   "label": "1,641"
+  },
+  {
+   "code": "ie",
+   "name": "Ireland",
+   "value": 1639,
+   "label": "1,639"
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "value": 1633,
+   "label": "1,633"
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "value": 1633,
+   "label": "1,633"
+  },
+  {
+   "code": "sk",
+   "name": "Slovakia",
+   "value": 1619,
+   "label": "1,619"
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "value": 1598,
+   "label": "1,598"
+  },
+  {
+   "code": "be",
+   "name": "Belgium",
+   "value": 1586,
+   "label": "1,586"
+  },
+  {
+   "code": "gb",
+   "name": "United Kingdom",
+   "value": 1533,
+   "label": "1,533"
+  },
+  {
+   "code": "ch",
+   "name": "Switzerland",
+   "value": 1512,
+   "label": "1,512"
+  },
+  {
+   "code": "fr",
+   "name": "France",
+   "value": 1498,
+   "label": "1,498"
+  },
+  {
+   "code": "fi",
+   "name": "Finland",
+   "value": 1492,
+   "label": "1,492"
+  },
+  {
+   "code": "at",
+   "name": "Austria",
+   "value": 1442,
+   "label": "1,442"
+  },
+  {
+   "code": "nl",
+   "name": "Netherlands",
+   "value": 1436,
+   "label": "1,436"
+  },
+  {
+   "code": "se",
+   "name": "Sweden",
+   "value": 1421,
+   "label": "1,421"
+  },
+  {
+   "code": "no",
+   "name": "Norway",
+   "value": 1386,
+   "label": "1,386"
+  },
+  {
+   "code": "dk",
+   "name": "Denmark",
+   "value": 1369,
+   "label": "1,369"
+  },
+  {
+   "code": "de",
+   "name": "Germany",
+   "value": 1332,
+   "label": "1,332"
+  }
+ ]
+}
