@@ -1,0 +1,35 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#3A6FC4",
+  "#E8B83A"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "notecol": "#D94437",
+ "tsize": 86,
+ "H": 1350,
+ "B": 66,
+ "form": "strip",
+ "logo": "none"
+}

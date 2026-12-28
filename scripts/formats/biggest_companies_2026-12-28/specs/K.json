@@ -1,0 +1,38 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "hi": "#17458F",
+ "lo": "#DD7F2E",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#DD7F2E",
+  "#2E8F6C"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "notecol": "#17458F",
+ "tsize": 86,
+ "H": 1350,
+ "B": 66,
+ "form": "treemap",
+ "others": true,
+ "logo": "text",
+ "headbar": "top_thick",
+ "takeaway": "The top 10 brands are worth more than the other 90 combined"
+}

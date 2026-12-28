@@ -1,0 +1,37 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#0F1E2B",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "hi": "#D94437",
+ "lo": "#17458F",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#17458F",
+  "#E8B83A"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Sky paper",
+ "notecol": "#D94437",
+ "tsize": 86,
+ "H": 1350,
+ "B": 66,
+ "form": "hbars",
+ "logo": "full",
+ "footer": "rule_above",
+ "takeaway": "The top 10 brands are worth more than the other 90 combined"
+}

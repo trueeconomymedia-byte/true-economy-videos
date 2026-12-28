@@ -1,0 +1,36 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "hi": "#D94437",
+ "lo": "#2E8F6C",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#2E8F6C",
+  "#17458F"
+ ],
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "notecol": "#D94437",
+ "tsize": 86,
+ "H": 1080,
+ "B": 72,
+ "form": "inside",
+ "layout": "chart first",
+ "logo": "none"
+}

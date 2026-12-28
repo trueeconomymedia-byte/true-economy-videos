@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "tsize": 92,
+ "H": 940,
+ "B": 44,
+ "form": "inside",
+ "brand": true,
+ "logo": "full",
+ "footer": "divider",
+ "title": []
+}

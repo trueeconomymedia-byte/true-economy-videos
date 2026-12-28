@@ -1,0 +1,43 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#22262B",
+ "muted": "#646B73",
+ "grid": "#DADDE0",
+ "hi": "#6C2360",
+ "lo": "#3A6FC4",
+ "mid": "#D9CFBF",
+ "alt": [
+  "#3A6FC4",
+  "#B48A0E"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Research report",
+ "notecol": "#6C2360",
+ "tsize": 66,
+ "H": 1350,
+ "B": 62,
+ "form": "treemap",
+ "others": true,
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "The top 10 brands outweigh",
+  "the other 90"
+ ],
+ "headbar": "top_thick",
+ "sub": "Box size = brand value \u00b7 Interbrand top 100, 2026"
+}

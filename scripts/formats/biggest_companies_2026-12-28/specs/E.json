@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "tsize": 92,
+ "H": 900,
+ "B": 56,
+ "form": "lolli",
+ "brand": true,
+ "logo": "none",
+ "title": [],
+ "bg": "#FBF8F1"
+}

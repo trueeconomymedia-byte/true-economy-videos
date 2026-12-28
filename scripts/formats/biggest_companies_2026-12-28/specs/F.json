@@ -1,0 +1,30 @@
+{
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "hi": "#D94437",
+ "lo": "#3A6FC4",
+ "tsize": 70,
+ "H": 1350,
+ "B": 70,
+ "form": "lolli",
+ "logo": "none",
+ "headbar": "left_thick_44",
+ "brand": true,
+ "title": [
+  "Apple is still the world\u2019s",
+  "most valuable brand"
+ ],
+ "sub": "Brand value in 2026, US dollars \u00b7 Interbrand\u2019s top 10"
+}
