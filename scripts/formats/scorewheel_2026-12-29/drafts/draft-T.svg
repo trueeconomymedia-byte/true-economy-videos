@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1200" viewBox="0 0 1080 1200">
+<rect width="1080" height="1200" fill="#FFFFFF"/>
+<rect x="60.00" y="1078.40" width="960.00" height="2.40" fill="#000000"/>
+<g><text x="1020.0" y="1106.2" text-anchor="end" font-family="Lora" font-weight="700" font-size="27.1" fill="#141414">True</text><text x="1020.0" y="1132.8" text-anchor="end" font-family="Lora" font-weight="700" font-size="27.1" fill="#141414">Economy</text></g>
+<text x="60.0" y="1134.0" font-family="Lato" font-size="14.5" font-weight="400" fill="#5C5859" text-anchor="start">Source: WIPO, Global Innovation Index 2026 (139 economies, 79 measures)</text>
+<text x="60.0" y="106.4" font-family="Gloock" font-size="58.0" font-weight="400" fill="#000000" text-anchor="start">The UK ranks 6th of 139</text>
+<text x="60.0" y="171.9" font-family="Gloock" font-size="58.0" font-weight="400" fill="#000000" text-anchor="start">for innovation. Here is why</text>
+<text x="60.0" y="221.9" font-family="Lato" font-size="24.0" font-weight="400" fill="#5C5859" text-anchor="start">The UK's rank in each part of the Global Innovation Index 2026 · 1st = best of 139</text>
+<rect x="60.00" y="245.86" width="467.00" height="175.14" fill="#DEDEDE"/>
+<rect x="60.00" y="245.86" width="8.00" height="175.14" fill="#111111"/>
+<text x="90.0" y="365.0" font-family="Gloock" font-size="87.6" font-weight="400" fill="#111111" text-anchor="start">6th</text>
+<text x="252.2" y="341.4" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Overall</text>
+<rect x="553.00" y="245.86" width="467.00" height="175.14" fill="#E3EBF7"/>
+<rect x="553.00" y="245.86" width="8.00" height="175.14" fill="#3A6FC4"/>
+<text x="583.0" y="365.0" font-family="Gloock" font-size="87.6" font-weight="400" fill="#3A6FC4" text-anchor="start">3rd</text>
+<text x="739.3" y="341.4" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Creative outputs</text>
+<rect x="60.00" y="447.00" width="467.00" height="175.14" fill="#E3EBF7"/>
+<rect x="60.00" y="447.00" width="8.00" height="175.14" fill="#3A6FC4"/>
+<text x="90.0" y="566.1" font-family="Gloock" font-size="87.6" font-weight="400" fill="#3A6FC4" text-anchor="start">4th</text>
+<text x="250.4" y="542.6" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Market sophistication</text>
+<rect x="553.00" y="447.00" width="467.00" height="175.14" fill="#E3EBF7"/>
+<rect x="553.00" y="447.00" width="8.00" height="175.14" fill="#3A6FC4"/>
+<text x="583.0" y="566.1" font-family="Gloock" font-size="87.6" font-weight="400" fill="#3A6FC4" text-anchor="start">5th</text>
+<text x="738.6" y="528.6" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Knowledge and</text>
+<text x="738.6" y="554.6" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">tech outputs</text>
+<rect x="60.00" y="648.13" width="467.00" height="175.14" fill="#E3EBF7"/>
+<rect x="60.00" y="648.13" width="8.00" height="175.14" fill="#3A6FC4"/>
+<text x="90.0" y="767.2" font-family="Gloock" font-size="87.6" font-weight="400" fill="#3A6FC4" text-anchor="start">7th</text>
+<text x="242.0" y="743.7" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Human capital and research</text>
+<rect x="553.00" y="648.13" width="467.00" height="175.14" fill="#DDDFE5"/>
+<rect x="553.00" y="648.13" width="8.00" height="175.14" fill="#0D1A45"/>
+<text x="583.0" y="767.2" font-family="Gloock" font-size="87.6" font-weight="400" fill="#0D1A45" text-anchor="start">15th</text>
+<text x="766.7" y="743.7" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Business sophistication</text>
+<rect x="60.00" y="849.27" width="467.00" height="175.14" fill="#DDDFE5"/>
+<rect x="60.00" y="849.27" width="8.00" height="175.14" fill="#0D1A45"/>
+<text x="90.0" y="968.4" font-family="Gloock" font-size="87.6" font-weight="400" fill="#0D1A45" text-anchor="start">19th</text>
+<text x="279.0" y="944.8" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Infrastructure</text>
+<rect x="553.00" y="849.27" width="467.00" height="175.14" fill="#FCF5E3"/>
+<rect x="553.00" y="849.27" width="8.00" height="175.14" fill="#E8B83A"/>
+<text x="583.0" y="968.4" font-family="Gloock" font-size="87.6" font-weight="400" fill="#E8B83A" text-anchor="start">28th</text>
+<text x="788.3" y="944.8" font-family="Lato" font-size="22.0" font-weight="700" fill="#000000" text-anchor="start">Institutions</text>
+<text x="60.0" y="1052.4" font-family="Lato" font-size="16.0" font-weight="400" fill="#5C5859" text-anchor="start">Rank among 139 economies · 1st = best</text>
+</svg>

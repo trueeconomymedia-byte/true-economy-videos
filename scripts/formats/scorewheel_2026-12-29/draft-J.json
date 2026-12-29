@@ -1,0 +1,43 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "c_top": "#D94437",
+ "c_mid": "#2E8F6C",
+ "c_low": "#17458F",
+ "c_rest": "#D9CFBF",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "uk_col": "#D94437",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "rankstrip",
+ "title": [
+  "The UK ranks 6th of 139",
+  "for innovation. Here is why"
+ ],
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "logo": "full",
+ "footer": "rule_above",
+ "take_pos": "chart",
+ "notes": false
+}

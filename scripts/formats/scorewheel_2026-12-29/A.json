@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 72,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The UK ranks 6th of 139 for innovation"
+ ],
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "form": "rankstrip",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "logo": "full",
+ "bg": "#FFFFFF"
+}

@@ -1,0 +1,43 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "c_top": "#DD7F2E",
+ "c_mid": "#1F2F63",
+ "c_low": "#E8B83A",
+ "c_rest": "#D9CFBF",
+ "accent": "#DD7F2E",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "bar",
+ "radius": 0,
+ "italic_sub": false,
+ "uk_col": "#DD7F2E",
+ "W": 1080,
+ "H": 1350,
+ "B": 60,
+ "form": "rankstrip",
+ "title": [
+  "The UK ranks 6th of 139",
+  "for innovation. Here is why"
+ ],
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "logo": "none",
+ "take_pos": "none",
+ "headbar": "left_thick_44",
+ "footer": "rule_above"
+}

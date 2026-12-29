@@ -1,0 +1,41 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "c_top": "#D94437",
+ "c_mid": "#3A6FC4",
+ "c_low": "#E8B83A",
+ "c_rest": "#D9CFBF",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "uk_col": "#D94437",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "wheel",
+ "title": [
+  "The UK ranks 6th of 139 for innovation"
+ ],
+ "title_mode": "full",
+ "layout": "chart first",
+ "sub": "Share of the other 138 economies the UK beats, by area \u00b7 2026",
+ "logo": "full"
+}

@@ -34,7 +34,7 @@ def on(c):       # white on dark fills, ink on light fills
     r, g, b = _rgb(c); return "#FFFFFF" if 0.299 * r + 0.587 * g + 0.114 * b < 165 else S["ink"]
 def mix(a, b, t): return "#%02X%02X%02X" % tuple(round(x + (y - x) * t) for x, y in zip(_rgb(a), _rgb(b)))
 def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-def sc(v): return f"{v:.1f}" if v != 100 else "100"
+def sc(v): return f"{v:.0f}%"
 _fc = {}
 def tw(s, fam, wt, size, italic=False):
     k = (fam, wt, italic)
@@ -92,8 +92,8 @@ def title_block(y, measure=False):
         if sp["kind"] == "top": R(L, y, sp["w"], sp["t"], INK); y += sp["t"] + sp["gap"] - 6
         else:
             off = sp["t"] + sp["gap"]; L0 = L; globals()["L"] = L + off; aw -= off; ax = L if al == "left" else ax
-    if S["header"] == "rule": R(L, y, aw, 3, S["accent"]); y += 26
-    elif S["header"] == "bar": R(L, y, 72, 9, S["accent"]); y += 32
+    if S["header"] == "rule" and not hb: R(L, y, aw, 3, S["accent"]); y += 26
+    elif S["header"] == "bar" and not hb: R(L, y, 72, 9, S["accent"]); y += 32
     if S["show_title"]:
         lines = [" ".join(S["title"])] if S["title_mode"] == "full" else S["title"]; ts = S["tsize"] if S["title_mode"] != "full" else 96
         if S["title_mode"] == "fill": ts = 120       # user 11 Dec: headline lines sized so the longest runs the full width
@@ -132,7 +132,7 @@ def chart_polar(y0, y1, fan=False):
     lw = max(tw(w, FN[0], FN[1], ns) for m in (MS if fan else (MS[1], MS[-1])) for w in m["name"].split()) + 10      # side labels are stacked on two lines
     if fan:      # half wheel: five 36-degree wedges on a flat base
         sweep = math.pi / n; start = math.pi; cx = W / 2; padb = 70
-        Rm = min((Rr - L) / 2 - 8, (y1 - y0) - padb - 74); cy = y0 + 74 + Rm + max(0, ((y1 - y0) - padb - 74 - Rm) / 2)
+        Rm = min((Rr - L) / 2 - 8 - 96, (y1 - y0) - padb - 74); cy = y0 + 74 + Rm + max(0, ((y1 - y0) - padb - 74 - Rm) / 2)
     else:
         sweep = 2 * math.pi / n; start = -math.pi / 2 - sweep / 2; cx = W / 2
         Rm = min(((Rr - L) / 2 - lw) / 0.951 - 26, (y1 - y0 - PT - 52) / 2); cy = y0 + PT + Rm + max(0, (y1 - y0 - PT - 52 - 2 * Rm) / 2)
@@ -168,7 +168,7 @@ def chart_polar(y0, y1, fan=False):
     else:
         for v in (50, 75, 100):
             r = rad(v) - 4; T(cx + r * math.cos(ar) + 2, cy + r * math.sin(ar) + 16, str(v), 15, FN, MUT, "end", halo=True)
-        T(cx, cy + Rm + 36, "Wedge area = share of the other 138 economies the UK ranks above", 16, FB, MUT, "middle", italic=IT)
+        pass      # the subheading says what the wedges show (the note collided with the bottom labels)
     print("area check k:", [round(c, 3) for c in chk], "R", round(Rm, 1))
 
 def chart_hbars(y0, y1):
@@ -194,7 +194,9 @@ def chart_cols(y0, y1):
     for i, m in enumerate(MS):
         x = x0 + i * sw + (sw - cw) / 2; h = m["score"] * k; R(x, base - h, cw, h, col(m), S["radius"])
         T(x + cw / 2, base - h - 12, sc(m["score"]), 34, FN, INK, "middle")
-        w = m["name"].split(); T(x + cw / 2, base + 30, w[0], 19.5, FN, INK, "middle"); T(x + cw / 2, base + 53, " ".join(w[1:]), 19.5, FN, INK, "middle")
+        w = m["name"].split(); h2 = max(1, len(w) // 2); a1, a2 = " ".join(w[:h2]), " ".join(w[h2:]); lz = 19.5
+        while max(tw(a1, FN[0], FN[1], lz), tw(a2, FN[0], FN[1], lz)) > sw - 8: lz -= 0.5
+        T(x + cw / 2, base + 30, a1, lz, FN, INK, "middle"); T(x + cw / 2, base + 53, a2, lz, FN, INK, "middle")
         T(x + cw / 2, base + 76, f"{ordn(m['rank'])} of {N}", 16.5, FB, MUT, "middle", italic=IT)
         if S["median"]:
             my = base - m["median"] * k; LN(x - 8, my, x + cw + 8, my, INK, 2.4, "5 4")
@@ -239,7 +241,7 @@ def chart_rankstrip(y0, y1):
         cy = y + ns + rh * 0.40
         out.append(f'<line x1="{x0:.1f}" y1="{cy:.1f}" x2="{x1:.1f}" y2="{cy:.1f}" stroke="{S["grid"]}" stroke-width="1"/>')
         for r in range(1, N + 1):
-            if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.2f}" cy="{cy:.1f}" r="{rr:.2f}" fill="{mix(band(r), S["panel"] or BG, S.get("pale", 0.15))}"/>')
+            if r != m["rank"]: out.append(f'<circle cx="{x0 + (r - 1) * k:.2f}" cy="{cy:.1f}" r="{rr:.2f}" fill="{mix(band(r), S["panel"] or BG, S.get("pale", 0))}"/>')
         ux = x0 + (m["rank"] - 1) * k; out.append(f'<circle cx="{ux:.1f}" cy="{cy:.1f}" r="{ur:.1f}" fill="{S.get("uk_col") or b}" stroke="{S["panel"] or BG}" stroke-width="3"/>')
         T(ux, cy + ur * 0.36, str(m["rank"]), ur * 1.0, FN, on(S.get("uk_col") or b), "middle")
         T(ux + ur + 10, cy + 7, f"UK: {ordn(m['rank'])}", 20, FN, INK, halo=True)
@@ -249,7 +251,22 @@ def chart_rankstrip(y0, y1):
     T(L, y1 - 4, "Best", 17, FN, band(1)); T(Rr, y1 - 4, "Worst", 17, FN, band(N), "end")
     T(W / 2, y1 - 4, f"each dot = one place among the {N} economies", 15, FB, MUT, "middle", italic=IT)
 
-CH = {"wheel": chart_polar, "fan": lambda a, b: chart_polar(a, b, fan=True), "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "ranks": chart_ranks, "rankstrip": chart_rankstrip}
+def chart_bignum(y0, y1):
+    """short table to make a point: one tile per area, the UK's rank large, best first; colour = top ten / 11-20 / below 20"""
+    rows = [{"name": "Overall", "rank": D["overall"]["rank"], "note": "all seven areas together"}] + MS; n = len(rows); cols = 2; rws = (n + 1) // 2
+    gw = 26; tw_ = (Rr - L - gw) / cols; th = (y1 - y0 - gw * (rws - 1) - 30) / rws
+    for i, m in enumerate(rows):
+        x = L + (i % cols) * (tw_ + gw); y = y0 + (i // cols) * (th + gw); c = S["c_top"] if i == 0 and S.get("overall_ink") is None else col(m)
+        if i == 0: c = S.get("overall_col", INK)
+        R(x, y, tw_, th, mix(c, S["panel"] or BG, 0.86), S["radius"]); R(x, y, 8, th, c)
+        z = min(th * 0.5, 110); T(x + 30, y + th * 0.5 + z * 0.36, ordn(m["rank"]), z, FT, c)
+        nx = x + 30 + tw(ordn(m["rank"]), FT[0], FT[1], z) + 20; ws = m["name"].split(); nz = 22
+        l1, l2 = (m["name"], "") if tw(m["name"], FN[0], FN[1], nz) < x + tw_ - nx - 14 else (" ".join(ws[:2]), " ".join(ws[2:]))
+        T(nx, y + th * 0.5 - (6 if l2 else -8), l1, nz, FN, INK); 
+        if l2: T(nx, y + th * 0.5 + 20, l2, nz, FN, INK)
+    T(L, y1 - 2, f"Rank among {N} economies · 1st = best", 16, FB, MUT, italic=IT)
+
+CH = {"wheel": chart_polar, "fan": lambda a, b: chart_polar(a, b, fan=True), "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "ranks": chart_ranks, "rankstrip": chart_rankstrip, "bignum": chart_bignum}
 
 if S["layout"] == "chart first":      # chart on top, then one-line headline + subheading + source; logo in a top corner (feedback 7 Dec 20:30-21:40)
     lg = S["logo"]; S["footer"] = "source"

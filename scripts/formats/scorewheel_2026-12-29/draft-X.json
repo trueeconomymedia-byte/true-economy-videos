@@ -1,0 +1,42 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "c_top": "#3A6FC4",
+ "c_mid": "#0D1A45",
+ "c_low": "#D94437",
+ "c_rest": "#D9CFBF",
+ "accent": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "rule",
+ "radius": 0,
+ "italic_sub": false,
+ "uk_col": "#3A6FC4",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "rankstrip",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The UK ranks 6th of 139 for innovation"
+ ],
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "logo": "full",
+ "notes": false
+}

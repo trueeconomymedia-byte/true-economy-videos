@@ -1,0 +1,30 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 76,
+ "title_mode": "full",
+ "title_align": "centre",
+ "title": [
+  "The UK ranks 6th of 139 for innovation"
+ ],
+ "sub": "Share of the other 138 economies the UK ranks above, by area \u00b7 Global Innovation Index 2026",
+ "form": "wheel",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "take_pos": "none",
+ "logo": "text",
+ "footer": "rule"
+}

@@ -1,0 +1,42 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "c_top": "#17458F",
+ "c_mid": "#DD7F2E",
+ "c_low": "#2E8F6C",
+ "c_rest": "#D9CFBF",
+ "accent": "#17458F",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 52,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "uk_col": "#17458F",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "hbars",
+ "title": [
+  "The UK ranks 6th of 139",
+  "for innovation. Here is why"
+ ],
+ "sub": "Share of the other 138 economies the UK beats, by area \u00b7 2026",
+ "logo": "none",
+ "footer": "source",
+ "take_pos": "chart"
+}

@@ -1,0 +1,32 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "title": [
+  "The UK ranks 6th of 139",
+  "for innovation. Here is why"
+ ],
+ "tsize": 58,
+ "headbar": "top_thick",
+ "form": "bignum",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   500
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "italic_sub": false,
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "rule_above",
+ "bg": "#FFFFFF"
+}

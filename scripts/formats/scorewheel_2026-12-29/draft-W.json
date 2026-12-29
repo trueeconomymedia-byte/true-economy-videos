@@ -1,0 +1,42 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "c_top": "#D94437",
+ "c_mid": "#1F2F63",
+ "c_low": "#2E8F6C",
+ "c_rest": "#D9CFBF",
+ "accent": "#D94437",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "uk_col": "#D94437",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "fan",
+ "title": [
+  "The UK ranks 6th of 139 for innovation"
+ ],
+ "title_mode": "full",
+ "sub": "Share of the other 138 economies the UK beats, by area \u00b7 2026",
+ "logo": "text",
+ "take_pos": "none",
+ "headbar": "top_thin"
+}

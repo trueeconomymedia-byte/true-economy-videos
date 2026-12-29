@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "c_top": "#3A6FC4",
+ "c_mid": "#0D1A45",
+ "c_low": "#E8B83A",
+ "c_rest": "#D9CFBF",
+ "accent": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 58,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "uk_col": "#3A6FC4",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "form": "bignum",
+ "title": [
+  "The UK ranks 6th of 139",
+  "for innovation. Here is why"
+ ],
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "logo": "text",
+ "take_pos": "none",
+ "overall_col": "#111111"
+}

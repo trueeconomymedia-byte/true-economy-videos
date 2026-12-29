@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="880" viewBox="0 0 1080 880">
+<rect width="1080" height="880" fill="#FBF9F0"/>
+<text x="44.0" y="832.0" font-family="Lora" font-size="15.0" font-weight="500" fill="#5A554B" text-anchor="start" font-style="italic">Source: WIPO, Global Innovation Index 2026 (139 economies, 79 measures)</text>
+<text x="44.0" y="80.0" font-family="Lora" font-size="24.0" font-weight="500" fill="#5A554B" text-anchor="start" font-style="italic">Share of the other 138 economies the UK beats, by area · 2026</text>
+<path d="M344.0,641.0 A196.0,196.0 0 0 1 736.0,641.0" fill="none" stroke="#D5CDBD" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M262.8,641.0 A277.2,277.2 0 0 1 817.2,641.0" fill="none" stroke="#D5CDBD" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M200.5,641.0 A339.5,339.5 0 0 1 879.5,641.0" fill="none" stroke="#D5CDBD" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M148.0,641.0 A392.0,392.0 0 0 1 932.0,641.0" fill="none" stroke="#D5CDBD" stroke-width="2"/>
+<line x1="140.0" y1="641.0" x2="940.0" y2="641.0" stroke="#141414" stroke-width="2.4"/>
+<path d="M540.00,641.00 L150.75,641.00 A389.25,389.25 0 0 1 189.30,472.11 Z" fill="#2E8F6C" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="300.9" y="603.1" font-family="Lora" font-size="47.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">99%</text>
+<text x="97.4" y="510.2" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Creative</text>
+<text x="97.4" y="532.2" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">outputs</text>
+<text x="97.4" y="553.2" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">3rd of 139</text>
+<path d="M540.00,641.00 L190.73,472.80 A387.66,387.66 0 0 1 298.30,337.91 Z" fill="#2E8F6C" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="349.1" y="505.4" font-family="Lora" font-size="47.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">98%</text>
+<text x="185.0" y="346.6" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Market</text>
+<text x="185.0" y="368.6" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">sophistication</text>
+<text x="185.0" y="389.6" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">4th of 139</text>
+<path d="M540.00,641.00 L299.16,339.00 A386.27,386.27 0 0 1 454.05,264.41 Z" fill="#2E8F6C" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="434.4" y="438.4" font-family="Lora" font-size="47.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">97%</text>
+<text x="363.0" y="233.4" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Knowledge</text>
+<text x="363.0" y="255.4" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">and tech outputs</text>
+<text x="363.0" y="276.4" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">5th of 139</text>
+<path d="M540.00,641.00 L454.67,267.14 A383.48,383.48 0 0 1 625.33,267.14 Z" fill="#2E8F6C" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="540.0" y="416.1" font-family="Lora" font-size="47.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">96%</text>
+<text x="540.0" y="193.0" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Human</text>
+<text x="540.0" y="215.0" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">capital and research</text>
+<text x="540.0" y="236.0" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">7th of 139</text>
+<path d="M540.00,641.00 L622.71,278.64 A371.68,371.68 0 0 1 771.74,350.41 Z" fill="#3A6FC4" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="641.6" y="443.2" font-family="Lora" font-size="37.7" font-weight="700" fill="#FFFFFF" text-anchor="middle">90%</text>
+<text x="717.0" y="233.4" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Business</text>
+<text x="717.0" y="255.4" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">sophistication</text>
+<text x="717.0" y="276.4" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">15th of 139</text>
+<path d="M540.00,641.00 L767.97,355.14 A365.63,365.63 0 0 1 869.42,482.36 Z" fill="#3A6FC4" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="720.1" y="510.6" font-family="Lora" font-size="37.7" font-weight="700" fill="#FFFFFF" text-anchor="middle">87%</text>
+<text x="895.0" y="346.6" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Infrastructure</text>
+<text x="895.0" y="368.6" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle"></text>
+<text x="895.0" y="389.6" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">19th of 139</text>
+<path d="M540.00,641.00 L856.68,488.49 A351.49,351.49 0 0 1 891.49,641.00 Z" fill="#DD7F2E" stroke="#FBF9F0" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="755.9" y="604.9" font-family="Lora" font-size="37.7" font-weight="700" fill="#FFFFFF" text-anchor="middle">80%</text>
+<text x="982.6" y="510.2" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle">Institutions</text>
+<text x="982.6" y="532.2" font-family="Lora" font-size="21.0" font-weight="700" fill="#141414" text-anchor="middle"></text>
+<text x="982.6" y="553.2" font-family="Lora" font-size="17.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">28th of 139</text>
+<text x="344.0" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">25</text>
+<text x="736.0" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">25</text>
+<text x="262.8" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">50</text>
+<text x="817.2" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">50</text>
+<text x="200.5" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">75</text>
+<text x="879.5" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">75</text>
+<text x="148.0" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">100</text>
+<text x="932.0" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">100</text>
+<text x="540.0" y="665.0" font-family="Lora" font-size="15.5" font-weight="700" fill="#5A554B" text-anchor="middle">0</text>
+<text x="540.0" y="693.0" font-family="Lora" font-size="16.0" font-weight="500" fill="#5A554B" text-anchor="middle" font-style="italic">Wedge area = share of the other 138 economies the UK beats</text>
+</svg>

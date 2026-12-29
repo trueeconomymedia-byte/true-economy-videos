@@ -1,0 +1,26 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 44,
+ "show_title": false,
+ "sub": "The UK's rank in each part of the Global Innovation Index 2026 \u00b7 1st = best of 139",
+ "form": "rankstrip",
+ "take_pos": "none",
+ "footer": "divider",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "italic_sub": false,
+ "notes": false
+}
