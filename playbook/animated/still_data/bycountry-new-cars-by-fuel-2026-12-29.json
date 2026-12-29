@@ -1,0 +1,279 @@
+{
+ "type": "bars100",
+ "title": [
+  "How Europe's new cars",
+  "are powered",
+  ""
+ ],
+ "subtitle": "Share of new cars registered, % \u00b7 January to November 2026",
+ "footer": "In the EU, fully electric cars (24%) now outsell petrol (20%)",
+ "source": "Source: ACEA, new car registrations by power source, 22 Dec 2026",
+ "sources": [
+  "https://www.acea.auto/files/Press_release_car_registrations_November_2026.pdf",
+  "https://theevreport.com/eu-car-registrations-november-2026-battery-electric",
+  "https://electrive.com/2026/12/22/record-300000-new-electric-cars-registered-last-month",
+  "https://ecomento.de/2026/12/16/pkw-neuzulassungen-in-den-ersten-11-monaten-2026-nach-marken-und-alternativen-antrieben/",
+  "https://www.electrive.com/2026/12/04/uk-bev-registrations-reached-record-34-3-per-cent-market-share-in-november/",
+  "https://www.largus.fr/pros/actualite-automobile/marche-auto-neuf-les-ventes-de-voitures-electriques-ont-plus-que-double-en-un-an-40019923.html",
+  "https://electrive.com/2026/12/02/over-20000-new-evs-norway-records-its-strongest-november-sales-to-date",
+  "https://www.motorimagazine.it/immatricolazioni-novembre-2026-ibride-al-48-elettriche-al-74/",
+  "https://www.km77.com/revista/ventas-de-coches/datos-ventas-de-coches-en-espana-noviembre-2026/?amp=1",
+  "https://via.tt.se/pressmeddelande/4664062/elbilsrekord-i-november",
+  "https://www.accountant.nl/nieuws/2026/12/verkoop-nieuwe-autos-omhoog-elektrisch-marktaandeel-stijgt/"
+ ],
+ "period": "ACEA press release 'New car registrations' November 2026 (embargo 22 Dec 2026 06:00 CET), page 4 table 'New car registrations by market and power source, year-to-date' Jan-Nov 2026, units; shares computed from units, largest-remainder rounding to 100. Electric = battery-electric; Plug-in hybrid = PHEV; Hybrid = HEV (full and mild hybrids); Diesel and other = diesel + others (LPG, natural gas, E85, fuel cell etc.). EU average = EU total row. UK and Norway, Sweden are in ACEA's EU+EFTA+UK table.",
+ "checks": "Each country's six parts sum to its total exactly. EU shares = theevreport/electrive (24.2 BEV, 10.2 PHEV, 35.7 HEV, 20.3 petrol, 6.8 diesel, 2.8 other; units 2,516,499 / 1,065,641 / 3,718,326 / 2,115,204 / 703,958; total 10,411,358). Germany: ecomento (KBA) total 2,737,999, BEV 797,619 (29.1%), BEV+PHEV+FCEV 1,105,203 (=BEV+PHEV+18). UK: electrive (SMMT) BEV 558,516, 27.2%. France: L'argus 520,076 BEV, 33.9% (ACEA 520,073). Norway: electrive (OFV) 148,557, 98% (ACEA 148,558). Italy: Motori Magazine (UNRAE) BEV 7.8%, PHEV 10.1%, hybrids 49.3% (ACEA 49.0; national total 1,531,678 vs ACEA 1,529,504). Spain: km77 (ANFAC) total 1,114,032 exact, BEV+PHEV 281,237 exact. Netherlands: accountant.nl (BOVAG/RAI) total 332,579 exact, BEV 44.4% exact. Sweden: Mobility Sweden via TT, elbilar nearly 45% (44.7), laddhybrider about 23% (23.4). Denmark and Poland left out: no second year-to-date source.",
+ "categories": [
+  {
+   "name": "Fully electric"
+  },
+  {
+   "name": "Plug-in hybrid"
+  },
+  {
+   "name": "Hybrid"
+  },
+  {
+   "name": "Petrol"
+  },
+  {
+   "name": "Diesel and other"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Norway",
+   "values": [
+    98,
+    0,
+    1,
+    0,
+    1
+   ],
+   "exact": [
+    98.0,
+    0.46,
+    0.71,
+    0.14,
+    0.68
+   ],
+   "units": [
+    148558,
+    703,
+    1074,
+    218,
+    1038,
+    0,
+    151591
+   ]
+  },
+  {
+   "name": "Sweden",
+   "values": [
+    45,
+    23,
+    8,
+    18,
+    6
+   ],
+   "exact": [
+    44.67,
+    23.44,
+    7.51,
+    18.41,
+    5.98
+   ],
+   "units": [
+    116482,
+    61118,
+    19588,
+    47999,
+    14752,
+    850,
+    260789
+   ]
+  },
+  {
+   "name": "Netherlands",
+   "values": [
+    44,
+    22,
+    26,
+    7,
+    1
+   ],
+   "exact": [
+    44.44,
+    21.29,
+    26.02,
+    6.99,
+    1.26
+   ],
+   "units": [
+    147814,
+    70797,
+    86522,
+    23263,
+    2994,
+    1189,
+    332579
+   ]
+  },
+  {
+   "name": "France",
+   "values": [
+    34,
+    6,
+    42,
+    13,
+    5
+   ],
+   "exact": [
+    33.89,
+    5.97,
+    41.72,
+    12.89,
+    5.52
+   ],
+   "units": [
+    520073,
+    91646,
+    640191,
+    197832,
+    33307,
+    51427,
+    1534476
+   ]
+  },
+  {
+   "name": "Germany",
+   "values": [
+    29,
+    11,
+    28,
+    20,
+    12
+   ],
+   "exact": [
+    29.13,
+    11.23,
+    27.97,
+    19.5,
+    12.17
+   ],
+   "units": [
+    797619,
+    307566,
+    765778,
+    533856,
+    318139,
+    15041,
+    2737999
+   ]
+  },
+  {
+   "name": "UK",
+   "values": [
+    27,
+    14,
+    36,
+    21,
+    2
+   ],
+   "exact": [
+    27.22,
+    14.24,
+    35.86,
+    20.95,
+    1.73
+   ],
+   "units": [
+    558516,
+    292191,
+    735686,
+    429896,
+    35390,
+    2,
+    2051681
+   ]
+  },
+  {
+   "name": "EU average",
+   "values": [
+    24,
+    10,
+    36,
+    20,
+    10
+   ],
+   "exact": [
+    24.17,
+    10.24,
+    35.71,
+    20.32,
+    9.56
+   ],
+   "units": [
+    2516499,
+    1065641,
+    3718326,
+    2115204,
+    703958,
+    291730,
+    10411358
+   ]
+  },
+  {
+   "name": "Spain",
+   "values": [
+    12,
+    13,
+    46,
+    22,
+    7
+   ],
+   "exact": [
+    12.17,
+    13.08,
+    46.36,
+    21.52,
+    6.88
+   ],
+   "units": [
+    135573,
+    145664,
+    516417,
+    239699,
+    35598,
+    41081,
+    1114032
+   ]
+  },
+  {
+   "name": "Italy",
+   "values": [
+    8,
+    10,
+    49,
+    19,
+    14
+   ],
+   "exact": [
+    7.76,
+    10.11,
+    49.04,
+    19.21,
+    13.87
+   ],
+   "units": [
+    118747,
+    154654,
+    750123,
+    293824,
+    97945,
+    114211,
+    1529504
+   ]
+  }
+ ]
+}
