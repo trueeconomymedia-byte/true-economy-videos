@@ -1,0 +1,48 @@
+{
+ "title": "Premier League clubs' income",
+ "sub": "Share of the 20 clubs’ revenue, 2024/25 season",
+ "centre": [
+  "£6.8bn",
+  "in one season"
+ ],
+ "columns": [
+  "£m",
+  "On a year earlier"
+ ],
+ "source": "Source: Deloitte Annual Review of Football Finance 2026 · percentages rounded",
+ "parts": [
+  {
+   "name": "TV and media rights",
+   "value": 3364,
+   "cells": [
+    "3,364",
+    "+2%"
+   ],
+   "col": "#D94437",
+   "story": true,
+   "pct": 49
+  },
+  {
+   "name": "Commercial (sponsors, shirts, tours)",
+   "value": 2399,
+   "cells": [
+    "2,399",
+    "+13%"
+   ],
+   "col": "#3A6FC4",
+   "story": false,
+   "pct": 35
+  },
+  {
+   "name": "Matchday (tickets, hospitality)",
+   "value": 1042,
+   "cells": [
+    "1,042",
+    "+15%"
+   ],
+   "col": "#2E8F6C",
+   "story": false,
+   "pct": 15
+  }
+ ]
+}
