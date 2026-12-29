@@ -1,0 +1,53 @@
+{
+ "source": "WIPO Global Innovation Index 2026 (29 Sep 2026): UK economy profile (wipo.int/edocs/gii-ranking/2026/gb.pdf) and GII 2026 report rankings table",
+ "countries": 139,
+ "measures": [
+  {
+   "name": "Creative outputs",
+   "rank": 3,
+   "note": "brands, designs, creative goods, online content",
+   "score": 98.6
+  },
+  {
+   "name": "Market sophistication",
+   "rank": 4,
+   "note": "credit, investment, trade",
+   "score": 97.8
+  },
+  {
+   "name": "Knowledge and tech outputs",
+   "rank": 5,
+   "note": "patents, science papers, tech exports",
+   "score": 97.1
+  },
+  {
+   "name": "Human capital and research",
+   "rank": 7,
+   "note": "schools, universities, R&D",
+   "score": 95.7
+  },
+  {
+   "name": "Business sophistication",
+   "rank": 15,
+   "note": "skilled workers, links, know-how",
+   "score": 89.9
+  },
+  {
+   "name": "Infrastructure",
+   "rank": 19,
+   "note": "internet, power, logistics, green",
+   "score": 87.0
+  },
+  {
+   "name": "Institutions",
+   "rank": 28,
+   "note": "politics, regulation, business rules",
+   "score": 80.4
+  }
+ ],
+ "overall": {
+  "rank": 6,
+  "score": 59.6
+ },
+ "checks": "pillar ranks: WIPO UK profile = GII 2026 executive report heatmap row (6 | 28 7 19 4 15 5 3 in pillar order); overall 6th, 59.6: WIPO report table, Visual Capitalist 9 Oct 2026, globalrankings.golla.tw 59.56; 139 economies, 7 pillars, 79 indicators: GII 2026 Appendix I"
+}

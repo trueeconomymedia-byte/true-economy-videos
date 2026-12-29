@@ -1,0 +1,1 @@
+{"W": 1080, "H": 1350, "B": 64, "form": "rankstrip", "take_pos": "chart", "show_sub": true, "bg": "#FBF9F0", "ink": "#141414", "fonts": {"title": ["Libre Caslon Text", 700], "body": ["Inter", 400], "num": ["Inter", 600]}, "italic_sub": false, "tsize": 60, "headbar": "left_thin_34", "footer": "rule_above", "logo": "full", "pale": 0}
