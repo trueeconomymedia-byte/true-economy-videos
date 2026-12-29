@@ -53,24 +53,24 @@ if form == "hbars":
     z = S.get("nsize", 25); lx = x0 + names_w(z) + 18; key(y0 + 16, lx, x1); a = y0 + 34; p = (y1 - a) / N; bh = p * S.get("fat", .7)
     for i, r in enumerate(ROW):
         y = a + i * p + (p - bh) / 2; x = lx; T(lx - 16, y + bh / 2 + z * .35, r[0], nf(r[0]), z, ink, "end")
-        for j in range(4):
-            w = (x1 - lx) * r[j + 1] / 100; R(x, y, w + (.5 if j < 3 else 0), bh, COL[j])
-            if j < 3: s = min(25, bh * .56, w * .42); T(x + w / 2, y + bh / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle")
+        for j in range(NC):
+            w = (x1 - lx) * r[j + 1] / 100; R(x, y, w + (.5 if j < NC - 1 else 0), bh, COL[j])
+            if j < NC - 1: s = min(25, bh * .56, w * .42); T(x + w / 2, y + bh / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle")
             x += w
 elif form == "vcols":
     key(y0 + 16, x0, x1, centre=ctr); a = y0 + 38; b = y1 - 34; p = CW / N; w = p * .84
     z = min(fit(r[0], nf(r[0]), 23, p * .97) for r in ROW)
     for i, r in enumerate(ROW):
         x = x0 + i * p + (p - w) / 2; y = b
-        for j in range(4):
+        for j in range(NC):
             h = (b - a) * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j])
-            if j < 3: s = min(25, h * .75); T(x + w / 2, y + h / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle")
+            if j < NC - 1: s = min(25, h * .75); T(x + w / 2, y + h / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle")
         T(x + w / 2, b + 26, r[0], nf(r[0]), z, ink, "middle")
 elif form == "waffle":
     key(y0 + 16, x0, x1); nc = S.get("nc", 5); nr = -(-N // nc); a = y0 + 34; gx = 26; pw = (CW - gx * (nc - 1)) / nc; ph = (y1 - a) / nr; vals = S.get("vals")
     s = min(pw, ph - (66 if vals else 44)); q = s / 10
     for i, r in enumerate(ROW):
-        px = x0 + (i % nc) * (pw + gx) + (pw - s) / 2; py = a + (i // nc) * ph; seq = [j for j in range(4) for _ in range(r[j + 1])]
+        px = x0 + (i % nc) * (pw + gx) + (pw - s) / 2; py = a + (i // nc) * ph; seq = [j for j in range(NC) for _ in range(r[j + 1])]
         T(px, py + 26, r[0], BB, fit(r[0], BB, 25, s), ink)
         for k, j in enumerate(seq):
             cx, cy = px + (k % 10 + .5) * q, py + 38 + (k // 10 + .5) * q
@@ -142,23 +142,23 @@ elif form == "donuts":
     key(y0 + 16, x0, x1); nc = S.get("nc", 5); nr = -(-N // nc); a = y0 + 30; pw = CW / nc; ph = (y1 - a) / nr; rr = min(pw * .44, (ph - 100) / 2); ro = rr * .82; sw = rr * .36; ci = 2 * math.pi * ro
     for i, r in enumerate(ROW):
         cx = x0 + (i % nc + .5) * pw; top = a + (i // nc) * ph; cy = top + 44 + rr; T(cx, top + 28, r[0], BB, 25, ink, "middle"); cum = 0
-        for j in range(4): v = r[j + 1]; o.append(f'<circle cx="{cx}" cy="{cy}" r="{ro}" fill="none" stroke="{COL[j]}" stroke-width="{sw}" stroke-dasharray="{ci*v/100} {ci}" transform="rotate({-90 + 3.6 * cum} {cx} {cy})"/>'); cum += v
+        for j in range(NC): v = r[j + 1]; o.append(f'<circle cx="{cx}" cy="{cy}" r="{ro}" fill="none" stroke="{COL[j]}" stroke-width="{sw}" stroke-dasharray="{ci*v/100} {ci}" transform="rotate({-90 + 3.6 * cum} {cx} {cy})"/>'); cum += v
         T(cx, cy + 5, f"{r[1]}%", BB, rr * .42, ink, "middle"); T(cx, cy + 5 + rr * .23, "outright", FB, rr * .22, muted, "middle")
         T(cx, cy + rr + 26, f"Mortgage {r[2]}%", FB, 20, ink, "middle"); T(cx, cy + rr + 50, f"Rent {r[3]}%", FB, 20, ink, "middle")
 elif form == "table":
-    z = 27; lx = x0 + names_w(z) + 22; cw = (x1 - lx) / 4; a = y0 + 40; p = (y1 - a) / N
-    for j in range(4): T(lx + cw * (j + .5), y0 + 24, LAB[j], BB, fit(LAB[j], BB, 24, cw - 8), ink, "middle")
+    z = 27; lx = x0 + names_w(z) + 22; cw = (x1 - lx) / NC; a = y0 + 40; p = (y1 - a) / N
+    for j in range(NC): T(lx + cw * (j + .5), y0 + 24, LAB[j], BB, fit(LAB[j], BB, 24, cw - 8), ink, "middle")
     for i, r in enumerate(ROW):
         y = a + i * p; T(lx - 18, y + p / 2 + 9, r[0], nf(r[0]), z, ink, "end")
-        for j in range(4):
-            v = r[j + 1]; c = mix(bg, COL[j], .12 + .88 * v / 92); R(lx + j * cw + 2, y + 2, cw - 4, p - 4, c); T(lx + cw * (j + .5), y + p / 2 + 11, f"{v}%", BB, 31, "#FFFFFF" if lum(c) < 140 else ink, "middle")
+        for j in range(NC):
+            v = r[j + 1]; c = mix(bg, COL[j], .12 + .88 * v / 92); R(lx + j * cw + 2, y + 2, cw - 4, p - 4, c); T(lx + cw * (j + .5), y + p / 2 + 11, f"{v}%", BB, min(31, cw * .3), "#FFFFFF" if lum(c) < 140 else ink, "middle")
 elif form == "ticks":
     z = 25; lx = x0 + names_w(z) + 18; key(y0 + 16, lx, x1); a = y0 + 32; p = (y1 - a) / N; q = (x1 - lx) / 100; bh = p * .5
     for i, r in enumerate(ROW):
         y = a + i * p + 30; T(lx - 16, y + bh / 2 + 9, r[0], nf(r[0]), z, ink, "end"); k = 0
-        for j in range(4):
-            if j < 3:
-                 near = j < 2 and tw(f"{r[j+1]}%", BB, 20) + 4 > r[j + 1] * q
+        for j in range(NC):
+            if j < NC - 1 and r[j + 1] >= 2:
+                 near = j < NC - 1 and tw(f"{r[j+1]}%", BB, 20) + 4 > r[j + 1] * q
                  T(lx + (k + r[j + 1]) * q - 7 if near and k else lx + k * q, y - 6, f"{r[j+1]}%", BB, 20, ink, "end" if near and k else "start")
             for _ in range(r[j + 1]): R(lx + k * q + q * .14, y, q * .72, bh, COL[j]); k += 1
 elif form == "houses":      # ten houses per country, one house = 10%
@@ -167,7 +167,7 @@ elif form == "houses":      # ten houses per country, one house = 10%
         y = a + i * p + (p - s) / 2; T(lx - 16, y + s * .72, r[0], nf(r[0]), z, ink, "end"); cum = 0
         d_ = "".join(f"M{lx+k*hw+(hw-s)/2:.1f},{y+s*.46:.1f} l{s/2:.1f},{-s*.46:.1f} l{s/2:.1f},{s*.46:.1f} v{s*.54:.1f} h{-s:.1f} z " for k in range(10))
         o.append(f'<clipPath id="h{i}"><path d="{d_}"/></clipPath><g clip-path="url(#h{i})">')
-        for j in range(4):
+        for j in range(NC):
             if not r[j + 1]: continue
             pos = lambda v: lx + (v // 10) * hw + (hw - s) / 2 + (v % 10) / 10 * s if v < 100 else x1
             R(pos(cum), y, pos(cum + r[j + 1]) - pos(cum), s, COL[j]); cum += r[j + 1]
@@ -177,10 +177,10 @@ elif form == "treemap":     # one square per country, area = share
     for i, r in enumerate(ROW):
         px = x0 + (i % 5) * (pw + gx) + (pw - s) / 2; py = a + (i // 5) * ph; T(px, py + 27, r[0], BB, 25); py += 38; v = r[1:]
         w0 = s * v[0] / 100; R(px, py, w0, s, COL[0]); rest = s - w0; yy = py
-        for j in (1, 2, 3): h = s * v[j] / (100 - v[0]); R(px + w0, yy, rest, h, COL[j]); (T(px + w0 + rest / 2, yy + h / 2 + 7, f"{v[j]}%", BB, 21, on(COL[j]), "middle") if j < 3 and h > 24 and rest > 44 else None); yy += h
+        for j in (1, 2, 3): h = s * v[j] / (100 - v[0]); R(px + w0, yy, rest, h, COL[j]); (T(px + w0 + rest / 2, yy + h / 2 + 7, f"{v[j]}%", BB, 21, on(COL[j]), "middle") if j < NC - 1 and h > 24 and rest > 44 else None); yy += h
         T(px, py + s + 27, f"{v[0]}% outright", BB, 22, ink)
 elif form == "street":      # the UK as 100 houses, the others as small bars
-    uk = [r for r in ROW if r[0] == "UK"][0]; LAB = [f"{uk[j+1]} {t.lower()}" for j, t in enumerate(["Owned outright", "With a mortgage", "Rented", "Other"])]; key(y0 + 16, x0, x1, (0, 1, 2)); gw = CW * .56; q = min(gw / 10, (y1 - y0 - 40) / 10); a = y0 + 36 + ((y1 - y0 - 40) - q * 10) / 2; seq = [j for j in range(4) for _ in range(uk[j + 1])]
+    uk = [r for r in ROW if r[0] == "UK"][0]; LAB = [f"{uk[j+1]} {t.lower()}" for j, t in enumerate(["Owned outright", "With a mortgage", "Rented", "Other"])]; key(y0 + 16, x0, x1, (0, 1, 2)); gw = CW * .56; q = min(gw / 10, (y1 - y0 - 40) / 10); a = y0 + 36 + ((y1 - y0 - 40) - q * 10) / 2; seq = [j for j in range(NC) for _ in range(uk[j + 1])]
     for k, j in enumerate(seq):
         x, y, s = x0 + (k % 10) * q, a + (k // 10) * q, q * .82; o.append(f'<path d="M{x:.1f},{y+s*.45:.1f} l{s/2:.1f},{-s*.45:.1f} l{s/2:.1f},{s*.45:.1f} v{s*.55:.1f} h{-s:.1f} z" fill="{COL[j]}"/>')
     lx = x0 + gw + 44; T(lx, a + 20, "Owned outright elsewhere", BB, fit("Owned outright elsewhere", BB, 25, x1 - lx)); oth = [r for r in ROW if r[0] != "UK"]; p = (q * 10 - 44) / 9; nwz = 1.05 * max(tw(r[0], FB, 23) for r in oth); k_ = (x1 - lx - nwz - 74) / 92
@@ -196,7 +196,7 @@ elif form == "halfs":       # half rings
     key(y0 + 16, x0, x1); nc = S.get("nc", 5); nr = -(-N // nc); a = y0 + 40; pw = CW / nc; ph = (y1 - a) / nr; rr = min(pw * .43, ph - 56); ro = rr * .8; sw = rr * .4; hc = math.pi * ro
     for i, r in enumerate(ROW):
         cx = x0 + (i % nc + .5) * pw; cy = a + (i // nc) * ph + (ph - rr - 44) / 2 + rr; cum = 0
-        for j in range(4): v = r[j + 1]; o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{ro:.1f}" fill="none" stroke="{COL[j]}" stroke-width="{sw:.1f}" stroke-dasharray="{hc*v/100:.2f} {hc*4:.1f}" transform="rotate({180 + 1.8 * cum:.2f} {cx:.1f} {cy:.1f})"/>') if v else None; cum += v
+        for j in range(NC): v = r[j + 1]; o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{ro:.1f}" fill="none" stroke="{COL[j]}" stroke-width="{sw:.1f}" stroke-dasharray="{hc*v/100:.2f} {hc*4:.1f}" transform="rotate({180 + 1.8 * cum:.2f} {cx:.1f} {cy:.1f})"/>') if v else None; cum += v
         T(cx, cy - 3, f"{r[1]}%", BB, rr * .36, ink, "middle"); T(cx, cy + 32, r[0], BB if S.get("bn", 1) else FB, 25, ink, "middle")
 elif form == "minicols":    # three columns per country
     key(y0 + 16, x0, x1, (0, 1, 2)); a = y0 + 40; ph = (y1 - a) / 2; pw = CW / 5; k = (ph - 74) / max(max(r[1:4]) for r in ROW)
@@ -208,9 +208,9 @@ elif form == "roofs":       # house-shaped columns
     key(y0 + 16, x0, x1, centre=ctr); a = y0 + 34; b = y1 - 34; p = CW / N; w = p * .8; rh = w * .5; z = min(fit(r[0], nf(r[0]), 23, p * .97) for r in ROW)
     for i, r in enumerate(ROW):
         x = x0 + i * p + (p - w) / 2; y = b; o.append(f'<path d="M{x-5:.1f},{a+rh:.1f} L{x+w/2:.1f},{a:.1f} L{x+w+5:.1f},{a+rh:.1f} z" fill="{mix(bg, ink, .82)}"/>')
-        for j in range(4):
+        for j in range(NC):
             h = (b - a - rh - 4) * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j])
-            if j < 3: s = min(26, h * .72); T(x + w / 2, y + h / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle") if s > 9 else None
+            if j < NC - 1: s = min(26, h * .72); T(x + w / 2, y + h / 2 + s * .35, f"{r[j+1]}%", BB, s, on(COL[j]), "middle") if s > 9 else None
         T(x + w / 2, b + 27, r[0], nf(r[0]), z, ink, "middle")
 elif form == "strips":      # three ladders, countries at their value
     cw = CW / 3; a = y0 + 56; b = y1 - 8; Y = lambda v: b - (b - a) * v / 95
@@ -249,14 +249,14 @@ elif form == "numlist":     # typographic list, thin bar under each
     for i, r in enumerate(ROW):
         y = a + i * p; b = y + p - 24; T(x0, b - 12, r[0], nf(r[0]), 32); xx = x0
         for j in range(3): T(cols_[j], b - 10, f"{r[j+1]}%", BB, 46 if j == 0 else 32, COL[j] if lum(COL[j]) < 150 else ink, "end")
-        for j in range(4): R(xx, b, CW * r[j + 1] / 100 + (.5 if j < 3 else 0), 12, COL[j]); xx += CW * r[j + 1] / 100
+        for j in range(NC): R(xx, b, CW * r[j + 1] / 100 + (.5 if j < NC - 1 else 0), 12, COL[j]); xx += CW * r[j + 1] / 100
 elif form == "steps":       # one joined landscape
     a = y0 + 10; b = y1 - 62; p = CW / N
     for i, r in enumerate(ROW):
         x = x0 + i * p; y = b
-        for j in range(4):
+        for j in range(NC):
             h = (b - a) * r[j + 1] / 100; y -= h; R(x, y, p + (.6 if i < N - 1 else 0), h + (.6 if j else 0), COL[j])
-            if j < 3 and h > 26: T(x + p / 2, y + (30 if j == 0 else h / 2 + 8), f"{r[j+1]}%", BB, 25, on(COL[j]), "middle")
+            if j < NC - 1 and h > 26: T(x + p / 2, y + (30 if j == 0 else h / 2 + 8), f"{r[j+1]}%", BB, 25, on(COL[j]), "middle")
         s = min(fit(q[0], BB, 24, p * .97) for q in ROW); T(x + p / 2, b + 28, r[0], nf(r[0]), s, ink, "middle")
         if min(r[1:4]) * (b - a) / 100 <= 26: jj = [j for j in range(3) if r[j + 1] * (b - a) / 100 <= 26]; T(x + p / 2, b + 52, " / ".join(f"{r[j+1]}%" + (" mortgage" if j == 1 else "") for j in jj), FB, 17, muted, "middle")
     T(x0 + 22, b - 22, LAB[0], BB, 38, on(COL[0])); T(x0 + p * 6.05, b - (b - a) * .36, "", BB, 30); T(x1 - 20, a + 48, LAB[2], BB, 34, on(COL[2]), "end"); T(x0 + p * 6, b - (b - a) * .59, LAB[1], BB, fit(LAB[1], BB, 30, p * 1.84), on(COL[1]), "middle")
@@ -265,8 +265,8 @@ elif form == "bighouse":    # each country is a house, floors = shares
     for i, r in enumerate(ROW):
         x = x0 + (i % 5) * pw + (pw - w) / 2; t = a + (i // 5) * ph + 8; y = t + rh + bh; o.append(f'<path d="M{x-7:.1f},{t+rh:.1f} L{x+w/2:.1f},{t:.1f} L{x+w+7:.1f},{t+rh:.1f} z" fill="{ink}"/>')
         T(x + w / 2, t + rh * .84, "", BB, 20)
-        for j in range(4):
-            h = bh * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j]); (T(x + w / 2, y + h / 2 + min(30, h * .8) * .35, f"{r[j+1]}%", BB, min(30, h * .8), on(COL[j]), "middle") if j < 3 and h > 14 else None)
+        for j in range(NC):
+            h = bh * r[j + 1] / 100; y -= h; R(x, y, w, h + (.5 if j else 0), COL[j]); (T(x + w / 2, y + h / 2 + min(30, h * .8) * .35, f"{r[j+1]}%", BB, min(30, h * .8), on(COL[j]), "middle") if j < NC - 1 and h > 14 else None)
         T(x + w / 2, t + rh + bh + 32, r[0], BB, 25, ink, "middle")
 elif form == "splitwide":   # user 21 Dec: split bars, names above, chart from margin to margin
     g = 84; MX = [max(r[j + 1] for r in ROW) for j in range(3)]; k = (CW - 3 * g + 14) / sum(MX); xs = [x0, x0 + MX[0] * k + g, x0 + (MX[0] + MX[1]) * k + 2 * g]; a = y0 + 34; p = (y1 - a) / N; bh = p * .54

@@ -1,0 +1,36 @@
+{
+ "bg": "#FBF9F0",
+ "italic_sub": true,
+ "sub": "Share of new cars registered, % \u00b7 Jan to Nov 2026",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Fraunces",
+   500
+  ],
+  "num": [
+   "Fraunces",
+   700
+  ]
+ },
+ "cash": "#3A6FC4",
+ "card": "#2E8F6C",
+ "phone": "#DD7F2E",
+ "extra": [
+  "#9C4A8C"
+ ],
+ "other": "#A3978A",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "form": "table",
+ "logo": "full",
+ "footer": "divider",
+ "title_mode": "full",
+ "title": [
+  "How Europe's new cars are powered"
+ ]
+}

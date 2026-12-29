@@ -1,0 +1,40 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DCDCDC",
+ "cash": "#1F2F63",
+ "card": "#D94437",
+ "phone": "#3A6FC4",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 62,
+ "header": "rule",
+ "radius": 0,
+ "kit": "Marker and navy",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "form": "numlist",
+ "logo": "none",
+ "sub": "Share of new cars registered, % \u00b7 Jan to Nov 2026",
+ "takeaway": "",
+ "title_mode": "full",
+ "title": [
+  "How Europe's new cars are powered"
+ ]
+}

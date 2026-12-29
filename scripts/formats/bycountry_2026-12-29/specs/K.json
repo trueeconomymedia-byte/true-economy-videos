@@ -1,0 +1,39 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DDD8CC",
+ "cash": "#DD7F2E",
+ "card": "#1F2F63",
+ "phone": "#E8B83A",
+ "other": "#D9CFBF",
+ "accent": "#111111",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "rule",
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "solidwide",
+ "logo": "text",
+ "sub": "Share of new cars registered, % \u00b7 Jan to Nov 2026",
+ "title_mode": "full",
+ "title": [
+  "How Europe's new cars are powered"
+ ]
+}
