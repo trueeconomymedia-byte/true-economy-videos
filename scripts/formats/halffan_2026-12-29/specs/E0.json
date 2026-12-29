@@ -1,0 +1,19 @@
+{
+"W": 1080,
+"H": 760,
+"B": 44,
+"bare": true,
+"bar": null,
+"form": "treemap",
+"sub": "",
+"gap": 0,
+"gapb": 10,
+"logo": "none",
+"foot": "x",
+"col": {
+"tv": "#D94437",
+"com": "#1F2F63",
+"match": "#A3978A"
+},
+"body": "Inter"
+}

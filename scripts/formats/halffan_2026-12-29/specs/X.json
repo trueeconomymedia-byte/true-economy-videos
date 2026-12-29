@@ -1,0 +1,28 @@
+{
+"bg": "#FFFFFF",
+"ink": "#1A1A1A",
+"muted": "#606468",
+"grid": "#D9DCDF",
+"tfont": "Libre Caslon Text",
+"tw": 700,
+"body": "Inter",
+"col": {
+"tv": "#D94437",
+"com": "#3A6FC4",
+"match": "#2E8F6C"
+},
+"radius": 0,
+"accent": "#D94437",
+"bar": null,
+"W": 1080,
+"H": 864,
+"form": "bars",
+"title": [
+"TV brings in almost half the money"
+],
+"tsize": 60,
+"sub": "Share of Premier League clubs’ revenue, 2024/25",
+"logo": "full",
+"foot": "rule_above",
+"table": false
+}

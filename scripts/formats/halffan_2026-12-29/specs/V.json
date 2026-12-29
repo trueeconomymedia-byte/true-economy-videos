@@ -1,0 +1,30 @@
+{
+"bg": "#FFFFFF",
+"ink": "#1D3D63",
+"muted": "#5B6770",
+"grid": "#D8DDE2",
+"tfont": "Frank Ruhl Libre",
+"tw": 700,
+"body": "Lato",
+"col": {
+"tv": "#9F130E",
+"com": "#3A6FC4",
+"match": "#2E8F6C"
+},
+"radius": 2,
+"accent": "#1F2F63",
+"bar": null,
+"W": 1080,
+"H": 900,
+"form": "donut",
+"side": true,
+"table": false,
+"title": [
+"Almost half the money comes from TV"
+],
+"tsize": 58,
+"sub": "Share of the 20 clubs’ revenue, 2024/25 season",
+"logo": "text",
+"foot": "x",
+"hole": 0.55
+}

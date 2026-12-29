@@ -1,0 +1,17 @@
+{
+"W": 1080,
+"H": 864,
+"tfont": "PT Serif",
+"bar": "top_thick",
+"form": "bars",
+"logo": "none",
+"foot": "x",
+"table": false,
+"ton": true,
+"sub": "Revenue of the 20 clubs by source, 2024/25 season",
+"col": {
+"tv": "#3A6FC4",
+"com": "#B5CBE6",
+"match": "#B5CBE6"
+}
+}

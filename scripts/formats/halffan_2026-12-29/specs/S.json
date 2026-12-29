@@ -1,0 +1,28 @@
+{
+"bg": "#FFFFFF",
+"ink": "#121212",
+"muted": "#6B6B5E",
+"grid": "#D6D8CC",
+"tfont": "Gloock",
+"tw": 400,
+"body": "Libre Franklin",
+"col": {
+"tv": "#D94437",
+"com": "#3A6FC4",
+"match": "#2E8F6C"
+},
+"radius": 0,
+"accent": "#A65A0A",
+"bar": null,
+"W": 1080,
+"H": 1200,
+"form": "slope",
+"title": [
+"Commercial money is closing in on TV"
+],
+"tsize": 60,
+"sub": "£m, 2023/24 and 2024/25 seasons",
+"logo": "text",
+"foot": "x",
+"gap": 30
+}

@@ -1,0 +1,30 @@
+{
+"bg": "#F3EADB",
+"ink": "#2F2A25",
+"muted": "#6F665B",
+"grid": "#E0D4C0",
+"tfont": "DM Serif Display",
+"tw": 400,
+"body": "DM Sans",
+"col": {
+"tv": "#D94437",
+"com": "#0B6348",
+"match": "#DD7F2E"
+},
+"radius": 14,
+"accent": "#D94437",
+"bar": "left_thin_44",
+"W": 1080,
+"H": 1200,
+"form": "stack2",
+"title": [
+"Where the clubs’ money",
+"comes from, then and now"
+],
+"tsize": 62,
+"sub": "Share of the 20 clubs’ revenue, two seasons",
+"logo": "none",
+"foot": "x",
+"labr": 300,
+"cw": 0.25
+}

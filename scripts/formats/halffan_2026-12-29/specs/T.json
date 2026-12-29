@@ -1,0 +1,29 @@
+{
+"bg": "#F6F6F6",
+"ink": "#121212",
+"muted": "#606060",
+"grid": "#DCDCDC",
+"tfont": "PT Serif",
+"tw": 700,
+"body": "Work Sans",
+"col": {
+"tv": "#D94437",
+"com": "#1F2F63",
+"match": "#3A6FC4"
+},
+"radius": 0,
+"accent": "#E8B83A",
+"bar": null,
+"W": 1080,
+"H": 864,
+"form": "bar100",
+"title": [
+"TV’s share of the money is shrinking"
+],
+"tsize": 58,
+"sub": "Share of the 20 clubs’ revenue, two seasons",
+"logo": "none",
+"foot": "x",
+"gap": 20,
+"gapb": 0
+}

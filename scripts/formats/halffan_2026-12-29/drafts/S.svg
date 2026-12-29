@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1200" viewBox="0 0 1080 1200">
+<rect width="1080" height="1200" fill="#FFFFFF"/>
+<text x="64.0" y="101.4" font-family="Gloock" font-size="53.5" font-weight="400" fill="#121212" text-anchor="start">Commercial money is closing in on TV</text>
+<text x="64.0" y="150.4" font-family="Libre Franklin" font-size="29.0" font-weight="500" fill="#6B6B5E" text-anchor="start">£m, 2023/24 and 2024/25 seasons</text>
+<g><text x="1016.0" y="1101.7" text-anchor="end" font-family="Lora" font-weight="700" font-size="32.6" fill="#141414">True</text><text x="1016.0" y="1133.7" text-anchor="end" font-family="Lora" font-weight="700" font-size="32.6" fill="#141414">Economy</text></g>
+<text x="64.0" y="1131.0" font-family="Libre Franklin" font-size="16.5" font-weight="500" fill="#6B6B5E" text-anchor="start">Source: Deloitte Annual Review of Football Finance 2026 · percentages rounded</text>
+<text x="214.0" y="204.4" font-family="Libre Franklin" font-size="25.0" font-weight="600" fill="#6B6B5E" text-anchor="middle">2023/24</text>
+<text x="596.0" y="204.4" font-family="Libre Franklin" font-size="25.0" font-weight="700" fill="#121212" text-anchor="middle">2024/25</text>
+<line x1="214.0" y1="224.4" x2="214.0" y2="992.0" stroke="#D6D8CC" stroke-width="2"/>
+<line x1="596.0" y1="224.4" x2="596.0" y2="992.0" stroke="#D6D8CC" stroke-width="2"/>
+<line x1="194.0" y1="992.0" x2="616.0" y2="992.0" stroke="#121212" stroke-width="2.5"/>
+<text x="180.0" y="1000.0" font-family="Libre Franklin" font-size="22.0" font-weight="500" fill="#6B6B5E" text-anchor="end">0</text>
+<line x1="214.0" y1="540.8" x2="596.0" y2="481.8" stroke="#3A6FC4" stroke-width="6"/>
+<circle cx="214" cy="540.8" r="8" fill="#3A6FC4"/><circle cx="596" cy="481.8" r="8" fill="#3A6FC4"/>
+<text x="192.0" y="550.8" font-family="Libre Franklin" font-size="28.0" font-weight="600" fill="#121212" text-anchor="end">£2,122m</text>
+<text x="620.0" y="491.8" font-family="Libre Franklin" font-size="30.0" font-weight="700" fill="#121212" text-anchor="start">£2,399m</text>
+<text x="766.9" y="491.8" font-family="Libre Franklin" font-size="27.0" font-weight="500" fill="#121212" text-anchor="start">Commercial</text>
+<line x1="214.0" y1="798.7" x2="596.0" y2="770.4" stroke="#2E8F6C" stroke-width="6"/>
+<circle cx="214" cy="798.7" r="8" fill="#2E8F6C"/><circle cx="596" cy="770.4" r="8" fill="#2E8F6C"/>
+<text x="192.0" y="808.7" font-family="Libre Franklin" font-size="28.0" font-weight="600" fill="#121212" text-anchor="end">£909m</text>
+<text x="620.0" y="780.4" font-family="Libre Franklin" font-size="30.0" font-weight="700" fill="#121212" text-anchor="start">£1,042m</text>
+<text x="763.0" y="780.4" font-family="Libre Franklin" font-size="27.0" font-weight="500" fill="#121212" text-anchor="start">Matchday</text>
+<line x1="214.0" y1="293.4" x2="596.0" y2="276.6" stroke="#D94437" stroke-width="11"/>
+<circle cx="214" cy="293.4" r="12" fill="#D94437"/><circle cx="596" cy="276.6" r="12" fill="#D94437"/>
+<text x="192.0" y="303.4" font-family="Libre Franklin" font-size="28.0" font-weight="700" fill="#121212" text-anchor="end">£3,285m</text>
+<text x="620.0" y="286.6" font-family="Libre Franklin" font-size="30.0" font-weight="700" fill="#121212" text-anchor="start">£3,364m</text>
+<text x="767.8" y="286.6" font-family="Libre Franklin" font-size="26.0" font-weight="700" fill="#121212" text-anchor="start">TV and media rights</text>
+</svg>

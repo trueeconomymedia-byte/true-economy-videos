@@ -1,0 +1,19 @@
+{
+"W": 1080,
+"H": 760,
+"B": 56,
+"bare": true,
+"bar": null,
+"form": "bar100",
+"sub": "Share of the 20 clubs’ revenue, two seasons",
+"gap": 20,
+"gapb": 4,
+"logo": "none",
+"foot": "x",
+"col": {
+"tv": "#1F2F63",
+"com": "#2E8F6C",
+"match": "#E8B83A"
+},
+"body": "Libre Franklin"
+}

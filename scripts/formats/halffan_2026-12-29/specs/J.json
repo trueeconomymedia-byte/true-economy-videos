@@ -1,0 +1,27 @@
+{
+"bg": "#FFFFFF",
+"ink": "#000000",
+"muted": "#5C5859",
+"grid": "#D2D2D2",
+"tfont": "Libre Caslon Text",
+"tw": 700,
+"body": "Lato",
+"col": {
+"tv": "#3A6FC4",
+"com": "#0D1A45",
+"match": "#E8B83A"
+},
+"radius": 0,
+"accent": "#3A6FC4",
+"bar": null,
+"form": "fan",
+"table": true,
+"title": [
+"Premier League clubs’ income"
+],
+"sub": "Share of the 20 clubs’ revenue, 2024/25 season",
+"foot": "divider",
+"logo": "full",
+"pct_only": 40,
+"updown": true
+}

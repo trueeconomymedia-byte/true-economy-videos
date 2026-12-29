@@ -1,0 +1,20 @@
+{
+"W": 1080,
+"H": 820,
+"B": 56,
+"bare": true,
+"bar": null,
+"form": "donut",
+"side": true,
+"table": false,
+"gap": 20,
+"gapb": 24,
+"foot": "divider",
+"logo": "none",
+"col": {
+"tv": "#17458F",
+"com": "#3A6FC4",
+"match": "#B5CBE6"
+},
+"body": "DM Sans"
+}

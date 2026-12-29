@@ -1,0 +1,20 @@
+{
+"W": 1080,
+"H": 1080,
+"title": [
+"TV money’s share fell",
+"as other income grew"
+],
+"tsize": 70,
+"bar": "left_thick_34",
+"tfont": "Frank Ruhl Libre",
+"body": "Libre Franklin",
+"form": "stack2",
+"sub": "Share of the 20 clubs’ revenue, two seasons",
+"foot": "rule_above",
+"bg": "#FFFFFF",
+"gap": 26,
+"labr": 300,
+"lab": 0,
+"cw": 0.25
+}
