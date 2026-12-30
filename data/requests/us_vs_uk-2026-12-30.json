@@ -1,0 +1,8 @@
+{"why": "Premier 30 Dec 2026 US vs UK health: life expectancy and health spending checks (World Bank WDI; OECD SHA / health status dataflow)", "urls": [
+"https://api.worldbank.org/v2/country/USA;GBR/indicator/SP.DYN.LE00.IN?format=json&date=2019:2025&per_page=100",
+"https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=2019:2025&per_page=100",
+"https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.CHEX.PP.CD?format=json&date=2019:2025&per_page=100",
+"https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,/USA+GBR.A.EXP_HEALTH.USD_PPP_PS._T._T._T._T._T?startPeriod=2022&format=csvfilewithlabels",
+"https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.HD/DSD_SHA@DF_SHA/latest?references=datastructure",
+"https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_LE,/USA+GBR.A.LFEXP...Y0?startPeriod=2021&format=csvfilewithlabels"
+]}
