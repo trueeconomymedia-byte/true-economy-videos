@@ -1,0 +1,34 @@
+{
+ "request": "us_vs_uk-2026-12-30b",
+ "files": [
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.GHED.GD.ZS?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "01-SH.XPD.GHED.GD.ZS",
+   "bytes": 3578,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.GHED.CH.ZS?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "02-SH.XPD.GHED.CH.ZS",
+   "bytes": 3906,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.PVTD.CH.ZS?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "03-SH.XPD.PVTD.CH.ZS",
+   "bytes": 3752,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.OOPC.CH.ZS?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "04-SH.XPD.OOPC.CH.ZS",
+   "bytes": 3619,
+   "content_type": "application/json;charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-30 15:58 UTC"
+}
