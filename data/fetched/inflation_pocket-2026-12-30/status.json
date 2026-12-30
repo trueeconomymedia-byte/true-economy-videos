@@ -1,0 +1,27 @@
+{
+ "request": "inflation_pocket-2026-12-30",
+ "files": [
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+   "ok": true,
+   "file": "01-generator",
+   "bytes": 11987,
+   "content_type": "application/octet-stream;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23/data",
+   "ok": true,
+   "file": "02-data",
+   "bytes": 126951,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/l522/mm23",
+   "ok": true,
+   "file": "03-generator",
+   "bytes": 11981,
+   "content_type": "application/octet-stream;charset=utf-8"
+  }
+ ],
+ "fetched_at": "2026-12-30 07:29 UTC"
+}
