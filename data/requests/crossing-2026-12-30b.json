@@ -1,0 +1,4 @@
+{"why": "Championship crossing 30 Dec 2026 (replacement topic): GDP in current US$ India, Japan, UK, Germany (World Bank WDI) + IMF WEO NGDPD", "urls": [
+"https://api.worldbank.org/v2/country/IND;JPN;GBR;DEU/indicator/NY.GDP.MKTP.CD?format=json&per_page=400",
+"https://www.imf.org/external/datamapper/api/v1/NGDPD/IND/JPN/GBR/DEU"
+]}
