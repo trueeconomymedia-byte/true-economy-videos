@@ -147,5 +147,28 @@ elif form == "scatter":
         an = "start" if kk == "UK" else "end"; dx = 32 if kk == "UK" else -28; dy = {"UK": -30, "US": 54, "OECD": -26}[kk]
         T(x + dx, y + dy, lab, FN if kk != "OECD" else FB, s, c if lum(c) < 200 else ink, an)
     T(xs(SPEND["US"]) - 20, ys(LIFE["US"]) + 96, "More spending, shorter lives", FN, 24, ink, "end")
+elif form == "official":
+    # clean statistical-release look: small multiples of horizontal bars, OECD average as its own grey bar, no in-chart sentences
+    side = g("side", False); names = [("United States", "US"), ("United Kingdom", "UK"), ("OECD average", "OECD")]
+    cols = {"US": US, "UK": UK, "OECD": g("avgcol", "#A3978A")}
+    P = [("Health spending", "Share of GDP, 2024", SPEND, "%"), ("Life expectancy at birth", "Years, 2023", LIFE, "")]
+    ns_, vs_ = g("name_size", 25), g("val_size", 28)
+    lw = max(tw(n, FB, ns_) for n, _ in names) + 22
+    panels = [(left, y0, cw, (y1 - y0 - 50) / 2), (left, y0 + (y1 - y0 + 50) / 2, cw, (y1 - y0 - 50) / 2)]
+    if side: pw = (cw - 64) / 2; panels = [(left, y0, pw, y1 - y0), (left + pw + 64, y0, pw, y1 - y0)]
+    for (px, py, pw, ph), (hd, unit, D, u) in zip(panels, P):
+        T(px, py + 30, hd, FN, g("panel_size", 30), ink); T(px, py + 62, unit, FB, 21, muted, it=it)
+        L(px, py + 84, px + pw, py + 84, ink, 1.5)
+        top = max(D.values()); bx = px + (0 if side else lw); bwmax = pw - (0 if side else lw) - tw("17.2%", FN, vs_) - 18
+        rows_h = ph - 110; rp = rows_h / 3; bh = min(g("bh", 46), rp * (.42 if side else .55))
+        for j, (nm, k) in enumerate(names):
+            ry = py + 104 + j * rp
+            if side:
+                T(px, ry + ns_ * .9, nm, FB if k == "OECD" else FN, ns_, muted if k == "OECD" else ink); by = ry + ns_ * 1.35
+            else:
+                by = ry + (rp - bh) / 2 - 6; T(px, by + bh / 2 + ns_ * .35, nm, FB if k == "OECD" else FN, ns_, muted if k == "OECD" else ink)
+            w = bwmax * D[k] / top; R(bx, by, w, bh, cols[k], rad)
+            T(bx + w + 12, by + bh / 2 + vs_ * .36, f"{D[k]:.1f}{u}", FN if k != "OECD" else FB, vs_, ink if k != "OECD" else muted)
+        if not side: L(bx, py + 96, bx, py + 104 + 3 * rp - 18, ink, 2)
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(o) + "</svg>"
 open(OUT, "w").write(svg)
