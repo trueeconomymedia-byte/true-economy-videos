@@ -1,0 +1,36 @@
+{
+ "form": "axis",
+ "official": true,
+ "B": 88,
+ "bg": "#FFFFFF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "us": "#17458F",
+ "uk": "#9F130E",
+ "us_l": "#B5CBE6",
+ "headbar": "top_thin",
+ "title": [
+  "Both governments spend 9% of GDP",
+  "on health. Americans pay far more on top"
+ ],
+ "tsize": 52,
+ "sub": "United States vs United Kingdom: who pays for healthcare, how long people live, avoidable deaths",
+ "italic_sub": false,
+ "takeaway": null,
+ "footer": "rule_above",
+ "source": "Sources: WHO health spending database via World Bank; OECD; Commonwealth Fund 2026",
+ "split": true,
+ "sides": true
+}

@@ -80,10 +80,17 @@ def countries(y, xl, xr, s=30):
     T(xr - (fw + 12 if fl else 0), y, "United Kingdom", FN, s, UK if lum(UK) < 200 else ink, "end")
 if form == "axis" and g("official"):
     # same central-axis chart, statistical-release finish: rules, plain labels, no in-chart sentences, no reference lines
-    AX = W / 2; nsz = g("cname", 26)
-    T(left, y0 + 24, "United States", FN, nsz, ink); T(right, y0 + 24, "United Kingdom", FN, nsz, ink, "end")
-    R(left, y0 + 36, 70, 6, US); R(right - 70, y0 + 36, 70, 6, UK)
-    OR = [(("Who pays for healthcare", "Share of GDP, 2023 · government and private", {k: WHO23[k]["tot"] for k in WHO23}, "%", "split") if g("split") else ("Total health spending", "Public and private, share of GDP, 2024", SPEND, "%", None)),
+    AX = W / 2; nsz = g("cname", 30); hy = y0 + 30
+    if g("sides"):
+        fw = 46
+        for nm, code, c, cx in (("United States", "us", US, (left + AX) / 2), ("United Kingdom", "gb", UK, (AX + right) / 2)):
+            wd = fw + 14 + tw(nm, FN, nsz); x0 = cx - wd / 2
+            o.append(flag(code, x0, hy - fw * .62, fw, key="h" + code)); T(x0 + fw + 14, hy, nm, FN, nsz, c)
+        R(left, hy + 20, AX - left - 10, 6, US); R(AX + 10, hy + 20, right - AX - 10, 6, UK)
+    else:
+        T(left, y0 + 24, "United States", FN, nsz, ink); T(right, y0 + 24, "United Kingdom", FN, nsz, ink, "end")
+        R(left, y0 + 36, 70, 6, US); R(right - 70, y0 + 36, 70, 6, UK)
+    OR = [(("Who pays for healthcare", "Share of GDP, 2023 · private = insurance and out of pocket", {k: WHO23[k]["tot"] for k in WHO23}, "%", "split") if g("split") else ("Total health spending", "Public and private, share of GDP, 2024", SPEND, "%", None)),
           ("Life expectancy at birth", "Years, 2023 · higher is better", LIFE, "", "high"),
           ("Avoidable deaths", "Per 100,000 people · US 2022, UK 2021 · lower is better", AVOID, "", "low")]
     y0 += 70; vs = g("val_size", 38); half = cw / 2 - tw("17.2%", FN, vs) - 22; pitch = (y1 - y0) / len(OR); BH = g("bh", min(104, pitch - 110))
@@ -104,7 +111,7 @@ if form == "axis" and g("official"):
             T(AX - uw - 14, by + BH / 2 + vs * .36, fmt(D["US"]), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, fmt(D["UK"]), FN, vs, ink)
             continue
         win = None if not better else (max if better == "high" else min)(("US", "UK"), key=lambda k: D[k])
-        cu = USL if win == "UK" else US; ck = UKL if win == "US" else UK
+        cu = USL if win == "UK" and not g("sides") else US; ck = UKL if win == "US" and not g("sides") else UK
         R(AX - uw, by, uw, BH, cu, rad); R(AX, by, kw, BH, ck, rad); L(AX, by - 12, AX, by + BH + 12, ink, 3)
         T(AX - 14, by + BH / 2 + 10, "US", FN, 27, on(cu), "end"); T(AX + 14, by + BH / 2 + 10, "UK", FN, 27, on(ck))
         T(AX - uw - 14, by + BH / 2 + vs * .36, fmt(D["US"]), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, fmt(D["UK"]), FN, vs, ink)
