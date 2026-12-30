@@ -1,0 +1,35 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#D5CDBD",
+ "us": "#3A6FC4",
+ "uk": "#D94437",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFA9A3",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Apricot page",
+ "H": 1080,
+ "B": 64,
+ "form": "scatter",
+ "title": [
+  "More money, fewer years"
+ ],
+ "tsize": 58,
+ "logo": "text",
+ "takeaway": null
+}

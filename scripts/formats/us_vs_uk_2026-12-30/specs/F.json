@@ -1,0 +1,27 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "H": 1350,
+ "B": 70,
+ "form": "scatter",
+ "headbar": "left_thick_34",
+ "title": [
+  "Spending more on health,",
+  "living shorter lives"
+ ],
+ "tsize": 64,
+ "logo": "none",
+ "takeaway": null
+}

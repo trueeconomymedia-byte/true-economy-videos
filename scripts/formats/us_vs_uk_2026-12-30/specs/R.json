@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "us": "#3A6FC4",
+ "uk": "#D94437",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFA9A3",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "H": 1350,
+ "B": 62,
+ "form": "scatter",
+ "title": [
+  "The US is the outlier"
+ ],
+ "headbar": "top_thin",
+ "tsize": 66,
+ "sub": "Health spending vs life expectancy \u00b7 US, UK and the OECD average",
+ "logo": "full",
+ "footer": "rule_above"
+}

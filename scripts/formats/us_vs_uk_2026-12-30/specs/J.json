@@ -1,0 +1,32 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "us": "#3A6FC4",
+ "uk": "#DD7F2E",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFC9AB",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "H": 1350,
+ "B": 66,
+ "form": "axis",
+ "logo": "full",
+ "footer": "rule_above",
+ "headbar": "top_thin"
+}

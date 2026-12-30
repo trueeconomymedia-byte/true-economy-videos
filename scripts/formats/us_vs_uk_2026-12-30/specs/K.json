@@ -1,0 +1,31 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "us": "#17458F",
+ "uk": "#D94437",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFA9A3",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "H": 1350,
+ "B": 66,
+ "form": "paired",
+ "logo": "text",
+ "headbar": "left_thin_34"
+}

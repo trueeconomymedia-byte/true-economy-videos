@@ -1,0 +1,31 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D5CDBD",
+ "us": "#17458F",
+ "uk": "#DD7F2E",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFC9AB",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "H": 1350,
+ "B": 66,
+ "form": "big",
+ "logo": "full",
+ "footer": "logo_underline_bleed"
+}

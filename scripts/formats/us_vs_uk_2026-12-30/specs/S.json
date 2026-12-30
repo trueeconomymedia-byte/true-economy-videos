@@ -1,0 +1,34 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "us": "#1F2F63",
+ "uk": "#DD7F2E",
+ "us_l": "#C3CFEC",
+ "uk_l": "#EFC9AB",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "H": 1080,
+ "B": 60,
+ "form": "big",
+ "title": [
+  "US vs UK health"
+ ],
+ "tsize": 64,
+ "logo": "text"
+}

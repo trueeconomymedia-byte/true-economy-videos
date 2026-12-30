@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "us": "#3A6FC4",
+ "uk": "#2E8F6C",
+ "us_l": "#B5CBE6",
+ "uk_l": "#B5D9CB",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Consultant blue",
+ "H": 1080,
+ "B": 64,
+ "form": "axis",
+ "layout": "chart first",
+ "title": [
+  "Spending vs living"
+ ],
+ "tsize": 58,
+ "logo": "none",
+ "bh": 96,
+ "val_size": 40
+}

@@ -1,0 +1,22 @@
+{
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "H": 840,
+ "B": 56,
+ "form": "dots",
+ "title": [],
+ "article": "light",
+ "btitle": "More spending has not bought Americans longer lives"
+}

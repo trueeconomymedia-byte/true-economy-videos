@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "us": "#3A6FC4",
+ "uk": "#E8B83A",
+ "us_l": "#B5CBE6",
+ "uk_l": "#F5E3B5",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Civic bright",
+ "H": 1080,
+ "B": 60,
+ "form": "dots",
+ "title": [
+  "Two numbers, one gap"
+ ],
+ "tsize": 60,
+ "logo": "full",
+ "footer": "divider",
+ "takeaway": null
+}

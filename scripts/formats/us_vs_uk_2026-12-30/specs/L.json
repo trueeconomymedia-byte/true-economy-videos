@@ -1,0 +1,30 @@
+{
+ "bg": "#E3EDF2",
+ "ink": "#111111",
+ "muted": "#51616D",
+ "grid": "#C6D5DD",
+ "us": "#17458F",
+ "uk": "#D94437",
+ "us_l": "#B5CBE6",
+ "uk_l": "#EFA9A3",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Sky paper",
+ "H": 1350,
+ "B": 66,
+ "form": "dots",
+ "logo": "none"
+}

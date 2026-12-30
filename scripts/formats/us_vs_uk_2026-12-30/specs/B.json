@@ -1,0 +1,30 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "H": 1200,
+ "B": 78,
+ "form": "axis",
+ "headbar": "top_thick",
+ "title": [
+  "The US spends more, Britons live longer"
+ ],
+ "tsize": 60,
+ "logo": "text",
+ "text_align": "centre",
+ "bg": "#FFFFFF",
+ "us": "#1F2F63",
+ "us_l": "#C3CFEC",
+ "bh": 110
+}

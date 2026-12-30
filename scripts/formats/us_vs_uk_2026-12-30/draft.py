@@ -53,13 +53,13 @@ def block(y, draw=True):
         if draw: o.append(te_headbar.svg(bar, W / 2 - 48 if ctr else left, y, card_w=1080, ink=ink))
         sp = te_headbar.spec(bar); y += sp["t"] + sp["gap"]
     lines = []
-    ts = min(fit(l, FT, g("tsize", 66), mw - (te_headbar.spec(bar)["t"] + te_headbar.spec(bar)["gap"] if bar and bar.startswith("left") else 0)) for l in title)
+    ts = min([fit(l, FT, g("tsize", 66), mw - (te_headbar.spec(bar)["t"] + te_headbar.spec(bar)["gap"] if bar and bar.startswith("left") else 0)) for l in title] or [40])
     if bar and bar.startswith("left"): sp = te_headbar.spec(bar); x = left + sp["t"] + sp["gap"]; mw = right - x
     yt = y
     for i, l in enumerate(title):
         y += ts * (.80 if i == 0 else 1.12)
         if draw: T(x, y, l, FT, ts, ink, an)
-    if bar and bar.startswith("left") and draw: o.append(te_headbar.svg(bar, left, yt + ts * .06, y + ts * .2, card_w=1080, ink=ink))
+    if bar and bar.startswith("left") and draw and title: o.append(te_headbar.svg(bar, left, yt + ts * .06, y + ts * .2, card_w=1080, ink=ink))
     if sub:
         ss = fit(sub, FB, g("sub_size", 23), mw, it); y += ts * .28 + ss * 1.2
         if draw: T(x, y, sub, FB, ss, muted, an, it)
@@ -98,15 +98,15 @@ if form == "axis":
 elif form == "paired":
     countries(y0 + 26, left, right, 28); y0 += 76; gap = 60; pw = (cw - gap) / 2; vs = g("val_size", 44)
     for i, (hd, sb, D, u, dp, verd, hib) in enumerate(ROWS):
-        px = left + i * (pw + gap); T(px, y0 + 30, hd, FN, fit(hd, FN, 30, pw), ink); T(px, y0 + 58, sb.split(" · ")[0], FB, 19, muted, it=True)
+        px = left + i * (pw + gap); T(px, y0 + 30, hd, FN, fit(hd, FN, 30, pw), ink); T(px, y0 + 58, sb.split(" · ")[0] + (f" · dotted line = OECD average {SPEND['OECD']}%" if i == 0 and g("avg", True) else ""), FB, fit(sb.split(" · ")[0] + " · dotted line = OECD average 9.3%", FB, 19, pw, True), muted, it=True)
         base = y1 - 60; topy = y0 + 150; top = max(D["US"], D["UK"]); bw = pw * .34
         L(px, base, px + pw, base, ink, 3)
         for j, k in enumerate(("US", "UK")):
             h = (base - topy) * D[k] / top; bx = px + pw * (.12 + j * .46); c = (US if k == "US" else UK)
             if hib and D[k] < max(D["US"], D["UK"]): c = USL if k == "US" else UKL
             R(bx, base - h, bw, h, c, rad); T(bx + bw / 2, base - h - 14, val(D[k], u), FN, vs, ink, "middle"); T(bx + bw / 2, base + 34, k, FN, 26, ink, "middle")
-        if g("avg", True):
-            ay = base - (base - topy) * D["OECD"] / top; L(px, ay, px + pw, ay, ink, 2.5, "3 6"); T(px + pw, ay - 10, f"OECD avg {val(D['OECD'], u)}", FB, 18, muted, "end", True)
+        if g("avg", True) and i == 0:
+            ay = base - (base - topy) * D["OECD"] / top; L(px, ay, px + pw, ay, ink, 2.5, "3 6")
         T(px, base + 76, verd.replace("The US spends", "US spends"), FN, fit(verd.replace("The US spends", "US spends"), FN, 21, pw), ink)
 elif form == "dots":
     countries(y0 + 26, left, right, 28); y0 += 70; pitch = (y1 - y0) / 2
@@ -126,12 +126,12 @@ elif form == "big":
     countries(y0 + 26, left, right, 28); y0 += 64; pitch = (y1 - y0) / 2; mid = W / 2
     for i, (hd, sb, D, u, dp, verd, hib) in enumerate(ROWS):
         y = y0 + i * pitch; T(mid, y + 34, hd, FN, 30, ink, "middle"); T(mid, y + 62, sb, FB, 20, muted, "middle", True)
-        ns = g("num_size", 120)
+        ns = min(g("num_size", 120), (pitch - 150) / 1.25)
         for k, c, xx, an in (("US", US, left, "start"), ("UK", UK, right, "end")):
             cc = c if not (hib and D[k] < max(D["US"], D["UK"])) else (USL if k == "US" else UKL)
-            T(xx, y + 80 + ns * .82, val(D[k], u), FT, ns, c, an)
-            bw = (cw / 2 - 30) * D[k] / max(D["US"], D["UK"]); bx = xx if an == "start" else xx - bw; R(bx, y + 110 + ns * .82, bw, 22, cc, rad)
-        T(mid, y + 196 + ns * .82, verd, FN, fit(verd, FN, 25, cw), ink, "middle")
+            T(xx, y + 76 + ns * .82, val(D[k], u), FT, ns, c, an)
+            bw = (cw / 2 - 30) * D[k] / max(D["US"], D["UK"]); bx = xx if an == "start" else xx - bw; R(bx, y + 96 + ns * .82, bw, 20, cc, rad)
+        T(mid, y + 150 + ns * .82, verd, FN, fit(verd, FN, 25, cw), ink, "middle")
 elif form == "scatter":
     px0, px1 = left + 70, right - 30; py0, py1 = y0 + 30, y1 - 70
     xs = lambda v: px0 + (px1 - px0) * v / 20; ys = lambda v: py1 - (py1 - py0) * (v - 76) / (84 - 76)
@@ -144,7 +144,7 @@ elif form == "scatter":
     for k, c, D in (("OECD average", "#A3978A", None), ("UK", UK, None), ("US", US, None)):
         kk = "OECD" if k.startswith("OECD") else k; x, y = xs(SPEND[kk]), ys(LIFE[kk]); C(x, y, 22 if kk != "OECD" else 14, c, bg)
         lab = f"{k}: {SPEND[kk]}% · {LIFE[kk]} yrs"; s = 27 if kk != "OECD" else 21
-        an = "end" if kk == "US" else "start"; dx = -32 if kk == "US" else 32; dy = (-28 if kk == "UK" else 10) if kk != "US" else 54
+        an = "start" if kk == "UK" else "end"; dx = 32 if kk == "UK" else -28; dy = {"UK": -30, "US": 54, "OECD": -26}[kk]
         T(x + dx, y + dy, lab, FN if kk != "OECD" else FB, s, c if lum(c) < 200 else ink, an)
     T(xs(SPEND["US"]) - 20, ys(LIFE["US"]) + 96, "More spending, shorter lives", FN, 24, ink, "end")
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(o) + "</svg>"

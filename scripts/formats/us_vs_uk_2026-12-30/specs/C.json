@@ -1,0 +1,22 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "H": 1000,
+ "B": 44,
+ "form": "paired",
+ "title": [],
+ "band": "dark",
+ "btitle": "The US spends more on health, but Britons live longer"
+}

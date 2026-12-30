@@ -1,0 +1,24 @@
+{
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "H": 900,
+ "B": 56,
+ "form": "big",
+ "title": [],
+ "article": "dark",
+ "btitle": "Americans spend more on health and live shorter lives",
+ "logo": "none",
+ "us": "#17458F"
+}

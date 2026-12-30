@@ -376,10 +376,18 @@
    "name": "US vs UK economy",
    "font": null,
    "shown": [],
-   "last_offer": {},
+   "last_offer": {
+    "A": "PT Serif",
+    "B": "Times-style",
+    "C": "DM Serif Display",
+    "D": "Gloock",
+    "E": "Frank Ruhl Libre",
+    "F": "Libre Caslon Text"
+   },
    "current": "PT Serif",
    "chart_type": "diverging bar chart",
-   "still_ok": true
+   "still_ok": true,
+   "asked": 1
   },
   "price_of": {
    "name": "Price of... comparisons",
