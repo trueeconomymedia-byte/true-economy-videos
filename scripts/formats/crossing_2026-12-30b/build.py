@@ -7,8 +7,8 @@ from PIL import ImageFont
 D = json.load(open(os.path.join(HERE, "data.json"))); YEARS = list(range(2007, 2026))
 A = {y: D["amazon"][str(y)] / 1e9 for y in YEARS}; Wm = {y: D["walmart"][str(y)] / 1e9 for y in YEARS}
 S = {"W": 1080, "H": 1350, "B": 64, "bg": "#FBF9F0", "ink": "#141414", "muted": "#5A554B", "grid": "#D5CDBD", "ca": "#DD7F2E", "cw": "#3A6FC4",
-     "fonts": {"title": ["Liberation Serif", 700], "body": ["Lora", 500], "num": ["Lora", 700]}, "title": ["Amazon now sells", "more than Walmart"], "tsize": 74, "one_line": False,
-     "sub": "Annual revenue, US$ billions, 2007-2025", "show_title": True, "italic": True, "form": "area", "footer": "rule_above", "logo": "full", "bar": None, "lw": 6,
+     "fonts": {"title": ["Liberation Serif", 700], "body": ["Libre Franklin", 500], "num": ["Libre Franklin", 600]}, "title": ["Amazon now sells", "more than Walmart"], "tsize": 74, "one_line": False,
+     "sub": "Annual revenue in US dollars, 2007-2025", "show_title": True, "italic": False, "form": "area", "footer": "rule_above", "logo": "full", "bar": None, "lw": 6,
      "src": "Source: Amazon and Walmart annual reports (SEC filings). Walmart's years end in January", "logo_h": 43, "asize": 22}
 S.update(json.load(open(sys.argv[1])))
 W, H, M = S["W"], S["H"], S["B"]; INK, MUT, BG, CA, CW = S["ink"], S["muted"], S["bg"], S["ca"], S["cw"]; FT, FB, FN = (S["fonts"][k] for k in ("title", "body", "num"))
@@ -54,10 +54,15 @@ def area(y0, y1):
     pw = [(X(y), Y(Wm[y])) for y in YEARS]; pa = [(X(y), Y(A[y])) for y in YEARS]
     poly([(x0, base)] + pw + [(x1, base)], CW, .12); poly([(x0, base)] + pa + [(x1, base)], CA, .22)
     R(x0, base, x1 - x0, 3, INK); path(pw, CW, S["lw"]); path(pa, CA, S["lw"])
-    dot(X(2007), Y(A[2007]), 7, CA); T(X(2007) + 16, Y(A[2007]) - 96, "2007: Amazon $15bn,", a, FN, CA, halo=True); T(X(2007) + 16, Y(A[2007]) - 96 + a * 1.2, "Walmart $377bn", a, FN, CW, halo=True)
-    cx, cy = X(2025), Y((A[2025] + Wm[2025]) / 2); dot(cx, Y(A[2025]), 9, CA); dot(cx, Y(Wm[2025]), 9, CW)
-    ln(cx, Y(Wm[2025]) + 14, cx, Y(380), INK, 2, "3 6"); T(cx - 8, Y(380) + a + 8, "2025: Amazon", a, FN, INK, "end"); T(cx - 8, Y(380) + a * 2.2 + 8, "passes Walmart", a, FN, INK, "end")
-    lx = x1 + 16; T(lx, Y(A[2025]) - 30, "Amazon", 24, FN, CA); T(lx, Y(A[2025]) - 4, "$717bn", 25, FN, INK)
-    T(lx, Y(Wm[2025]) + 30, "Walmart", 24, FN, CW); T(lx, Y(Wm[2025]) + 56, "$713bn", 25, FN, INK)
+    FR = (FB[0], 400)
+    # start values: small, plain, beside each line's first point
+    dot(X(2007), Y(A[2007]), 6, CA); dot(X(2007), Y(Wm[2007]), 6, CW)
+    T(X(2007) + 14, Y(Wm[2007]) + 32, "$377bn", 20, FR, MUT); T(X(2007) + 14, Y(A[2007]) - 14, "$15bn", 20, FR, MUT)
+    # crossing note: one plain line with a thin leader
+    cx = X(2025); dot(cx, Y(Wm[2025]), 7, CW); dot(cx, Y(A[2025]), 7, CA)
+    # direct labels at the right edge: name in the series colour, value underneath
+    lx = x1 + 14
+    T(lx, Y(A[2025]) - 26, "Amazon", 22, FN, CA); T(lx, Y(A[2025]) - 2, "$716.9bn", 20, FR, INK)
+    T(lx, Y(Wm[2025]) + 30, "Walmart", 22, FN, CW); T(lx, Y(Wm[2025]) + 54, "$713.2bn", 20, FR, INK)
 R(0, 0, W, H, BG); ft = footer(H - M); y = header(M); area(y + 10, ft - 26)
 open(sys.argv[2], "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "\n".join(out) + "</svg>"); print("ok", sys.argv[2])
