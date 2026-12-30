@@ -1,0 +1,32 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "c_lost": "#D94437",
+ "c_keep": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 56,
+ "radius": 0,
+ "italic_sub": false,
+ "kit": "Red rule",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "form": "cols",
+ "logo": "full",
+ "footer": "divider"
+}

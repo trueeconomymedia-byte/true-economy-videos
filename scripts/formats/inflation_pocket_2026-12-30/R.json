@@ -1,0 +1,39 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "c_lost": "#D94437",
+ "c_keep": "#0D1A45",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 0,
+ "italic_sub": false,
+ "kit": "Apricot page",
+ "W": 1080,
+ "H": 1080,
+ "B": 66,
+ "form": "halves",
+ "title": [
+  "\u00a3100 today buys half",
+  "what it bought in 2000"
+ ],
+ "sub": "Each square = \u00a31 of shopping at 2000 prices \u00b7 ONS CPI, Nov 2026 vs the 2000 average",
+ "takeaway": "\u00a3100 now buys what \u00a350.31 bought in 2000",
+ "logo": "full",
+ "footer": "rule_above",
+ "headbar": "left_thick_44"
+}

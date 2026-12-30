@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "layout": "chart first",
+ "title": [
+  "\u00a3100 of 2000 shopping now costs \u00a3199"
+ ],
+ "form": "cols",
+ "logo_top": true,
+ "bar": 0.7
+}

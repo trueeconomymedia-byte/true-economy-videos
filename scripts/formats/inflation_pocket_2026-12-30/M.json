@@ -1,0 +1,38 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "c_lost": "#D94437",
+ "c_keep": "#0B6348",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 14,
+ "italic_sub": false,
+ "kit": "Terracotta and pine",
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "cols",
+ "logo": "full",
+ "footer": "logo_underline",
+ "layout": "chart first",
+ "title": [
+  "\u00a3100 of 2000 shopping now costs \u00a3199"
+ ],
+ "logo_top": true,
+ "bar": 0.7
+}

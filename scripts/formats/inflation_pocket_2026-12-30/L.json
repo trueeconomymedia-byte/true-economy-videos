@@ -1,0 +1,32 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "c_lost": "#9F130E",
+ "c_keep": "#3A6FC4",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 2,
+ "italic_sub": false,
+ "kit": "Open data",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "milestones",
+ "sub": "Cost of the same shopping in milestone years, by the UK consumer price index",
+ "logo": "none"
+}

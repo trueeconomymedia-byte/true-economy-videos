@@ -1,0 +1,25 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 860,
+ "B": 44,
+ "show_title": false,
+ "form": "milestones",
+ "logo": "none",
+ "take_pos": "none",
+ "sub": "Cost of the same shopping in milestone years, by the UK consumer price index",
+ "bg": "#FFFFFF"
+}

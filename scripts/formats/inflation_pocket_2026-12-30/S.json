@@ -1,0 +1,36 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "c_lost": "#9C4A8C",
+ "c_keep": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 0,
+ "italic_sub": false,
+ "kit": "Puce and teal",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "line",
+ "title_mode": "full",
+ "title": [
+  "\u00a3100 of 2000 shopping now costs \u00a3199"
+ ],
+ "logo": "text",
+ "take_pos": "none"
+}

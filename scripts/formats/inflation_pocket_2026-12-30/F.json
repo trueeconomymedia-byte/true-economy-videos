@@ -1,0 +1,26 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Liberation Serif",
+   400
+  ],
+  "num": [
+   "Liberation Serif",
+   700
+  ]
+ },
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "cols",
+ "headbar": "top_thick",
+ "logo": "none",
+ "take_pos": "title",
+ "tsize": 58,
+ "bar": 0.78,
+ "bg": "#FDFCF7"
+}

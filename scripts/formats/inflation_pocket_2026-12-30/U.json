@@ -1,0 +1,38 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "c_lost": "#D94437",
+ "c_keep": "#17458F",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "tsize": 60,
+ "radius": 0,
+ "italic_sub": false,
+ "kit": "Mint ledger",
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "form": "milestones",
+ "title_mode": "full",
+ "title": [
+  "\u00a3100 of 2000 shopping now costs \u00a3199"
+ ],
+ "sub": "Cost of the same shopping in milestone years, by the UK consumer price index",
+ "logo": "full",
+ "footer": "logo_underline",
+ "take_pos": "none"
+}
