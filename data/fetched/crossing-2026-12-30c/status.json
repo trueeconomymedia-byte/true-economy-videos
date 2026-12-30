@@ -1,0 +1,20 @@
+{
+ "request": "crossing-2026-12-30c",
+ "files": [
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+   "ok": true,
+   "file": "01-CIK0001018724.json",
+   "bytes": 4554378,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+   "ok": true,
+   "file": "02-CIK0000104169.json",
+   "bytes": 3818425,
+   "content_type": "application/json"
+  }
+ ],
+ "fetched_at": "2026-12-30 15:32 UTC"
+}
