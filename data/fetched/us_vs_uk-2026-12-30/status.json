@@ -1,0 +1,44 @@
+{
+ "request": "us_vs_uk-2026-12-30",
+ "files": [
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SP.DYN.LE00.IN?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "01-SP.DYN.LE00.IN",
+   "bytes": 3363,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "02-SH.XPD.CHEX.GD.ZS",
+   "bytes": 3309,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;GBR/indicator/SH.XPD.CHEX.PP.CD?format=json&date=2019:2025&per_page=100",
+   "ok": true,
+   "file": "03-SH.XPD.CHEX.PP.CD",
+   "bytes": 3800,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,/USA+GBR.A.EXP_HEALTH.USD_PPP_PS._T._T._T._T._T?startPeriod=2022&format=csvfilewithlabels",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.HD/DSD_SHA@DF_SHA/latest?references=datastructure",
+   "ok": true,
+   "file": "05-latest",
+   "bytes": 28020,
+   "content_type": "application/vnd.sdmx.structure+xml; charset=utf-8; version=2.1"
+  },
+  {
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_LE,/USA+GBR.A.LFEXP...Y0?startPeriod=2021&format=csvfilewithlabels",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ ],
+ "fetched_at": "2026-12-30 08:33 UTC"
+}

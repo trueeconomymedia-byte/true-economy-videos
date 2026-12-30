@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v10.11.8.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF4729</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2026-12-30T09:34:27.5029231+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DSD_SHA@DF_SHA" agencyID="OECD.ELS.HD" version="1.1" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation id="@SDMX">
+            <common:AnnotationTitle>REF_AREA,UNIT_MEASURE</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation id="@SDMX">
+            <common:AnnotationTitle>TIME_PERIOD</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation id="@SDMX">
+            <common:AnnotationTitle>PRICE_BASE</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW_SECTION</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>OBS_STATUS,OBS_STATUS2,OBS_STATUS3</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_FLAG</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation id="@SDMX">
+            <common:AnnotationTitle>UNIT_MULT=0,OBS_STATUS=A,UNIT_MEASURE=XDC</common:AnnotationTitle>
+            <common:AnnotationType>NOT_DISPLAYED</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation id="@SDMX">
+            <common:AnnotationTitle>TIME_PERIOD_START=2015,FINANCING_SCHEME=_T,PROVIDER=_T,FUNCTION=_T,MEASURE=EXP_HEALTH,UNIT_MEASURE=PT_B1GQ</common:AnnotationTitle>
+            <common:AnnotationType>DEFAULT</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>COMBINED_UNIT_MEASURE:UNIT_MEASURE,CURRENCY,UNIT_MULT,PRICE_BASE,BASE_PER</common:AnnotationTitle>
+            <common:AnnotationType>COMBINED_CONCEPTS</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">COMBINED_UNIT_MEASURE:Combined unit of measure</common:AnnotationText>
+            <common:AnnotationText xml:lang="fr">COMBINED_UNIT_MEASURE:Unité de mesure combinée</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>1.00040</common:AnnotationTitle>
+            <common:AnnotationType>SEARCH_WEIGHT</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Health expenditure and financing</common:Name>
+        <common:Name xml:lang="fr">Dépenses de santé et financement</common:Name>
+        <common:Description xml:lang="en">&lt;a  target="_blank" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/03/a-system-of-health-accounts-2011_g1g75c9d/9789264270985-en.pdf"&gt;A System of Health Accounts&lt;/a&gt; provides an updated and systematic description of the financial flows related to the consumption of healthcare goods and services. As demands for information increase and more countries implement and institutionalise health accounts according to the system, the data produced are expected to be more comparable, more detailed and more policy relevant. It builds on the original OECD Manual, published in 2000 to create a single global framework for producing health expenditure accounts that can help track resource flows from sources to uses. It is the result of a collaborative effort between the OECD, WHO and the European Commission, and sets out in more detail the boundaries, the definitions and the concepts – responding to healthcare systems around the globe – from the simplest to the more complicated. The accounting framework is organised around a tri-axial system for the recording of healthcare expenditure, namely classifications of the functions of healthcare (ICHA-HC), healthcare provision (ICHA-HP), and financing schemes (ICHA-HF).</common:Description>
+        <common:Description xml:lang="fr">Le &lt;a  target="_blank" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/03/a-system-of-health-accounts-2011_g1g75c9d/9789264270985-en.pdf"&gt;Système de Comptes de la Santé&lt;/a&gt; fournit une description actualisée et systématique des flux financiers liés à la consommation de biens et de services de santé. À mesure que la demande d’informations augmente et que davantage de pays mettent en œuvre et institutionnalisent les comptes de la santé conformément au système, les données produites devraient être plus comparables, plus détaillées et plus pertinentes pour l’élaboration des politiques. Il s’appuie sur le manuel original de l’OCDE, publié en 2000, afin de créer un cadre mondial unique pour la production de comptes de dépenses de santé, permettant de suivre les flux de ressources de leur origine à leur utilisation. Il est le fruit d’un effort de collaboration entre l’OCDE, l’OMS et la Commission européenne, et définit plus en détail les frontières, les définitions et les concepts – en réponse aux systèmes de santé du monde entier – des plus simples aux plus complexes. Le cadre comptable est organisé autour d’un système tri-axial pour l’enregistrement des dépenses de santé, à savoir les classifications des fonctions de soins de santé (ICHA-HC), de la prestation de soins de santé (ICHA-HP), et des régimes de financement (ICHA-HF).</common:Description>
+        <structure:Structure>
+          <Ref id="DSD_SHA" version="1.1" agencyID="OECD.ELS.HD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+    <structure:DataStructures>
+      <structure:DataStructure id="DSD_SHA" agencyID="OECD.ELS.HD" version="1.1" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=OECD:MSD_REF_METADATA(1.0)</common:AnnotationTitle>
+            <common:AnnotationType>METADATA</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Health expenditure and financing</common:Name>
+        <structure:DataStructureComponents>
+          <structure:DimensionList id="DimensionDescriptor">
+            <structure:Dimension id="REF_AREA" position="1">
+              <structure:ConceptIdentity>
+                <Ref id="REF_AREA" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_AREA" version="1.1" agencyID="OECD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="FREQ" position="2">
+              <structure:ConceptIdentity>
+                <Ref id="FREQ" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_FREQ" version="2.1" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="MEASURE" position="3">
+              <structure:ConceptIdentity>
+                <Ref id="MEASURE" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_MEASURE_SHA" version="1.1" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="UNIT_MEASURE" position="4">
+              <structure:ConceptIdentity>
+                <Ref id="UNIT_MEASURE" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_UNIT_MEASURE" version="1.7" agencyID="OECD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="FINANCING_SCHEME" position="5">
+              <structure:ConceptIdentity>
+                <Ref id="FINANCING_SCHEME" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_FINANCING_SCHEME" version="1.0" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="FINANCING_SCHEME_REV" position="6">
+              <structure:ConceptIdentity>
+                <Ref id="FINANCING_SCHEME_REV" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_FINANCING_SCHEME_REV" version="1.0" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="FUNCTION" position="7">
+              <structure:ConceptIdentity>
+                <Ref id="FUNCTION" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_HEALTH_FUNCTION" version="1.1" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="MODE_PROVISION" position="8">
+              <structure:ConceptIdentity>
+                <Ref id="MODE_PROVISION" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_MODE_PROVISION" version="1.0" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="PROVIDER" position="9">
+              <structure:ConceptIdentity>
+                <Ref id="PROVIDER" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_HEALTH_CARE_PROVIDER" version="1.0" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="FACTOR_PROVISION" position="10">
+              <structure:ConceptIdentity>
+                <Ref id="FACTOR_PROVISION" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_FACTOR_PROVISION" version="1.1" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="ASSET_TYPE" position="11">
+              <structure:ConceptIdentity>
+                <Ref id="ASSET_TYPE" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_ASSET_TYPE" version="1.0" agencyID="OECD.ELS.HD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="PRICE_BASE" position="12">
+              <structure:ConceptIdentity>
+                <Ref id="PRICE_BASE" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_PRICES" version="1.0" agencyID="OECD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:TimeDimension id="TIME_PERIOD" position="13">
+              <structure:ConceptIdentity>
+                <Ref id="TIME_PERIOD" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="ObservationalTimePeriod" />
+              </structure:LocalRepresentation>
+            </structure:TimeDimension>
+          </structure:DimensionList>
+          <structure:AttributeList id="AttributeDescriptor">
+            <structure:Attribute id="BASE_PER" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="BASE_PER" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="ObservationalTimePeriod" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="REF_AREA" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FREQ" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="UNIT_MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME_REV" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FUNCTION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MODE_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PROVIDER" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FACTOR_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="ASSET_TYPE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PRICE_BASE" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="CURRENCY" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="CURRENCY" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_CURRENCY" version="1.1" agencyID="OECD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="PRICE_BASE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="ASSET_TYPE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FACTOR_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PROVIDER" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MODE_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FUNCTION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME_REV" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="UNIT_MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FREQ" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="REF_AREA" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_STATUS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_STATUS" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_OBS_STATUS" version="2.2" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_STATUS2" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_STATUS2" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_OBS_STATUS" version="2.2" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_STATUS3" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_STATUS3" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_OBS_STATUS" version="2.2" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="UNIT_MULT" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="UNIT_MULT" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_UNIT_MULT" version="1.2" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="REF_AREA" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FREQ" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="UNIT_MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME_REV" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FUNCTION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MODE_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PROVIDER" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FACTOR_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="ASSET_TYPE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PRICE_BASE" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="DECIMALS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="DECIMALS" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_DECIMALS" version="1.0" agencyID="SDMX" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="PRICE_BASE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="ASSET_TYPE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FACTOR_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="PROVIDER" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MODE_PROVISION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FUNCTION" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME_REV" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FINANCING_SCHEME" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="UNIT_MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="MEASURE" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="FREQ" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="REF_AREA" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+          </structure:AttributeList>
+          <structure:MeasureList id="MeasureDescriptor">
+            <structure:PrimaryMeasure id="OBS_VALUE">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_VALUE" maintainableParentID="CS_HEALTH_SHA" maintainableParentVersion="1.1" agencyID="OECD.ELS.HD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="Double" />
+              </structure:LocalRepresentation>
+            </structure:PrimaryMeasure>
+          </structure:MeasureList>
+        </structure:DataStructureComponents>
+      </structure:DataStructure>
+    </structure:DataStructures>
+  </message:Structures>
+</message:Structure>
