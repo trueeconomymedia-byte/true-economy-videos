@@ -1,0 +1,8 @@
+{"why": "Championship crossing waves 30 Dec 2026: world mobile vs fixed telephone subscriptions (World Bank WDI from ITU) + OWID copies as second source", "urls": [
+"https://api.worldbank.org/v2/country/WLD/indicator/IT.CEL.SETS?format=json&per_page=100",
+"https://api.worldbank.org/v2/country/WLD/indicator/IT.MLT.MAIN?format=json&per_page=100",
+"https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&per_page=100",
+"https://ourworldindata.org/grapher/landline-phone-subscriptions.csv?v=1&csvType=full&useColumnShortNames=true",
+"https://ourworldindata.org/grapher/mobile-cellular-subscriptions-by-country.csv?v=1&csvType=full&useColumnShortNames=true",
+"https://fred.stlouisfed.org/graph/fredgraph.csv?id=ITCELSETSP2WLD"
+]}
