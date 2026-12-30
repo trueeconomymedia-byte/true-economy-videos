@@ -78,7 +78,27 @@ def countries(y, xl, xr, s=30):
     if fl: o.append(flag("us", xl, y - fw * .62, fw, key="u")); o.append(flag("gb", xr - fw, y - fw * .62, fw, key="g"))
     T(xl + (fw + 12 if fl else 0), y, "United States", FN, s, US if lum(US) < 200 else ink)
     T(xr - (fw + 12 if fl else 0), y, "United Kingdom", FN, s, UK if lum(UK) < 200 else ink, "end")
-if form == "axis":
+if form == "axis" and g("official"):
+    # same central-axis chart, statistical-release finish: rules, plain labels, no in-chart sentences
+    AX = W / 2; nsz = g("cname", 26)
+    T(left, y0 + 24, "United States", FN, nsz, ink); T(right, y0 + 24, "United Kingdom", FN, nsz, ink, "end")
+    R(left, y0 + 36, 70, 6, US); R(right - 70, y0 + 36, 70, 6, UK)
+    y0 += 76; vs = g("val_size", 40); half = cw / 2 - tw("17.2%", FN, vs) - 22; pitch = (y1 - y0) / 2; BH = g("bh", 120)
+    for i, (hd, sb, D, u, dp, verd, hib) in enumerate(ROWS):
+        y = y0 + i * pitch + 10
+        T(left, y + 30, hd, FN, 30, ink); T(right, y + 30, sb.replace(" · higher is better", "").replace("share of the economy (GDP), 2024", "Share of GDP, 2024").replace("years, 2023", "Years, 2023"), FB, 22, muted, "end")
+        L(left, y + 48, right, y + 48, ink, 1.5)
+        by = y + 48 + (pitch - 48 - BH - 70) / 2 + 10; top = max(D["US"], D["UK"]); uw, kw = half * D["US"] / top, half * D["UK"] / top
+        cu = USL if hib and D["US"] < D["UK"] else US; ck = UKL if hib and D["UK"] < D["US"] else UK
+        R(AX - uw, by, uw, BH, cu, rad); R(AX, by, kw, BH, ck, rad)
+        aw = half * D["OECD"] / top
+        if i == 0:
+            for x in (AX - aw, AX + aw): L(x, by - 10, x, by + BH + 10, ink, 2, "2 5")
+        L(AX, by - 14, AX, by + BH + 14, ink, 3)
+        T(AX - 14, by + BH / 2 + 10, "US", FN, 27, on(cu), "end"); T(AX + 14, by + BH / 2 + 10, "UK", FN, 27, on(ck))
+        T(AX - uw - 14, by + BH / 2 + vs * .36, val(D["US"], u), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, val(D["UK"], u), FN, vs, ink)
+        T(AX, by + BH + 44, f"Dotted lines: OECD average, {val(D['OECD'], u)}" if i == 0 else f"OECD average: {val(D['OECD'], u)} years", FB, 20, muted, "middle")
+elif form == "axis":
     AX = W / 2; countries(y0 + 26, left, right); y0 += 70
     vs = g("val_size", 46); half = cw / 2 - tw("17.2%", FN, vs) - 26; pitch = (y1 - y0) / 2; BH = g("bh", 140)
     for i, (hd, sb, D, u, dp, verd, hib) in enumerate(ROWS):
