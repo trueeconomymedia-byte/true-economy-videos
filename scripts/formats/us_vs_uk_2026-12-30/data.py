@@ -17,3 +17,11 @@ if __name__ == "__main__": print("spend gap pts", SPEND_GAP, "ratio", RATIO, "li
 #   = Commonwealth Fund "U.S. Health Care from a Global Perspective, 2026" exhibits: US 312 (2022), UK 227 (2021).
 AVOID = {"US": 312, "UK": 227}
 assert 217 + 95 == AVOID["US"] and 156 + 71 == AVOID["UK"]
+# WHO PAYS (WHO Global Health Expenditure Database via World Bank WDI, updated 16 Dec 2026, data/fetched/us_vs_uk-2026-12-30b), 2023:
+#   government (domestic general government) % of GDP: US 9.01, UK 8.99; government share of current health spending US 53.95%, UK 81.77%;
+#   private share US 46.05%, UK 18.22% (out-of-pocket US 10.93%, UK 14.63% of spending). Total = 9.01/0.5395 = 16.70 (WDI CHE 16.69), UK 10.99.
+#   UK check: ONS UK Health Accounts (government ~81% of 2024 spending: £269bn of ~£332bn); OECD HaaG 2025 (UK government schemes 80%+).
+#   US check: OECD HaaG 2025 classifies differently (government programmes 28% + compulsory schemes, a mix of public and ACA private insurance, 55%);
+#   CMS NHE counts by sponsor (federal 31-32%, households 27%): label the split as WHO's, 2023.
+WHO23 = {"US": {"gov": 9.01, "priv": round(9.01 / 0.5395 * 0.4605, 2)}, "UK": {"gov": 8.99, "priv": round(8.99 / 0.8177 * 0.1822, 2)}}
+for k in WHO23: WHO23[k]["tot"] = round(WHO23[k]["gov"] + WHO23[k]["priv"], 2)

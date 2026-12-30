@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/tmp/tev/
 from PIL import ImageFont
 import te_footer, te_logo, te_headbar
 from te_flags import flag
-from data import SPEND, LIFE, SPEND_GAP, LIFE_GAP, AVOID
+from data import SPEND, LIFE, SPEND_GAP, LIFE_GAP, AVOID, WHO23
 S = json.load(open(sys.argv[1])); OUT = sys.argv[2]; g = S.get
 W, H, B = g("W", 1080), g("H", 1350), g("B", 64)
 bg, ink, muted, grid = g("bg", "#FAF8F0"), g("ink", "#111111"), g("muted", "#5A554B"), g("grid", "#D5CDBD")
@@ -83,7 +83,7 @@ if form == "axis" and g("official"):
     AX = W / 2; nsz = g("cname", 26)
     T(left, y0 + 24, "United States", FN, nsz, ink); T(right, y0 + 24, "United Kingdom", FN, nsz, ink, "end")
     R(left, y0 + 36, 70, 6, US); R(right - 70, y0 + 36, 70, 6, UK)
-    OR = [("Total health spending", "Public and private, share of GDP, 2024", SPEND, "%", None),
+    OR = [(("Who pays for healthcare", "Share of GDP, 2023 · government and private", {k: WHO23[k]["tot"] for k in WHO23}, "%", "split") if g("split") else ("Total health spending", "Public and private, share of GDP, 2024", SPEND, "%", None)),
           ("Life expectancy at birth", "Years, 2023 · higher is better", LIFE, "", "high"),
           ("Avoidable deaths", "Per 100,000 people · US 2022, UK 2021 · lower is better", AVOID, "", "low")]
     y0 += 70; vs = g("val_size", 38); half = cw / 2 - tw("17.2%", FN, vs) - 22; pitch = (y1 - y0) / len(OR); BH = g("bh", min(104, pitch - 110))
@@ -91,11 +91,22 @@ if form == "axis" and g("official"):
         y = y0 + i * pitch + 8
         T(AX, y + 30, hd, FN, 30, ink, "middle"); T(AX, y + 60, sb, FB, fit(sb, FB, 21, cw), muted, "middle")
         by = y + 60 + (pitch - 60 - BH) / 2; top = max(D["US"], D["UK"]); uw, kw = half * D["US"] / top, half * D["UK"] / top
+        fmt = lambda v: f"{v:.1f}{u}" if isinstance(v, float) else f"{v:,}"
+        if better == "split":
+            gu, gk = half * WHO23["US"]["gov"] / top, half * WHO23["UK"]["gov"] / top
+            R(AX - gu, by, gu, BH, US, rad); R(AX - uw, by, uw - gu, BH, USL, rad); R(AX, by, gk, BH, UK, rad); R(AX + gk, by, kw - gk, BH, UKL, rad)
+            L(AX, by - 12, AX, by + BH + 12, ink, 3)
+            T(AX - gu / 2, by + BH / 2 - 4, "Government", FB, 21, "#FFFFFF", "middle"); T(AX - gu / 2, by + BH / 2 + 24, fmt(WHO23["US"]["gov"]), FN, 24, "#FFFFFF", "middle")
+            T(AX - gu - (uw - gu) / 2, by + BH / 2 - 4, "Private", FB, 21, ink, "middle"); T(AX - gu - (uw - gu) / 2, by + BH / 2 + 24, fmt(WHO23["US"]["priv"]), FN, 24, ink, "middle")
+            T(AX + gk / 2, by + BH / 2 - 4, "Government", FB, 21, "#FFFFFF", "middle"); T(AX + gk / 2, by + BH / 2 + 24, fmt(WHO23["UK"]["gov"]), FN, 24, "#FFFFFF", "middle")
+            px_ = AX + gk + (kw - gk) / 2; L(px_, by - 4, px_, by - 18, ink, 1.5)
+            T(px_ + 8, by - 26, f"Private {fmt(WHO23['UK']['priv'])}", FB, 21, ink, "middle")
+            T(AX - uw - 14, by + BH / 2 + vs * .36, fmt(D["US"]), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, fmt(D["UK"]), FN, vs, ink)
+            continue
         win = None if not better else (max if better == "high" else min)(("US", "UK"), key=lambda k: D[k])
         cu = USL if win == "UK" else US; ck = UKL if win == "US" else UK
         R(AX - uw, by, uw, BH, cu, rad); R(AX, by, kw, BH, ck, rad); L(AX, by - 12, AX, by + BH + 12, ink, 3)
         T(AX - 14, by + BH / 2 + 10, "US", FN, 27, on(cu), "end"); T(AX + 14, by + BH / 2 + 10, "UK", FN, 27, on(ck))
-        fmt = lambda v: f"{v:.1f}{u}" if isinstance(v, float) else f"{v:,}"
         T(AX - uw - 14, by + BH / 2 + vs * .36, fmt(D["US"]), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, fmt(D["UK"]), FN, vs, ink)
 elif form == "axis":
     AX = W / 2; countries(y0 + 26, left, right); y0 += 70
