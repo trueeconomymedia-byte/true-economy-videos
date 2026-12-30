@@ -16,7 +16,7 @@ S = {"W": 1080, "H": 1350, "B": 64, "bg": "#FBF9F0", "ink": "#141414", "muted": 
      "src": "Source: World Bank (ITU, UN population data), world totals, 2005-2025", "logo_h": 43, "asize": 22}
 S.update(json.load(open(sys.argv[1])))
 W, H, M = S["W"], S["H"], S["B"]; INK, MUT, BG, CM, CP, CF = S["ink"], S["muted"], S["bg"], S["cm"], S["cp"], S["cf"]; FT, FB, FN = (S["fonts"][k] for k in ("title", "body", "num"))
-L, Rr = M, W - M; out = []; _f = {}
+L, Rr = M, W - M; out = []; _f = {}; NEG = S.get("neg", "#D94437")
 def tw(s, f, size, it=False):
     k = (f[0], f[1], it)
     if k not in _f:
@@ -96,7 +96,8 @@ def area(y0, y1, mode="area"):
         cx, cy = crosspt(); px, py = X(cx), Y(cy); dot(px, py, 9, INK, True); ln(px, py + 12, px, Y(3.9), INK, 2, "3 6")
         T(px, Y(3.9) + a + 6, "2017: more mobile", a, FN, INK, "middle"); T(px, Y(3.9) + a * 2.15 + 6, "subscriptions", a, FN, INK, "middle"); T(px, Y(3.9) + a * 3.3 + 6, "than people", a, FN, INK, "middle")
         qx, qy = X(2006), Y(FX[2006]); dot(qx, qy, 8, CF, True); T(qx + 16, qy - 20, "2006: landlines peak at 1.26bn", a * .9, FN, MUT, "start", halo=True)
-        dot(X(2005), Y(MO[2005]), 7, CM); T(X(2005) + 26, Y(MO[2005]) + 8, "2005: 2.2bn", a * .9, FN, CM, "start", halo=True)
+        dot(X(2005), Y(MO[2005]), 7, CM)
+        if base - top > 600: T(X(2005) + 26, Y(MO[2005]) + 8, "2005: 2.2bn", a * .9, FN, CM, "start", halo=True)
     dot(x1, Y(MO[2025]), 8.5, CM); dot(x1, Y(PE[2025]), 8.5, CP); dot(x1, Y(FX[2025]), 7, CF); endlab(x1 + 16, Y, min(24, a * 1.05))
 
 def key(x, y, size=23, items=None):
@@ -104,18 +105,18 @@ def key(x, y, size=23, items=None):
 
 def gap(y0, y1):
     """mobile subscriptions minus people, one column a year"""
-    a = S["asize"]; key(L, y0 + 30, items=(("More subscriptions than people", CM), ("Fewer", "#D94437"))); x0 = L + 84; x1 = Rr; top = y0 + 74; base0 = y1 - 46
+    a = S["asize"]; key(L, y0 + 30, items=(("More subscriptions than people", CM), ("Fewer", NEG))); x0 = L + 84; x1 = Rr; top = y0 + 74; base0 = y1 - 46
     vmin, vmax = -4.5, 1.25; Y = lambda v: top + (base0 - top) * (vmax - v) / (vmax - vmin); bw = (x1 - x0) / 21
     for t in (-4, -3, -2, -1, 1): ln(x0, Y(t), x1, Y(t), S["grid"], 1.5, "2 7"); T(x0 - 12, Y(t) + 6, f"{t:+d}bn", 18, FB, MUT, "end")
     T(x0 - 12, Y(0) + 6, "0", 18, FB, MUT, "end")
     for i, y in enumerate(YEARS):
         v = MO[y] - PE[y]
         if v >= 0: R(x0 + i * bw + 3, Y(v), bw - 6, Y(0) - Y(v), CM)
-        else: R(x0 + i * bw + 3, Y(0), bw - 6, Y(v) - Y(0), "#D94437")
+        else: R(x0 + i * bw + 3, Y(0), bw - 6, Y(v) - Y(0), NEG)
     ln(x0, Y(0), x1, Y(0), INK, 2.5)
     for yr in (2005, 2010, 2015, 2020, 2025):
         i = yr - 2005; T(x0 + i * bw + bw / 2, Y(0) - 12 if yr < 2017 else Y(0) + 30, str(yr), 20, FN, INK, "middle")
-    T(x0 + 2, Y(-4.37) + 30, "2005: 4.4bn fewer subscriptions than people", a, FN, "#D94437")
+    T(x0 + 2, Y(-4.37) + 30, "2005: 4.4bn fewer subscriptions than people", a, FN, NEG)
     T(x1, Y(1.08) - 12, "2025: 1.1bn more", a, FN, CM, "end")
 
 def per100(y0, y1):
@@ -183,18 +184,15 @@ def rows(y0, y1):
         for j in range(f): R(L + (j // 3) * c, t + 48 + 3.5 * c + (j % 3) * c, q, q, CF)
 
 def circles(y0, y1):
-    ys = (2005, 2025); a = S["asize"]; cw = (Rr - L) / 2; rmax = min(cw * .40, (y1 - y0 - 200) * .30); kk = rmax / (max(MO[2025], PE[2025]) ** .5)
-    for i, y in enumerate(ys):
-        cx = L + cw * (i + .5); T(cx, y0 + 48, str(y), 46, FN, INK, "middle"); yy = y0 + 80
-        items = ((MO[y], CM, "mobile subs"), (PE[y], CP, "people"), (FX[y], CF, "landlines")); base = yy + 2 * rmax
-        rm, rp, rf = (kk * v ** .5 for v, _, _ in items)
-        for (v, c, n), r, ox in zip(items, (rm, rp, rf), (-rp - 4, rm + 4, rp + rm + 8 + rf if False else 0)):
-            pass
-        # mobile and people side by side, landlines underneath
-        out.append(f'<circle cx="{cx - rp - 3:.1f}" cy="{base - rm:.1f}" r="{rm:.1f}" fill="{CM}"/>'); out.append(f'<circle cx="{cx + rm + 3:.1f}" cy="{base - rp:.1f}" r="{rp:.1f}" fill="{CP}"/>')
-        for x, r, v, n in ((cx - rp - 3, rm, MO[y], "mobile"), (cx + rm + 3, rp, PE[y], "people")):
-            s = fit("9.3bn", FN, 30, 2 * r * .8); T(x, base - r + s * .2, bn(v), s, FN, "#FFFFFF", "middle"); T(x, base - r + s * 1.2, n, s * .72, FN, "#FFFFFF", "middle")
-        fy = base + 30 + rf; out.append(f'<circle cx="{cx:.1f}" cy="{fy:.1f}" r="{rf:.1f}" fill="{CF}"/>'); T(cx + rf + 12, fy + 8, f"{bn(FX[y])} landlines", a, FN, INK)
+    """one row per year: mobile, people and landline circles, area-true, bottom-aligned"""
+    a = S["asize"]; rh = (y1 - y0 - 30) / 2; rmax = min(rh * .44, (Rr - L - 150) / 4.6); kk = rmax / (max(MO[2025], PE[2025]) ** .5)
+    for i, y in enumerate((2005, 2025)):
+        t = y0 + i * rh; T(L, t + 44, str(y), 40, FN, INK); base = t + rh - 34; x = L + 130
+        for v, c, n in ((MO[y], CM, "mobile subs"), (PE[y], CP, "people"), (FX[y], CF, "landlines")):
+            r = kk * v ** .5; cx = x + r; out.append(f'<circle cx="{cx:.1f}" cy="{base - r:.1f}" r="{r:.1f}" fill="{c}"/>')
+            if r > 46: sz = fit("9.3bn", FN, 30, 2 * r * .7); T(cx, base - r + sz * .2, bn(v), sz, FN, "#FFFFFF", "middle"); T(cx, base - r + sz * 1.15, n, sz * .7, FN, "#FFFFFF", "middle")
+            else: T(cx, base - 2 * r - 12, bn(v), a, FN, INK, "middle"); T(cx, base + 26, n, a * .85, FN, MUT, "middle")
+            x = cx + r + 18
     T(L, y1 - 6, "Circle area shows the number", 18, FB, MUT, it=S["italic"])
 
 def hero(y0, y1):
@@ -206,11 +204,11 @@ def hero(y0, y1):
 
 def combo(y0, y1):
     h = (y1 - y0) * .62; area(y0, y0 + h); t0 = y0 + h + 30; T(L, t0 + 8, "Mobile subscriptions minus people", 25, FN); x0 = L + 70; x1 = Rr - 104; top = t0 + 30; base = y1 - 8
-    sc = (base - top) / 5.7; zero = top + 1.2 * sc; w = (x1 - x0) / 20
+    sc = (base - top) / 5.7; zero = top + 1.2 * sc; w = (x1 - x0) / 21
     for t in (-4, -2): ln(x0, zero - t * sc, x1, zero - t * sc, S["grid"], 1.5, "2 7"); T(x0 - 12, zero - t * sc + 6, f"{t}bn", 17, FB, MUT, "end")
     for i, y in enumerate(YEARS):
-        g = MO[y] - PE[y]; x = x0 + (i - .4) * w
-        R(x, zero - g * sc, w * .8, g * sc, CM) if g >= 0 else R(x, zero, w * .8, -g * sc, "#D94437")
+        g = MO[y] - PE[y]; x = x0 + (i + .1) * w
+        R(x, zero - g * sc, w * .8, g * sc, CM) if g >= 0 else R(x, zero, w * .8, -g * sc, NEG)
     ln(x0, zero, x1, zero, INK, 2.5); T(x1 + 16, zero - 8, "2025:", 20, FN, MUT); T(x1 + 16, zero + 18, "+1.1bn", 22, FN, CM)
 
 CH = {"area": area, "step": lambda p, q: area(p, q, "step"), "lines": lambda p, q: area(p, q, "lines"), "gap": gap, "per100": per100, "cols": cols, "dumbbell": dumbbell,

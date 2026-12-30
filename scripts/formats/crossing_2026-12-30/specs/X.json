@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "cm": "#D94437",
+ "cp": "#0B6348",
+ "cf": "#DD7F2E",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 78,
+ "form": "cols",
+ "title": [
+  "Five snapshots, 2005-2025"
+ ],
+ "one_line": true,
+ "sub": "Mobile subscriptions, people and landlines, world, billions",
+ "logo": "none"
+}

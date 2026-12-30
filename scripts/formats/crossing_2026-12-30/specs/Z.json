@@ -1,0 +1,36 @@
+{
+ "W": 1080,
+ "H": 810,
+ "B": 60,
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "cm": "#DD7F2E",
+ "cp": "#1F2F63",
+ "cf": "#E8B83A",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 56,
+ "form": "step",
+ "title": [
+  "Mobiles passed people in 2017"
+ ],
+ "one_line": true,
+ "sub": "Mobile phone subscriptions, landlines and people, world, 2005-2025",
+ "logo": "text",
+ "bar": "top_thick"
+}

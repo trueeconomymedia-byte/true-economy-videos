@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 56,
+ "title": [
+  "The world has more mobile",
+  "subscriptions than people"
+ ],
+ "tsize": 60,
+ "bar": "left_thick_34",
+ "form": "combo",
+ "logo": "text",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ }
+}

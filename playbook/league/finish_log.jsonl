@@ -41,3 +41,4 @@
 {"date": "2026-12-29", "series": "halffan", "finish": "flat"}
 {"date": "2026-12-30", "series": "inflation_pocket", "finish": "flat"}
 {"date": "2026-12-30", "series": "us_vs_uk", "finish": "flat"}
+{"date": "2026-12-30", "series": "crossing", "finish": "paper", "paper": 0.34, "ink": 0.84}

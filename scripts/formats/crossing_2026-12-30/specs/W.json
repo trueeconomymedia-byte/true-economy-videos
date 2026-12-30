@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "bg": "#FFFFFF",
+ "ink": "#1F2F63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cm": "#9F130E",
+ "cp": "#3A6FC4",
+ "cf": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 62,
+ "form": "rows",
+ "title": [
+  "For every 100 people,",
+  "how many subscriptions?"
+ ],
+ "sub": "World, one square = one subscription",
+ "logo": "text"
+}

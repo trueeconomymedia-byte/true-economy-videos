@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "cm": "#D94437",
+ "cp": "#3A6FC4",
+ "cf": "#A3978A",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "italic": false,
+ "tsize": 58,
+ "form": "ratio",
+ "title": [
+  "1.13 mobile subscriptions per person"
+ ],
+ "one_line": true,
+ "sub": "Mobile subscriptions for every person on Earth, 2005-2025",
+ "footer": "logo_underline"
+}

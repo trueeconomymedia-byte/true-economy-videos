@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "title": [
+  "Phones now outnumber people"
+ ],
+ "one_line": true,
+ "bar": "top_thick",
+ "form": "gap",
+ "sub": "Mobile subscriptions minus people, world, 2005-2025",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "take": "In 2025 there were 1.1bn more subscriptions than people."
+}

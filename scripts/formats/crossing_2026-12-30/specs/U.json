@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 810,
+ "B": 60,
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "cm": "#1F2F63",
+ "cp": "#3A6FC4",
+ "cf": "#A3978A",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 66,
+ "form": "gap",
+ "title": [
+  "From 4.4bn short to 1.1bn ahead"
+ ],
+ "one_line": true,
+ "sub": "Mobile subscriptions minus people, world, 2005-2025",
+ "logo": "none"
+}

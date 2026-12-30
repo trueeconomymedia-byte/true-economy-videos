@@ -1,0 +1,35 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 60,
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "cm": "#D94437",
+ "cp": "#3A6FC4",
+ "cf": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "italic": false,
+ "tsize": 58,
+ "form": "multiples",
+ "title": [
+  "Up, steady, down"
+ ],
+ "one_line": true,
+ "sub": "Mobile subscriptions, people and landlines, world, 2005-2025",
+ "footer": "logo_underline_bleed"
+}

@@ -1,0 +1,36 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 60,
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "cm": "#D94437",
+ "cp": "#3A6FC4",
+ "cf": "#2E8F6C",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 60,
+ "form": "per100",
+ "title": [
+  "Mobiles per 100 people",
+  "passed 100 in 2017"
+ ],
+ "sub": "Subscriptions for every 100 people, world, 2005-2025",
+ "footer": "rule_above",
+ "bar": "left_thick_44"
+}

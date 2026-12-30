@@ -1,0 +1,37 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "cm": "#3A6FC4",
+ "cp": "#D94437",
+ "cf": "#A3978A",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "italic": false,
+ "tsize": 62,
+ "form": "dumbbell",
+ "title": [
+  "How mobiles caught up",
+  "with the world's population"
+ ],
+ "sub": "Mobile subscriptions and people, world, every other year",
+ "footer": "divider",
+ "bar": "left_thin_34",
+ "rule": "#D94437"
+}

@@ -1,0 +1,36 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "cm": "#9F130E",
+ "cp": "#17458F",
+ "cf": "#A3978A",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "italic": false,
+ "tsize": 66,
+ "form": "per100",
+ "title": [
+  "Per 100 people: mobiles vs landlines"
+ ],
+ "one_line": true,
+ "sub": "Subscriptions for every 100 people, world, 2005-2025",
+ "footer": "rule_above",
+ "bar": "top_thick"
+}
