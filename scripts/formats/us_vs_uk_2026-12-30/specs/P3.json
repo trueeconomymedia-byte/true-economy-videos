@@ -1,0 +1,34 @@
+{
+ "form": "axis",
+ "official": true,
+ "B": 88,
+ "bg": "#FFFFFF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "us": "#17458F",
+ "uk": "#9F130E",
+ "us_l": "#B5CBE6",
+ "headbar": "top_thin",
+ "title": [
+  "The US spends far more on health,",
+  "but Britons live longer"
+ ],
+ "tsize": 58,
+ "sub": "Health spending, life expectancy and avoidable deaths, United States vs United Kingdom",
+ "italic_sub": false,
+ "takeaway": null,
+ "footer": "rule_above",
+ "source": "Source: OECD Health at a Glance 2025 \u00b7 Commonwealth Fund 2026"
+}

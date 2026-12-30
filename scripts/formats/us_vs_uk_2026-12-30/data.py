@@ -12,3 +12,8 @@ LIFE_GAP = round(LIFE["UK"] - LIFE["US"], 1)
 RATIO = round(SPEND["US"] / SPEND["UK"], 2)
 assert abs(LIFE["OECD"] - 2.7 - LIFE["US"]) < 1e-9 and abs(LIFE["OECD"] - 0.1 - LIFE["UK"]) < 1e-9
 if __name__ == "__main__": print("spend gap pts", SPEND_GAP, "ratio", RATIO, "life gap yrs", LIFE_GAP)
+# Avoidable deaths per 100,000 (age-standardised, preventable + treatable), latest year: US 312 (2022), UK 227 (2021).
+#   OECD Health at a Glance 2025 country notes: US preventable 217 + treatable 95 = 312; UK 156 + 71 = 227.
+#   = Commonwealth Fund "U.S. Health Care from a Global Perspective, 2026" exhibits: US 312 (2022), UK 227 (2021).
+AVOID = {"US": 312, "UK": 227}
+assert 217 + 95 == AVOID["US"] and 156 + 71 == AVOID["UK"]

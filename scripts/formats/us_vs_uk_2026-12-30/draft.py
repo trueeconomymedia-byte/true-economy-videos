@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/tmp/tev/
 from PIL import ImageFont
 import te_footer, te_logo, te_headbar
 from te_flags import flag
-from data import SPEND, LIFE, SPEND_GAP, LIFE_GAP
+from data import SPEND, LIFE, SPEND_GAP, LIFE_GAP, AVOID
 S = json.load(open(sys.argv[1])); OUT = sys.argv[2]; g = S.get
 W, H, B = g("W", 1080), g("H", 1350), g("B", 64)
 bg, ink, muted, grid = g("bg", "#FAF8F0"), g("ink", "#111111"), g("muted", "#5A554B"), g("grid", "#D5CDBD")
@@ -79,25 +79,25 @@ def countries(y, xl, xr, s=30):
     T(xl + (fw + 12 if fl else 0), y, "United States", FN, s, US if lum(US) < 200 else ink)
     T(xr - (fw + 12 if fl else 0), y, "United Kingdom", FN, s, UK if lum(UK) < 200 else ink, "end")
 if form == "axis" and g("official"):
-    # same central-axis chart, statistical-release finish: rules, plain labels, no in-chart sentences
+    # same central-axis chart, statistical-release finish: rules, plain labels, no in-chart sentences, no reference lines
     AX = W / 2; nsz = g("cname", 26)
     T(left, y0 + 24, "United States", FN, nsz, ink); T(right, y0 + 24, "United Kingdom", FN, nsz, ink, "end")
     R(left, y0 + 36, 70, 6, US); R(right - 70, y0 + 36, 70, 6, UK)
-    y0 += 76; vs = g("val_size", 40); half = cw / 2 - tw("17.2%", FN, vs) - 22; pitch = (y1 - y0) / 2; BH = g("bh", 120)
-    for i, (hd, sb, D, u, dp, verd, hib) in enumerate(ROWS):
-        y = y0 + i * pitch + 10
-        T(left, y + 30, hd, FN, 30, ink); T(right, y + 30, sb.replace(" · higher is better", "").replace("share of the economy (GDP), 2024", "Share of GDP, 2024").replace("years, 2023", "Years, 2023"), FB, 22, muted, "end")
-        L(left, y + 48, right, y + 48, ink, 1.5)
-        by = y + 48 + (pitch - 48 - BH - 70) / 2 + 10; top = max(D["US"], D["UK"]); uw, kw = half * D["US"] / top, half * D["UK"] / top
-        cu = USL if hib and D["US"] < D["UK"] else US; ck = UKL if hib and D["UK"] < D["US"] else UK
-        R(AX - uw, by, uw, BH, cu, rad); R(AX, by, kw, BH, ck, rad)
-        aw = half * D["OECD"] / top
-        if i == 0:
-            for x in (AX - aw, AX + aw): L(x, by - 10, x, by + BH + 10, ink, 2, "2 5")
-        L(AX, by - 14, AX, by + BH + 14, ink, 3)
+    OR = [("Health spending", "Share of GDP, 2024", SPEND, "%", None),
+          ("Life expectancy at birth", "Years, 2023 · higher is better", LIFE, "", "high"),
+          ("Avoidable deaths", "Per 100,000 people · US 2022, UK 2021 · lower is better", AVOID, "", "low")]
+    y0 += 70; vs = g("val_size", 38); half = cw / 2 - tw("17.2%", FN, vs) - 22; pitch = (y1 - y0) / len(OR); BH = g("bh", min(104, pitch - 110))
+    for i, (hd, sb, D, u, better) in enumerate(OR):
+        y = y0 + i * pitch + 8
+        T(left, y + 30, hd, FN, 29, ink); T(right, y + 30, sb, FB, fit(sb, FB, 21, cw - tw(hd, FN, 29) - 30), muted, "end")
+        L(left, y + 46, right, y + 46, ink, 1.5)
+        by = y + 46 + (pitch - 46 - BH) / 2; top = max(D["US"], D["UK"]); uw, kw = half * D["US"] / top, half * D["UK"] / top
+        win = None if not better else (max if better == "high" else min)(("US", "UK"), key=lambda k: D[k])
+        cu = USL if win == "UK" else US; ck = UKL if win == "US" else UK
+        R(AX - uw, by, uw, BH, cu, rad); R(AX, by, kw, BH, ck, rad); L(AX, by - 12, AX, by + BH + 12, ink, 3)
         T(AX - 14, by + BH / 2 + 10, "US", FN, 27, on(cu), "end"); T(AX + 14, by + BH / 2 + 10, "UK", FN, 27, on(ck))
-        T(AX - uw - 14, by + BH / 2 + vs * .36, val(D["US"], u), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, val(D["UK"], u), FN, vs, ink)
-        T(AX, by + BH + 44, f"Dotted lines: OECD average, {val(D['OECD'], u)}" if i == 0 else f"OECD average: {val(D['OECD'], u)} years", FB, 20, muted, "middle")
+        fmt = lambda v: f"{v:.1f}{u}" if isinstance(v, float) else f"{v:,}"
+        T(AX - uw - 14, by + BH / 2 + vs * .36, fmt(D["US"]), FN, vs, ink, "end"); T(AX + kw + 14, by + BH / 2 + vs * .36, fmt(D["UK"]), FN, vs, ink)
 elif form == "axis":
     AX = W / 2; countries(y0 + 26, left, right); y0 += 70
     vs = g("val_size", 46); half = cw / 2 - tw("17.2%", FN, vs) - 26; pitch = (y1 - y0) / 2; BH = g("bh", 140)
