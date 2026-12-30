@@ -1,0 +1,46 @@
+{
+ "request": "crossing-2026-12-30",
+ "files": [
+  {
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.CEL.SETS?format=json&per_page=100",
+   "ok": true,
+   "file": "01-IT.CEL.SETS",
+   "bytes": 13592,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.MLT.MAIN?format=json&per_page=100",
+   "ok": true,
+   "file": "02-IT.MLT.MAIN",
+   "bytes": 13716,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&per_page=100",
+   "ok": true,
+   "file": "03-SP.POP.TOTL",
+   "bytes": 13028,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/landline-phone-subscriptions.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "04-landline-phone-subscriptions.csv",
+   "bytes": 334275,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/mobile-cellular-subscriptions-by-country.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "05-mobile-cellular-subscriptions-by-country.csv",
+   "bytes": 247079,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ITCELSETSP2WLD",
+   "ok": false,
+   "error": "The read operation timed out"
+  }
+ ],
+ "fetched_at": "2026-12-30 08:48 UTC"
+}
