@@ -1,0 +1,10 @@
+{"source": "Defra, Agriculture in the United Kingdom 2025, chapter 14 (published 9 July 2026), Figure 14.5",
+ "src_short": "Source: Defra, Agriculture in the United Kingdom 2025",
+ "items": [["UK", "grown or reared in the UK", 58, "#1F2F63"],
+           ["EU", "the 27 EU countries", 23, "#3A6FC4"],
+           ["Africa", "", 5, "#DD7F2E"],
+           ["South America", "", 4, "#2E8F6C"],
+           ["Asia", "", 4, "#9C4A8C"],
+           ["Rest of Europe", "Europe outside the EU", 3, "#B5CBE6"],
+           ["North America", "", 2, "#E8B83A"],
+           ["Australasia", "", 1, "#A3978A"]]}
