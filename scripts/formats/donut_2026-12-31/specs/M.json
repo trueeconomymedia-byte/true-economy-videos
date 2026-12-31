@@ -1,0 +1,44 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#051C2C",
+ "muted": "#5A6A76",
+ "grid": "#D8DEE3",
+ "cols": [
+  "#3A6FC4",
+  "#0D1A45",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Consultant blue",
+ "italic_sub": false,
+ "form": "donut",
+ "rot": 110,
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "tsize": 62,
+ "take_on": true,
+ "colour_labels": true,
+ "label_w": 150,
+ "lab": 66,
+ "footer": "divider"
+}

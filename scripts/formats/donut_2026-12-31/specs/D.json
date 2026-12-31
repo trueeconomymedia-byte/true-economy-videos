@@ -1,0 +1,26 @@
+{
+ "form": "list",
+ "W": 1080,
+ "H": 860,
+ "B": 60,
+ "nohead": true,
+ "logo": "none",
+ "rk": 0.24,
+ "pitch": 76,
+ "fs": 27,
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "sub": "Share of food eaten in the UK by where it was produced, 2025"
+}

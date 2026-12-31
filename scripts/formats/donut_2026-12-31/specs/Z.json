@@ -1,0 +1,45 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "cols": [
+  "#DD7F2E",
+  "#1F2F63",
+  "#B48A0E",
+  "#E8B83A",
+  "#EDC96B",
+  "#F2D896",
+  "#F5E3B5",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "italic_sub": false,
+ "form": "list",
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "tsize": 58,
+ "rk": 0.23,
+ "pitch": 74,
+ "fs": 26,
+ "logo": "none"
+}

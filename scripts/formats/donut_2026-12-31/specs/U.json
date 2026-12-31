@@ -1,0 +1,46 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "cols": [
+  "#D94437",
+  "#1F2F63",
+  "#17458F",
+  "#3A6FC4",
+  "#6B94D2",
+  "#96B4DE",
+  "#B5CBE6",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "italic_sub": false,
+ "form": "donut",
+ "rot": 110,
+ "W": 1080,
+ "H": 1080,
+ "B": 62,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "tsize": 58,
+ "colour_labels": true,
+ "label_w": 190,
+ "lab": 62,
+ "footer": "logo_underline"
+}

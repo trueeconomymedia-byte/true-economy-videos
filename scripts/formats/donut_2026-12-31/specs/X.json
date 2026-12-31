@@ -1,0 +1,43 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "cols": [
+  "#D94437",
+  "#0B6348",
+  "#A65A0A",
+  "#DD7F2E",
+  "#E49D60",
+  "#EAB68C",
+  "#EFC9AB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Terracotta and pine",
+ "italic_sub": false,
+ "form": "bars",
+ "W": 1080,
+ "H": 864,
+ "B": 62,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "tsize": 56,
+ "lw": 240,
+ "footer": "rule_above"
+}

@@ -1,0 +1,30 @@
+{
+ "form": "overline",
+ "W": 1080,
+ "H": 1200,
+ "B": 70,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "align": "centre",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "logo": "text",
+ "bg": "#FBF9F0",
+ "pitch": 46,
+ "fs": 25,
+ "mid": 30,
+ "tsize": 64
+}

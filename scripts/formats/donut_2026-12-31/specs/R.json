@@ -1,0 +1,45 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "cols": [
+  "#17458F",
+  "#DD7F2E",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "italic_sub": false,
+ "form": "plate",
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "tsize": 60,
+ "sub": "A plate of UK food cut by where it was produced, 2025",
+ "gap": 62,
+ "rk": 0.28,
+ "logo": "text"
+}

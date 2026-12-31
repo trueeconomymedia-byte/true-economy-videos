@@ -259,3 +259,10 @@
 {"date": "2026-12-31", "series": "longview", "letter": "D", "name": "light article card top, yearly lines, 1080x1217, PT Serif", "hand_built": true}
 {"date": "2026-12-31", "series": "longview", "letter": "E", "name": "dark article card bottom, six-band area, 1080x1097", "hand_built": true}
 {"date": "2026-12-31", "series": "longview", "letter": "F", "name": "small multiples, left thin bar, 1080x1350, Libre Caslon Text, no logo", "hand_built": true}
+{"date": "2026-12-31", "series": "donut", "letter": "P", "name": "v4 direction (user 21 Dec): big ring above, one-line list, white, thin dash, two-line headline, 4:5 everywhere"}
+{"date": "2026-12-31", "series": "donut", "letter": "A", "name": "chart first, logo top left, square, PT Serif"}
+{"date": "2026-12-31", "series": "donut", "letter": "B", "name": "full-width centred headline, 9:10, light cream, Gloock, words-only logo"}
+{"date": "2026-12-31", "series": "donut", "letter": "C", "name": "headline band dark, outside labels in slice colours, Libre Franklin"}
+{"date": "2026-12-31", "series": "donut", "letter": "D", "name": "light article card bottom, standfirst, PT Serif"}
+{"date": "2026-12-31", "series": "donut", "letter": "E", "name": "second form: ranked bars, statement headline, left_thick_34, DM Serif Display, no logo, 5:4"}
+{"date": "2026-12-31", "series": "donut", "letter": "F", "name": "second form: 100-square waffle, Europe blues + orange/plum, top_thick, Frank Ruhl Libre, 4:5"}

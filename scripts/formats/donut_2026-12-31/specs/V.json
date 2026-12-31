@@ -1,0 +1,44 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "cols": [
+  "#9F130E",
+  "#17458F",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "italic_sub": false,
+ "form": "minis",
+ "W": 1080,
+ "H": 810,
+ "B": 54,
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "tsize": 52,
+ "mcols": 4,
+ "logo": "text",
+ "sub": "Share of food eaten in the UK by where it was produced, 2025"
+}

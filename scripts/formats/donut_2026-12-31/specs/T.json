@@ -1,0 +1,43 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "cols": [
+  "#D94437",
+  "#3A6FC4",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "italic_sub": false,
+ "form": "fork",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "title": [
+  "Almost half of what the UK",
+  "eats is imported"
+ ],
+ "tsize": 60,
+ "logo": "none"
+}

@@ -68,6 +68,10 @@ def block(y, draw=True):
         if draw: T(W / 2 if ctr else lx, y, sub, FB, z, muted, "middle" if ctr else "start", it)
         y += 8
     return y
+tl = S.get("toplogo")
+if tl:
+    lx_ = right if S.get("toplogo_side", "right") == "right" else left + te_logo.lockup_width(40) + 4
+    o.append(te_logo.logo(lx_, B - 4, 46, mark=(tl != "text"), dark=dark))
 if S.get("nohead"):
     y0 = B
     if sub and not S.get("nosub"): T(left, B + 22, sub, FB, fit(sub, FB, 26, right - left, it), muted, it=it); y0 = B + 58
@@ -117,13 +121,13 @@ elif form == "donut":
             for i in range(len(q) - 2, -1, -1): q[i][0] = min(q[i][0], q[i + 1][0] - lab)
         for ly, n, v, col, ex, ey in q:
             lx = cx + k * (R1 + 34); PL([(ex, ey), (lx - k * 12, ly), (lx, ly)]); an = "start" if k > 0 else "end"; av = (x1 - lx - 10) if k > 0 else (lx - 10 - x0)
-            lc = col if S.get("colour_labels") and lum(col) < 190 else ink
+            lc = col if S.get("colour_labels") and lum(col) < 150 else ink
             T(lx + k * 9, ly + 8, f"{v}%", FN, 38, lc, an); T(lx + k * 9, ly + 34, n, FB, fit(n, FB, 23, av), ink, an)
 elif form == "bars":
     lw = S.get("lw", 250); pitch = (y1 - y0) / N; bh = pitch * S.get("bk", 0.62); mw = x1 - x0 - lw - 100
     for i, ((n, s_, v, _), c) in enumerate(zip(P, C)):
         y = y0 + i * pitch + (pitch - bh) / 2; T(x0 + lw - 18, y + bh / 2 + 10, n, FN, fit(n, FN, 28, lw - 24), anchor="end")
-        w = mw * v / 100 * S.get("bscale", 1.0); R(x0 + lw, y, w, bh, c, rad); T(x0 + lw + w + 12, y + bh / 2 + 14, f"{v}%", FN, 40)
+        w = mw * v / P[0][2] * S.get("bscale", 0.92); R(x0 + lw, y, w, bh, c, rad); T(x0 + lw + w + 12, y + bh / 2 + 14, f"{v}%", FN, 40)
     L(x0 + lw, y0, x0 + lw, y1, ink, 2.6)
     if S.get("scale_note"): T(x1, y1 + 4, S["scale_note"], FB, 18, muted, "end", it)
 elif form == "fork":
@@ -177,12 +181,12 @@ elif form == "plate":
     lx = cx + R1 + 70
     for i, (n, s_, v, _) in enumerate(P):
         e = cx + math.sqrt(max(0, R1 ** 2 - (pos[i] - cy) ** 2)); PL([(e + 5, pos[i]), (cx + R1 + 12, pos[i]), (lx - 24, ly[i]), (lx - 10, ly[i])])
-        z = 48 if i < 2 else 36; pw = 104; T(lx, ly[i] + z * 0.34, f"{v}%", FN, z); T(lx + pw, ly[i] + 9, n, FN, fit(n, FN, 27, x1 - lx - pw))
+        z = 48 if i < 2 else 36; pw = 132; T(lx, ly[i] + z * 0.34, f"{v}%", FN, z); T(lx + pw, ly[i] + 9, n, FN, fit(n, FN, 27, x1 - lx - pw))
 elif form == "flowin":
     nx = x0 + S.get("lw", 300); bx = x1 - S.get("bw", 150); gap = S.get("ngap", 12); h = y1 - y0 - gap * (N - 1); k = h / 100; ky = (y1 - y0) / 100; y = y0; yr = y0
     for (n, s_, v, _), c in zip(P, C):
         hh = v * k; hr = v * ky; m_ = (nx + 14 + bx) / 2
-        o.append(f'<path d="M{nx + 14:.1f},{y:.1f} C{m_:.1f},{y:.1f} {m_:.1f},{yr:.1f} {bx:.1f},{yr:.1f} L{bx:.1f},{yr + hr:.1f} C{m_:.1f},{yr + hr:.1f} {m_:.1f},{y + hh:.1f} {nx + 14:.1f},{y + hh:.1f} Z" fill="{mix(c, bg, .45)}"/>')
+        o.append(f'<path d="M{nx + 14:.1f},{y:.1f} C{m_:.1f},{y:.1f} {m_:.1f},{yr:.1f} {bx:.1f},{yr:.1f} L{bx:.1f},{yr + hr:.1f} C{m_:.1f},{yr + hr:.1f} {m_:.1f},{y + hh:.1f} {nx + 14:.1f},{y + hh:.1f} Z" fill="{mix(c, "#FFFFFF", .45)}"/>')
         R(nx, y, 14, hh, c); R(bx, yr, x1 - bx, hr, c)
         lab = f"{n}"; fs = 27 if hh > 40 else max(17, min(24, hh + 9)); T(nx - 14, y + hh / 2 + fs * 0.36, lab, FN, fit(lab, FN, fs, nx - x0 - 90), anchor="end")
         T(nx - 14 - tw(lab, FN, fit(lab, FN, fs, nx - x0 - 90)) - 12, y + hh / 2 + fs * 0.36, f"{v}%", FB, fs, muted, "end")

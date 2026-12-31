@@ -1,0 +1,27 @@
+{
+ "form": "donut",
+ "W": 1080,
+ "H": 1000,
+ "B": 60,
+ "nohead": true,
+ "colour_labels": true,
+ "rot": 110,
+ "label_w": 190,
+ "lab": 64,
+ "footer": "divider",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "italic_sub": false
+}

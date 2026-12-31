@@ -1,0 +1,43 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "cols": [
+  "#D94437",
+  "#3A6FC4",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "italic_sub": false,
+ "form": "flowin",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "head_gap": 70,
+ "tsize": 62,
+ "lw": 320,
+ "bw": 150,
+ "logo": "none",
+ "bar": "top_thick"
+}

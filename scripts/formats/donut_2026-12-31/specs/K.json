@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#000000",
+ "muted": "#5C5859",
+ "grid": "#D2D2D2",
+ "cols": [
+  "#3A6FC4",
+  "#0D1A45",
+  "#B48A0E",
+  "#E8B83A",
+  "#EDC96B",
+  "#F2D896",
+  "#F5E3B5",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Civic bright",
+ "italic_sub": false,
+ "form": "waffle",
+ "W": 1080,
+ "H": 1350,
+ "B": 64,
+ "tsize": 62,
+ "key_h": 190,
+ "fs": 25,
+ "logo": "text",
+ "sub": "One square = 1% of the food eaten in the UK, 2025"
+}

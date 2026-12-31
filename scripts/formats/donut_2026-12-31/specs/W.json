@@ -1,0 +1,46 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1D3D63",
+ "muted": "#5B6770",
+ "grid": "#D8DDE2",
+ "cols": [
+  "#9F130E",
+  "#3A6FC4",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Lato",
+   400
+  ],
+  "num": [
+   "Lato",
+   700
+  ]
+ },
+ "radius": 2,
+ "kit": "Open data",
+ "italic_sub": false,
+ "form": "waffle",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "title": [
+  "100 squares, one for each 1%",
+  "of the food the UK eats"
+ ],
+ "tsize": 54,
+ "key_h": 180,
+ "fs": 24,
+ "logo": "none",
+ "bar": "left_thin_44"
+}

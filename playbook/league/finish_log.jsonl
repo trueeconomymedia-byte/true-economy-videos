@@ -43,3 +43,4 @@
 {"date": "2026-12-30", "series": "us_vs_uk", "finish": "flat"}
 {"date": "2026-12-30", "series": "crossing", "finish": "paper", "paper": 0.34, "ink": 0.84}
 {"date": "2026-12-31", "series": "longview", "finish": "flat"}
+{"date": "2026-12-31", "series": "donut", "finish": "paper", "paper": 0.46, "ink": 0.94}

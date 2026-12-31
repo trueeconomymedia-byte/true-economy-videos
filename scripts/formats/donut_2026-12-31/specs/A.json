@@ -1,0 +1,33 @@
+{
+ "form": "list",
+ "W": 1080,
+ "H": 1080,
+ "B": 78,
+ "layout": "chart first",
+ "title": [
+  "Where the UK's food comes from"
+ ],
+ "toplogo": "full",
+ "toplogo_side": "left",
+ "logo": "none",
+ "cf_top": 88,
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Lora",
+   500
+  ],
+  "num": [
+   "Lora",
+   700
+  ]
+ },
+ "rk": 0.24,
+ "pitch": 74,
+ "fs": 27,
+ "sub": "Share of food eaten in the UK by where it was produced, 2025",
+ "tsize": 58
+}

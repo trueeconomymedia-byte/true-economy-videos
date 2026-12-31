@@ -1,0 +1,44 @@
+{
+ "bg": "#EEF1F2",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "cols": [
+  "#D94437",
+  "#3A6FC4",
+  "#0B6348",
+  "#2E8F6C",
+  "#64AD92",
+  "#93C6B3",
+  "#B5D9CB",
+  "#D9CFBF"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "italic_sub": false,
+ "form": "ledger",
+ "W": 1080,
+ "H": 1350,
+ "B": 62,
+ "title": [
+  "The food the UK eats,",
+  "by where it was grown"
+ ],
+ "tsize": 62,
+ "logo": "text",
+ "paper": "#FFFFFF"
+}
