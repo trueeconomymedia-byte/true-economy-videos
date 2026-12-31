@@ -1,0 +1,8 @@
+{"why": "Premier League wave 31 Dec: military spending by country 2000 vs 2025 (SIPRI, constant US$)", "urls": [
+"https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025.xlsx",
+"https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1948-2025.xlsx",
+"https://ourworldindata.org/grapher/military-spending-sipri.csv?v=1&csvType=full&useColumnShortNames=true",
+"https://ourworldindata.org/grapher/military-spending-sipri.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+"https://api.worldbank.org/v2/country/USA;CHN;RUS;DEU;IND;GBR;UKR;SAU;FRA;JPN;ISR;ITA;KOR;POL/indicator/MS.MIL.XPND.CD?date=2000:2025&format=json&per_page=1000",
+"https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf"
+]}
