@@ -35,9 +35,12 @@
  "H": 1350,
  "B": 64,
  "title": [
-  "Almost half of what the UK",
-  "eats is imported"
+  "Transport alone makes almost",
+  "a third of UK emissions"
  ],
+ "fork_a": "All UK emissions",
+ "fork_b": "The other 70%, enlarged",
+ "rest_lab": "70%",
  "tsize": 60,
  "logo": "none"
 }

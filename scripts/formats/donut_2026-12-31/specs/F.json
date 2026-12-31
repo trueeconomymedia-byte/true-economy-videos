@@ -5,7 +5,7 @@
  "B": 70,
  "title": [
   "Every square is 1% of the",
-  "food eaten in the UK"
+  "UK's greenhouse gases"
  ],
  "bar": "top_thick",
  "tsize": 60,
@@ -24,18 +24,18 @@
   ]
  },
  "cols": [
-  "#1F2F63",
+  "#9F130E",
+  "#17458F",
   "#3A6FC4",
-  "#A65A0A",
-  "#DD7F2E",
-  "#EFC9AB",
+  "#6F95D4",
+  "#94B1DD",
   "#B5CBE6",
-  "#9C4A8C",
-  "#E8C3E0"
+  "#D9CFBF",
+  "#A3978A"
  ],
  "key_h": 200,
  "fs": 25,
  "footer": "rule_above",
  "bg": "#FFFFFF",
- "sub": "Where it was produced, 2025"
+ "sub": "By sector, 2024 (land use rounds to zero squares)"
 }

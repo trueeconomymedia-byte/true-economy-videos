@@ -1,6 +1,7 @@
 {"id": "us-household-spending-2025", "episode": "people", "topic": "Where the average US household's $81,905 went in 2025 (BLS CE)", "status": "used", "used_on": "2026-12-10"}
 {"id": "uk-christmas-dinner-2026", "episode": "people", "topic": "What Christmas dinner for four costs (Worldpanel)", "status": "rejected", "note": "user: no estimates"}
-{"id": "uk-household-spending-fye2025", "episode": "people", "topic": "Where a UK household's £676.60 a week goes (ONS Family Spending FYE 2025, 11 Jun 2026)", "status": "idea"}
+{"id": "uk-household-spending-fye2025", "episode": "people", "topic": "Where a UK household's \u00a3676.60 a week goes (ONS Family Spending FYE 2025, 11 Jun 2026)", "status": "idea"}
 {"id": "bbc-spending-2025-26", "episode": "money", "topic": "What the BBC spends its money on (annual report 2025/26)", "status": "replaced by how_business BBC post 20 Dec"}
-{"id": "uk-lottery-pound-2025-26", "episode": "money", "topic": "Where each £1 of National Lottery sales goes (Gambling Commission)", "status": "used", "used_on": "2026-12-21"}
-{"id": "uk-food-origins-2025", "episode": "world", "topic": "Where the food eaten in the UK comes from (Defra AUK 2025 Fig 14.5)", "status": "used", "used_on": "2026-12-31"}
+{"id": "uk-lottery-pound-2025-26", "episode": "money", "topic": "Where each \u00a31 of National Lottery sales goes (Gambling Commission)", "status": "used", "used_on": "2026-12-21"}
+{"id": "uk-food-origins-2025", "episode": "world", "topic": "Where the food eaten in the UK comes from (Defra AUK 2025 Fig 14.5)", "status": "dropped", "used_on": null, "note": "same data as the 16 Dec mapfill post; not posted"}
+{"id": "uk-emissions-by-sector-2024", "episode": "world", "topic": "Where the UK's greenhouse gases come from (DESNZ 2024 final figures)", "status": "used", "used_on": "2026-12-31"}

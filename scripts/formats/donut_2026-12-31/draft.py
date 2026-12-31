@@ -142,7 +142,7 @@ elif form == "fork":
     for (n, s_, v, _), c in list(zip(P, C))[1:]:
         hh = v * k2; R(X2, y + 1, bw * 0.5, hh - 2, c, rad); lx = X2 + bw * 0.5 + 18
         if hh > 70: T(X2 + bw * 0.25, y + hh / 2 + 16, LAB[n], FN, 44, on(c), "middle"); T(lx, y + hh / 2 + 9, n, FN, fit(n, FN, 28, x1 - lx))
-        else: T(lx, y + hh / 2 + 9, f"{n}  {LAB[n]}", FN, fit(f"{n}  {LAB[n]}", FN, min(27, hh * 0.8), x1 - lx))
+        else: T(lx, y + hh / 2 + 9, f"{n}  {LAB[n]}", FN, fit(f"{n}  {LAB[n]}", FN, max(15, min(27, hh * 0.8)), x1 - lx))
         y += hh
 elif form == "waffle":
     kh = S.get("key_h", 0); gw = min(x1 - x0, y1 - y0 - kh - (24 if kh else 0)) if S.get("square_grid", True) else x1 - x0

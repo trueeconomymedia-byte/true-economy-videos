@@ -4,8 +4,8 @@
  "H": 864,
  "B": 66,
  "title": [
-  "The UK grows 58% of its food,",
-  "the EU supplies 23%"
+  "Transport makes 30% of UK",
+  "emissions, buildings 22%"
  ],
  "bar": "left_thick_34",
  "tsize": 54,
@@ -25,5 +25,5 @@
  },
  "logo": "none",
  "lw": 230,
- "sub": "Share of food eaten in the UK by origin, 2025"
+ "sub": "Share of UK greenhouse gas emissions, 2024"
 }

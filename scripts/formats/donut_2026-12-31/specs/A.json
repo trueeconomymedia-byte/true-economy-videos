@@ -5,7 +5,7 @@
  "B": 78,
  "layout": "chart first",
  "title": [
-  "Where the UK's food comes from"
+  "Where UK emissions come from"
  ],
  "toplogo": "full",
  "toplogo_side": "left",
@@ -28,6 +28,6 @@
  "rk": 0.24,
  "pitch": 74,
  "fs": 27,
- "sub": "Share of food eaten in the UK by where it was produced, 2025",
+ "sub": "Share of UK greenhouse gas emissions by sector, 2024",
  "tsize": 58
 }
