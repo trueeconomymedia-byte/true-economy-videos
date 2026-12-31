@@ -1,0 +1,46 @@
+{
+ "request": "wave-2026-12-31",
+ "files": [
+  {
+   "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025.xlsx",
+   "ok": true,
+   "file": "01-SIPRI-Milex-data-1949-2025.xlsx",
+   "bytes": 922808,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1948-2025.xlsx",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/military-spending-sipri.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "03-military-spending-sipri.csv",
+   "bytes": 332759,
+   "content_type": "text/csv"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/military-spending-sipri.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "04-military-spending-sipri.metadata.json",
+   "bytes": 2442,
+   "content_type": "application/json"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;DEU;IND;GBR;UKR;SAU;FRA;JPN;ISR;ITA;KOR;POL/indicator/MS.MIL.XPND.CD?date=2000:2025&format=json&per_page=1000",
+   "ok": true,
+   "file": "05-MS.MIL.XPND.CD",
+   "bytes": 82035,
+   "content_type": "application/json;charset=utf-8"
+  },
+  {
+   "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
+   "ok": true,
+   "file": "06-2604_milex_2025.pdf",
+   "bytes": 731918,
+   "content_type": "application/pdf"
+  }
+ ],
+ "fetched_at": "2026-12-31 08:30 UTC"
+}
