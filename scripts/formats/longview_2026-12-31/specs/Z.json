@@ -1,0 +1,41 @@
+{
+ "bg": "#FFF8DF",
+ "ink": "#0B1736",
+ "muted": "#566080",
+ "grid": "#EADFB8",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "accent": "#E8B83A",
+ "header": "plain",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#D94437",
+  "Solar": "#3A6FC4",
+  "Coal": "#2E2E2E",
+  "Gas": "#0D1A45",
+  "Nuclear": "#C3CFEC",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 1200,
+ "form": "dumbbell",
+ "title": [
+  "How Germany makes",
+  "its electricity"
+ ],
+ "title_mode": "two",
+ "logo": "none",
+ "sub": "Share of electricity generation by source, 2015 and 2025"
+}

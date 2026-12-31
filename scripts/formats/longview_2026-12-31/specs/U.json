@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "accent": "#DD7F2E",
+ "header": "plain",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#DD7F2E",
+  "Solar": "#9C4A8C",
+  "Coal": "#2E2E2E",
+  "Gas": "#3A6FC4",
+  "Nuclear": "#B5CBE6",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 1080,
+ "form": "heat",
+ "title": [
+  "Germany's wind and solar, month by month"
+ ],
+ "footer": "divider",
+ "sub": "Wind + solar share of electricity generation, %, Jan 2015 \u2013 Nov 2026"
+}

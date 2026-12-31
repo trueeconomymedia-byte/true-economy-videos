@@ -1,0 +1,39 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#665C50",
+ "grid": "#EBD6B8",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "accent": "#3A6FC4",
+ "header": "redrule",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#3A6FC4",
+  "Solar": "#D94437",
+  "Coal": "#2E2E2E",
+  "Gas": "#0D1A45",
+  "Nuclear": "#C3CFEC",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 864,
+ "form": "change",
+ "title": [
+  "Who gained in Germany's power mix?"
+ ],
+ "logo": "text",
+ "sub": "Change in share of electricity generation, 2015 to 2025, percentage points"
+}

@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 72,
+ "form": "area",
+ "layout": "chart first",
+ "logo_top": true,
+ "title": [
+  "How Germany makes its electricity"
+ ],
+ "bg": "#FFFFFF",
+ "wind_light": true,
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ }
+}

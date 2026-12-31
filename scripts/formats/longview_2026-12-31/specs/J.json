@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "accent": "#A65A0A",
+ "header": "redrule",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#D94437",
+  "Solar": "#2E8F6C",
+  "Coal": "#2E2E2E",
+  "Gas": "#3A6FC4",
+  "Nuclear": "#B5CBE6",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 1350,
+ "form": "area",
+ "bands": 6,
+ "title": [
+  "How Germany makes",
+  "its electricity"
+ ],
+ "title_mode": "two",
+ "footer": "logo_underline_bleed",
+ "lab": 20
+}

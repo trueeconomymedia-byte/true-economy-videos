@@ -1,0 +1,40 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "accent": "#9C4A8C",
+ "header": "kicker",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#9C4A8C",
+  "Solar": "#E8B83A",
+  "Coal": "#2E2E2E",
+  "Gas": "#2E8F6C",
+  "Nuclear": "#B5D9CB",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 810,
+ "form": "twobars",
+ "kicker": "Energy",
+ "title": [
+  "Germany's power, 2015 and 2025"
+ ],
+ "logo": "none",
+ "sub": "Share of electricity generation by source"
+}

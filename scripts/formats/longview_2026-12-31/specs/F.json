@@ -1,0 +1,29 @@
+{
+ "W": 1080,
+ "H": 1350,
+ "B": 80,
+ "form": "multiples",
+ "title": [
+  "How Germany makes",
+  "its electricity"
+ ],
+ "title_mode": "two",
+ "bar": "left_thin_44",
+ "logo": "none",
+ "sub": "Share of electricity generation by source, every year 2015\u20132025",
+ "bg": "#FFFFFF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ }
+}

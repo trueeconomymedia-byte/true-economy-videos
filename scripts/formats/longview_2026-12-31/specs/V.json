@@ -1,0 +1,40 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "accent": "#D94437",
+ "header": "plain",
+ "tsize": 60,
+ "cols": {
+  "Wind": "#D94437",
+  "Solar": "#17458F",
+  "Coal": "#2E2E2E",
+  "Gas": "#2E8F6C",
+  "Nuclear": "#B5D9CB",
+  "Other": "#D9CFBF"
+ },
+ "W": 1080,
+ "H": 864,
+ "form": "lines",
+ "bar": "top_thick",
+ "title": [
+  "Wind passed coal in Germany"
+ ],
+ "logo": "text",
+ "sub": "Share of electricity generation by source, every year 2015\u20132025"
+}

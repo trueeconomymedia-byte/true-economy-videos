@@ -1,0 +1,17 @@
+Germany's electricity mix: coal halved, nuclear gone, wind and sun now make almost half
+
+How Germany makes its electricity has changed fast. In 2015 coal made 41% of the country's power. In 2025 it made 20%.
+
+Nuclear went all the way. It supplied 14% of Germany's electricity in 2015, and the last three reactors were switched off in April 2023. On the chart the purple band simply stops.
+
+Wind and solar filled most of the gap. Together they made 19% of Germany's electricity in 2015 and 46% in 2025: wind 27% and solar 19%. Gas rose too, from 10% to 17%.
+
+The monthly data shows the catch. Solar swells every summer and shrinks every winter, and when the wind drops in the dark months, coal and gas climb back up. That is why the chart looks like a mountain range rather than a smooth slope.
+
+Germany also makes less electricity than it did in 2015 (about 499 TWh in 2025 against 642 TWh, BDEW), so the shares tell you about the mix, not about total output.
+
+Do you think Germany was right to close its nuclear plants before its coal plants?
+
+Source: Ember monthly electricity data, Jan 2015 to Nov 2026 (shares of generation, net imports left out); yearly figures checked against BDEW gross generation 1991-2025.
+
+#Germany #Energy

@@ -1,0 +1,11 @@
+{
+ "W": 1080,
+ "H": 720,
+ "B": 48,
+ "form": "area",
+ "bands": 6,
+ "show_title": false,
+ "logo": "none",
+ "bg": "#FAF7F0",
+ "lab": 19
+}

@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 80,
+ "form": "cols",
+ "text_align": "centre",
+ "title": [
+  "Coal halved, wind and sun took over"
+ ],
+ "sub": "Share of electricity generation by source, every year 2015\u20132025",
+ "logo": "text",
+ "bg": "#FBF9F3",
+ "bar": "top_thin",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ }
+}
