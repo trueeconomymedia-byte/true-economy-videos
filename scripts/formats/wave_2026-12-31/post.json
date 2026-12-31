@@ -1,0 +1,45 @@
+{
+ "title": "Which country spends the most on its military?",
+ "unit": "billion US dollars a year at 2024 prices (constant 2024 US$)",
+ "milex": {
+  "2000": {
+   "United States": 583.087,
+   "China": 41.86,
+   "Russia": 23.737,
+   "Germany": 48.764,
+   "India": 32.145,
+   "UK": 60.136,
+   "Saudi Arabia": 35.335,
+   "Ukraine": 2.02,
+   "France": 50.022,
+   "Japan": 36.107
+  },
+  "2025": {
+   "United States": 929.163,
+   "China": 335.018,
+   "Russia": 158.236,
+   "Germany": 106.727,
+   "India": 93.255,
+   "UK": 87.985,
+   "Saudi Arabia": 81.471,
+   "Ukraine": 77.556,
+   "France": 64.515,
+   "Japan": 59.493
+  }
+ },
+ "world": {
+  "2000": 1270.78,
+  "2025": 2771.29
+ },
+ "notes": "Today's 10 biggest military spenders (SIPRI, constant 2024 US$). 2025 figures for China, Russia, Saudi Arabia and Ukraine are SIPRI estimates. World = OWID aggregate of SIPRI data.",
+ "sources": [
+  "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025.xlsx",
+  "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
+  "https://ourworldindata.org/grapher/military-spending-sipri",
+  "https://api.worldbank.org/v2/indicator/MS.MIL.XPND.CD"
+ ],
+ "checks": {
+  "2025": "SIPRI fact sheet Apr 2026 (current US$): US 954, China [336], Russia [190], Germany 114, India 92.1, UK 89.0, Ukraine [84.1], Saudi [83.2], France 68.0, Japan 62.2 = database current-US$ sheet = World Bank MS.MIL.XPND.CD exactly; real changes 2024-25 (US -7.5, China 7.4, Russia 5.9, Germany 24, India 8.9, UK -2.0, Ukraine 20, Saudi 1.4, France 1.5, Japan 9.7) and 2016-25 (11, 62, 96, 118, 39, 32, 1501, 12, 21, 61) recomputed from the constant-2024 sheet match the fact sheet exactly",
+  "2000": "World Bank MS.MIL.XPND.CD 2000 = SIPRI current-US$ 2000 for all ten; US 320.09bn current x CPI-U 2024/2000 (313.689/172.2) = 583.1 = SIPRI constant 583.09; OWID military-spending-sipri (constant 2024 US$, updated 27 Apr 2026) equals the SIPRI constant sheet for all 20 values"
+ }
+}
