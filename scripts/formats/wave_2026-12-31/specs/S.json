@@ -1,0 +1,38 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "hi": "#D94437",
+ "second": "#3A6FC4",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "notecol": "#1A1A1A",
+ "tsize": 58,
+ "H": 864,
+ "B": 56,
+ "form": "change",
+ "logo": "text",
+ "title": [
+  "Every one of the ten now spends more than in 2000"
+ ],
+ "sub": "Change in military spending a year, 2000 to 2025, billion US dollars at 2024 prices",
+ "up": "#17458F",
+ "down": "#9F130E"
+}

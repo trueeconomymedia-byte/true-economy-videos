@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350"><rect x="0.0" y="0.0" width="1080.0" height="1350.0" fill="#FFFFFF" rx="0"/>
+<text x="62.0" y="1284.0" font-family="DM Sans" font-weight="500" font-size="16.0" fill="#646873" text-anchor="start">Source: SIPRI Military Expenditure Database, 2026 · some figures SIPRI estimates</text>
+<g><text x="1018.0" y="1261.1" text-anchor="end" font-family="Lora" font-weight="700" font-size="24.2" fill="#141414">True</text><text x="1018.0" y="1284.8" text-anchor="end" font-family="Lora" font-weight="700" font-size="24.2" fill="#141414">Economy</text></g>
+<text x="62.0" y="118.2" font-family="PT Serif" font-weight="700" font-size="72.0" fill="#17181C" text-anchor="start">Who spends the most</text>
+<text x="62.0" y="197.4" font-family="PT Serif" font-weight="700" font-size="72.0" fill="#17181C" text-anchor="start">on their military?</text>
+<text x="62.0" y="243.2" font-family="DM Sans" font-weight="500" font-size="24.0" fill="#646873" text-anchor="start">Military spending a year, billion US dollars at 2024 prices · 2000 vs 2025</text>
+<path d="M201.9,1089.5 C540.0,1089.5 540.0,717.5 878.1,717.5 L878.1,859.3 C540.0,859.3 540.0,1107.2 201.9,1107.2 Z" fill="#EA9891"/>
+<path d="M201.9,755.4 C540.0,755.4 540.0,319.2 878.1,319.2 L878.1,712.5 C540.0,712.5 540.0,1002.2 201.9,1002.2 Z" fill="#93B0DF"/>
+<path d="M201.9,1180.7 C540.0,1180.7 540.0,864.3 878.1,864.3 L878.1,931.3 C540.0,931.3 540.0,1190.7 201.9,1190.7 Z" fill="#DEE5F5"/>
+<path d="M201.9,1063.8 C540.0,1063.8 540.0,936.3 878.1,936.3 L878.1,981.5 C540.0,981.5 540.0,1084.5 201.9,1084.5 Z" fill="#848DA9"/>
+<path d="M201.9,1157.1 C540.0,1157.1 540.0,986.5 878.1,986.5 L878.1,1025.9 C540.0,1025.9 540.0,1170.7 201.9,1170.7 Z" fill="#ECB98C"/>
+<path d="M201.9,1007.2 C540.0,1007.2 540.0,1030.9 878.1,1030.9 L878.1,1068.2 C540.0,1068.2 540.0,1032.6 201.9,1032.6 Z" fill="#C99BC0"/>
+<path d="M201.9,1134.5 C540.0,1134.5 540.0,1073.2 878.1,1073.2 L878.1,1107.7 C540.0,1107.7 540.0,1149.5 201.9,1149.5 Z" fill="#8CC1AE"/>
+<path d="M201.9,1207.1 C540.0,1207.1 540.0,1112.7 878.1,1112.7 L878.1,1145.5 C540.0,1145.5 540.0,1208.0 201.9,1208.0 Z" fill="#F2D893"/>
+<path d="M201.9,1037.6 C540.0,1037.6 540.0,1150.5 878.1,1150.5 L878.1,1177.8 C540.0,1177.8 540.0,1058.8 201.9,1058.8 Z" fill="#D6E2F1"/>
+<path d="M201.9,1112.5 C540.0,1112.5 540.0,1182.8 878.1,1182.8 L878.1,1208.0 C540.0,1208.0 540.0,1127.8 201.9,1127.8 Z" fill="#EFA9A3"/>
+<rect x="189.9" y="755.4" width="12.0" height="246.8" fill="#3A6FC4" rx="0"/>
+<rect x="878.1" y="319.2" width="12.0" height="393.3" fill="#3A6FC4" rx="0"/>
+<text x="179.9" y="885.4" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">US</text>
+<text x="900.1" y="522.5" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">US</text>
+<text x="210.9" y="885.4" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">583</text>
+<text x="869.1" y="525.8" font-family="DM Sans" font-weight="700" font-size="28.5" fill="#17181C" text-anchor="end">929</text>
+<rect x="189.9" y="1089.5" width="12.0" height="17.7" fill="#D94437" rx="0"/>
+<rect x="878.1" y="717.5" width="12.0" height="141.8" fill="#D94437" rx="0"/>
+<text x="179.9" y="1105.0" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">China</text>
+<text x="900.1" y="795.1" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">China</text>
+<text x="210.9" y="1105.0" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">41.9</text>
+<text x="869.1" y="798.4" font-family="DM Sans" font-weight="700" font-size="28.5" fill="#17181C" text-anchor="end">335</text>
+<rect x="189.9" y="1180.7" width="12.0" height="10.0" fill="#C3CFEC" rx="0"/>
+<rect x="878.1" y="864.3" width="12.0" height="67.0" fill="#C3CFEC" rx="0"/>
+<text x="179.9" y="1192.4" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">Russia</text>
+<text x="900.1" y="904.5" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">Russia</text>
+<text x="210.9" y="1190.8" font-family="DM Sans" font-weight="700" font-size="14.6" fill="#17181C" text-anchor="start">23.7</text>
+<text x="869.1" y="907.8" font-family="DM Sans" font-weight="700" font-size="28.5" fill="#17181C" text-anchor="end">158</text>
+<rect x="189.9" y="1063.8" width="12.0" height="20.6" fill="#1F2F63" rx="0"/>
+<rect x="878.1" y="936.3" width="12.0" height="45.2" fill="#1F2F63" rx="0"/>
+<text x="179.9" y="1080.8" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">Germany</text>
+<text x="900.1" y="965.5" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">Germany</text>
+<text x="210.9" y="1080.8" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">48.8</text>
+<text x="869.1" y="965.5" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">107</text>
+<rect x="189.9" y="1157.1" width="12.0" height="13.6" fill="#DD7F2E" rx="0"/>
+<rect x="878.1" y="986.5" width="12.0" height="39.5" fill="#DD7F2E" rx="0"/>
+<text x="179.9" y="1170.5" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">India</text>
+<text x="900.1" y="1012.9" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">India</text>
+<text x="210.9" y="1170.5" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">32.1</text>
+<text x="869.1" y="1012.9" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">93.3</text>
+<rect x="189.9" y="1007.2" width="12.0" height="25.5" fill="#9C4A8C" rx="0"/>
+<rect x="878.1" y="1030.9" width="12.0" height="37.2" fill="#9C4A8C" rx="0"/>
+<text x="179.9" y="1026.6" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">UK</text>
+<text x="900.1" y="1056.2" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">UK</text>
+<text x="210.9" y="1026.6" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">60.1</text>
+<text x="869.1" y="1056.2" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">88.0</text>
+<rect x="189.9" y="1134.5" width="12.0" height="15.0" fill="#2E8F6C" rx="0"/>
+<rect x="878.1" y="1073.2" width="12.0" height="34.5" fill="#2E8F6C" rx="0"/>
+<text x="179.9" y="1148.7" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">Saudi Arabia</text>
+<text x="900.1" y="1097.1" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">Saudi Arabia</text>
+<text x="210.9" y="1148.7" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">35.3</text>
+<text x="869.1" y="1097.1" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">81.5</text>
+<rect x="189.9" y="1207.1" width="12.0" height="0.9" fill="#E8B83A" rx="0"/>
+<rect x="878.1" y="1112.7" width="12.0" height="32.8" fill="#E8B83A" rx="0"/>
+<text x="179.9" y="1214.2" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">Ukraine</text>
+<text x="900.1" y="1135.7" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">Ukraine</text>
+<text x="210.9" y="1208.0" font-family="DM Sans" font-weight="700" font-size="1.2" fill="#17181C" text-anchor="start">2.0</text>
+<text x="869.1" y="1135.7" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">77.6</text>
+<rect x="189.9" y="1037.6" width="12.0" height="21.2" fill="#B5CBE6" rx="0"/>
+<rect x="878.1" y="1150.5" width="12.0" height="27.3" fill="#B5CBE6" rx="0"/>
+<text x="179.9" y="1054.9" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">France</text>
+<text x="900.1" y="1170.8" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">France</text>
+<text x="210.9" y="1054.9" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">50.0</text>
+<text x="869.1" y="1170.8" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">64.5</text>
+<rect x="189.9" y="1112.5" width="12.0" height="15.3" fill="#EFA9A3" rx="0"/>
+<rect x="878.1" y="1182.8" width="12.0" height="25.2" fill="#EFA9A3" rx="0"/>
+<text x="179.9" y="1126.8" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="end">Japan</text>
+<text x="900.1" y="1202.1" font-family="DM Sans" font-weight="500" font-size="19.0" fill="#17181C" text-anchor="start">Japan</text>
+<text x="210.9" y="1126.8" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="start">36.1</text>
+<text x="869.1" y="1202.1" font-family="DM Sans" font-weight="700" font-size="19.0" fill="#17181C" text-anchor="end">59.5</text>
+<text x="201.9" y="741.4" font-family="DM Sans" font-weight="700" font-size="27.0" fill="#17181C" text-anchor="middle">2000</text>
+<text x="890.1" y="306.2" font-family="DM Sans" font-weight="700" font-size="27.0" fill="#17181C" text-anchor="end">2025</text></svg>

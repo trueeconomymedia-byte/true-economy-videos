@@ -1,0 +1,33 @@
+{
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 96,
+ "flagcol": true,
+ "H": 800,
+ "B": 56,
+ "form": "balance",
+ "logo": "none",
+ "title": [],
+ "sub": "Military spending in 2025, billion US dollars at 2024 prices",
+ "hi": "#3A6FC4",
+ "five": [
+  "#2E8F6C",
+  "#9C4A8C",
+  "#DD7F2E",
+  "#1F2F63",
+  "#C3CFEC",
+  "#D94437"
+ ]
+}

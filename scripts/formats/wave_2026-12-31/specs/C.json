@@ -1,0 +1,23 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Franklin",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 96,
+ "flagcol": true,
+ "H": 860,
+ "B": 40,
+ "form": "ribbon",
+ "logo": "none",
+ "title": []
+}

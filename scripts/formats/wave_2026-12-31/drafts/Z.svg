@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><rect x="0.0" y="0.0" width="1080.0" height="1080.0" fill="#F5E3B5" rx="0"/>
+<text x="64.0" y="1012.0" font-family="Work Sans" font-weight="500" font-size="16.0" fill="#665C50" text-anchor="start">Source: SIPRI Military Expenditure Database, 2026 · some figures SIPRI estimates</text>
+<text x="64.0" y="104.3" font-family="Liberation Serif" font-weight="700" font-size="51.7" fill="#141414" text-anchor="start">Ten countries&#x27; military spending, one scale</text>
+<text x="64.0" y="145.7" font-family="Work Sans" font-weight="500" font-size="24.0" fill="#665C50" text-anchor="start">Military spending a year, billion US dollars at 2024 prices · 2000 vs 2025</text>
+<line x1="70.0" y1="716.2" x2="248.4" y2="716.2" stroke="#141414" stroke-width="2"/>
+<rect x="90.7" y="420.8" width="62.8" height="295.4" fill="#D9CFBF" rx="0"/>
+<text x="122.1" y="411.8" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">583</text>
+<text x="122.1" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="164.9" y="245.4" width="62.8" height="470.8" fill="#0D1A45" rx="0"/>
+<text x="196.3" y="236.4" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">929</text>
+<text x="196.3" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="159.2" y="766.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">US</text>
+<line x1="260.4" y1="716.2" x2="438.8" y2="716.2" stroke="#141414" stroke-width="2"/>
+<rect x="281.1" y="695.0" width="62.8" height="21.2" fill="#D9CFBF" rx="0"/>
+<text x="312.5" y="686.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">41.9</text>
+<text x="312.5" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="355.3" y="546.5" width="62.8" height="169.7" fill="#3A6FC4" rx="0"/>
+<text x="386.7" y="537.5" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">335</text>
+<text x="386.7" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="349.6" y="766.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">China</text>
+<line x1="450.8" y1="716.2" x2="629.2" y2="716.2" stroke="#141414" stroke-width="2"/>
+<rect x="471.5" y="704.2" width="62.8" height="12.0" fill="#D9CFBF" rx="0"/>
+<text x="502.9" y="695.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">23.7</text>
+<text x="502.9" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="545.7" y="636.0" width="62.8" height="80.2" fill="#0D1A45" rx="0"/>
+<text x="577.1" y="627.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">158</text>
+<text x="577.1" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="540.0" y="766.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">Russia</text>
+<line x1="641.2" y1="716.2" x2="819.6" y2="716.2" stroke="#141414" stroke-width="2"/>
+<rect x="661.9" y="691.5" width="62.8" height="24.7" fill="#D9CFBF" rx="0"/>
+<text x="693.3" y="682.5" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">48.8</text>
+<text x="693.3" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="736.1" y="662.1" width="62.8" height="54.1" fill="#0D1A45" rx="0"/>
+<text x="767.5" y="653.1" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">107</text>
+<text x="767.5" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="730.4" y="766.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">Germany</text>
+<line x1="831.6" y1="716.2" x2="1010.0" y2="716.2" stroke="#141414" stroke-width="2"/>
+<rect x="852.3" y="699.9" width="62.8" height="16.3" fill="#D9CFBF" rx="0"/>
+<text x="883.7" y="690.9" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">32.1</text>
+<text x="883.7" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="926.5" y="668.9" width="62.8" height="47.2" fill="#0D1A45" rx="0"/>
+<text x="957.9" y="659.9" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">93.3</text>
+<text x="957.9" y="738.2" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="920.8" y="766.2" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">India</text>
+<line x1="70.0" y1="888.0" x2="248.4" y2="888.0" stroke="#141414" stroke-width="2"/>
+<rect x="90.7" y="857.5" width="62.8" height="30.5" fill="#D9CFBF" rx="0"/>
+<text x="122.1" y="848.5" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">60.1</text>
+<text x="122.1" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="164.9" y="843.4" width="62.8" height="44.6" fill="#D94437" rx="0"/>
+<text x="196.3" y="834.4" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">88.0</text>
+<text x="196.3" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="159.2" y="938.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">UK</text>
+<line x1="260.4" y1="888.0" x2="438.8" y2="888.0" stroke="#141414" stroke-width="2"/>
+<rect x="281.1" y="870.1" width="62.8" height="17.9" fill="#D9CFBF" rx="0"/>
+<text x="312.5" y="861.1" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">35.3</text>
+<text x="312.5" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="355.3" y="846.7" width="62.8" height="41.3" fill="#0D1A45" rx="0"/>
+<text x="386.7" y="837.7" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">81.5</text>
+<text x="386.7" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="349.6" y="938.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">Saudi Arabia</text>
+<line x1="450.8" y1="888.0" x2="629.2" y2="888.0" stroke="#141414" stroke-width="2"/>
+<rect x="471.5" y="887.0" width="62.8" height="1.0" fill="#D9CFBF" rx="0"/>
+<text x="502.9" y="878.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">2.0</text>
+<text x="502.9" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="545.7" y="848.7" width="62.8" height="39.3" fill="#0D1A45" rx="0"/>
+<text x="577.1" y="839.7" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">77.6</text>
+<text x="577.1" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="540.0" y="938.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">Ukraine</text>
+<line x1="641.2" y1="888.0" x2="819.6" y2="888.0" stroke="#141414" stroke-width="2"/>
+<rect x="661.9" y="862.7" width="62.8" height="25.3" fill="#D9CFBF" rx="0"/>
+<text x="693.3" y="853.7" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">50.0</text>
+<text x="693.3" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="736.1" y="855.3" width="62.8" height="32.7" fill="#0D1A45" rx="0"/>
+<text x="767.5" y="846.3" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">64.5</text>
+<text x="767.5" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="730.4" y="938.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">France</text>
+<line x1="831.6" y1="888.0" x2="1010.0" y2="888.0" stroke="#141414" stroke-width="2"/>
+<rect x="852.3" y="869.7" width="62.8" height="18.3" fill="#D9CFBF" rx="0"/>
+<text x="883.7" y="860.7" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">36.1</text>
+<text x="883.7" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2000</text>
+<rect x="926.5" y="857.9" width="62.8" height="30.1" fill="#0D1A45" rx="0"/>
+<text x="957.9" y="848.9" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">59.5</text>
+<text x="957.9" y="910.0" font-family="Work Sans" font-weight="500" font-size="17.0" fill="#665C50" text-anchor="middle">2025</text>
+<text x="920.8" y="938.0" font-family="Work Sans" font-weight="700" font-size="23.0" fill="#141414" text-anchor="middle">Japan</text></svg>

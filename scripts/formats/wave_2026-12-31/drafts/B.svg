@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1200" width="1080" height="1200"><rect x="0.0" y="0.0" width="1080.0" height="1200.0" fill="#FBF9F0" rx="0"/>
+<text x="80.0" y="1116.0" font-family="Libre Franklin" font-weight="500" font-size="16.0" fill="#5A554B" text-anchor="start">Source: SIPRI Military Expenditure Database, 2026 · some figures SIPRI estimates</text>
+<text x="80.0" y="1004.3" font-family="Frank Ruhl Libre" font-weight="700" font-size="62.0" fill="#111111" text-anchor="start">Military spending, 2000 vs 2025</text>
+<text x="80.0" y="1048.0" font-family="Libre Franklin" font-weight="500" font-size="24.0" fill="#5A554B" text-anchor="start">Military spending a year, billion US dollars at 2024 prices · 2000 vs 2025</text>
+<path d="M218.7,782.5 C540.0,782.5 540.0,464.4 861.3,464.4 L861.3,588.9 C540.0,588.9 540.0,798.1 218.7,798.1 Z" fill="#E8958A"/>
+<path d="M218.7,486.7 C540.0,486.7 540.0,114.0 861.3,114.0 L861.3,459.4 C540.0,459.4 540.0,703.5 218.7,703.5 Z" fill="#91ADD8"/>
+<path d="M218.7,873.3 C540.0,873.3 540.0,593.9 861.3,593.9 L861.3,652.7 C540.0,652.7 540.0,882.1 218.7,882.1 Z" fill="#DCE2EE"/>
+<path d="M218.7,759.4 C540.0,759.4 540.0,657.7 861.3,657.7 L861.3,697.4 C540.0,697.4 540.0,777.5 218.7,777.5 Z" fill="#17458F"/>
+<path d="M218.7,849.9 C540.0,849.9 540.0,702.4 861.3,702.4 L861.3,737.0 C540.0,737.0 540.0,861.9 218.7,861.9 Z" fill="#EAB685"/>
+<path d="M218.7,708.5 C540.0,708.5 540.0,742.0 861.3,742.0 L861.3,774.7 C540.0,774.7 540.0,730.8 218.7,730.8 Z" fill="#C799B9"/>
+<path d="M218.7,827.5 C540.0,827.5 540.0,779.7 861.3,779.7 L861.3,810.0 C540.0,810.0 540.0,840.6 218.7,840.6 Z" fill="#8ABFA7"/>
+<path d="M218.7,899.2 C540.0,899.2 540.0,815.0 861.3,815.0 L861.3,843.9 C540.0,843.9 540.0,900.0 218.7,900.0 Z" fill="#F1D58C"/>
+<path d="M218.7,735.8 C540.0,735.8 540.0,848.9 861.3,848.9 L861.3,872.8 C540.0,872.8 540.0,754.4 218.7,754.4 Z" fill="#D4E0EA"/>
+<path d="M218.7,805.5 C540.0,805.5 540.0,877.8 861.3,877.8 L861.3,900.0 C540.0,900.0 540.0,818.9 218.7,818.9 Z" fill="#EFA9A3"/>
+<rect x="206.7" y="486.7" width="12.0" height="216.7" fill="#3A6FC4" rx="0"/>
+<rect x="861.3" y="114.0" width="12.0" height="345.4" fill="#3A6FC4" rx="0"/>
+<text x="196.7" y="601.8" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">US</text>
+<text x="883.3" y="293.3" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">US</text>
+<text x="227.7" y="601.8" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">583</text>
+<text x="852.3" y="296.7" font-family="Libre Franklin" font-weight="700" font-size="28.5" fill="#111111" text-anchor="end">929</text>
+<rect x="206.7" y="782.5" width="12.0" height="15.6" fill="#D94437" rx="0"/>
+<rect x="861.3" y="464.4" width="12.0" height="124.5" fill="#D94437" rx="0"/>
+<text x="196.7" y="797.0" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">China</text>
+<text x="883.3" y="533.3" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">China</text>
+<text x="227.7" y="797.0" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">41.9</text>
+<text x="852.3" y="536.6" font-family="Libre Franklin" font-weight="700" font-size="28.5" fill="#111111" text-anchor="end">335</text>
+<rect x="206.7" y="873.3" width="12.0" height="8.8" fill="#C3CFEC" rx="0"/>
+<rect x="861.3" y="593.9" width="12.0" height="58.8" fill="#C3CFEC" rx="0"/>
+<text x="196.7" y="884.4" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">Russia</text>
+<text x="883.3" y="630.0" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">Russia</text>
+<text x="227.7" y="882.2" font-family="Libre Franklin" font-weight="700" font-size="12.8" fill="#111111" text-anchor="start">23.7</text>
+<text x="852.3" y="630.0" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">158</text>
+<rect x="206.7" y="759.4" width="12.0" height="18.1" fill="#1F2F63" rx="0"/>
+<rect x="861.3" y="657.7" width="12.0" height="39.7" fill="#1F2F63" rx="0"/>
+<text x="196.7" y="775.1" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">Germany</text>
+<text x="883.3" y="684.2" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">Germany</text>
+<text x="227.7" y="775.1" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">48.8</text>
+<text x="852.3" y="684.2" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">107</text>
+<rect x="206.7" y="849.9" width="12.0" height="11.9" fill="#DD7F2E" rx="0"/>
+<rect x="861.3" y="702.4" width="12.0" height="34.7" fill="#DD7F2E" rx="0"/>
+<text x="196.7" y="862.5" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">India</text>
+<text x="883.3" y="726.4" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">India</text>
+<text x="227.7" y="861.9" font-family="Libre Franklin" font-weight="700" font-size="17.3" fill="#111111" text-anchor="start">32.1</text>
+<text x="852.3" y="726.4" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">93.3</text>
+<rect x="206.7" y="708.5" width="12.0" height="22.4" fill="#9C4A8C" rx="0"/>
+<rect x="861.3" y="742.0" width="12.0" height="32.7" fill="#9C4A8C" rx="0"/>
+<text x="196.7" y="726.3" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">UK</text>
+<text x="883.3" y="765.0" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">UK</text>
+<text x="227.7" y="726.3" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">60.1</text>
+<text x="852.3" y="765.0" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">88.0</text>
+<rect x="206.7" y="827.5" width="12.0" height="13.1" fill="#2E8F6C" rx="0"/>
+<rect x="861.3" y="779.7" width="12.0" height="30.3" fill="#2E8F6C" rx="0"/>
+<text x="196.7" y="840.7" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">Saudi Arabia</text>
+<text x="883.3" y="801.5" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">Saudi Arabia</text>
+<text x="227.7" y="840.7" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">35.3</text>
+<text x="852.3" y="801.5" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">81.5</text>
+<rect x="206.7" y="899.2" width="12.0" height="0.8" fill="#E8B83A" rx="0"/>
+<rect x="861.3" y="815.0" width="12.0" height="28.8" fill="#E8B83A" rx="0"/>
+<text x="196.7" y="906.2" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">Ukraine</text>
+<text x="883.3" y="836.1" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">Ukraine</text>
+<text x="227.7" y="900.0" font-family="Libre Franklin" font-weight="700" font-size="1.1" fill="#111111" text-anchor="start">2.0</text>
+<text x="852.3" y="836.1" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">77.6</text>
+<rect x="206.7" y="735.8" width="12.0" height="18.6" fill="#B5CBE6" rx="0"/>
+<rect x="861.3" y="848.9" width="12.0" height="24.0" fill="#B5CBE6" rx="0"/>
+<text x="196.7" y="751.8" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">France</text>
+<text x="883.3" y="867.5" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">France</text>
+<text x="227.7" y="751.8" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">50.0</text>
+<text x="852.3" y="867.5" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">64.5</text>
+<rect x="206.7" y="805.5" width="12.0" height="13.4" fill="#EFA9A3" rx="0"/>
+<rect x="861.3" y="877.8" width="12.0" height="22.1" fill="#EFA9A3" rx="0"/>
+<text x="196.7" y="818.8" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="end">Japan</text>
+<text x="883.3" y="895.5" font-family="Libre Franklin" font-weight="500" font-size="19.0" fill="#111111" text-anchor="start">Japan</text>
+<text x="227.7" y="818.8" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="start">36.1</text>
+<text x="852.3" y="895.5" font-family="Libre Franklin" font-weight="700" font-size="19.0" fill="#111111" text-anchor="end">59.5</text>
+<text x="218.7" y="472.7" font-family="Libre Franklin" font-weight="700" font-size="27.0" fill="#111111" text-anchor="middle">2000</text>
+<text x="873.3" y="101.0" font-family="Libre Franklin" font-weight="700" font-size="27.0" fill="#111111" text-anchor="end">2025</text></svg>

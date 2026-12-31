@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parametric picture builder, wave 25 Dec 2026 (steel by country): A-F looks, R-Z and J-M drafts. draft.py SPEC.json OUT.svg"""
+"""Parametric picture builder, wave 31 Dec 2026 (military spending by country): A-F looks, R-Z and J-M drafts. draft.py SPEC.json OUT.svg"""
 import sys, json, math, subprocess, html, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/tmp/tev/scripts"); sys.path.insert(0, HERE)
 from PIL import ImageFont
@@ -33,8 +33,8 @@ def mix(a, b, t): return "#" + "".join("%02X" % round(int(a[i:i+2], 16) * (1 - t
 def lum(h): r, g_, b = [int(h[i:i+2], 16) for i in (1, 3, 5)]; return .299*r + .587*g_ + .114*b
 on = lambda c: "#FFFFFF" if lum(c) < 150 else ink
 R(0, 0, W, H, bg); left, right = B, W - B; cw = right - left; ctr = g("text_align") == "centre"
-title = g("title", ["Which country makes the most steel?"]); sub = g("sub", "Crude steel made a year, million tonnes · 2000 vs 2025")
-take = g("takeaway"); src = g("source", "Source: World Steel Association, 2000 and 2025 · Russia 2025 estimated")
+title = g("title", ["Who spends the most on their military?"]); sub = g("sub", "Military spending a year, billion US dollars at 2024 prices · 2000 vs 2025")
+take = g("takeaway"); src = g("source", "Source: SIPRI Military Expenditure Database, 2026 · some figures SIPRI estimates")
 logo = g("logo", "full"); chart_first = g("layout") == "chart first"; it = g("italic_sub", False); rad = g("radius", 0); bar = g("headbar")
 if logo == "full" and not chart_first and not g("logo_chart"):
     s_, ft = te_footer.footer(g("footer", "rule_above"), left, right, H - B, src, h=44, size=16, ink=ink, muted=muted, font=FB[0], bleed_right=W); o.append(s_)
@@ -106,12 +106,12 @@ elif form == "change":
         T(X0 + w + 10 if d > 0 else X0 - w - 10, yy + rh * .5 + vs * .34, t, FN, vs, c if lum(c) < 150 else ink, "start" if d > 0 else "end")
     L(X0, y0, X0, y1, ink, 2.4)
 elif form == "balance":
-    nx = ORD[1:6]; tot = sum(B25[n] for n in nx); yb = y1 - 38; k = (yb - y0 - 44) / B25["China"]; cw_ = g("colw", 250); xa, xb = x0 + cw * .06, x0 + cw * .5; h = B25["China"] * k
-    R(xa, yb - h, cw_, h, HI); T(xa + cw_ / 2, yb - h / 2, f1(B25["China"]), FN, 70, on(HI), "middle"); T(xa + cw_ / 2, yb - h / 2 + 38, "million", FB, 26, on(HI), "middle"); T(xa + cw_ / 2, yb + 32, "China", FN, 27, a="middle")
+    nx = ORD[1:7]; tot = sum(B25[n] for n in nx); yb = y1 - 38; k = (yb - y0 - 44) / max(B25["US"], tot); cw_ = g("colw", 250); xa, xb = x0 + cw * .06, x0 + cw * .5; h = B25["US"] * k
+    R(xa, yb - h, cw_, h, HI); T(xa + cw_ / 2, yb - h / 2, f1(B25["US"]), FN, 70, on(HI), "middle"); T(xa + cw_ / 2, yb - h / 2 + 38, "billion $", FB, 26, on(HI), "middle"); T(xa + cw_ / 2, yb + 32, "US", FN, 27, a="middle")
     y = yb
     for n, c in zip(nx[::-1], g("five", ["#B5CBE6", "#E8B83A", "#2E8F6C", "#9C4A8C", "#3A6FC4"])):
         hn = B25[n] * k; y -= hn; R(xb, y + 1.5, cw_, hn - 3, c); T(xb + cw_ / 2, y + hn / 2 + 9, f1(B25[n]), FN, 26, on(c), "middle"); T(xb + cw_ + 18, y + hn / 2 + 9, n, FB, 25)
-    T(xb + cw_ / 2, y - 14, f"{tot:,.0f} million", FN, 25, a="middle"); T(xb + cw_ / 2, yb + 32, g("next_label", "The next five together"), FN, 27, a="middle"); L(x0, yb, x1, yb, ink, 2.4)
+    T(xb + cw_ / 2, y - 14, f"${tot:,.0f}bn", FN, 25, a="middle"); T(xb + cw_ / 2, yb + 32, g("next_label", "The next six together"), FN, 27, a="middle"); L(x0, yb, x1, yb, ink, 2.4)
 elif form == "rank":
     rh = (hh - 40) / 10; Y = lambda i: y0 + 40 + rh * (i + .5); X0, X1 = x0 + nw + 62, x1 - nw - 62; r = min(21, rh * .36)
     T(X0, y0 + 18, "2000", FN, 26, a="middle"); T(X1, y0 + 18, "2025", FN, 26, a="middle")
@@ -130,7 +130,7 @@ elif form == "squares":
             big = len(row) == 3; T(x, yb + 24, n, FN, 21 if big else 17); T(x, yb + (48 if big else 43), f"{f1(A[n])} → {f1(B25[n])}", FB, 20 if big else 16, muted); x += w + gap
     assert yb2 - math.sqrt(6.5) * U > yb1 + 56, (yb1, yb2, U)
 elif form == "donuts":
-    parts = [("China", HI), ("US", SEC), ("Japan", THD), ("Everyone else", rest)]; r = min(cw * .215, hh * .43); ri = r * .58
+    parts = [("US", SEC), ("China", HI), ("Russia", THD), ("Everyone else", rest)]; r = min(cw * .215, hh * .43); ri = r * .58
     for j, (V, tot, yr) in enumerate(((A, WT0, "2000"), (B25, WT1, "2025"))):
         cx, cy = x0 + cw * (.245 + .51 * j), y0 + hh * .47; a = -math.pi / 2; sh = [V[n] / tot for n, _ in parts[:3]]; sh.append(1 - sum(sh)); rd = [round(s * 100, 1) for s in sh]; assert abs(sum(rd) - 100) < .11, rd; rd[3] = round(100 - sum(rd[:3]), 1)
         for (n, c), s, p in zip(parts, sh, rd):
@@ -139,7 +139,7 @@ elif form == "donuts":
             if s > .06: T(cx + q * math.cos(m), cy + q * math.sin(m) + 9, f"{p}%", FN, 23, on(c), "middle")
             else: T(cx + (r + 8) * math.cos(m), cy + (r + 8) * math.sin(m), f"{p}%", FN, 24, a="start")
             a = b
-        T(cx, cy - 2, yr, FN, 38, a="middle"); T(cx, cy + 30, f"{tot:.0f} million", FB, 21, muted, "middle")
+        T(cx, cy - 2, yr, FN, 38, a="middle"); T(cx, cy + 30, f"${tot:,.0f}bn", FB, 21, muted, "middle")
     xx = x0 + (cw - sum(tw(n, FB, 22) + 62 for n, _ in parts) + 34) / 2
     for n, c in parts: R(xx, y1 - 18, 20, 20, c); T(xx + 28, y1, n, FB, 22); xx += tw(n, FB, 22) + 62
 elif form == "ghostcols":
@@ -160,13 +160,13 @@ elif form == "minute":
         v = B25[n] * 1e6 / 525600; yy = y0 + i * rh; R(X0, yy + rh * .18, v * k, rh * .64, col(n), rad); T(x0, yy + rh / 2 + ns * .34, n, FB, ns); T(X0 + v * k + 10, yy + rh / 2 + 9, f1(v) if v < 10 else f"{v:.0f}", FN, 25)
 elif form == "arrows":
     rh = (hh - 40) / 10; X0 = x0 + nw + 10; k = (x1 - X0 - 64) / MX; X = lambda v: X0 + v * k
-    for v in (0, 250, 500, 750): L(X(v), y0 + 30, X(v), y1, grid, 1.6); T(X(v), y0 + 18, f"{v}m t" if v else "0", FB, 19, muted, "middle")
+    for v in (0, 250, 500, 750): L(X(v), y0 + 30, X(v), y1, grid, 1.6); T(X(v), y0 + 18, f"${v}bn" if v else "0", FB, 19, muted, "middle")
     for i, n in enumerate(ORD):
         yy = y0 + 40 + (i + .5) * rh; a, b = X(A[n]), X(B25[n]); s = 1 if b > a else -1; c = g("up", THD) if s > 0 else g("down", HI); T(x0, yy + ns * .34, n, FB, ns)
         hd = min(17, abs(b - a) * .75); R(min(a, b - s * hd * .8), yy - 4, abs(b - s * hd * .8 - a), 8, c); o.append(f'<path d="M{b:.1f},{yy:.1f} L{b - s*hd:.1f},{yy - 12:.1f} L{b - s*hd:.1f},{yy + 12:.1f} Z" fill="{c}"/>')
         T(a - s * 9, yy + 7, f1(A[n]), FB, 19, muted, "end" if s > 0 else "start"); T(b + s * 9, yy + 8, f1(B25[n]), FN, 23, a="start" if s > 0 else "end")
     ky = y1 - rh * 1.5 ; kx = x0 + cw * .58
-    for t, c, dy in (("Makes more than in 2000", g("up", THD), 0), ("Makes fewer than in 2000", g("down", HI), 34)): R(kx, ky + dy - 16, 20, 20, c); T(kx + 30, ky + dy + 1, t, FB, 22)
+    for t, c, dy in (("Spends more than in 2000", g("up", THD), 0), ("Spends less than in 2000", g("down", HI), 34)): R(kx, ky + dy - 16, 20, 20, c); T(kx + 30, ky + dy + 1, t, FB, 22)
 elif form == "panels":
     pw_ = cw / 5; k = (hh - 250) / (MX + MX2); phs = [MX * k + 125, MX2 * k + 125]
     for i, n in enumerate(ORD):

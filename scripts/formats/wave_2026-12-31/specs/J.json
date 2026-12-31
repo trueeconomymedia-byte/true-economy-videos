@@ -1,0 +1,40 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "hi": "#9C4A8C",
+ "second": "#2E8F6C",
+ "third": "#E8B83A",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "notecol": "#1C1C1C",
+ "tsize": 72,
+ "H": 1350,
+ "B": 66,
+ "form": "arrows",
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "Twenty-five years of",
+  "military spending"
+ ],
+ "up": "#2E8F6C",
+ "down": "#DD7F2E",
+ "headbar": "left_thin_44"
+}

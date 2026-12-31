@@ -1,0 +1,37 @@
+{
+ "bg": "#FBF6EA",
+ "ink": "#1B1B1B",
+ "muted": "#66625A",
+ "grid": "#E5DECD",
+ "hi": "#D94437",
+ "second": "#1F2F63",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 3,
+ "kit": "Slab and cream",
+ "notecol": "#1B1B1B",
+ "tsize": 66,
+ "H": 1200,
+ "B": 64,
+ "form": "tornado",
+ "logo": "text",
+ "title": [
+  "Ten military budgets,",
+  "then and now"
+ ],
+ "headbar": "left_thin_34"
+}

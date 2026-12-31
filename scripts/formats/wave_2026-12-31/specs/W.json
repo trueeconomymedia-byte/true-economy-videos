@@ -1,0 +1,36 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "hi": "#D94437",
+ "second": "#3A6FC4",
+ "third": "#2E8F6C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "notecol": "#222222",
+ "tsize": 90,
+ "H": 810,
+ "B": 54,
+ "form": "donuts",
+ "logo": "none",
+ "title": [
+  "The US still spends a third of the world's total"
+ ],
+ "sub": "Share of all military spending in the world, at 2024 prices"
+}

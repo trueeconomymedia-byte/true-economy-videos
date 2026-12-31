@@ -1,0 +1,37 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "hi": "#D94437",
+ "second": "#2E8F6C",
+ "third": "#17458F",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "notecol": "#1C2923",
+ "tsize": 90,
+ "H": 1350,
+ "B": 62,
+ "form": "lists",
+ "logo": "none",
+ "title": [
+  "Ten military spenders, ranked then and now"
+ ],
+ "sub": "Billion US dollars a year at 2024 prices \u00b7 rank among these ten",
+ "headbar": "top_thick"
+}

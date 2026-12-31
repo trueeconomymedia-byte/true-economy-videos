@@ -1,0 +1,33 @@
+{
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 76,
+ "flagcol": false,
+ "H": 1350,
+ "B": 70,
+ "form": "rank",
+ "logo": "full",
+ "footer": "rule_above",
+ "headbar": "left_thick_44",
+ "title": [
+  "Who spends the most",
+  "on their military?"
+ ],
+ "bg": "#FFFFFF",
+ "hi": "#D94437",
+ "second": "#3A6FC4",
+ "third": "#9C4A8C",
+ "sub": "Military spending a year, rank among today's 10 biggest spenders"
+}

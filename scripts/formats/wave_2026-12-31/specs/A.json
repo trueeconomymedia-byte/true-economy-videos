@@ -1,0 +1,29 @@
+{
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 64,
+ "flagcol": true,
+ "H": 1200,
+ "B": 72,
+ "form": "ribbon",
+ "text_align": "centre",
+ "logo": "full",
+ "footer": "divider",
+ "headbar": "top_thin",
+ "title": [
+  "Who spends the most on their military?"
+ ],
+ "bg": "#FFFFFF"
+}

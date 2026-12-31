@@ -1,0 +1,44 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "hi": "#3A6FC4",
+ "second": "#1F2F63",
+ "third": "#E8B83A",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "notecol": "#1D2A30",
+ "tsize": 90,
+ "H": 1080,
+ "B": 62,
+ "form": "balance",
+ "logo": "none",
+ "title": [
+  "The US outspends the next six combined"
+ ],
+ "sub": "Military spending in 2025, billion US dollars at 2024 prices",
+ "five": [
+  "#2E8F6C",
+  "#9C4A8C",
+  "#DD7F2E",
+  "#1F2F63",
+  "#C3CFEC",
+  "#D94437"
+ ]
+}

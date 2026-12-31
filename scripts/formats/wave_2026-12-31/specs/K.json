@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "hi": "#DD7F2E",
+ "second": "#3A6FC4",
+ "third": "#9C4A8C",
+ "rest": "#D9CFBF",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "notecol": "#17181C",
+ "tsize": 72,
+ "H": 1350,
+ "B": 62,
+ "form": "ribbon",
+ "logo": "text",
+ "title": [
+  "Who spends the most",
+  "on their military?"
+ ],
+ "flagcol": true
+}

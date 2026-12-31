@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350"><rect x="0.0" y="0.0" width="1080.0" height="1350.0" fill="#E9F2EA" rx="0"/>
+<text x="62.0" y="1284.0" font-family="DM Sans" font-weight="500" font-size="16.0" fill="#56665D" text-anchor="start">Source: SIPRI Military Expenditure Database, 2026 · some figures SIPRI estimates</text>
+<rect x="62" y="62" width="96.0" height="9.0" fill="#1C2923"/>
+<text x="62.0" y="129.1" font-family="Libre Caslon Text" font-weight="700" font-size="41.1" fill="#1C2923" text-anchor="start">Ten military spenders, ranked then and now</text>
+<text x="62.0" y="168.1" font-family="DM Sans" font-weight="500" font-size="24.0" fill="#56665D" text-anchor="start">Billion US dollars a year at 2024 prices · rank among these ten</text>
+<text x="62.0" y="232.1" font-family="DM Sans" font-weight="700" font-size="30.0" fill="#1C2923" text-anchor="start">2000</text>
+<text x="612.5" y="232.1" font-family="DM Sans" font-weight="700" font-size="30.0" fill="#1C2923" text-anchor="start">2025</text>
+<path d="M406.2,304.9 C509.3,304.9 509.3,304.9 602.5,304.9" fill="none" stroke="#2E8F6C" stroke-width="5"/>
+<text x="62.0" y="299.9" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">1  US</text>
+<rect x="62.0" y="309.9" width="249.5" height="23.4" fill="#2E8F6C" rx="0"/>
+<text x="319.5" y="330.4" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">583</text>
+<text x="612.5" y="299.9" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">1  US</text>
+<rect x="612.5" y="309.9" width="397.5" height="23.4" fill="#2E8F6C" rx="0"/>
+<text x="1010.0" y="299.9" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="end">929</text>
+<path d="M406.2,695.3 C509.3,695.3 509.3,402.5 602.5,402.5" fill="none" stroke="#D94437" stroke-width="5"/>
+<text x="62.0" y="690.3" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">5  China</text>
+<rect x="62.0" y="700.3" width="17.9" height="23.4" fill="#D94437" rx="0"/>
+<text x="87.9" y="720.8" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">41.9</text>
+<text x="612.5" y="397.5" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">2  China</text>
+<rect x="612.5" y="407.5" width="143.3" height="23.4" fill="#D94437" rx="0"/>
+<text x="763.8" y="428.0" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">335</text>
+<path d="M406.2,1085.6 C509.3,1085.6 509.3,500.1 602.5,500.1" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="1080.6" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">9  Russia</text>
+<rect x="62.0" y="1090.6" width="10.2" height="23.4" fill="#AAA698" rx="0"/>
+<text x="80.2" y="1111.1" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">23.7</text>
+<text x="612.5" y="495.1" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">3  Russia</text>
+<rect x="612.5" y="505.1" width="67.7" height="23.4" fill="#AAA698" rx="0"/>
+<text x="688.2" y="525.6" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">158</text>
+<path d="M406.2,597.7 C509.3,597.7 509.3,597.7 602.5,597.7" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="592.7" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">4  Germany</text>
+<rect x="62.0" y="602.7" width="20.9" height="23.4" fill="#AAA698" rx="0"/>
+<text x="90.9" y="623.2" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">48.8</text>
+<text x="612.5" y="592.7" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">4  Germany</text>
+<rect x="612.5" y="602.7" width="45.7" height="23.4" fill="#AAA698" rx="0"/>
+<text x="666.1" y="623.2" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">107</text>
+<path d="M406.2,988.0 C509.3,988.0 509.3,695.3 602.5,695.3" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="983.0" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">8  India</text>
+<rect x="62.0" y="993.0" width="13.8" height="23.4" fill="#AAA698" rx="0"/>
+<text x="83.8" y="1013.5" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">32.1</text>
+<text x="612.5" y="690.3" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">5  India</text>
+<rect x="612.5" y="700.3" width="39.9" height="23.4" fill="#AAA698" rx="0"/>
+<text x="660.4" y="720.8" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">93.3</text>
+<path d="M406.2,402.5 C509.3,402.5 509.3,792.9 602.5,792.9" fill="none" stroke="#17458F" stroke-width="5"/>
+<text x="62.0" y="397.5" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">2  UK</text>
+<rect x="62.0" y="407.5" width="25.7" height="23.4" fill="#17458F" rx="0"/>
+<text x="95.7" y="428.0" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">60.1</text>
+<text x="612.5" y="787.9" font-family="DM Sans" font-weight="700" font-size="23.0" fill="#1C2923" text-anchor="start">6  UK</text>
+<rect x="612.5" y="797.9" width="37.6" height="23.4" fill="#17458F" rx="0"/>
+<text x="658.1" y="818.4" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">88.0</text>
+<path d="M406.2,890.5 C509.3,890.5 509.3,890.5 602.5,890.5" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="885.5" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">7  Saudi Arabia</text>
+<rect x="62.0" y="895.5" width="15.1" height="23.4" fill="#AAA698" rx="0"/>
+<text x="85.1" y="915.9" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">35.3</text>
+<text x="612.5" y="885.5" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">7  Saudi Arabia</text>
+<rect x="612.5" y="895.5" width="34.9" height="23.4" fill="#AAA698" rx="0"/>
+<text x="655.3" y="915.9" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">81.5</text>
+<path d="M406.2,1183.2 C509.3,1183.2 509.3,988.0 602.5,988.0" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="1178.2" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">10  Ukraine</text>
+<rect x="62.0" y="1188.2" width="0.9" height="23.4" fill="#AAA698" rx="0"/>
+<text x="70.9" y="1208.7" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">2.0</text>
+<text x="612.5" y="983.0" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">8  Ukraine</text>
+<rect x="612.5" y="993.0" width="33.2" height="23.4" fill="#AAA698" rx="0"/>
+<text x="653.7" y="1013.5" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">77.6</text>
+<path d="M406.2,500.1 C509.3,500.1 509.3,1085.6 602.5,1085.6" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="495.1" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">3  France</text>
+<rect x="62.0" y="505.1" width="21.4" height="23.4" fill="#AAA698" rx="0"/>
+<text x="91.4" y="525.6" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">50.0</text>
+<text x="612.5" y="1080.6" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">9  France</text>
+<rect x="612.5" y="1090.6" width="27.6" height="23.4" fill="#AAA698" rx="0"/>
+<text x="648.1" y="1111.1" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">64.5</text>
+<path d="M406.2,792.9 C509.3,792.9 509.3,1183.2 602.5,1183.2" fill="none" stroke="#AAA698" stroke-width="2.2"/>
+<text x="62.0" y="787.9" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">6  Japan</text>
+<rect x="62.0" y="797.9" width="15.4" height="23.4" fill="#AAA698" rx="0"/>
+<text x="85.4" y="818.4" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">36.1</text>
+<text x="612.5" y="1178.2" font-family="DM Sans" font-weight="500" font-size="23.0" fill="#1C2923" text-anchor="start">10  Japan</text>
+<rect x="612.5" y="1188.2" width="25.5" height="23.4" fill="#AAA698" rx="0"/>
+<text x="645.9" y="1208.7" font-family="DM Sans" font-weight="700" font-size="21.0" fill="#1C2923" text-anchor="start">59.5</text></svg>
