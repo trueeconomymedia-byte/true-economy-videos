@@ -1,0 +1,16 @@
+{
+ "request": "trend-2027-01-01c",
+ "files": [
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025,2024&cmdCode=8703,8704,8708&flowCode=M,X",
+   "ok": false,
+   "error": "HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842,0&period=2025,2024&cmdCode=8703,8704,8708&flowCode=M,X",
+   "ok": false,
+   "error": "HTTP Error 400: Bad Request"
+  }
+ ],
+ "fetched_at": "2027-01-01 12:55 UTC"
+}
