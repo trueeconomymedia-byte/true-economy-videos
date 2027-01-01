@@ -1,0 +1,16 @@
+{
+ "request": "bubbles-2027-01-01",
+ "files": [
+  {
+   "url": "https://www.gold.org/download/file/7739/World_official_gold_holdings_as_of_Nov2026_IFS.xlsx",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://www.gold.org/download/file/8052/Quarterly_gold_and_FX_Reserves_Q3_2026.xlsx",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ ],
+ "fetched_at": "2027-01-01 08:47 UTC"
+}
