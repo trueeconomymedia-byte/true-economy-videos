@@ -1,0 +1,5 @@
+{"why": "Trend 1 Jan 2027 v2 (user: reframe on the tariff): US-Canada car trade both ways, HS 8703 cars, 8704 trucks, 8708 parts, 2025 and 2024; US-reported and Canada-reported (mirror), plus Canada's car exports to the world.",
+ "urls": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025,2024&cmdCode=8703,8704,8708&flowCode=M,X",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842,0&period=2025,2024&cmdCode=8703,8704,8708&flowCode=M,X"
+ ]}
