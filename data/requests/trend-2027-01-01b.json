@@ -1,0 +1,6 @@
+{"why": "Trend 1 Jan 2027, second source: partners' own reported imports of HS 8703/8704 from the US in 2025 and 2024 (mirror data, UN Comtrade), Canada and the seven countries in Carney's claim.",
+ "urls": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124,276,392,826,251,410,36,484&partnerCode=842&period=2025&cmdCode=8703,8704&flowCode=M",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124,276,392,826,251,410,36,484&partnerCode=842&period=2024&cmdCode=8703,8704&flowCode=M",
+  "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=842&period=202501,202502,202503,202504,202505,202506,202507,202508,202509,202510,202511,202512&partnerCode=124&cmdCode=8703,8704&flowCode=X"
+ ]}
