@@ -1,0 +1,9 @@
+{"why": "Trend 1 Jan 2027 v2 retry: single period and flow per URL (preview API refuses lists of periods/flows).",
+ "urls": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025&cmdCode=8703,8704,8708&flowCode=M",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2024&cmdCode=8703,8704,8708&flowCode=M",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025&cmdCode=8703,8704,8708&flowCode=X",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842&period=2025&cmdCode=8703,8704,8708&flowCode=X",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842&period=2025&cmdCode=8703,8704,8708&flowCode=M",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=0&period=2025&cmdCode=8703,8704,8708&flowCode=X"
+ ]}
