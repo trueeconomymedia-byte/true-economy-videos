@@ -1,0 +1,25 @@
+{
+ "request": "trend-2027-01-01b",
+ "files": [
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124,276,392,826,251,410,36,484&partnerCode=842&period=2025&cmdCode=8703,8704&flowCode=M",
+   "ok": true,
+   "file": "01-HS",
+   "bytes": 14577,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124,276,392,826,251,410,36,484&partnerCode=842&period=2024&cmdCode=8703,8704&flowCode=M",
+   "ok": true,
+   "file": "02-HS",
+   "bytes": 14578,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=842&period=202501,202502,202503,202504,202505,202506,202507,202508,202509,202510,202511,202512&partnerCode=124&cmdCode=8703,8704&flowCode=X",
+   "ok": false,
+   "error": "HTTP Error 400: Bad Request"
+  }
+ ],
+ "fetched_at": "2027-01-01 08:30 UTC"
+}
