@@ -1,0 +1,62 @@
+{
+ "rows": [
+  {
+   "name": "Canada",
+   "v": 24.872,
+   "v24": 30.54
+  },
+  {
+   "name": "Germany",
+   "v": 7.83,
+   "v24": 7.974
+  },
+  {
+   "name": "Mexico",
+   "v": 5.393,
+   "v24": 6.633
+  },
+  {
+   "name": "Australia",
+   "v": 2.335,
+   "v24": 2.587
+  },
+  {
+   "name": "South Korea",
+   "v": 2.12,
+   "v24": 2.143
+  },
+  {
+   "name": "United Kingdom",
+   "v": 0.953,
+   "v24": 0.994
+  },
+  {
+   "name": "Japan",
+   "v": 0.952,
+   "v24": 0.86
+  },
+  {
+   "name": "France",
+   "v": 0.139,
+   "v24": 0.147
+  }
+ ],
+ "world": 70.96,
+ "world24": 80.371,
+ "seven": 19.722,
+ "mirror_2025": {
+  "Canada": 27.41,
+  "seven": 20.38
+ },
+ "mirror_2024": {
+  "Canada": 31.37,
+  "seven": 22.01
+ },
+ "sources": [
+  "UN Comtrade public API, United States reporter, exports HS 8703+8704, 2025 (data/fetched/trend-2027-01-01/06-HS) = US Census Bureau data",
+  "UN Comtrade mirror: partners' reported imports from the US, 2025 (data/fetched/trend-2027-01-01b/01-HS)",
+  "https://www.pm.gc.ca/en/news/statements/2026/12/31/statement-prime-minister-carney-proposed-us-auto-tariffs",
+  "https://www.foxbusiness.com/economy/trump-hikes-tariffs-canadian-cars-auto-parts-35-retaliation-against-ottawa",
+  "https://english.dainikjagranmpcg.com/international/world-news-roundup-new-year-2027-celebrations-trumps-canada-tariff/article-55759"
+ ]
+}
