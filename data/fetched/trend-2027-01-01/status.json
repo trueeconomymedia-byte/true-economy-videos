@@ -1,0 +1,55 @@
+{
+ "request": "trend-2027-01-01",
+ "files": [
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2025-12&E_COMMODITY=8703&COMM_LVL=HS4",
+   "ok": true,
+   "file": "01-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2025-12&E_COMMODITY=8704&COMM_LVL=HS4",
+   "ok": true,
+   "file": "02-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-10&E_COMMODITY=8703&COMM_LVL=HS4",
+   "ok": true,
+   "file": "03-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-10&E_COMMODITY=8704&COMM_LVL=HS4",
+   "ok": true,
+   "file": "04-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-09&E_COMMODITY=8703&COMM_LVL=HS4",
+   "ok": true,
+   "file": "05-hs",
+   "bytes": 8764,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2025&cmdCode=8703,8704&flowCode=X",
+   "ok": true,
+   "file": "06-HS",
+   "bytes": 285500,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2024&cmdCode=8703,8704&flowCode=X",
+   "ok": true,
+   "file": "07-HS",
+   "bytes": 284727,
+   "content_type": "application/json; charset=utf-8"
+  }
+ ],
+ "fetched_at": "2027-01-01 08:28 UTC"
+}
