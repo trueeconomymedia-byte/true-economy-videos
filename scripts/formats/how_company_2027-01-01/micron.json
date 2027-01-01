@@ -1,0 +1,7 @@
+{"company":"Micron","period":"Q1 FY2027","rev":63.613,"cogs":8.448,"opex":2.402,"other":2.486,"tax":8.038,
+ "prior":{"rev":13.643,"gp":7.646,"op":6.136,"ni":5.240},
+ "segments":[{"value":20.909,"lines":["Cloud memory"]},{"value":20.892,"lines":["Core data centre"]},{"value":13.485,"lines":["Mobile and PC"]},{"value":8.323,"lines":["Cars and devices"]}],
+ "opex_parts":[{"name":"Research and development","value":1.855},{"name":"Sales, admin and other","value":0.547}],
+ "cogs_name":"Cost of goods sold","tax_name":"Tax","other_label":"interest and other income","accent":"none",
+ "source":"Source: Micron Q1 FY2027 earnings release, 17 Dec 2026 · quarter to 3 Dec 2026 · GAAP",
+ "out":"/mnt/user-data/outputs/micron-q1-fy27.svg"}
