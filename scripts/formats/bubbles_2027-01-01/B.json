@@ -1,0 +1,28 @@
+{
+ "W": 1080,
+ "H": 1200,
+ "B": 80,
+ "title_mode": "full",
+ "title": [
+  "The US holds 26 times as much gold as the UK"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "header": "thin",
+ "footer": "rule_above",
+ "take_pos": "title",
+ "logo": "text",
+ "label_room": 70
+}

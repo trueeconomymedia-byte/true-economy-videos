@@ -1,0 +1,14 @@
+{
+ "W": 1080,
+ "H": 680,
+ "B": 56,
+ "show_title": false,
+ "show_sub": false,
+ "take_pos": "none",
+ "logo": "none",
+ "footer": "source",
+ "form": "bubbles",
+ "header": "plain",
+ "start": 0.62,
+ "label_room": 70
+}

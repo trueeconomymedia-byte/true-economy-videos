@@ -1,0 +1,41 @@
+{
+ "bg": "#FDEBD2",
+ "ink": "#141414",
+ "muted": "#5A554B",
+ "grid": "#EBD6B8",
+ "c_us": "#3A6FC4",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#0D1A45",
+ "c_hi": "#D94437",
+ "accent": "#141414",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "tsize": 56,
+ "header": "thin",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1080,
+ "B": 64,
+ "form": "row",
+ "logo": "full",
+ "footer": "logo_underline",
+ "title_mode": "full",
+ "title": [
+  "The US holds 26 times as much gold as the UK"
+ ],
+ "take_pos": "none"
+}

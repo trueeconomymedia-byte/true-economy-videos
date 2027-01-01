@@ -1,0 +1,26 @@
+{
+ "W": 1080,
+ "H": 864,
+ "B": 60,
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 50,
+ "take_pos": "none",
+ "logo": "none",
+ "form": "tiles",
+ "bg": "#FBF6EA",
+ "footer": "source",
+ "header": "vbar"
+}

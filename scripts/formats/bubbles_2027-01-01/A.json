@@ -1,0 +1,27 @@
+{
+ "W": 1080,
+ "H": 1080,
+ "B": 76,
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The US holds 26 times the UK's gold"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "bg": "#FFFFFF",
+ "header": "plain",
+ "label_room": 70
+}

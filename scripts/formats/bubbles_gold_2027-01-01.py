@@ -185,7 +185,7 @@ def chart_cols(y0, y1):
 
 def chart_strip(y0, y1):
     """two bars on one scale: the US, and the other six stacked end to end"""
-    x0 = L; x1 = Rr; k = (x1 - x0) / DATA[0][2]; bh = min(210, (y1 - y0 - 250) / 2); ya = y0 + max(60, ((y1 - y0) - (2 * bh + 190)) / 2); yb = ya + bh + 130
+    x0 = L; x1 = Rr; k = (x1 - x0 - 200) / max(DATA[0][2], REST); bh = min(210, (y1 - y0 - 250) / 2); ya = y0 + max(60, ((y1 - y0) - (2 * bh + 190)) / 2); yb = ya + bh + 130
     T(x0, ya - 16, "United States", 26, FN, INK); R(x0, ya, DATA[0][2] * k, bh, S["c_us"], S["radius"]); T(x0 + 22, ya + bh / 2 + 22, money(DATA[0][2]), 60, FN, on(S["c_us"]))
     T(x0, yb - 16, "The other five G7 countries together", 26, FN, INK); x = x0
     small = []
@@ -212,16 +212,19 @@ def chart_squares(y0, y1):
     assert max(chk) / min(chk) < 1.01
 
 def chart_tiles(y0, y1):
+    TINY = []
     """treemap: the G7 total as one rectangle, the US block on the left, the other six stacked on the right; AREA-true"""
     tot = DATA[0][2] + REST; x0 = L; x1 = Rr; ya = y0 + 8; yb = y1 - 40; Wd = x1 - x0; Hd = yb - ya; gap = 4
     wu = Wd * DATA[0][2] / tot; R(x0, ya, wu - gap / 2, Hd, S["c_us"], S["radius"]); label_in(x0 + wu / 2, ya + Hd / 2, min(wu, Hd) / 2, 0)
     T(x0 + wu / 2, ya + Hd / 2 + 110, f"{DATA[0][2] / tot * 100:.0f}% of all G7 gold", 22, FB, on(S["c_us"]), "middle", italic=IT)
     y = ya; chk = [(wu * Hd) / DATA[0][2]]; xr = x0 + wu + gap / 2; wr = x1 - xr
     for i, (name, short, v) in enumerate(DATA[1:], 1):
-        h = Hd * v / REST; R(xr, y, wr, h - gap, S["c_rest"], S["radius"]); chk.append(((wr + gap / 2) * h) / v)
-        z = min(26, h * 0.42); T(xr + 16, y + h / 2 + z * 0.35 - gap / 2, short, z, FN, on(S["c_rest"])); T(x1 - 16, y + h / 2 + z * 0.35 - gap / 2, money(v), z, FN, on(S["c_rest"]), "end")
+        h = Hd * v / REST; R(xr, y, wr, h - gap, colr(i), S["radius"]); chk.append(((wr + gap / 2) * h) / v)
+        z = min(26, h * 0.42)
+        if z >= 14: T(xr + 16, y + h / 2 + z * 0.35 - gap / 2, short, z, FN, on(colr(i))); T(x1 - 16, y + h / 2 + z * 0.35 - gap / 2, money(v), z, FN, on(colr(i)), "end")
+        else: TINY.append(f"{short} {money(v)} (thinnest strip)")
         y += h
-    T(x0, y1 - 8, f"Box area = tonnes · the whole box = all G7 gold ({money(DATA[0][2] + REST)})", 16, FB, MUT, italic=IT)
+    T(x0, y1 - 8, (" · ".join(TINY) + " · " if TINY else "") + f"Box area = tonnes · the whole box = all G7 gold ({money(DATA[0][2] + REST)})", 16, FB, MUT, italic=IT)
     assert max(chk) / min(chk) < 1.01, chk
 
 CH = {"bubbles": chart_bubbles, "row": chart_row, "hbars": chart_hbars, "cols": chart_cols, "strip": chart_strip, "squares": chart_squares, "tiles": chart_tiles}

@@ -1,0 +1,40 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "c_us": "#9F130E",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#17458F",
+ "c_hi": "#1F2F63",
+ "accent": "#33302E",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "tsize": 56,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 70,
+ "form": "hbars",
+ "logo": "full",
+ "layout": "chart first",
+ "title_mode": "full",
+ "title": [
+  "The US holds 26 times the UK's gold"
+ ]
+}

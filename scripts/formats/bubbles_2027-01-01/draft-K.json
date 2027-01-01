@@ -1,0 +1,36 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#D6D8CC",
+ "c_us": "#D94437",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#3A6FC4",
+ "c_hi": "#1F2F63",
+ "accent": "#121212",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 0,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "strip",
+ "logo": "text",
+ "take_pos": "title"
+}

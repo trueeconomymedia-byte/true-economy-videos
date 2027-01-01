@@ -1,0 +1,10 @@
+{
+ "W": 1080,
+ "H": 640,
+ "B": 48,
+ "show_title": false,
+ "take_pos": "none",
+ "form": "row",
+ "footer": "divider",
+ "header": "plain"
+}

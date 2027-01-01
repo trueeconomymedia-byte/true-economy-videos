@@ -1,0 +1,36 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#111111",
+ "muted": "#5A554B",
+ "grid": "#DDD6EE",
+ "c_us": "#17458F",
+ "c_rest": "#D9CFBF",
+ "c_sum": "#DD7F2E",
+ "c_hi": "#D94437",
+ "accent": "#1E1633",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "tsize": 50,
+ "header": "plain",
+ "radius": 6,
+ "italic_sub": false,
+ "start": 0.75,
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "form": "tiles",
+ "logo": "none",
+ "footer": "source"
+}
