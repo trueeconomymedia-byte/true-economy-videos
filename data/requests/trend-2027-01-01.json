@@ -1,0 +1,10 @@
+{"why": "Trend 1 Jan 2027: fact-check Carney's 31 Dec 2026 claim that Canada buys more US cars and trucks than Germany, Japan, UK, France, South Korea, Australia and Mexico combined. US exports HS 8703 (cars) and HS 8704 (trucks) by country, 2025 annual and 2026 year to date (Census international trade API), plus UN Comtrade (US-reported exports) as a second source.",
+ "urls": [
+  "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2025-12&E_COMMODITY=8703&COMM_LVL=HS4",
+  "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2025-12&E_COMMODITY=8704&COMM_LVL=HS4",
+  "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-10&E_COMMODITY=8703&COMM_LVL=HS4",
+  "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-10&E_COMMODITY=8704&COMM_LVL=HS4",
+  "https://api.census.gov/data/timeseries/intltrade/exports/hs?get=CTY_CODE,CTY_NAME,ALL_VAL_YR&time=2026-09&E_COMMODITY=8703&COMM_LVL=HS4",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2025&cmdCode=8703,8704&flowCode=X",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2024&cmdCode=8703,8704&flowCode=X"
+ ]}
