@@ -1,0 +1,48 @@
+{
+ "request": "trend-2027-01-01d",
+ "files": [
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025&cmdCode=8703,8704,8708&flowCode=M",
+   "ok": true,
+   "file": "01-HS",
+   "bytes": 2829,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2024&cmdCode=8703,8704,8708&flowCode=M",
+   "ok": true,
+   "file": "02-HS",
+   "bytes": 2825,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&partnerCode=124&period=2025&cmdCode=8703,8704,8708&flowCode=X",
+   "ok": true,
+   "file": "03-HS",
+   "bytes": 2797,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842&period=2025&cmdCode=8703,8704,8708&flowCode=X",
+   "ok": true,
+   "file": "04-HS",
+   "bytes": 2815,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=842&period=2025&cmdCode=8703,8704,8708&flowCode=M",
+   "ok": true,
+   "file": "05-HS",
+   "bytes": 2798,
+   "content_type": "application/json; charset=utf-8"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=124&partnerCode=0&period=2025&cmdCode=8703,8704,8708&flowCode=X",
+   "ok": true,
+   "file": "06-HS",
+   "bytes": 2804,
+   "content_type": "application/json; charset=utf-8"
+  }
+ ],
+ "fetched_at": "2027-01-01 12:58 UTC"
+}
