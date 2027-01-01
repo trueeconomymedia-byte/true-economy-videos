@@ -58,5 +58,42 @@
   "https://www.pm.gc.ca/en/news/statements/2026/12/31/statement-prime-minister-carney-proposed-us-auto-tariffs",
   "https://www.foxbusiness.com/economy/trump-hikes-tariffs-canadian-cars-auto-parts-35-retaliation-against-ottawa",
   "https://english.dainikjagranmpcg.com/international/world-news-roundup-new-year-2027-celebrations-trumps-canada-tariff/article-55759"
- ]
+ ],
+ "twoway": {
+  "period": 2025,
+  "unit": "US$bn",
+  "source": "US-reported (US Census Bureau via UN Comtrade), data/fetched/trend-2027-01-01d",
+  "buys": {
+   "Cars": 25.27,
+   "Trucks": 5.65,
+   "Parts": 11.01
+  },
+  "sells": {
+   "Cars": 12.74,
+   "Trucks": 12.13,
+   "Parts": 13.85
+  },
+  "buys_2024": {
+   "Cars": 28.4,
+   "Trucks": 7.18,
+   "Parts": 11.49
+  },
+  "check_canada_reported": {
+   "exports_to_us": {
+    "Cars": 26.13,
+    "Trucks": 5.87,
+    "Parts": 11.28
+   },
+   "imports_from_us": {
+    "Cars": 13.27,
+    "Trucks": 14.14,
+    "Parts": 12.32
+   },
+   "exports_to_world": {
+    "Cars": 29.11,
+    "Trucks": 5.97,
+    "Parts": 12.42
+   }
+  }
+ }
 }

@@ -41,10 +41,13 @@ def L(x1, y1, x2, y2, col, sw=2, dash=None): o.append(f'<line x1="{x1:.1f}" y1="
 def C(x, y, r, fill): o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}"/>')
 R(0, 0, W, H, bg)
 left, right = B, W - B; form = S["form"]; rad = S.get("radius", 0); chart_first = S.get("layout") == "chart first"
-title = S.get("title", ["Canada buys more US cars and trucks", "than seven countries combined"])
-sub = S.get("sub", "US exports of cars and trucks by destination, 2025, US dollars")
-take = S.get("take", f"Canada alone buys {GAPW} more than the seven together"); take_on = S.get("take_on", True)
-src = S.get("source", "Source: US Census Bureau trade data via UN Comtrade (HS 8703 and 8704), 2025")
+TWO = PJ["twoway"]; BUY = TWO["buys"]; SELL = TWO["sells"]; TB, TS = sum(BUY.values()), sum(SELL.values())
+assert round(TB) == 42 and round(TS) == 39 and sum(round(v) for v in BUY.values()) == 42 and sum(round(v) for v in SELL.values()) == 39 and round(TB - TS) == 3
+V2 = S.get("form", "").startswith("two")
+title = S.get("title", ["The US buys $42bn of cars and parts", "from Canada, and sells $39bn back"] if V2 else ["Canada buys more US cars and trucks", "than seven countries combined"])
+sub = S.get("sub", "US trade with Canada in cars, trucks and parts, 2025, US dollars" if V2 else "US exports of cars and trucks by destination, 2025, US dollars")
+take = S.get("take", "The trade almost balances: a gap of about $3bn" if V2 else f"Canada alone buys {GAPW} more than the seven together"); take_on = S.get("take_on", True)
+src = S.get("source", "Source: US Census Bureau trade data via UN Comtrade (HS 8703, 8704, 8708), 2025" if V2 else "Source: US Census Bureau trade data via UN Comtrade (HS 8703 and 8704), 2025")
 logo = S.get("logo", "full"); fv = S.get("footer", "rule_above"); it_sub = S.get("italic_sub", False)
 if logo == "full":
     svg_, ftop = te_footer.footer(fv, left, right, H - B, src, h=S.get("logo_h", 46), size=16, ink=ink, muted=muted, font=FB[0], bleed_right=W); o.append(svg_)
@@ -167,5 +170,31 @@ elif form == "circles":                            # area = value
     for r_, rr, col in zip(SEV, rs, SC):
         cx = xs + rr; C(cx, yy + m * 2 - rr, rr, col); nm = SHORT.get(r_["name"], r_["name"])
         T(cx, yy + m * 2 + 32, nm, FN, fit(nm, FN, 21, max(2 * rr + gp - 4, 90)), ink, "middle"); T(cx, yy + m * 2 + 58, fmt(r_["v"]), FB, 20, muted, "middle"); xs += 2 * rr + gp
+CATC = S.get("cat", {"Cars": "#3A6FC4", "Trucks": "#1F2F63", "Parts": "#E8B83A"})
+def wb(v): return f"${round(v)}bn"
+if form == "twoway":                               # two stacked horizontal bars on one scale, same colour per category
+    rows = [("The US buys from Canada", BUY, TB), ("The US sells to Canada", SELL, TS)]
+    bh = S.get("bh", 150); hs = S.get("head_size", 32); mw = x1 - x0; X = lambda v: x0 + mw * v / TB
+    gapb = S.get("row_gap", 70); tot_h = 2 * (hs + 22 + bh) + gapb + 46 + 50
+    yy = y0 + max(0, (y1 - y0 - tot_h) / 2)
+    for nm, parts, tot in rows:
+        T(x0, yy + hs, nm, FN, hs, ink); T(x0 + tw(nm, FN, hs) + 14, yy + hs, wb(tot), FB, hs, muted); yy += hs + 22
+        xs = X(0)
+        for k, v in parts.items():
+            w = X(v) - X(0); c = CATC[k]; R(xs, yy, w - 3, bh, c, rad)
+            lab1, lab2 = k, wb(v); z = fit(lab1, FN, 26, w - 24)
+            if w > 90:
+                ls_ = S.get("lab_size", 28); T(xs + 16, yy + 18 + ls_, lab1, FN, fit(lab1, FN, ls_, w - 28), on(c)); T(xs + 16, yy + 18 + ls_ + ls_ * 1.55, lab2, FB, min(ls_ * 1.35, fit(lab2, FB, ls_ * 1.35, w - 28)), on(c))
+            xs += w
+        yy += bh + gapb
+    yb = yy - gapb
+    if S.get("ref", True):
+        ytop_b = yb - bh; ybot_a = ytop_b - gapb - hs - 22
+        L(X(TS), ytop_b - 2, X(TS), ybot_a + 2, muted, 2, "1 8")
+        T(X(TS) - 12, ybot_a + 34, "about $3bn less", FB, 22, muted, "end")
+    if S.get("note", True):
+        nt = S.get("note_text", "The new 35% tariff is on Canadian cars and core parts, charged on their non-US content")
+        T(x0, yb + 50, nt, FB, fit(nt, FB, 22, x1 - x0), muted)
+
 open(OUT, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">' + "\n".join(o) + "</svg>")
 print("ok", OUT)
