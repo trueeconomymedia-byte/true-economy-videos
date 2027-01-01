@@ -987,3 +987,16 @@
 {"date": "2027-01-01", "series": "how_company", "letter": "K", "idea": "top-to-bottom flow, money in along the top, costs and profit along the bottom (vertical earnings Sankeys) \u00b7 kit: Puce and teal", "size": "1080x1350"}
 {"date": "2027-01-01", "series": "how_company", "letter": "L", "idea": "two stacked columns from zero, money in vs money out (stacked-columns-from-zero P&L charts) \u00b7 no logo \u00b7 kit: Vivid brief", "size": "1080x1350"}
 {"date": "2027-01-01", "series": "how_company", "letter": "M", "idea": "KPI strip over a three-column Sankey, cents per $1 under each figure (earnings Sankeys from finance accounts) \u00b7 kit: Mint ledger", "size": "1080x1350"}
+{"date": "2027-01-01", "series": "trend", "letter": "R", "idea": "Ranked bars with the seven stacked as a last bar (FT Visual Vocabulary: magnitude) \u00b7 kit: Sky paper", "size": "1080x1200"}
+{"date": "2027-01-01", "series": "trend", "letter": "S", "idea": "One bar against a split bar (Datawrapper stacked-bar advice: largest part first) \u00b7 kit: Lavender note \u00b7 words-only logo", "size": "1080x1080"}
+{"date": "2027-01-01", "series": "trend", "letter": "T", "idea": "Unit chart, one square = $0.1bn (pictogram counts) \u00b7 kit: Butter and ink \u00b7 no logo", "size": "1080x1350"}
+{"date": "2027-01-01", "series": "trend", "letter": "U", "idea": "Area-true circles, big two then the seven \u00b7 kit: Red rule", "size": "1080x1200"}
+{"date": "2027-01-01", "series": "trend", "letter": "V", "idea": "Column vs stacked column, direct labels \u00b7 kit: Marker and navy \u00b7 words-only logo", "size": "1080x1080"}
+{"date": "2027-01-01", "series": "trend", "letter": "W", "idea": "Short title, ranked bars \u00b7 kit: Salmon ledger \u00b7 no logo", "size": "1080x1080"}
+{"date": "2027-01-01", "series": "trend", "letter": "X", "idea": "Landscape columns, one-line title \u00b7 kit: Open data", "size": "1080x864"}
+{"date": "2027-01-01", "series": "trend", "letter": "Y", "idea": "Rounded unit squares \u00b7 kit: Terracotta and pine \u00b7 words-only logo", "size": "1080x1200"}
+{"date": "2027-01-01", "series": "trend", "letter": "Z", "idea": "Chart first columns \u00b7 kit: Lab clean \u00b7 no logo", "size": "1080x1200"}
+{"date": "2027-01-01", "series": "trend", "letter": "J", "idea": "Remix: orange column vs navy-led stack, thin left bar \u00b7 kit: Teal and mustard", "size": "1080x1350"}
+{"date": "2027-01-01", "series": "trend", "letter": "K", "idea": "Remix: ranked bars in plum and blue \u00b7 kit: Research report \u00b7 words-only logo", "size": "1080x1350"}
+{"date": "2027-01-01", "series": "trend", "letter": "L", "idea": "Remix: big split bars with a one-column key \u00b7 kit: Civic bright \u00b7 no logo", "size": "1080x1350"}
+{"date": "2027-01-01", "series": "trend", "letter": "M", "idea": "Remix: unit squares \u00b7 kit: Stat sheet", "size": "1080x1350"}

@@ -1,0 +1,23 @@
+{
+ "form": "units",
+ "W": 1080,
+ "H": 820,
+ "B": 56,
+ "logo": "none",
+ "take_on": false,
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "nohead": true
+}

@@ -1,0 +1,39 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#22262B",
+ "muted": "#646B73",
+ "grid": "#DADDE0",
+ "can": "#6C2360",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Research report",
+ "sev": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#E8B83A",
+  "#F5E3B5",
+  "#D9CFBF",
+  "#17458F",
+  "#B48A0E"
+ ],
+ "sev_one": "#3A6FC4",
+ "form": "hbars",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "logo": "text",
+ "tsize": 56
+}

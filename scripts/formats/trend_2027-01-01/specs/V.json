@@ -1,0 +1,43 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "can": "#D94437",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "sev": [
+  "#1F2F63",
+  "#C3CFEC",
+  "#3A6FC4",
+  "#B5CBE6",
+  "#D9CFBF",
+  "#0D1A45",
+  "#17458F"
+ ],
+ "sev_one": "#1F2F63",
+ "form": "cols",
+ "W": 1080,
+ "H": 1080,
+ "B": 58,
+ "logo": "text",
+ "tsize": 52,
+ "take_on": false,
+ "bw": 220,
+ "lab_size": 22,
+ "lab_pitch": 30
+}

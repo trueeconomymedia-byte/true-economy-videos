@@ -1,0 +1,42 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#6B6B5E",
+ "grid": "#D6D8CC",
+ "can": "#D94437",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Red rule",
+ "sev": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#17458F",
+  "#0B6348"
+ ],
+ "sev_one": "#3A6FC4",
+ "form": "circles",
+ "W": 1080,
+ "H": 1200,
+ "B": 58,
+ "footer": "divider",
+ "tsize": 50,
+ "bar": "left_thick_34",
+ "take_on": false,
+ "sub": "US exports of cars and trucks, 2025. Circle area = value"
+}

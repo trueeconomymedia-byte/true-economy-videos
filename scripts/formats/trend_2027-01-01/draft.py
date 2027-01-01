@@ -142,7 +142,7 @@ elif form == "hbars":
 elif form == "units":                              # 1 square = $0.1bn, counts rounded to the nearest $0.1bn
     per = S.get("per", 10); nc = round(CAN["v"] * 10); ns_ = [round(r["v"] * 10) for r in SEV]; assert nc == 249 and sum(ns_) == 197
     hd = 70; gap = S.get("gap", 80); bwid = (x1 - x0 - gap) / 2; cell = bwid / per
-    rows_c = math.ceil(nc / per); avail = y1 - y0 - hd - 10
+    rows_c = math.ceil(nc / per); kp = 34; krows = 4; avail = y1 - y0 - hd - 10 - krows * kp - 30
     if rows_c * cell > avail: cell = avail / rows_c
     bwid = cell * per; xa = x0 + (x1 - x0 - 2 * bwid - gap) / 2; xb = xa + bwid + gap; yb_ = y0 + hd + rows_c * cell
     T(xa, y0 + 30, "Canada", FN, 30, ink); T(xa, y0 + 60, fmt(CAN["v"]), FB, 26, muted)
@@ -151,17 +151,18 @@ elif form == "units":                              # 1 square = $0.1bn, counts r
     j = 0
     for k, col in zip(ns_, SC):
         for _ in range(k): R(xb + (j % per) * cell, yb_ - (j // per + 1) * cell, cell * 0.84, cell * 0.84, col, S.get("cr", 2)); j += 1
-    ky = yb_ - math.ceil(197 / per) * cell - 30; kx = xb; kp = 34
-    for i, (r, col) in enumerate(zip(SEV[::-1], SC[::-1])):
-        yy = ky - i * kp; R(kx, yy - 20, 20, 20, col, 3); nm = SHORT.get(r["name"], r["name"]); T(kx + 30, yy - 2, nm, FN, 22, ink); T(kx + 30 + tw(nm, FN, 22) + 8, yy - 2, fmt(r["v"]), FB, 22, muted)
+    ky = yb_ + 46; kw_ = (x1 - x0) / 2
+    for i, (r, col) in enumerate(zip(SEV, SC)):
+        kx = x0 + (i // krows) * kw_; yy = ky + (i % krows) * kp; R(kx, yy - 20, 20, 20, col, 3); nm = SHORT.get(r["name"], r["name"]); T(kx + 30, yy - 2, nm, FN, 22, ink); T(kx + 30 + tw(nm, FN, 22) + 8, yy - 2, fmt(r["v"]), FB, 22, muted)
+    T(x1, ky + 3 * kp - 2, "One square = $0.1bn", FB, 22, muted, "end")
     T(x1, y0 + 30, "One square = $0.1bn", FB, 22, muted, "end") if S.get("unit_note_top", False) else None
 elif form == "circles":                            # area = value
     big = [(CAN["name"], CAN["v"], CC), ("Seven countries combined", SEVEN, S.get("sev_one", "#3A6FC4"))]
-    rmax = min((x1 - x0 - 60) / 4, (y1 - y0) * 0.30); k = rmax / math.sqrt(CAN["v"])
+    rmax = min((x1 - x0 - 60) / 4, (y1 - y0) * 0.24); k = rmax / math.sqrt(CAN["v"])
     cy = y0 + rmax + 20; cxs = [x0 + (x1 - x0) * 0.27, x0 + (x1 - x0) * 0.73]
     for (nm, v, col), cx in zip(big, cxs):
         r = math.sqrt(v) * k; C(cx, cy + rmax - r, r, col); T(cx, cy + rmax - r + 14, fmt(v), FN, 40, on(col), "middle"); T(cx, cy + rmax + 44, nm, FN, fit(nm, FN, 26, (x1 - x0) / 2 - 10), ink, "middle")
-    yy = cy + rmax + 110; T(x0, yy, "The seven", FN, 24, muted); yy += 20; xs = x0; rs = [math.sqrt(r["v"]) * k for r in SEV]; gp = (x1 - x0 - 2 * sum(rs)) / 6
+    yy = cy + rmax + 100; T(x0, yy, "The seven, same scale", FN, 24, muted); yy += 20; xs = x0; rs = [math.sqrt(r["v"]) * k for r in SEV]; gp = (x1 - x0 - 2 * sum(rs)) / 6
     gp = max(gp, 8); m = max(rs)
     for r_, rr, col in zip(SEV, rs, SC):
         cx = xs + rr; C(cx, yy + m * 2 - rr, rr, col); nm = SHORT.get(r_["name"], r_["name"])

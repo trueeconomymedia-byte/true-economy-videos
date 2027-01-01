@@ -1,0 +1,26 @@
+{
+ "form": "cols",
+ "W": 1080,
+ "H": 900,
+ "B": 56,
+ "logo": "full",
+ "take_on": false,
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "bw": 230,
+ "lab_size": 22,
+ "lab_pitch": 30,
+ "nohead": true
+}

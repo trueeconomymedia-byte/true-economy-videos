@@ -1,0 +1,44 @@
+{
+ "bg": "#FFF1E5",
+ "ink": "#33302E",
+ "muted": "#66605C",
+ "grid": "#E6D5C3",
+ "can": "#9F130E",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Salmon ledger",
+ "sev": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#17458F",
+  "#0B6348"
+ ],
+ "sev_one": "#17458F",
+ "form": "hbars",
+ "W": 1080,
+ "H": 1080,
+ "B": 56,
+ "logo": "none",
+ "title": [
+  "Canada out-buys seven",
+  "countries combined"
+ ],
+ "tsize": 60,
+ "take_on": false
+}

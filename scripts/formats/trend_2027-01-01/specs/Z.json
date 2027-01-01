@@ -1,0 +1,46 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#1A1A1A",
+ "muted": "#606468",
+ "grid": "#D9DCDF",
+ "can": "#D94437",
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Inter",
+   400
+  ],
+  "num": [
+   "Inter",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Lab clean",
+ "sev": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#17458F",
+  "#0B6348"
+ ],
+ "sev_one": "#3A6FC4",
+ "form": "cols",
+ "W": 1080,
+ "H": 1200,
+ "B": 60,
+ "logo": "none",
+ "layout": "chart first",
+ "title": [
+  "Canada buys more US cars than seven countries combined"
+ ],
+ "tsize": 60,
+ "bw": 240,
+ "lab_size": 22,
+ "lab_pitch": 30
+}

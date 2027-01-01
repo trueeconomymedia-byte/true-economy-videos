@@ -1,0 +1,42 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "can": "#17458F",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "sev": [
+  "#DD7F2E",
+  "#EFC9AB",
+  "#2E8F6C",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#A65A0A",
+  "#0B6348"
+ ],
+ "sev_one": "#DD7F2E",
+ "form": "split",
+ "W": 1080,
+ "H": 1080,
+ "B": 56,
+ "bh": 84,
+ "key_pitch": 40,
+ "logo": "text",
+ "tsize": 50,
+ "take_on": false
+}

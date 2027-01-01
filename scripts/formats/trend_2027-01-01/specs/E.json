@@ -1,0 +1,27 @@
+{
+ "form": "circles",
+ "W": 1080,
+ "H": 1200,
+ "B": 64,
+ "logo": "none",
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "bar": "left_thin_34",
+ "tsize": 56,
+ "sev_one": "#1F2F63",
+ "bg": "#FFFFFF",
+ "take_on": false,
+ "sub": "US exports of cars and trucks, 2025, US dollars. Circle area = value"
+}

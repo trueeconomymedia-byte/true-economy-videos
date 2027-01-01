@@ -1,0 +1,42 @@
+{
+ "bg": "#F3EADB",
+ "ink": "#2F2A25",
+ "muted": "#6F665B",
+ "grid": "#E0D4C0",
+ "can": "#D94437",
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Terracotta and pine",
+ "sev": [
+  "#2E8F6C",
+  "#B5D9CB",
+  "#DD7F2E",
+  "#EFC9AB",
+  "#D9CFBF",
+  "#0B6348",
+  "#A65A0A"
+ ],
+ "sev_one": "#0B6348",
+ "form": "units",
+ "W": 1080,
+ "H": 1200,
+ "B": 56,
+ "logo": "text",
+ "tsize": 50,
+ "bar": "top_thick",
+ "take_on": false,
+ "cr": 5
+}

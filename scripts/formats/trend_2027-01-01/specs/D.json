@@ -1,0 +1,30 @@
+{
+ "form": "split",
+ "W": 1080,
+ "H": 1080,
+ "B": 60,
+ "bh": 96,
+ "key_pitch": 42,
+ "title": [
+  "Canada buys more US cars than seven nations combined"
+ ],
+ "tsize": 64,
+ "logo": "text",
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "bar": "top_thick",
+ "take_on": false,
+ "key_cols": 2
+}

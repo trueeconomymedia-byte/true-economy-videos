@@ -1,0 +1,41 @@
+{
+ "bg": "#F8F5EE",
+ "ink": "#1D2A30",
+ "muted": "#5E686C",
+ "grid": "#DDD8CC",
+ "can": "#DD7F2E",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Teal and mustard",
+ "sev": [
+  "#1F2F63",
+  "#C3CFEC",
+  "#E8B83A",
+  "#F5E3B5",
+  "#D9CFBF",
+  "#0D1A45",
+  "#B48A0E"
+ ],
+ "sev_one": "#1F2F63",
+ "form": "cols",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "footer": "logo_underline_bleed",
+ "tsize": 58,
+ "bar": "left_thin_44",
+ "bw": 250
+}

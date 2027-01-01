@@ -1,0 +1,39 @@
+{
+ "bg": "#F0F0F0",
+ "ink": "#222222",
+ "muted": "#6B6B6B",
+ "grid": "#D0D0D0",
+ "can": "#D94437",
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Manrope",
+   500
+  ],
+  "num": [
+   "Manrope",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Stat sheet",
+ "sev": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#B5D9CB",
+  "#D9CFBF",
+  "#17458F",
+  "#0B6348"
+ ],
+ "sev_one": "#3A6FC4",
+ "form": "units",
+ "W": 1080,
+ "H": 1350,
+ "B": 66,
+ "footer": "rule_above",
+ "tsize": 56
+}

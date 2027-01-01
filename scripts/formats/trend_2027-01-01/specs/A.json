@@ -1,0 +1,32 @@
+{
+ "form": "cols",
+ "W": 1080,
+ "H": 1080,
+ "B": 72,
+ "layout": "chart first",
+ "title": [
+  "Canada buys more US cars than seven countries combined"
+ ],
+ "tsize": 70,
+ "fonts": {
+  "title": [
+   "PT Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "logo": "full",
+ "footer": "divider",
+ "bw": 220,
+ "gap": 60,
+ "name_size": 22,
+ "lab_size": 22,
+ "lab_pitch": 35
+}

@@ -1,0 +1,23 @@
+{
+ "form": "hbars",
+ "W": 1080,
+ "H": 760,
+ "B": 56,
+ "logo": "none",
+ "take_on": false,
+ "fonts": {
+  "title": [
+   "Liberation Serif",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "nohead": true
+}
