@@ -1,0 +1,46 @@
+{
+ "request": "flagscale-2027-01-02",
+ "files": [
+  {
+   "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip",
+   "ok": true,
+   "file": "01-psd_grains_pulses_csv.zip",
+   "bytes": 2874109,
+   "content_type": "application/x-zip-compressed"
+  },
+  {
+   "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_rice_csv.zip",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/grain-rice.pdf",
+   "ok": true,
+   "file": "03-grain-rice.pdf",
+   "bytes": 419233,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/grain.pdf",
+   "ok": true,
+   "file": "04-grain.pdf",
+   "bytes": 1172278,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/production.pdf",
+   "ok": true,
+   "file": "05-production.pdf",
+   "bytes": 6785029,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://ourworldindata.org/grapher/rice-production.csv?v=1&csvType=full&useColumnShortNames=true",
+   "ok": true,
+   "file": "06-rice-production.csv",
+   "bytes": 300027,
+   "content_type": "text/csv"
+  }
+ ],
+ "fetched_at": "2027-01-02 07:28 UTC"
+}
