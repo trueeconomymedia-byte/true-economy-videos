@@ -1026,3 +1026,16 @@
 {"date": "2027-01-02", "series": "flagscale", "letter": "K", "idea": "Whole-world flag map, tall (kit: Apricot page)", "size": "1080x1350"}
 {"date": "2027-01-02", "series": "flagscale", "letter": "L", "idea": "Lollipops with shares, finding headline (kit: Puce and teal)", "size": "1080x1350"}
 {"date": "2027-01-02", "series": "flagscale", "letter": "M", "idea": "Ranked flag bars, vertical bar headline (kit: Vivid brief)", "size": "1080x1350"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "R", "idea": "Butterfly bars 2020 vs 2025, one scale (FT diverging bars) \u00b7 kit: Mint ledger", "size": "1080x1080"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "S", "idea": "Dumbbell 2020 to 2025 (Datawrapper dot plots) \u00b7 kit: Sky paper", "size": "1080x864"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "T", "idea": "Six-year slope of lines, direct labels (OWID line charts) \u00b7 kit: Lavender note", "size": "1080x1080"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "U", "idea": "Grouped columns with axis (Economist column style) \u00b7 kit: Butter and ink", "size": "1080x864"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "V", "idea": "The gap as the hero number (Chartr big-number cards) \u00b7 kit: Red rule", "size": "1080x1080"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "W", "idea": "Half gauges, full arc = all women \u00b7 kit: Marker and navy \u00b7 no logo", "size": "1080x864"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "X", "idea": "Small maps beside 2020/2025 bars (Visual Capitalist map + bar) \u00b7 kit: Salmon ledger", "size": "1080x864"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "Y", "idea": "Year-by-year small multiples, same scale (Datawrapper) \u00b7 kit: Open data \u00b7 words logo", "size": "1080x1200"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "Z", "idea": "100% bars: in work vs not (Pew share bars) \u00b7 kit: Terracotta and pine", "size": "1080x810"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "J", "idea": "Maps plus 2020/2025 bars under each \u00b7 kit: Lab clean", "size": "1080x1350"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "K", "idea": "Maps stacked with giant numbers (big-number Instagram posts) \u00b7 kit: Teal and mustard \u00b7 words logo", "size": "1080x1350"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "L", "idea": "Maps plus 100% bars, in work or not \u00b7 kit: Research report \u00b7 no logo", "size": "1080x1350"}
+{"date": "2027-01-02", "series": "country_vs_country", "letter": "M", "idea": "Maps above 100 squares each (Storytelling with Data) \u00b7 kit: Civic bright", "size": "1080x1350"}
