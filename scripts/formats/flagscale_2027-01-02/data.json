@@ -1,0 +1,85 @@
+{
+ "title": [
+  "Who grows the world’s rice?"
+ ],
+ "sub": "Top 12, 2026/27 forecast, milled rice. Flag area = rice grown; % = share of world output.",
+ "source": "Source: USDA, Grain: World Markets and Trade, December 2026",
+ "ask": "Which country on here surprised you?",
+ "date": "2027-01-02",
+ "world": 531339,
+ "amount_unit": " tonnes",
+ "rows": [
+  {
+   "code": "cn",
+   "name": "China",
+   "value": 147000,
+   "label": "147m"
+  },
+  {
+   "code": "in",
+   "name": "India",
+   "value": 144000,
+   "label": "144m"
+  },
+  {
+   "code": "bd",
+   "name": "Bangladesh",
+   "value": 36900,
+   "label": "36.9m"
+  },
+  {
+   "code": "id",
+   "name": "Indonesia",
+   "value": 33600,
+   "label": "33.6m"
+  },
+  {
+   "code": "vn",
+   "name": "Vietnam",
+   "value": 26100,
+   "label": "26.1m"
+  },
+  {
+   "code": "th",
+   "name": "Thailand",
+   "value": 20300,
+   "label": "20.3m"
+  },
+  {
+   "code": "ph",
+   "name": "Philippines",
+   "value": 12100,
+   "label": "12.1m"
+  },
+  {
+   "code": "mm",
+   "name": "Myanmar",
+   "value": 11000,
+   "label": "11.0m"
+  },
+  {
+   "code": "pk",
+   "name": "Pakistan",
+   "value": 10200,
+   "label": "10.2m"
+  },
+  {
+   "code": "kh",
+   "name": "Cambodia",
+   "value": 8000,
+   "label": "8.0m"
+  },
+  {
+   "code": "br",
+   "name": "Brazil",
+   "value": 7400,
+   "label": "7.4m"
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "value": 7370,
+   "label": "7.37m"
+  }
+ ]
+}
