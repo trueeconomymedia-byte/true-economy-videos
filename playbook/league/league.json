@@ -211,33 +211,33 @@
    "down": "biggest_companies"
   }
  ],
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "ratings": {
   "how_company": {
    "name": "How (company) makes money?",
    "kind": "card",
    "posts": 1,
-   "typical": 0.3,
+   "typical": 0.29,
    "best": 0.2,
    "rating": 0.62,
-   "last": "2026-12-06"
+   "last": "2027-01-01"
   },
   "country_vs_country": {
    "name": "Country vs country",
    "kind": "card",
-   "posts": 4,
-   "typical": 0.89,
-   "best": 2.1,
-   "rating": 1.37,
+   "posts": 3,
+   "typical": 2.65,
+   "best": 2.0,
+   "rating": 2.32,
    "last": "2026-12-17"
   },
   "wave": {
    "name": "Wave visual: 8-10 countries compared",
    "kind": "card",
-   "posts": 5,
-   "typical": 8.42,
-   "best": 21.9,
-   "rating": 13.56,
+   "posts": 6,
+   "typical": 7.71,
+   "best": 21.2,
+   "rating": 12.78,
    "last": "2026-12-31"
   },
   "how_business": {
@@ -245,17 +245,17 @@
    "kind": "card",
    "posts": 3,
    "typical": 0.01,
-   "best": 2.3,
-   "rating": 0.17,
+   "best": 2.2,
+   "rating": 0.16,
    "last": "2026-12-15"
   },
   "how_finance": {
    "name": "How (finance) works",
    "kind": "card",
    "posts": 3,
-   "typical": 1.31,
+   "typical": 1.29,
    "best": 1.1,
-   "rating": 1.2,
+   "rating": 1.17,
    "last": "2026-12-21"
   },
   "price_of": {
@@ -264,34 +264,34 @@
    "posts": 3,
    "typical": 0.91,
    "best": 0.7,
-   "rating": 0.8,
+   "rating": 0.79,
    "last": "2026-12-16"
   },
   "inflation_pocket": {
    "name": "What \u00a3100 / $100 bought then vs now",
    "kind": "card",
    "posts": 3,
-   "typical": 0.17,
+   "typical": 0.19,
    "best": 0.2,
-   "rating": 0.16,
+   "rating": 0.18,
    "last": "2026-12-30"
   },
   "us_vs_uk": {
    "name": "US vs UK economy",
    "kind": "card",
    "posts": 1,
-   "typical": 1.84,
+   "typical": 1.81,
    "best": 1.1,
-   "rating": 1.13,
+   "rating": 1.12,
    "last": "2026-12-02"
   },
   "where_tax_goes": {
    "name": "Where does the tax go?",
    "kind": "card",
    "posts": 2,
-   "typical": 1.36,
-   "best": 8.2,
-   "rating": 2.24,
+   "typical": 1.35,
+   "best": 7.9,
+   "rating": 2.2,
    "last": "2026-12-26"
   },
   "wealth_gap": {
@@ -300,16 +300,16 @@
    "posts": 3,
    "typical": 0.54,
    "best": 0.7,
-   "rating": 0.64,
+   "rating": 0.62,
    "last": "2026-12-14"
   },
   "biggest_companies": {
    "name": "Biggest companies / rankings",
    "kind": "card",
    "posts": 6,
-   "typical": 0.65,
+   "typical": 0.66,
    "best": 1.9,
-   "rating": 1.12,
+   "rating": 1.11,
    "last": "2026-12-28"
   },
   "trend": {
@@ -317,62 +317,62 @@
    "kind": "card",
    "posts": 3,
    "typical": 0.35,
-   "best": 4.4,
-   "rating": 1.25,
+   "best": 4.3,
+   "rating": 1.22,
    "last": "2026-12-20"
   },
   "funnel": {
    "name": "Funnel: where the money goes",
    "kind": "animated",
    "posts": 7,
-   "typical": 1.37,
-   "best": 8.4,
-   "rating": 3.4,
+   "typical": 1.34,
+   "best": 8.2,
+   "rating": 3.31,
    "last": "2026-12-23"
   },
   "hundred": {
    "name": "Who gets what (a share-out as a left-to-right flow)",
    "kind": "animated",
    "posts": 6,
-   "typical": 1.94,
-   "best": 18.1,
-   "rating": 5.93,
+   "typical": 1.91,
+   "best": 17.5,
+   "rating": 5.79,
    "last": "2026-12-27"
   },
   "bycountry": {
    "name": "Country by country (the same breakdown for 6-10 countries, bars adding to 100%)",
    "kind": "still",
    "posts": 4,
-   "typical": 1.1,
-   "best": 8.6,
-   "rating": 3.09,
+   "typical": 1.09,
+   "best": 8.3,
+   "rating": 3.02,
    "last": "2026-12-21"
   },
   "longview": {
    "name": "The long view (shares and totals over time: who grew, who shrank, one against the rest)",
    "kind": "still",
-   "posts": 2,
-   "typical": 0.36,
-   "best": 2.4,
-   "rating": 0.94,
+   "posts": 3,
+   "typical": 0.16,
+   "best": 2.3,
+   "rating": 0.61,
    "last": "2026-12-31"
   },
   "mapfill": {
    "name": "Country in colour (a country's map filled with straight bands, one per percentage)",
    "kind": "still",
    "posts": 1,
-   "typical": 0.47,
+   "typical": 0.46,
    "best": 0.3,
-   "rating": 0.73,
+   "rating": 0.72,
    "last": "2026-12-07"
   },
   "halffan": {
    "name": "Half fan (one total split into 2-5 parts as a half ring)",
    "kind": "still",
    "posts": 1,
-   "typical": 1.25,
+   "typical": 1.22,
    "best": 0.8,
-   "rating": 1.01,
+   "rating": 1.0,
    "last": "2026-12-08"
   },
   "wedges": {
@@ -381,34 +381,34 @@
    "posts": 2,
    "typical": 0.2,
    "best": 0.8,
-   "rating": 0.55,
+   "rating": 0.54,
    "last": "2026-12-22"
   },
   "sizedpie": {
    "name": "Sized pie (parts of a total as wedges of different length)",
    "kind": "still",
    "posts": 2,
-   "typical": 0.33,
+   "typical": 0.32,
    "best": 0.3,
-   "rating": 0.46,
+   "rating": 0.45,
    "last": "2026-12-23"
   },
   "scorewheel": {
    "name": "Score wheel (one subject rated on 5-8 measures)",
    "kind": "still",
    "posts": 2,
-   "typical": 0.15,
-   "best": 0.1,
-   "rating": 0.28,
+   "typical": 0.16,
+   "best": 0.2,
+   "rating": 0.29,
    "last": "2026-12-29"
   },
   "crossing": {
    "name": "Crossing waves (one thing overtaking another over time)",
    "kind": "still",
    "posts": 2,
-   "typical": 0.16,
+   "typical": 0.21,
    "best": 0.2,
-   "rating": 0.3,
+   "rating": 0.35,
    "last": "2026-12-30"
   },
   "donut": {
@@ -426,7 +426,7 @@
    "posts": 2,
    "typical": 0.55,
    "best": 0.7,
-   "rating": 0.74,
+   "rating": 0.73,
    "last": "2026-12-24"
   },
   "bubbles": {
@@ -436,15 +436,15 @@
    "typical": null,
    "best": null,
    "rating": 1.0,
-   "last": null
+   "last": "2027-01-01"
   },
   "spread": {
    "name": "Highlighted spread (how something is distributed, one part in colour)",
    "kind": "still",
    "posts": 2,
-   "typical": 1.86,
-   "best": 1.7,
-   "rating": 1.46,
+   "typical": 1.82,
+   "best": 1.6,
+   "rating": 1.43,
    "last": "2026-12-25"
   },
   "stackcols": {
@@ -453,7 +453,7 @@
    "posts": 1,
    "typical": 0.32,
    "best": 0.2,
-   "rating": 0.65,
+   "rating": 0.64,
    "last": "2026-12-12"
   },
   "mirror": {
@@ -469,42 +469,42 @@
    "name": "Ranked map (ranked bars + heat map of the same countries, rank numbers on the map)",
    "kind": "still",
    "posts": 1,
-   "typical": 1.12,
+   "typical": 1.1,
    "best": 0.8,
-   "rating": 0.99,
+   "rating": 0.98,
    "last": "2026-12-14"
   },
   "rankflags": {
    "name": "Ranked flags (15-30 countries ranked, flag + bar, one country highlighted - the comments series)",
    "kind": "still",
    "posts": 2,
-   "typical": 1.48,
-   "best": 7.8,
-   "rating": 2.26,
+   "typical": 1.49,
+   "best": 7.5,
+   "rating": 2.24,
    "last": "2026-12-28"
   },
   "flagscale": {
    "name": "Flags to scale (touching flags sized by each country's total, numbered, key underneath)",
    "kind": "still",
    "posts": 2,
-   "typical": 1.64,
-   "best": 1.5,
-   "rating": 1.35,
+   "typical": 1.63,
+   "best": 1.4,
+   "rating": 1.33,
    "last": "2026-12-26"
   },
   "flagpath": {
    "name": "Flag path (top 15-25 as same-size flags joined by a dotted arrow path, one fact each)",
    "kind": "still",
    "posts": 2,
-   "typical": 0.45,
-   "best": 10.5,
-   "rating": 1.67,
+   "typical": 0.44,
+   "best": 10.2,
+   "rating": 1.65,
    "last": "2026-12-27"
   }
  },
  "baseline": {
   "tiktok": 14425.5,
-  "instagram": 20684,
-  "facebook": 14841.0
+  "instagram": 21486.0,
+  "facebook": 15066
  }
 }
