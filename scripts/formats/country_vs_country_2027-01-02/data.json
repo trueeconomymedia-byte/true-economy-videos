@@ -1,0 +1,6 @@
+{"title": ["More than 7 in 10 UK women have", "a job, in Italy it is just over half"],
+"sub": "Employment rate of women aged 15 to 64, 2025",
+"unit_label": "of women aged 15 to 64 in work",
+"verdict": "That is 72 in every 100 women in the UK, and 54 in Italy",
+"source": "Source: OECD labour statistics, 2025 averages (ONS and Istat agree)",
+"countries": [{"name": "United Kingdom", "label": "UK", "pct": 72.3, "col": "#1F2F63"}, {"name": "Italy", "label": "Italy", "pct": 53.8, "col": "#2E8F6C"}]}
