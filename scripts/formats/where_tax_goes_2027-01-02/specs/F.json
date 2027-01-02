@@ -1,0 +1,28 @@
+{
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "tsize": 60,
+ "H": 1200,
+ "B": 78,
+ "form": "receipt",
+ "logo": "full",
+ "footer": "rule_above",
+ "headbar": "left_thin_34",
+ "title": [
+  "Australia\u2019s bill for",
+  "every $1 it raised"
+ ],
+ "bg": "#FAF8F0"
+}

@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#121212",
+ "muted": "#727272",
+ "grid": "#E2E2E2",
+ "pal": [
+  "#3A6FC4",
+  "#B5CBE6",
+  "#1F2F63",
+  "#F5E3B5",
+  "#E8B83A",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   400
+  ],
+  "num": [
+   "Libre Franklin",
+   600
+  ]
+ },
+ "radius": 0,
+ "kit": "Quiet broadsheet",
+ "notecol": "#121212",
+ "tsize": 90,
+ "H": 1080,
+ "B": 62,
+ "form": "treemap",
+ "takeaway": "The extra 4\u00a2 on every $1 was the deficit",
+ "logo": "none"
+}

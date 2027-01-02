@@ -1,0 +1,43 @@
+{
+ "bg": "#F6F6F6",
+ "ink": "#121212",
+ "muted": "#606060",
+ "grid": "#DCDCDC",
+ "pal": [
+  "#1F2F63",
+  "#C3CFEC",
+  "#E8B83A",
+  "#F5E3B5",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Frank Ruhl Libre",
+   700
+  ],
+  "body": [
+   "Work Sans",
+   500
+  ],
+  "num": [
+   "Work Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Marker and navy",
+ "notecol": "#121212",
+ "tsize": 62,
+ "H": 1350,
+ "B": 66,
+ "form": "rowsfall",
+ "logo": "full",
+ "footer": "logo_underline_bleed",
+ "title": [
+  "How Australia\u2019s $1",
+  "ran out"
+ ],
+ "sub": "Where the money went, in cents per A$1 raised, 2025-26",
+ "source": "Source: Australian Government, Final Budget Outcome 2025-26"
+}

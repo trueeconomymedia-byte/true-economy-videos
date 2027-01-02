@@ -1,0 +1,37 @@
+{
+ "bg": "#FFFFFF",
+ "ink": "#17181C",
+ "muted": "#646873",
+ "grid": "#E1E3E8",
+ "pal": [
+  "#DD7F2E",
+  "#EFC9AB",
+  "#9C4A8C",
+  "#B5CBE6",
+  "#3A6FC4",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "DM Serif Display",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 4,
+ "kit": "Vivid brief",
+ "notecol": "#17181C",
+ "tsize": 90,
+ "H": 864,
+ "B": 54,
+ "form": "vcols",
+ "logo": "full",
+ "footer": "logo_underline"
+}

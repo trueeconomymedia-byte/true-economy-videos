@@ -1,0 +1,47 @@
+{
+ "bg": "#F2EFF9",
+ "ink": "#1E1633",
+ "muted": "#655C7A",
+ "grid": "#DDD6EE",
+ "pal": [
+  "#17458F",
+  "#B5CBE6",
+  "#2E8F6C",
+  "#EFC9AB",
+  "#DD7F2E",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Libre Caslon Text",
+   700
+  ],
+  "body": [
+   "Sora",
+   400
+  ],
+  "num": [
+   "Sora",
+   700
+  ]
+ },
+ "radius": 6,
+ "kit": "Lavender note",
+ "notecol": "#1E1633",
+ "tsize": 60,
+ "H": 1350,
+ "B": 66,
+ "form": "sankey",
+ "ins": false,
+ "gp": 16,
+ "val_size": 30,
+ "rw": 330,
+ "logo": "full",
+ "footer": "rule_above",
+ "title": [
+  "For every $1 Australia\u2019s government",
+  "raised, it spent $1.04"
+ ],
+ "sub": "Where the money went, in cents per A$1 raised, 2025-26",
+ "source": "Source: Australian Government, Final Budget Outcome 2025-26"
+}

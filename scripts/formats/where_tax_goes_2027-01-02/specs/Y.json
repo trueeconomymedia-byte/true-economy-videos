@@ -1,0 +1,42 @@
+{
+ "bg": "#E9F2EA",
+ "ink": "#1C2923",
+ "muted": "#56665D",
+ "grid": "#CFDDD1",
+ "pal": [
+  "#2E8F6C",
+  "#B5D9CB",
+  "#3A6FC4",
+  "#B5CBE6",
+  "#17458F",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "DM Sans",
+   500
+  ],
+  "num": [
+   "DM Sans",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Mint ledger",
+ "notecol": "#1C2923",
+ "tsize": 58,
+ "H": 1080,
+ "B": 64,
+ "form": "coins",
+ "logo": "text",
+ "title": [
+  "For every $1 Australia\u2019s government",
+  "raised, it spent $1.04"
+ ],
+ "headbar": "left_thick_34",
+ "takeaway": "The extra 4\u00a2 on every $1 was the deficit"
+}

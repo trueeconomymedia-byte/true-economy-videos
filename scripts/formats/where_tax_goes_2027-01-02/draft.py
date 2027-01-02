@@ -170,8 +170,8 @@ elif form == "rowsfall":                           # line by line, every item, h
         v2 = v * TME / TMESUM; a, b = run - v2, run; run = a; pos = max(a, 0)
         if b > 0: R(X(pos), yc - h / 2, (b - pos) * k, h, cl(nm) if nm in C6 else PAL[5])
         if a < 0: R(X(a), yc - h / 2, (min(b, 0) - a) * k, h, REDC)
-        T((X(b) if b > 0 else X(0)) + 12, yc + 10, q(v), FN, 28)
-    L(X(0), y0, X(0), y1, ink, 2.5); T(X(0) + 130, y1 - u * 1.5 + 10, f"Red: the {BP}{U} deficit", FN, 25, REDC)
+        T((X(b) if b > 0 else X(0)) + 12, yc + 10, q(v), FN, 28); lx = (X(b) if b > 0 else X(0)) + 12 + tw(q(v), FN, 28) + 18; ly = yc + 10
+    L(X(0), y0, X(0), y1, ink, 2.5); T(lx, ly, f"red: the {BP}{U} deficit", FN, 25, REDC)
 elif form == "strip":                              # one long £1.08 ruler
     h = (y1 - y0) * .34; yb = y0 + (y1 - y0) * .34; k = cw / TME; x = x0
     L(x0, yb - 16, x0 + REC * k, yb - 16, GRN, 6); T(x0, yb - 34, f"{CUR}1.00 raised", FN, 34, GRN); L(x0 + REC * k + 5, yb - 16, x1, yb - 16, REDC, 6); T(x1, yb - 34, f"{BP}{U} deficit", FN, 34, REDC, "end")

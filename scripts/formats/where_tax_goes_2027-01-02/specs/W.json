@@ -1,0 +1,42 @@
+{
+ "bg": "#F8F8F5",
+ "ink": "#1C1C1C",
+ "muted": "#666666",
+ "grid": "#DEDEDA",
+ "pal": [
+  "#9C4A8C",
+  "#E8C3E0",
+  "#E8B83A",
+  "#B5D9CB",
+  "#2E8F6C",
+  "#A3978A"
+ ],
+ "fonts": {
+  "title": [
+   "Gloock",
+   400
+  ],
+  "body": [
+   "Libre Franklin",
+   500
+  ],
+  "num": [
+   "Libre Franklin",
+   700
+  ]
+ },
+ "radius": 0,
+ "kit": "Puce and teal",
+ "notecol": "#1C1C1C",
+ "tsize": 66,
+ "H": 1200,
+ "B": 64,
+ "form": "treemap",
+ "logo": "none",
+ "title": [
+  "What Australia spent",
+  "for every $1 it raised"
+ ],
+ "sub": "Where the money went, in cents per A$1 raised, 2025-26",
+ "source": "Source: Australian Government, Final Budget Outcome 2025-26"
+}

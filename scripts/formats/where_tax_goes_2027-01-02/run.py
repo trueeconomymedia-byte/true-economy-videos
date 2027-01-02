@@ -15,34 +15,34 @@ def kit(i, **kw):
     s = dict(bg=k["bg"], ink=k["ink"], muted=k["muted"], grid=k["grid"], pal=pal, fonts={"title": k["fonts"]["title"], "body": [b[0], max(b[1], 400)], "num": k["fonts"]["num"]}, radius=min(k.get("radius", 0), 6), kit=k["name"], notecol=k["ink"], tsize=90)
     s.update(kw); return s
 h = lambda t, **kw: dict(fonts={"title": t, "body": ["Libre Franklin", 500], "num": ["Libre Franklin", 700]}, tsize=96) | kw
-T2 = ["For every $1 Canada’s government", "raised, it spent $1.07"]; B7 = "The extra 7¢ on every $1 was borrowed"
-SUB = "Where the money went, in cents per C$1 raised, 2025-26"; SRC = "Source: Government of Canada, Annual Financial Report 2025-26"
+T2 = ["For every $1 Australia’s government", "raised, it spent $1.04"]; B7 = "The extra 4¢ on every $1 was the deficit"
+SUB = "Where the money went, in cents per A$1 raised, 2025-26"; SRC = "Source: Australian Government, Final Budget Outcome 2025-26"
 DEEP = ["#1F2F63", "#3A6FC4", "#E8B83A", "#B5CBE6", "#0B6348", "#A3978A"]
 SP = {
  # posted Facebook / Instagram picture = the saved main style (F3 of 18 Dec)
- "P": h(["Liberation Serif", 700], H=1350, B=70, form="jelly", logo="full", headbar="top_thin", title=T2, tsize=70, pal=DEEP, takeaway=B7, bg="#FFFFFF", footer="logo_underline"),
+ "P0": h(["Liberation Serif", 700], H=1350, B=70, form="jelly", logo="full", headbar="top_thin", title=T2, tsize=70, pal=DEEP, takeaway=B7, bg="#FFFFFF", footer="logo_underline"),
  # A-F looks (house palette, approved headline fonts)
  "A": h(["Frank Ruhl Libre", 700], H=820, B=56, form="treemap", logo="none", title=[]),                                                   # -> light article card
  "B": h(["Libre Franklin", 700], H=900, B=44, form="sankey", logo="full", footer="divider", title=[]),                                         # -> dark headline band
- "C": h(["Gloock", 400], H=1080, B=72, form="hbars", layout="chart first", logo="text", bg="#FFFFFF", title=["Canada spent $1.07 for every $1 raised"]),
+ "C": h(["Gloock", 400], H=1080, B=72, form="hbars", layout="chart first", logo="text", bg="#FFFFFF", title=["Australia spent $1.04 for every $1 raised"]),
  "D": h(["PT Serif", 700], H=800, B=56, form="vcols", logo="none", title=[]),                                                                 # -> dark article card
- "E": h(["DM Serif Display", 400], H=864, B=60, form="waterfall", text_align="centre", logo="none", title=["How Canada’s $1 ran out"], tsize=72, headbar="top_thick"),
- "F": h(["Libre Caslon Text", 700], H=1200, B=78, form="cols2", logo="full", footer="rule_above", headbar="left_thin_34", title=["Money in and money out:", "Canada’s $1 explained"], tsize=60, bg="#FAF8F0"),
+ "E": h(["DM Serif Display", 400], H=864, B=60, form="waterfall", text_align="centre", logo="none", title=["How Australia’s $1 ran out"], tsize=72, headbar="top_thick"),
+ "F": h(["Libre Caslon Text", 700], H=1200, B=78, form="receipt", logo="full", footer="rule_above", headbar="left_thin_34", title=["Australia’s bill for", "every $1 it raised"], tsize=60, bg="#FAF8F0"),
  # R-Z style experiments (kits 0-8)
- "R": kit(0, H=1080, B=60, form="receipt", logo="full", footer="rule_above", title=["Canada’s bill for", "every $1 it raised"], tsize=64, headbar="top_thick"),
- "S": kit(1, H=1080, B=56, form="waffle", logo="text", title=["Canada spent $1.07", "for every $1 raised"], tsize=60),
+ "R": kit(0, H=1080, B=60, form="receipt", logo="full", footer="rule_above", title=["Australia’s bill for", "every $1 it raised"], tsize=64, headbar="top_thick"),
+ "S": kit(1, H=1080, B=56, form="waffle", logo="text", title=["Australia spent $1.04", "for every $1 raised"], tsize=60),
  "T": kit(2, H=1080, B=62, form="treemap", takeaway=B7, logo="none"),
- "U": kit(3, H=1080, B=56, form="sankey", logo="full", footer="divider", title=["Where Canada’s $1.07 went"], tsize=62),
- "V": kit(4, H=864, B=60, form="rowsfall", logo="text", headbar="top_thin", title=["How Canada’s $1 ran out"], tsize=60),
- "W": kit(5, H=1200, B=64, form="cols2", logo="none", title=["What Canada took in", "and what it spent"], sub=SUB, source=SRC, tsize=66),
+ "U": kit(3, H=1080, B=56, form="sankey", logo="full", footer="divider", title=["Where Australia’s $1.04 went"], tsize=62),
+ "V": kit(4, H=864, B=60, form="rowsfall", logo="text", headbar="top_thin", title=["How Australia’s $1 ran out"], tsize=60),
+ "W": kit(5, H=1200, B=64, form="treemap", logo="none", title=["What Australia spent", "for every $1 it raised"], sub=SUB, source=SRC, tsize=66),
  "X": kit(6, H=864, B=54, form="vcols", logo="full", footer="logo_underline"),
  "Y": kit(7, H=1080, B=64, form="coins", logo="text", title=T2, tsize=58, headbar="left_thick_34", takeaway=B7),
  "Z": kit(8, H=1080, B=72, form="hbars", layout="chart first", logo="none"),
  # J-M remixes (kits 9-12), 4:5
- "J": kit(9, H=1350, B=66, form="sankey", ins=True, gp=16, val_size=30, rw=330, logo="full", footer="rule_above", title=T2, tsize=60, sub=SUB, source=SRC),
+ "J": kit(9, H=1350, B=66, form="sankey", ins=False, gp=16, val_size=30, rw=330, logo="full", footer="rule_above", title=T2, tsize=60, sub=SUB, source=SRC),
  "K": kit(10, H=1350, B=66, form="jelly", logo="text", headbar="top_thin", title=T2, tsize=58),
- "L": kit(11, H=1350, B=66, form="waterfall", logo="none", title=["How Canada’s $1 ran out"], tsize=84),
- "M": kit(12, H=1350, B=66, form="cols2", colw=.26, logo="full", footer="logo_underline_bleed", title=["Money in and money out:", "Canada’s $1 explained"], sub=SUB, source=SRC, tsize=62),
+ "L": kit(11, H=1350, B=66, form="waterfall", logo="none", title=["How Australia’s $1 ran out"], tsize=84),
+ "M": kit(12, H=1350, B=66, form="rowsfall", logo="full", footer="logo_underline_bleed", title=["How Australia’s $1", "ran out"], sub=SUB, source=SRC, tsize=62),
 }
 only = sys.argv[1:]
 for n, s in SP.items():
